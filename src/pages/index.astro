@@ -1,16 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import AuthorityHero from '../components/homepage/AuthorityHero.astro';
 import EvidenceStrip from '../components/homepage/EvidenceStrip.astro';
 import OperatorPathways from '../components/homepage/OperatorPathways.astro';
-import SiteTour from '../components/SiteTour.astro';
 import FeaturedAnalysis from '../components/homepage/FeaturedAnalysis.astro';
 import MunicipalityExplorer from '../components/homepage/MunicipalityExplorer.astro';
 import MaineMapReference from '../components/homepage/MaineMapReference.astro';
 import LatestIntelligence from '../components/homepage/LatestIntelligence.astro';
-import NewsletterInvitation from '../components/homepage/NewsletterInvitation.astro';
 import TrustLayer from '../components/homepage/TrustLayer.astro';
-import CrossLinkFromGuide from '../components/signal/CrossLinkFromGuide.astro';
 import { getSiteStats } from '../lib/site-stats';
 import {
   buildLatestIntelligence,
@@ -64,8 +60,8 @@ const featuredStory = {
     alt: featuredPost.title,
   },
   paragraphs: [
-    'Yes — adults 21+ can legally buy cannabis in Maine, and tourists are included. This guide covers purchase limits, where consumption is actually legal, and how to plan lodging, camping, and a fall foliage trip without surprises.',
-    'State rules meet local geography: Acadia is federal land, state parks say no, and private-permission lodging takes planning. Everything is cited to the statutes so you can book with confidence.',
+    'Visiting Maine? This guide covers the rules, common questions about lodging and camping, and what to check before you go.',
+    'Maine rules and federal rules are not the same. Check which apply where you plan to stay.',
   ],
   figure: {
     label: 'Modified',
@@ -85,30 +81,40 @@ const intelligence = buildLatestIntelligence(blogIndex.items, 8).map((post) => (
 ---
 
 <Layout
-  title="Maine Cannabis Market Intelligence & Municipal Guides"
-  description="Source-led Maine cannabis licensing, market, and municipal guidance for operators, investors, and responsible consumers."
+  title="Maine Cannabis Directory, Medical & Adult-Use Guides"
+  description="An independent Maine cannabis guide. Understand medical certification and adult-use rules, browse local dispensary guides, and find plain-language answers backed by sources."
   heroImage="/images/heroes/maine-cannabis-granite-hero.jpg"
-  article={{ author: 'Eliot Nash', authorTitle: 'Editorial', authorId: 'eliot-nash', publishDate: '2026-01-01', modifiedDate: '2026-07-18', section: 'Home' }}
+  article={{ author: 'Eliot Nash', authorTitle: 'Editorial', authorId: 'eliot-nash', publishDate: '2026-01-01', modifiedDate: '2026-12-06', section: 'Home' }}
   isHub={true}
 >
   <div class="homepage-editorial">
-    <section id="authority-hero" class="homepage-editorial__section homepage-editorial__section--hero">
-      <h1>Maine cannabis intelligence for decisions that need evidence.</h1>
-      <AuthorityHero eyebrow="Maine Dispensary Guide" title="Maine cannabis intelligence for decisions that need evidence." lede="Licensing, local market, and operating research organized around the questions operators must answer before they commit capital." primaryCtaId="cta-inline-index-04" secondaryCtaId="cta-inline-index-02" renderTitle={false} sectionId="authority-hero-content" />
-    </section>
-    <section id="signal-cta" class="homepage-editorial__section">
-      <div class="signal-cross-link-wrap">
-        <CrossLinkFromGuide slug="portland" city="Portland" nofollow={false} />
-        <p class="signal-cross-link-note">MDG Signal is a read-only research workspace drawing from the current MDG-DATA release. Use it to compare municipalities, inspect source evidence, and preview the planned change-alert surface before you commit to a paid tier.</p>
+    <section id="authority-hero" class="homepage-editorial__section homepage-editorial__section--hero" aria-labelledby="home-title">
+      <div class="consumer-hero">
+        <p class="section-eyebrow">Maine Dispensary Guide</p>
+        <h1 id="home-title">Maine cannabis, without the sales pitch.</h1>
+        <p class="consumer-hero__lede">An independent directory and guide to cannabis in Maine. Whether you use it, care for someone who does, or just have questions, you’re welcome here.</p>
+        <div class="consumer-hero__paths">
+          <section aria-labelledby="medical-path">
+            <h2 id="medical-path">Medical cannabis in Maine</h2>
+            <p>Wondering if medical cannabis is worth discussing with a licensed provider? Start with how certification works and what to ask at an appointment.</p>
+            <a href="/blog/maine-medical-marijuana-patient-guide" data-cta-id="cta-inline-index-medical">Read the medical patient guide</a>
+          </section>
+          <section aria-labelledby="adult-use-path">
+            <h2 id="adult-use-path">Adult-use cannabis in Maine</h2>
+            <p>Get familiar with the rules, safe storage, and how to check for recalls.</p>
+            <a href="https://www.maine.gov/dafs/ocp/resources/faq" data-cta-id="cta-inline-index-adult-use">Read Maine’s adult-use rules and FAQs</a>
+            <a href="https://www.maine.gov/dafs/ocp/safestorage">Safe storage</a>
+            <a href="https://www.maine.gov/dafs/ocp/resources/recalls">Recalls and advisories</a>
+          </section>
+        </div>
+        <a class="editorial-text-link consumer-hero__directory" href="#municipality-explorer" data-cta-id="cta-inline-index-04">Browse local dispensary guides <span aria-hidden="true">→</span></a>
       </div>
     </section>
-    <section id="evidence-strip" class="homepage-editorial__section"><EvidenceStrip items={evidence} /></section>
-    <section id="operator-pathways" class="homepage-editorial__section"><OperatorPathways pathways={pathways} /></section>
-    <section id="site-tour" class="homepage-editorial__section"><SiteTour /></section>
-    <section id="featured-analysis" class="homepage-editorial__section"><FeaturedAnalysis story={featuredStory} /></section>
     <section id="municipality-explorer" class="homepage-editorial__section"><MunicipalityExplorer rows={municipalities} /><MaineMapReference /></section>
+    <section id="featured-analysis" class="homepage-editorial__section"><FeaturedAnalysis story={featuredStory} /></section>
     <section id="latest-intelligence" class="homepage-editorial__section"><LatestIntelligence items={intelligence} /></section>
-    <section id="newsletter-invitation" class="homepage-editorial__section"><NewsletterInvitation submitCtaId="cta-inline-index-10" /></section>
+    <section id="operator-pathways" class="homepage-editorial__section"><OperatorPathways pathways={pathways} /></section>
+    <section id="evidence-strip" class="homepage-editorial__section"><EvidenceStrip items={evidence} /></section>
     <section id="trust-layer" class="homepage-editorial__section"><TrustLayer sourceLinks={[{ label: 'Methodology and corrections', href: '/about/corrections' }, { label: 'Editorial review process', href: '/about/editorial-policy' }, { label: 'Meet the editorial team', href: '/about/our-team' }]} /></section>
   </div>
 </Layout>
@@ -117,15 +123,14 @@ const intelligence = buildLatestIntelligence(blogIndex.items, 8).map((post) => (
   .homepage-editorial { overflow: clip; }
   .homepage-editorial__section { padding-inline: clamp(1rem, 4vw, 3rem); }
   .homepage-editorial__section > :global(.editorial-section), .homepage-editorial__section > :global(.maine-map-reference) { max-inline-size: 76rem; margin-inline: auto; }
-  .signal-cross-link-wrap > :global(.signal-cross-link) { max-inline-size: 76rem; margin-inline: auto; }
-  .signal-cross-link-wrap .signal-cross-link-note {
-    max-inline-size: 76rem;
-    margin: 10px auto 0;
-    color: var(--color-text-muted, #555);
-    font-size: 13px;
-    line-height: 1.55;
-  }
-  .homepage-editorial__section--hero > h1 { max-inline-size: 76rem; margin: 0 auto; padding-top: clamp(1.5rem, 4vw, 3rem); font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 0.96; letter-spacing: -0.04em; }
-  .homepage-editorial__section--hero :global(.authority-hero) { padding-top: 0.75rem; }
+  .consumer-hero { max-inline-size: 76rem; margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 3rem); }
+  .consumer-hero h1 { margin: 0; font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.04em; }
+  .consumer-hero__lede { max-inline-size: 62ch; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); color: var(--color-text-light); }
+  .consumer-hero__paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem 1rem; }
+  .consumer-hero__paths section { padding: 1.25rem; border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-surface); }
+  .consumer-hero__paths h2 { margin: 0; font-family: var(--font-serif); }
+  .consumer-hero__paths a { display: block; width: fit-content; padding-block: .45rem; text-decoration: underline; }
+  .consumer-hero__directory { display: inline-block; padding: .6rem 0; }
+  @media (max-width: 680px) { .consumer-hero__paths { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { .homepage-editorial__section { padding-inline: 1rem; } }
 </style>

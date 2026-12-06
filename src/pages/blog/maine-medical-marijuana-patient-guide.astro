@@ -1,10 +1,9 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 const article = {
   publishDate: '2026-06-05',
-  modifiedDate: '2026-07-22',
+  modifiedDate: '2026-12-06',
   section: 'Medical & Wellness',
 };
 const topics = ['medical', 'patient-guide', 'certification'];
@@ -38,8 +37,8 @@ const faqItems = [
 ---
 
 <Layout
-  title="How to Get a Maine Medical Cannabis Card in 2026"
-  description="How to get what is commonly called a Maine medical cannabis card: provider certification, written documentation, renewals, visiting-patient rules, and official sources."
+  title="Maine Medical Cannabis Card: A Patient’s Guide"
+  description="What Maine calls medical cannabis certification, how to talk with a licensed provider, and what to know about renewals, visiting patients, and sales tax."
   heroImage="/images/heroes/maine-medical-marijuana-patient-guide.jpg"
   article={article}
   topics={topics}
@@ -71,7 +70,7 @@ const faqItems = [
       border-radius: 50%; text-align: center; font-weight: 700;
       color: white; background: var(--color-primary);
     }
-    .correction-note, .source-note {
+    .source-note {
       padding: 1rem 1.25rem;
       border: 1px solid var(--color-border);
       border-radius: 0.75rem;
@@ -82,26 +81,32 @@ const faqItems = [
 
   <article>
     <header class="article-header">
-      <h1>How to Get a Maine Medical Cannabis Card in 2026</h1>
-      <p class="subtitle">What Maine calls written provider certification—and how it differs from an adult-use IIC</p>
-      <p class="byline">By Maine Dispensary Guide Editorial Team. Editorially reviewed against the cited primary sources on July 22, 2026.</p>
-      <p class="last-updated">Published June 5, 2026 · Corrected and editorially updated July 22, 2026</p>
+      <h1>Maine Medical Cannabis Card: A Patient’s Guide</h1>
+      <p class="subtitle">How certification works in Maine, what to ask a provider, and what a “medical card” actually means.</p>
+      <p class="byline">By Maine Dispensary Guide Editorial Team.</p>
+      <p class="last-updated">Published June 5, 2026 · Updated December 6, 2026</p>
     </header>
 
     <section class="answer-capsule" aria-labelledby="patient-answer">
       <h2 id="patient-answer">The short answer</h2>
-      <p><strong>A Maine resident becomes a qualifying medical cannabis patient by receiving a written certification from a Maine-licensed physician, nurse practitioner, or physician assistant.</strong> The certification must follow a full medical-history assessment within a bona fide provider-patient relationship. Maine's Office of Cannabis Policy does not maintain an ordinary patient registry, and patients do not apply for an adult-use Individual Identification Card.</p>
+      <p><strong>Start with a conversation with a licensed medical provider, not a state application.</strong> If you live in Maine and want to know whether medical cannabis might be appropriate for you, a provider can review your medical history, discuss risks and benefits, and decide whether to issue a written certification. People often call it a “medical card,” but <a href="https://www.maine.gov/dafs/ocp/resources/faq">Maine’s Office of Cannabis Policy</a> does not maintain a patient registry.</p>
     </section>
 
-    <aside class="correction-note">
-      <strong>Important terminology correction:</strong> An <em>Individual Identification Card (IIC)</em> is an adult-use cannabis worker credential. It is not the ordinary Maine medical-patient credential. Patient status is based on the provider-issued written certification described in Title 22. Not sure whether you even need the medical route? Our <a href="/blog/medical-vs-recreational-cannabis-maine">medical vs. recreational cannabis comparison</a> lays out the tax, age, and access differences side by side.
-    </aside>
+    <section aria-labelledby="provider-questions">
+      <h2 id="provider-questions">What to ask your provider</h2>
+      <ul>
+        <li>What are the possible benefits and risks for my situation? What alternatives should I consider?</li>
+        <li>Could cannabis interact with my medications or affect my ability to drive or work safely?</li>
+        <li>If you think certification is appropriate, what will the visit and any follow-up cost?</li>
+      </ul>
+      <p>It’s okay to ask questions without deciding to use cannabis. If you’re under 18, <a href="https://legislature.maine.gov/statutes/22/title22sec2423-B.html">Maine has separate provider requirements</a> involving a parent, guardian, or custodian.</p>
+    </section>
 
     <section>
       <h2>The Maine patient-certification process</h2>
       <ol class="steps">
-        <li><strong>Choose an eligible Maine provider.</strong> Maine law authorizes a physician, certified nurse practitioner, or physician assistant licensed to prescribe drugs in Maine to issue a certification.</li>
-        <li><strong>Complete a real medical assessment.</strong> The provider must review the patient's full medical history in a bona fide medical provider-patient relationship. A certification is not automatic, and the provider may decline.</li>
+        <li><strong>Choose an eligible Maine provider.</strong> <a href="https://legislature.maine.gov/statutes/22/title22sec2421-A.html">Maine law</a> defines eligible providers and requires residents to have lived in Maine at least 30 days to qualify through the resident pathway. An eligible physician, certified nurse practitioner, or physician assistant can evaluate you.</li>
+        <li><strong>Complete a real medical assessment.</strong> <a href="https://legislature.maine.gov/statutes/22/title22sec2423-B.html">Maine law</a> requires the provider to review your full medical history as part of a genuine provider-patient relationship. A certification is not automatic, and the provider may decline.</li>
         <li><strong>Receive the written certification.</strong> If the provider believes the patient may receive therapeutic or palliative benefit, the provider may issue the state-required certification on tamper-resistant paper. The form does not require the provider to state the patient's specific diagnosis.</li>
         <li><strong>Use the certification with identification.</strong> Keep the current certification and government-issued photo ID available when accessing Maine's medical program. Confirm documentation requirements with the registered caregiver or dispensary before the visit.</li>
         <li><strong>Renew before it expires.</strong> The provider chooses the certification term, which may not exceed one year. Renewal requires another qualifying provider encounter.</li>
@@ -116,7 +121,7 @@ const faqItems = [
 
     <section>
       <h2>Can the appointment happen by telehealth?</h2>
-      <p>Yes, under Maine's statutory conditions. A provider using telehealth must conduct a synchronous encounter before issuing or renewing the certification and must follow the provider's licensing-board standards.</p>
+      <p>Yes, under <a href="https://legislature.maine.gov/statutes/22/title22sec2423-B.html">Maine’s statutory conditions</a>. A provider using telehealth must conduct a synchronous encounter before issuing or renewing the certification and must follow the provider's licensing-board standards.</p>
       <p>There is an additional guardrail when the certifying provider is not the patient's primary care provider. If the patient does not give that provider the name and contact information of the primary care provider, the certifying provider must conduct an in-person consultation before issuing the certification.</p>
     </section>
 
@@ -128,50 +133,26 @@ const faqItems = [
 
     <section>
       <h2>What should a visiting patient bring?</h2>
-      <p>Maine recognizes patient credentials from jurisdictions on OCP's current approved list. A visiting patient must carry the patient credential issued under the home jurisdiction's law and photo identification or a driver's license from that same jurisdiction. A card from one state paired with identification from another does not satisfy OCP's stated rule.</p>
-      <p>Check the <a href="https://www.maine.gov/dafs/ocp/medical-use/visiting-patients" rel="noopener noreferrer">OCP visiting-patient page</a> before the trip. Maine's approval list and the visitor's home-jurisdiction rules can change. Cannabis must remain in Maine; federal law prohibits taking it across state or international borders — your patient credential is not a defense at the border. Read the full breakdown in our <a href="/guides/bring-cannabis-from-maine-to-new-hampshire-or-canada">cross-border transport guide</a>.</p>
+      <p><a href="https://legislature.maine.gov/statutes/22/title22sec2423-D.html">Maine’s visiting-patient law</a> and OCP guidance recognize patient credentials from jurisdictions on OCP’s current approved list. A visiting patient must carry the patient credential issued under the home jurisdiction's law and photo identification or a driver's license from that same jurisdiction. A card from one state paired with identification from another does not satisfy OCP's stated rule.</p>
+      <p>Check the <a href="https://www.maine.gov/dafs/ocp/medical-use/visiting-patients" rel="noopener noreferrer">OCP visiting-patient page</a> before the trip. The approved list can change. Don’t assume a state credential allows you to carry cannabis across state or international borders; the <a href="https://www.dea.gov/marijuana-rescheduling-regulatory-actions">federal rules are separate</a>.</p>
     </section>
 
-    <section>
-      <h2>What this guide does not promise</h2>
-      <ul>
-        <li>No guaranteed certification: the decision belongs to the licensed provider.</li>
-        <li>No universal appointment price: providers set their own fees.</li>
-        <li>No fixed OCP patient-application timeline: ordinary patients are not applying to an OCP patient registry.</li>
-        <li>No medical efficacy claim: discuss risks, interactions, pregnancy, impairment, and treatment choices with a qualified clinician.</li>
-        <li>No cross-border protection: a state certification does not override federal interstate rules.</li>
-      </ul>
+    <section aria-labelledby="medical-tax">
+      <h2 id="medical-tax">Does certification change what you pay?</h2>
+      <p><a href="https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">Maine Revenue Services</a> lists a 5.5% sales tax on most taxable medical cannabis sales to qualifying patients and 8% on prepared food containing medical cannabis. The adult-use sales-tax rate is 14%. Those are state tax rates, not a discount from your provider or a guarantee that the medical route costs less overall.</p>
     </section>
 
-    <aside class="source-note">
-      <strong>Primary sources:</strong> <a href="https://legislature.maine.gov/statutes/22/title22sec2423-B.html" rel="noopener noreferrer">22 M.R.S. §2423-B</a> governs provider certification, expiration, form, professional judgment, and telehealth. The <a href="https://www.maine.gov/dafs/ocp/resources/faq" rel="noopener noreferrer">OCP FAQ</a> explains the program and credential categories. Verify current requirements before acting.
+    <section aria-labelledby="medical-safety">
+      <h2 id="medical-safety">What to know about testing</h2>
+      <p><a href="https://www.maine.gov/dafs/ocp/medical-use">Maine’s medical program</a> does not require contaminant testing, although some providers of medical cannabis test voluntarily. Check the <a href="https://www.maine.gov/dafs/ocp/resources/recalls">Office of Cannabis Policy’s recalls and advisories page</a> for current notices.</p>
+    </section>
+
+    <aside class="source-note" aria-label="Source note on federal law">
+      <strong>Federal law is a separate question.</strong> The <a href="https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm">April 2026 federal rule</a> moved covered FDA-approved products and certain state-regulated medical products to Schedule III. The <a href="https://www.dea.gov/NPRM2026">broader federal proceeding</a> is separate. Maine certification is not a prescription or a blanket federal authorization.
     </aside>
 
     <Faq items={faqItems} />
 
-    <div class="further-reading">
-      <AutoRelated currentPath="/blog/maine-medical-marijuana-patient-guide" currentTopics={topics} section="Medical & Wellness" limit={6} />
-    </div>
-
-    
-  <section class="related-buyer-intent">
-    <h2>Related Buyer-Intent Guides</h2>
-    <ul>
-      <li><a href="/guides/maine-dispensary-license">Maine Dispensary License: 2026 Costs & Application Timeline</a></li>
-      <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License Guide</a></li>
-      <li><a href="/guides/maine-cannabis-staffing-licensing">Maine Cannabis Staffing & Licensing Guide</a></li>
-      <li><a href="/blog/maine-dispensary-business-for-sale">Maine Dispensary for Sale: How to Find, Buy, and Close</a></li>
-      <li><a href="/guides/maine-cannabis-business-transfer">Maine Cannabis Business Transfer of Ownership</a></li>
-      <li><a href="/guides/maine-cannabis-license-denied">Maine Cannabis License Denied: Appeal & Next Steps</a></li>
-      <li><a href="/blog/maine-dispensary-roi-what-to-expect-2026">Maine Dispensary ROI: What to Expect in 2026</a></li>
-      <li><a href="/guides/maine-cannabis-cultivation-guide">Maine Cannabis Cultivation Guide</a></li>
-      <li><a href="/guides/maine-cannabis-real-estate">Maine Cannabis Real Estate Guide</a></li>
-      <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes 2026: 280E & State Tax Guide</a></li>
-      <li><a href="/blog/maine-cannabis-delivery-business-guide-2026">Maine Cannabis Delivery Business Guide 2026</a></li>
-      <li><a href="/blog/cannabis-friendly-maine-travel">Cannabis-Friendly Maine Travel Guide</a></li>
-    </ul>
-  </section>
-
-<p class="editorial-note"><strong>Editorial correction.</strong> The July 21, 2026 revision removed an incorrect adult-use IIC application workflow, unsupported patient fees and processing times, unsupported patient counts, named-provider endorsements, and unsupported tax-savings calculations. See the <a href="/about/corrections">corrections policy</a>.</p>
+    <p class="editorial-note"><strong>Correction history:</strong> The July 2026 revision removed an incorrect adult-use worker credential application, unsupported patient fees, timelines and tax-savings estimates, and named-provider endorsements. An Individual Identification Card (IIC) is an adult-use worker credential, not the patient certification. <a href="/about/corrections">See our corrections policy.</a></p>
   </article>
 </Layout>
