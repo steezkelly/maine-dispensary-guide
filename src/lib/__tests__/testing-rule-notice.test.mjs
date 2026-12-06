@@ -3,14 +3,17 @@ import { test } from 'node:test';
 import notice from '../../data/editorial/testing-rule-notice.json' with { type: 'json' };
 import { readTestingRuleNotice } from '../testing-rule-notice.ts';
 
-test('published notice renders the validated date without a time zone shift', () => {
-  assert.equal(readTestingRuleNotice(notice).headline, `${notice.headlinePrefix} December 7, 2026.`);
+test('the current editable notice passes validation without pinning its date', () => {
+  assert.equal(readTestingRuleNotice(notice).effectiveDate, notice.effectiveDate);
 });
 
-test('a single content edit changes the headline', () => {
-  const next = readTestingRuleNotice({ ...notice, effectiveDate: '2027-01-01' });
-  assert.match(next.headline, /January 1, 2027\.$/);
-  assert.deepEqual(next.chapters, notice.chapters);
+test('a one-field edit changes the date without shifting time zones or links', () => {
+  const fixture = { ...notice, headlinePrefix: 'Rule takes effect', effectiveDate: '2030-01-02' };
+  const first = readTestingRuleNotice(fixture);
+  const next = readTestingRuleNotice({ ...fixture, effectiveDate: '2030-01-03' });
+  assert.equal(first.headline, 'Rule takes effect January 2, 2030.');
+  assert.equal(next.headline, 'Rule takes effect January 3, 2030.');
+  assert.deepEqual(next.chapters, first.chapters);
 });
 
 test('impossible and non-ISO dates fail with an editable-field error', () => {
