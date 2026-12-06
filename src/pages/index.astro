@@ -27,9 +27,9 @@ if (!currentRoster) {
   throw new Error('Homepage evidence requires the current OCP licensee roster.');
 }
 const evidence = [
-  { label: 'Adult-use market', value: siteStats.totalMarketValueAdultUse, source: 'Maine Office of Cannabis Policy annual reporting', href: '/market-stats' },
-  { label: 'Licensed stores', value: String(currentRoster.auRetailStores), source: `OCP adult-use establishment roster, ${currentRoster.asOf}`, href: '/guides' },
-  { label: 'Host municipalities', value: String(currentRoster.auMunicipalities), source: `OCP adult-use establishment roster, ${currentRoster.asOf}`, href: '/guides/maine-cannabis-opt-in-tracker' },
+  { label: '2025 adult-use retail sales', value: siteStats.totalMarketValueAdultUse, source: 'OCP 2025 Annual Report', href: '/market-stats' },
+  { label: 'Active store entries (roster snapshot)', value: String(currentRoster.auRetailStores), source: `OCP adult-use establishment roster, ${currentRoster.auAsOf}`, href: '/guides' },
+  { label: 'Municipalities with active store entries (roster snapshot)', value: String(currentRoster.auMunicipalities), source: `OCP adult-use establishment roster, ${currentRoster.auAsOf}`, href: '/market-stats' },
   { label: 'Published city guides', value: '111', source: 'Maine Dispensary Guide editorial index', href: '/guides' },
 ];
 const pathways = [
