@@ -1,5 +1,7 @@
 # MDG Agent Working Orders
 
+> **Historical record (July 2026).** This is not an active work queue, setup guide, or release procedure. The commands and authority statements below are preserved as they were written. Start with the [current documentation map](../README.md) instead.
+
 > **Official operator-facing work index for agents and sessions.**
 > It answers: what may start now, what is already owned, what is blocked, and
 > where the evidence lives.
