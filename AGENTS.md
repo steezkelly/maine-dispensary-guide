@@ -1,20 +1,23 @@
-# AGENTS.md — Maine Dispensary Guide
+# AGENTS.md: Maine Dispensary Guide
 
-Astro 7 static site (`output: 'static'`), deployed to Vercel at mainedispensaryguide.com.
-Maine cannabis business and dispensary guide content.
+This is a single Astro 7 app at the repository root with static output. The production domain is [mainedispensaryguide.com](https://mainedispensaryguide.com/). Start with the [documentation map](docs/README.md) to distinguish current references from historical notes.
 
 ## Commands
 
-```bash
-npm run dev        # local dev server (turbo)
-npm run build      # production build: regenerates data indexes, then astro build
-npm run typecheck  # astro check via turbo
-```
+Use Node.js 24, as in [GitHub CI](.github/workflows/ci.yml). Run from the repository root:
 
-## Notes
+~~~sh
+npm ci
+npm run dev
+npm run typecheck
+npm run build
+npm run preview
+~~~
 
-- Build output goes to `apps/maine-cannabis/dist/`. Vercel builds with `npm run build`.
-- `scripts/` holds only build-time helpers: data index regen (`scripts/data/`)
-  and sitemap postprocessing (`scripts/check/`).
-- Keep it simple: CI is install → typecheck → build. No git hooks, no extra
-  test suites, no release-governance gates.
+`npm run preview` serves the local build; it is not a Vercel preview. The build first regenerates the blog and related-content indexes, then writes static output to `dist/`. Inspect the Git diff afterward and leave unrelated generated changes out of the patch. [Package scripts](package.json), [Astro config](astro.config.mjs), and [Vercel config](vercel.json) are the implementation references.
+
+## Working on the site
+
+- Keep patches scoped. Preserve established URLs unless a route change is explicitly in scope. For public factual claims, link controlling rules or original data near the claim; label opinion.
+- GitHub CI installs dependencies, typechecks, and builds. Verify Vercel separately: match the preview to the candidate commit, and after an approved merge match the production domain to the merged commit. Follow the maintainer's current release procedure; neither a green check nor an archived record is approval to merge.
+- Historic monorepo commands, local pre-push gates, and agent dispatch instructions are not current setup requirements. Use dated records for provenance, not as instructions to start work or change live systems.
