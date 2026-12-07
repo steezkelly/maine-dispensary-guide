@@ -41,9 +41,10 @@
 interface Props {
   /** Cookie policy URL — surfaced in banner copy. */
   policyUrl?: string;
+  inline?: boolean;
 }
 
-const { policyUrl = '/cookies' } = Astro.props;
+const { policyUrl = '/cookies', inline = false } = Astro.props;
 ---
 
 <style>
@@ -117,8 +118,40 @@ const { policyUrl = '/cookies' } = Astro.props;
     margin-left: auto;
     line-height: 1;
   }
+  .mdg-consent-banner--inline {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    max-inline-size: 72rem;
+    margin: .5rem auto 0;
+    margin-inline: max(1rem, calc((100% - 72rem) / 2));
+    padding: .6rem .75rem;
+    box-shadow: none;
+  }
+  .mdg-consent-banner--inline[data-shown="true"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .4rem 1rem;
+    animation: none;
+  }
+  .mdg-consent-banner--inline .mdg-consent-banner__title,
+  .mdg-consent-banner--inline .mdg-consent-banner__text { margin: 0; }
+  .mdg-consent-banner--inline .mdg-consent-banner__text { color: inherit; }
+  .mdg-consent-banner--inline .mdg-consent-banner__text a { white-space: normal; }
+  .mdg-consent-banner--inline .mdg-consent-banner__actions { flex-wrap: wrap; }
+  .mdg-consent-banner--inline .mdg-consent-banner__btn {
+    min-block-size: 44px;
+    border: 1px solid var(--color-rule, var(--color-border));
+    background: transparent;
+    color: var(--color-text);
+  }
+  .mdg-consent-banner--inline .mdg-consent-banner__btn:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    .mdg-consent-banner--inline[data-shown="true"] { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (prefers-reduced-motion: no-preference) {
-    .mdg-consent-banner[data-shown="true"] {
+    .mdg-consent-banner:not(.mdg-consent-banner--inline)[data-shown="true"] {
       animation: mdg-consent-in 240ms ease-out;
     }
     @keyframes mdg-consent-in {
@@ -128,13 +161,22 @@ const { policyUrl = '/cookies' } = Astro.props;
   }
 </style>
 
-<div id="mdg-consent-banner" class="mdg-consent-banner" role="dialog" aria-labelledby="mdg-consent-title" aria-describedby="mdg-consent-text">
-  <button class="mdg-consent-banner__close" type="button" aria-label="Dismiss cookie banner" data-consent-action="dismiss">×</button>
-  <h2 id="mdg-consent-title" class="mdg-consent-banner__title">Cookies &amp; analytics</h2>
-  <p id="mdg-consent-text" class="mdg-consent-banner__text">
-    We use Google Analytics to understand how visitors use this site — page views, scroll depth, form submissions. No personal data is sold or shared. Choose what to allow.
-    <a href={policyUrl}>Cookie policy</a>
-  </p>
+<div id="mdg-consent-banner" class:list={['mdg-consent-banner', { 'mdg-consent-banner--inline': inline }]} role={inline ? 'region' : 'dialog'} aria-labelledby="mdg-consent-title" aria-describedby="mdg-consent-text">
+  {inline ? (
+    <div>
+      <p id="mdg-consent-title" class="mdg-consent-banner__title">Cookies &amp; analytics</p>
+      <p id="mdg-consent-text" class="mdg-consent-banner__text">Allow optional Google Analytics to help us understand site use? <a href={policyUrl}>Cookie policy</a></p>
+    </div>
+  ) : (
+    <>
+      <button class="mdg-consent-banner__close" type="button" aria-label="Dismiss cookie banner" data-consent-action="dismiss">×</button>
+      <h2 id="mdg-consent-title" class="mdg-consent-banner__title">Cookies &amp; analytics</h2>
+      <p id="mdg-consent-text" class="mdg-consent-banner__text">
+        We use Google Analytics to understand how visitors use this site — page views, scroll depth, form submissions. No personal data is sold or shared. Choose what to allow.
+        <a href={policyUrl}>Cookie policy</a>
+      </p>
+    </>
+  )}
   <div class="mdg-consent-banner__actions">
     <button class="mdg-consent-banner__btn" type="button" data-consent-action="accept">Accept</button>
     <button class="mdg-consent-banner__btn mdg-consent-banner__btn--secondary" type="button" data-consent-action="decline">Decline</button>
