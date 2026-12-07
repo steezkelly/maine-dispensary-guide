@@ -86,6 +86,7 @@ interface Props {
   article?: ArticleData;
   breadcrumbs?: Breadcrumb[];
   noindex?: boolean;
+  inlineConsent?: boolean;
   topics?: string[];
   tags?: string[];
   continuationMode?: 'legacy' | 'pilot';
@@ -111,6 +112,7 @@ const {
   article,
   breadcrumbs = [],
   noindex = false,
+  inlineConsent = false,
   topics = [],
   tags = [],
   continuationMode = 'legacy',
@@ -690,8 +692,9 @@ const breadcrumbListJsonLd = breadcrumbListSchema
     <div class="bg-ornament p12" aria-hidden="true"><Leaf size={45} color="var(--color-accent)" /></div>
 
     <SiteHeader />
+    {inlineConsent && <CookieConsent inline={true} />}
 
-    <main id="main-content" role="main" tabindex="-1">
+    <main id="main-content" class:list={[{ 'reader-layout': inlineConsent }]} role="main" tabindex="-1">
       <Breadcrumbs />
       {isGuide ? (
         <div class="guide-layout">
@@ -908,7 +911,7 @@ const breadcrumbListJsonLd = breadcrumbListSchema
         }
       })();
     </script>
-    <CookieConsent />
+    {!inlineConsent && <CookieConsent />}
   </body>
 </html>
 

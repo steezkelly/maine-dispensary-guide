@@ -86,28 +86,28 @@ const intelligence = buildLatestIntelligence(blogIndex.items, 8).map((post) => (
   heroImage="/images/heroes/maine-cannabis-granite-hero.jpg"
   article={{ author: 'Eliot Nash', authorTitle: 'Editorial', authorId: 'eliot-nash', publishDate: '2026-01-01', modifiedDate: '2026-12-06', section: 'Home' }}
   isHub={true}
+  inlineConsent={true}
 >
   <div class="homepage-editorial">
     <section id="authority-hero" class="homepage-editorial__section homepage-editorial__section--hero" aria-labelledby="home-title">
       <div class="consumer-hero">
-        <p class="section-eyebrow">Maine Dispensary Guide</p>
         <h1 id="home-title">Maine cannabis, without the sales pitch.</h1>
-        <p class="consumer-hero__lede">An independent directory and guide to cannabis in Maine. Whether you use it, care for someone who does, or just have questions, you’re welcome here.</p>
+        <p class="consumer-hero__lede">An independent Maine directory and guide for patients, adult-use readers, and anyone who just has questions.</p>
+        <nav class="consumer-hero__links" aria-label="Start here">
+          <a href="/blog/maine-medical-marijuana-patient-guide" data-cta-id="cta-inline-index-medical">Medical cannabis</a>
+          <a href="https://www.maine.gov/dafs/ocp/resources/faq" data-cta-id="cta-inline-index-adult-use">Adult-use rules</a>
+          <a href="#municipality-explorer" data-cta-id="cta-inline-index-04">Local dispensary guides</a>
+        </nav>
         <div class="consumer-hero__paths">
           <section aria-labelledby="medical-path">
             <h2 id="medical-path">Medical cannabis in Maine</h2>
-            <p>Wondering if medical cannabis is worth discussing with a licensed provider? Start with how certification works and what to ask at an appointment.</p>
-            <a href="/blog/maine-medical-marijuana-patient-guide" data-cta-id="cta-inline-index-medical">Read the medical patient guide</a>
+            <p>Find out how certification works and what to ask a licensed provider.</p>
           </section>
           <section aria-labelledby="adult-use-path">
             <h2 id="adult-use-path">Adult-use cannabis in Maine</h2>
-            <p>Get familiar with the rules, safe storage, and how to check for recalls.</p>
-            <a href="https://www.maine.gov/dafs/ocp/resources/faq" data-cta-id="cta-inline-index-adult-use">Read Maine’s adult-use rules and FAQs</a>
-            <a href="https://www.maine.gov/dafs/ocp/safestorage">Safe storage</a>
-            <a href="https://www.maine.gov/dafs/ocp/resources/recalls">Recalls and advisories</a>
+            <p>Know the rules. See Maine’s <a href="https://www.maine.gov/dafs/ocp/safestorage">safe-storage advice</a> and <a href="https://www.maine.gov/dafs/ocp/resources/recalls">recalls and advisories</a>.</p>
           </section>
         </div>
-        <a class="editorial-text-link consumer-hero__directory" href="#municipality-explorer" data-cta-id="cta-inline-index-04">Browse local dispensary guides <span aria-hidden="true">→</span></a>
       </div>
     </section>
     <section id="municipality-explorer" class="homepage-editorial__section"><MunicipalityExplorer rows={municipalities} /><MaineMapReference /></section>
@@ -120,17 +120,26 @@ const intelligence = buildLatestIntelligence(blogIndex.items, 8).map((post) => (
 </Layout>
 
 <style>
+  :global(main.reader-layout) { padding-block-start: clamp(.75rem, 3vw, 2rem); }
   .homepage-editorial { overflow: clip; }
   .homepage-editorial__section { padding-inline: clamp(1rem, 4vw, 3rem); }
   .homepage-editorial__section > :global(.editorial-section), .homepage-editorial__section > :global(.maine-map-reference) { max-inline-size: 76rem; margin-inline: auto; }
-  .consumer-hero { max-inline-size: 76rem; margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 3rem); }
-  .consumer-hero h1 { margin: 0; font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.04em; }
-  .consumer-hero__lede { max-inline-size: 62ch; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); color: var(--color-text-light); }
-  .consumer-hero__paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem 1rem; }
-  .consumer-hero__paths section { padding: 1.25rem; border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-surface); }
-  .consumer-hero__paths h2 { margin: 0; font-family: var(--font-serif); }
-  .consumer-hero__paths a { display: block; width: fit-content; padding-block: .45rem; text-decoration: underline; }
-  .consumer-hero__directory { display: inline-block; padding: .6rem 0; }
-  @media (max-width: 680px) { .consumer-hero__paths { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 640px) { .homepage-editorial__section { padding-inline: 1rem; } }
+  .consumer-hero { max-inline-size: 76rem; margin-inline: auto; padding-block: clamp(.75rem, 2.5vw, 2rem); }
+  .consumer-hero h1 { max-inline-size: 22ch; margin: 0; font-family: var(--font-serif); font-size: clamp(2rem, 5.1vw, 4.25rem); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  .consumer-hero__lede { max-inline-size: 64ch; margin-block: .75rem 1rem; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.55; color: var(--color-text-light); text-wrap: pretty; }
+  .consumer-hero__links { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .consumer-hero__links a { display: inline-flex; align-items: center; min-block-size: 44px; padding: .5rem .85rem; border: 1px solid var(--color-rule, var(--color-border)); border-radius: .5rem; color: var(--color-text); background: var(--color-surface); font-weight: 650; text-decoration: underline; text-underline-offset: .15em; }
+  .consumer-hero__links a:hover { color: var(--color-primary); }
+  .consumer-hero__paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block-start: 1.25rem; }
+  .consumer-hero__paths section { padding: .85rem 1rem; border-inline-start: 2px solid var(--color-accent); }
+  .consumer-hero__paths h2 { margin: 0 0 .25rem; font-family: var(--font-serif); font-size: clamp(1.25rem, 2vw, 1.65rem); }
+  .consumer-hero__paths h2::before { display: none; }
+  .consumer-hero__paths p { max-inline-size: 56ch; margin: 0; line-height: 1.55; }
+  #municipality-explorer { scroll-margin-block-start: 6rem; }
+  @media (max-width: 680px) {
+    .homepage-editorial__section { padding-inline: 1rem; }
+    .homepage-editorial__section--hero { padding-inline: 0; }
+    .consumer-hero__paths { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+    .consumer-hero__paths section { padding-block: .4rem; }
+  }
 </style>

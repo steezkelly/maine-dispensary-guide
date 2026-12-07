@@ -11,7 +11,7 @@ const topics = ['medical', 'patient-guide', 'certification'];
 const faqItems = [
   {
     question: 'How do I become a medical cannabis patient in Maine?',
-    answer: 'Schedule an assessment with a Maine-licensed physician, nurse practitioner, or physician assistant. After a full medical-history assessment in a bona fide provider-patient relationship, the provider may issue and provide a written certification if the provider believes medical cannabis may provide therapeutic or palliative benefit.',
+    answer: 'Schedule an assessment with a Maine-licensed physician, nurse practitioner, or physician assistant. After a full medical-history assessment in a genuine provider-patient relationship, the provider may issue and provide a written certification if the provider believes medical cannabis may provide therapeutic or palliative benefit.',
   },
   {
     question: 'Does Maine issue a medical marijuana card to ordinary patients?',
@@ -23,7 +23,7 @@ const faqItems = [
   },
   {
     question: 'Can a medical cannabis certification be issued through telehealth?',
-    answer: 'Maine law allows telehealth subject to specific conditions. The provider must use a synchronous encounter before issuing or renewing a certification and must follow the standards of the provider’s licensing board. If the certifying provider is not the patient’s primary care provider and the patient does not provide the primary provider’s contact information, Maine law requires an in-person consultation before certification.',
+    answer: 'Maine law allows telehealth subject to specific conditions. The provider must hold a live appointment before issuing or renewing a certification and must follow the standards of the provider’s licensing board. If the certifying provider is not the patient’s primary care provider and the patient does not provide the primary provider’s contact information, Maine law requires an in-person consultation before certification.',
   },
   {
     question: 'How long is a Maine written certification valid?',
@@ -42,25 +42,35 @@ const faqItems = [
   heroImage="/images/heroes/maine-medical-marijuana-patient-guide.jpg"
   article={article}
   topics={topics}
+  inlineConsent={true}
 >
   <style>
-    article { max-width: 760px; margin: 0 auto; }
-    .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-    .subtitle { font-size: 1.2rem; color: var(--color-text-light); }
-    section { margin-bottom: 2.75rem; }
+    :global(main.reader-layout) { padding-block-start: clamp(.75rem, 3vw, 2rem); }
+    article { max-inline-size: 64ch; margin-inline: auto; color: var(--color-text); font-size: 1.125rem; line-height: 1.65; overflow-wrap: break-word; }
+    article h1 { margin: 0; font-family: var(--font-serif); font-size: clamp(2.125rem, 4.6vw, 3.375rem); line-height: 1.13; text-wrap: balance; }
+    article h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.25; }
+    article a { text-underline-offset: .14em; }
+    article section[id] { scroll-margin-block-start: 6rem; }
+    .article-header { margin-block-end: 1rem; }
+    .subtitle { margin-block: .4rem .5rem; color: var(--color-text-light); }
+    section { margin-block-end: 2rem; }
     section h2, section h3 { color: var(--color-text); font-family: var(--font-serif); }
     ul, ol { padding-left: 1.5rem; }
     li { margin-bottom: 0.75rem; }
     .answer-capsule {
       background: color-mix(in oklab, var(--color-soft-green) 8%, transparent);
       border-left: 4px solid var(--color-primary);
-      padding: 1.25rem 1.5rem;
-      margin: 1.5rem 0 2rem;
+      padding: .85rem clamp(.875rem, 3vw, 1.35rem);
+      margin: 0 0 1rem;
       border-radius: 0 0.75rem 0.75rem 0;
-      font-size: 1.02rem;
-      line-height: 1.65;
+
     }
-    .answer-capsule h2 { margin: 0 0 0.6rem; font-size: 1.3rem; }
+    .answer-capsule h2 { margin: 0 0 .35rem; font-size: 1.3rem; }
+    .answer-capsule h2::before { display: none; }
+    .answer-capsule p { margin: 0; }
+    article .article-header + .answer-capsule > p:first-of-type::first-letter { float: none; padding: 0; font: inherit; color: inherit; }
+    .patient-jumps { display: flex; flex-wrap: wrap; column-gap: 1rem; margin-block: .35rem 1rem; }
+    .patient-jumps a { display: inline-flex; align-items: center; min-block-size: 44px; }
     .steps { counter-reset: step; list-style: none; padding: 0; }
     .steps li { counter-increment: step; position: relative; padding: 0 0 1.5rem 3rem; }
     .steps li::before {
@@ -68,7 +78,7 @@ const faqItems = [
       position: absolute; left: 0; top: 0;
       width: 2rem; height: 2rem; line-height: 2rem;
       border-radius: 50%; text-align: center; font-weight: 700;
-      color: white; background: var(--color-primary);
+      color: var(--color-on-primary, white); background: var(--color-primary);
     }
     .source-note {
       padding: 1rem 1.25rem;
@@ -76,24 +86,33 @@ const faqItems = [
       border-radius: 0.75rem;
       background: var(--color-surface);
     }
-    .byline, .last-updated { color: var(--color-text-light); font-size: 0.9rem; }
+    .byline { margin: 0; color: var(--color-text-light); font-size: .9rem; }
+    @media (max-width: 480px) {
+      article { font-size: 1.0625rem; }
+      .steps li { padding-inline-start: 2.5rem; }
+    }
   </style>
 
   <article>
     <header class="article-header">
-      <h1>Maine Medical Cannabis Card: A Patient’s Guide</h1>
-      <p class="subtitle">How certification works in Maine, what to ask a provider, and what a “medical card” actually means.</p>
-      <p class="byline">By Maine Dispensary Guide Editorial Team.</p>
-      <p class="last-updated">Published June 5, 2026 · Updated December 6, 2026</p>
+      <h1>Medical cannabis in Maine</h1>
+      <p class="subtitle">A patient’s guide to what’s often called a “medical card.”</p>
+      <p class="byline">By the MDG Editorial Team · Updated <time datetime={article.modifiedDate}>Dec. 6, 2026</time></p>
     </header>
 
     <section class="answer-capsule" aria-labelledby="patient-answer">
       <h2 id="patient-answer">The short answer</h2>
-      <p><strong>Start with a conversation with a licensed medical provider, not a state application.</strong> If you live in Maine and want to know whether medical cannabis might be appropriate for you, a provider can review your medical history, discuss risks and benefits, and decide whether to issue a written certification. People often call it a “medical card,” but <a href="https://www.maine.gov/dafs/ocp/resources/faq">Maine’s Office of Cannabis Policy</a> does not maintain a patient registry.</p>
+      <p><strong>Start with a licensed medical provider, not a state application.</strong> They can discuss the risks and benefits and decide whether to issue a written certification. <a href="https://www.maine.gov/dafs/ocp/resources/faq">Maine does not keep a patient registry.</a></p>
     </section>
 
-    <section aria-labelledby="provider-questions">
-      <h2 id="provider-questions">What to ask your provider</h2>
+    <nav class="patient-jumps" aria-label="In this guide">
+      <a href="#provider-questions">What to ask</a>
+      <a href="#certification-steps">Certification steps</a>
+      <a href="#medical-tax">Sales tax</a>
+    </nav>
+
+    <section id="provider-questions" aria-labelledby="provider-questions-title">
+      <h2 id="provider-questions-title">What to ask your provider</h2>
       <ul>
         <li>What are the possible benefits and risks for my situation? What alternatives should I consider?</li>
         <li>Could cannabis interact with my medications or affect my ability to drive or work safely?</li>
@@ -102,7 +121,7 @@ const faqItems = [
       <p>It’s okay to ask questions without deciding to use cannabis. If you’re under 18, <a href="https://legislature.maine.gov/statutes/22/title22sec2423-B.html">Maine has separate provider requirements</a> involving a parent, guardian, or custodian.</p>
     </section>
 
-    <section>
+    <section id="certification-steps">
       <h2>The Maine patient-certification process</h2>
       <ol class="steps">
         <li><strong>Choose an eligible Maine provider.</strong> <a href="https://legislature.maine.gov/statutes/22/title22sec2421-A.html">Maine law</a> defines eligible providers and requires residents to have lived in Maine at least 30 days to qualify through the resident pathway. An eligible physician, certified nurse practitioner, or physician assistant can evaluate you.</li>
@@ -115,13 +134,13 @@ const faqItems = [
 
     <section>
       <h2>Does Maine use a list of qualifying conditions?</h2>
-      <p>Maine's current statute does not make patient access depend on a short, closed checklist of named conditions. The controlling question is whether a licensed provider, after the required assessment, believes the patient's medical diagnosis may be alleviated by the therapeutic or palliative use of cannabis.</p>
+      <p>Maine's current statute does not make patient access depend on a short, closed checklist of named conditions. After evaluating the patient, a licensed provider decides whether cannabis might help treat the condition or ease its symptoms.</p>
       <p>That does not mean every diagnosis is automatically approved. The provider must use professional judgment, explain risks and benefits, follow the applicable standard of care, and may decline to issue a certification.</p>
     </section>
 
     <section>
       <h2>Can the appointment happen by telehealth?</h2>
-      <p>Yes, under <a href="https://legislature.maine.gov/statutes/22/title22sec2423-B.html">Maine’s statutory conditions</a>. A provider using telehealth must conduct a synchronous encounter before issuing or renewing the certification and must follow the provider's licensing-board standards.</p>
+      <p>Yes, under <a href="https://legislature.maine.gov/statutes/22/title22sec2423-B.html">Maine’s statutory conditions</a>. A provider using telehealth must hold a live appointment before issuing or renewing the certification and must follow the provider's licensing-board standards.</p>
       <p>There is an additional guardrail when the certifying provider is not the patient's primary care provider. If the patient does not give that provider the name and contact information of the primary care provider, the certifying provider must conduct an in-person consultation before issuing the certification.</p>
     </section>
 
@@ -137,8 +156,8 @@ const faqItems = [
       <p>Check the <a href="https://www.maine.gov/dafs/ocp/medical-use/visiting-patients" rel="noopener noreferrer">OCP visiting-patient page</a> before the trip. The approved list can change. Don’t assume a state credential allows you to carry cannabis across state or international borders; the <a href="https://www.dea.gov/marijuana-rescheduling-regulatory-actions">federal rules are separate</a>.</p>
     </section>
 
-    <section aria-labelledby="medical-tax">
-      <h2 id="medical-tax">Does certification change what you pay?</h2>
+    <section id="medical-tax" aria-labelledby="medical-tax-title">
+      <h2 id="medical-tax-title">Does certification change what you pay?</h2>
       <p><a href="https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">Maine Revenue Services</a> lists a 5.5% sales tax on most taxable medical cannabis sales to qualifying patients and 8% on prepared food containing medical cannabis. The adult-use sales-tax rate is 14%. Those are state tax rates, not a discount from your provider or a guarantee that the medical route costs less overall.</p>
     </section>
 

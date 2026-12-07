@@ -15,6 +15,14 @@ test('homepage leads with medical and adult-use entry points plus local guides',
   assert.match(hero, /href="#municipality-explorer"/);
 });
 
+test('quick links come before the longer explanations and use inline consent', () => {
+  const links = source.match(/<nav class="consumer-hero__links"[\s\S]*?<\/nav>/);
+  assert.ok(links);
+  assert.ok(links.index < source.indexOf('class="consumer-hero__paths"'));
+  assert.equal((links[0].match(/<a /g) || []).length, 3);
+  assert.match(source, /inlineConsent=\{true\}/);
+});
+
 test('homepage includes the evidence-strip content section', () => {
   assert.match(source, /<section id="evidence-strip"[\s\S]*?<EvidenceStrip items=\{evidence\} \/>/);
 });
