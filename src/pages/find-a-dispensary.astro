@@ -1990,7 +1990,7 @@ const directoryJsonLd = {
   </style>
 
   <section class="directory-header">
-    <div class="hero-badge">{allGuides.length} Curated Local Guides + {ocpCities.filter(c => !allGuideNames.has(c.n.toLowerCase())).length} OCP-Licensed Towns</div>
+    <div class="hero-badge">{allGuides.length} Curated Local Guides + {ocpCities.filter(c => !allGuideNames.has(c.n.toLowerCase())).length} additional towns in OCP’s July 2026 snapshot</div>
     <h1>Dispensary Near Me in Maine — Find a Local Dispensary</h1>
     <p class="lead">Use this directory to jump into the local guide for each Maine town, city, or region where Maine Dispensary Guide has published coverage. Every card links to a real guide page and a map search for that local market.</p>
   </section>
@@ -2040,9 +2040,9 @@ const directoryJsonLd = {
   </Callout>
 
   <section class="ocp-section" aria-labelledby="ocp-region">
-    <h2 id="ocp-region">All OCP-Licensed Maine Cities ({ocpAuCities.length + ocpMedCities.length} additional towns)</h2>
-    <p class="ocp-intro">Maine Dispensary Guide publishes a curated local guide for the highest-traffic towns. Below are the {ocpAuCities.length + ocpMedCities.length} additional Maine towns with at least one active adult-use store or caregiver storefront licensed by the Maine Office of Cannabis Policy. Each row links to a map search and the OCP licensee search for that town. <strong>Recently added full guides:</strong> <a href="/guides/bath-dispensary-guide">Bath</a>, <a href="/guides/brewer-dispensary-guide">Brewer</a>, <a href="/guides/berwick-dispensary-guide">Berwick</a>. Local guides for other towns are in the editorial queue; submit your town as a <a href="/contact">suggested guide</a> if you want it prioritized.</p>
-    <p class="ocp-source">Source: <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" target="_blank" rel="noopener noreferrer">OCP Adult-Use Licensee CSV (July 8, 2026)</a> + <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search" target="_blank" rel="noopener noreferrer">OCP Medical Registrant CSV (July 8, 2026)</a>. {ocpAuCities.length} towns have adult-use retail access, {ocpMedCities.length} have medical caregiver storefronts only.</p>
+    <h2 id="ocp-region">Additional Maine towns in OCP records</h2>
+    <p class="ocp-intro">The {ocpAuCities.length + ocpMedCities.length} towns below are from a July 8, 2026 snapshot and do not already appear by name among the local guides above. Counts and names reflect that snapshot, not current license or registration status. Use the relevant OCP search to check the latest records.</p>
+    <p class="ocp-source">Source: July 8, 2026 exports from the OCP’s <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" target="_blank" rel="noopener noreferrer">adult-use licensee search</a> and <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search" target="_blank" rel="noopener noreferrer">medical registrant search</a>. These links open the current lookup pages, not the archived exports.</p>
     <div class="ocp-grid">
       {[...ocpAuCities, ...ocpMedCities].sort((a, b) => a.n.localeCompare(b.n)).map((city, cityIndex) => (
         <article class="ocp-card">
@@ -2050,13 +2050,13 @@ const directoryJsonLd = {
             {city.n}
             {city.t === 'au' ? <span class="ocp-tag au">Adult-Use</span> : <span class="ocp-tag med">Caregiver</span>}
           </h3>
-          <p class="ocp-count">{city.c} active {city.t === 'au' ? `store${city.c > 1 ? 's' : ''}` : `caregiver storefront${city.c > 1 ? 's' : ''}`}</p>
+          <p class="ocp-count">{city.c} {city.t === 'au' ? `store${city.c > 1 ? 's' : ''}` : `caregiver storefront${city.c > 1 ? 's' : ''}`}</p>
           {city.s && city.s.length > 0 && <p class="ocp-sample">{city.s.slice(0, 2).join(' · ')}</p>}
           <div class="ocp-actions">
             <!-- analytics:cta-injected id=generated-from-destination-action-and-card -->
             <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(city.n + ', ME cannabis')}`} class="btn-map" target="_blank" rel="noopener noreferrer" data-cta-id={findADispensaryActionId(city.n, 'ocp-map', String(cityIndex))}>Map search</a>
             <!-- analytics:cta-injected id=generated-from-destination-action-and-card -->
-            <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" class="btn-guide-secondary" target="_blank" rel="noopener noreferrer" data-cta-id={findADispensaryActionId(city.n, 'ocp-search', String(cityIndex))}>OCP search</a>
+            <a href={city.t === 'au' ? 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search' : 'https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search'} class="btn-guide-secondary" target="_blank" rel="noopener noreferrer" data-cta-id={findADispensaryActionId(city.n, 'ocp-search', String(cityIndex))}>{city.t === 'au' ? 'OCP adult-use licensees' : 'OCP medical registrants'}</a>
           </div>
         </article>
       ))}
