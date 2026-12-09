@@ -53,6 +53,11 @@ const crossBorderFaqs = [
     border-left: 4px solid var(--color-primary);
     padding: 1.25rem 1.5rem; border-radius: 0 0.5rem 0.5rem 0; margin: 1.5rem 0;
   }
+  @media (max-width: 480px) {
+    .answer-capsule p::first-letter {
+      float: none; font: inherit; color: inherit; margin: 0; padding: 0;
+    }
+  }
   :global(body:has(#cross-border-transport-guide) .guide-sidebar .author-badge) { display: none; }
 </style>
 
@@ -61,7 +66,7 @@ const crossBorderFaqs = [
     <h1>Can I Bring Medical Marijuana from Maine to New Hampshire or Canada?</h1>
     <p>
       By {article.author}. Originally reviewed by {article.reviewer.name}.
-      Published <time datetime={article.publishDate}>August 13, 2026</time>.
+      Published <time datetime={article.publishDate}>August 13, 2026</time>.<br />
       <strong>Updated <time datetime={article.modifiedDate}>December 9, 2026</time>.</strong>
     </p>
   </header>
