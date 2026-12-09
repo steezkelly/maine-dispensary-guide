@@ -46,6 +46,8 @@ const faq = [
   topics={topics}
 >
   <style>
+    /* The shared sidebar badge has a fixed July date. This guide uses its own dated header. */
+    :global(body:has(#real-estate-guide) .guide-sidebar .author-badge) { display: none; }
     article { max-width: 720px; margin: 0 auto; }
     .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
     .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
@@ -55,7 +57,7 @@ const faq = [
     .disclaimer { background: var(--color-background); border: 1px solid var(--color-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; }
   </style>
 
-  <article>
+  <article id="real-estate-guide">
     <header class="article-header">
       <h1>Cannabis Zoning &amp; Real Estate</h1>
       <p class="subtitle">How to screen a site for a Maine adult-use cannabis store before you commit to it.</p>
