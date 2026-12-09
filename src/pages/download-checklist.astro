@@ -159,10 +159,12 @@ const localRequirements = 'https://legislature.maine.gov/statutes/28-B/title28-B
   .current-sources li + li { margin-top: 0.75rem; }
 
   @media (max-width: 900px) {
-    .hero-container { grid-template-columns: 1fr; text-align: center; }
+    .download-hero { padding-block: 2.5rem; }
+    .hero-container { grid-template-columns: minmax(0, 1fr); padding-inline: 1rem; text-align: center; }
+    .hero-text h1 { font-size: clamp(2rem, 7vw, 3rem); }
     .hero-visual { display: none; }
     .input-stack { flex-direction: column; padding: 1.5rem; gap: 1.5rem; border-radius: 2rem; }
-    .input-stack input { text-align: center; }
+    .input-stack input, .input-stack select { box-sizing: border-box; width: 100%; min-width: 0; text-align: center; }
   }
 
   [data-theme="dark"] .input-stack {
