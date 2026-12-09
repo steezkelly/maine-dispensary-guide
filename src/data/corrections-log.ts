@@ -65,6 +65,22 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-09',
+    slug: 'archived-founder-roadmap',
+    title: 'July 2026 founder roadmap: archive notice and corrected references',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The request page promoted the July 2026 PDF as a current guide, repeated unreliable licensing, school-buffer and tax claims, and implied that opening its confirmation page proved an email had been sent.',
+    what_is_correct: 'The PDF is identified as historical, not a guide to current requirements. Readers can go directly to the updated checklist, official licensing process and statute without requesting the PDF. The request page does not confirm email delivery.',
+    verified_via: [
+      { label: 'Maine OCP: Adult-use application process', url: 'https://www1.maine.gov/dafs/ocp/adult-use/application-process' },
+      { label: 'Maine OCP: Applications and forms', url: 'https://www1.maine.gov/dafs/ocp/adult-use/applications-forms/' },
+      { label: 'Maine law: Municipal authorization and school buffer, 28-B §402', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html' },
+    ],
+    published_in: [{ name: 'Archived Maine Dispensary Roadmap', href: '/download-checklist' }],
+  },
+
+  {
+    date: '2026-12-09',
     slug: 'adult-use-launch-checklist',
     title: 'Adult-use store launch checklist: licensing stages, fees, and timing',
     severity: 'critical',
