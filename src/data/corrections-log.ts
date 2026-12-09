@@ -64,6 +64,27 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: "2026-12-08",
+    slug: "statewide-consumer-medical-rules",
+    title: "Statewide consumer guides: medical tax, possession, purchase and cultivation rules",
+    severity: "critical",
+    category: "regulation",
+    what_was_wrong: "The guides generalized the medical tax rate, mixed a visitor limit with Maine patients’ purchase and possession rules, and overstated the personal cultivation allowance. The comparison also cited a repealed section for patient rules.",
+    what_is_correct: "Medical cannabis is generally taxed at 5.5%, with 8% on prepared food containing it. The corrected guides distinguish a Maine qualifying patient’s possession limit from transaction limits and the visitor-specific 15-day limits. They separate personal cultivation from other caregiver authority and link the current certification and visiting-patient rules.",
+    verified_via: [
+      { label: "Maine Revenue Services: sales tax rates", url: "https://www3.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates" },
+      { label: "22 M.R.S. §2423-A: patients and caregivers", url: "https://legislature.maine.gov/statutes/22/title22sec2423-A.html" },
+      { label: "22 M.R.S. §2423-B: certification", url: "https://legislature.maine.gov/statutes/22/title22sec2423-B.html" },
+      { label: "22 M.R.S. §2423-D: visiting qualifying patients", url: "https://legislature.maine.gov/statutes/22/title22sec2423-D.html" },
+      { label: "22 M.R.S. §2428: registered dispensaries", url: "https://legislature.maine.gov/statutes/22/title22sec2428.html" },
+      { label: "28-B M.R.S. §1502: personal adult-use cultivation", url: "https://legislature.maine.gov/statutes/28-b/title28-Bsec1502.html" },
+    ],
+    published_in: [
+      { name: "Is Weed Legal in Maine?", href: "/blog/is-weed-legal-in-maine" },
+      { name: "Medical vs. Recreational Cannabis in Maine", href: "/blog/medical-vs-recreational-cannabis-maine" },
+    ],
+  },
+  {
     date: "2026-08-11",
     slug: "maine-opt-in-towns-dataset",
     title: "Opt-In Tracker dataset — rebuilt to the complete OCP-authorized statewide universe: removed 13 unsupported rows, added 57 missing authorized municipalities, re-derived active Store counts",
