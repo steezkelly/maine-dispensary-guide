@@ -7,10 +7,10 @@ const { meta, municipalities } = authorizationData;
 const article = {
   author: 'Eliot Nash',
   authorId: 'eliot-nash',
-  reviewer: { name: 'Margaret Finch', jobTitle: 'Finance & Taxation Analyst', id: 'margaret-finch' },
   authorTitle: 'Market & Real Estate Analyst',
   publishDate: meta.retrieved_at,
-  modifiedDate: meta.retrieved_at,
+  modifiedDate: "2026-12-09",
+  reviewer: { name: 'Margaret Finch', jobTitle: 'Finance & Taxation Analyst', id: 'margaret-finch' },
   section: 'Business Essentials',
 };
 const topics = ['licensing', 'compliance', 'real-estate'];
@@ -121,10 +121,16 @@ const activityClass = (value: string) => value === 'Y' ? 'yes' : value === 'unkn
         <table aria-label="Maine municipalities without OCP-recorded adult-use retail authorization">
           <thead><tr><th scope="col">Municipality</th><th scope="col">County</th><th scope="col">Type</th><th scope="col">Retail</th><th scope="col">Cultivation</th><th scope="col">Manufacturing</th><th scope="col">Testing</th></tr></thead>
           <tbody>
-            {statusGroups.no_recorded_retail_authorization.map((municipality) => <tr data-municipality-row data-status="no_recorded_retail_authorization" data-search={`${municipality.name} ${municipality.county} ${municipality.municipality_type}`.toLowerCase()}><td>{municipality.name}</td><td>{municipality.county}</td><td>{typeLabel(municipality.municipality_type)}</td><td class={`activity activity--${activityClass(municipality.retail)}`}>{activityLabel(municipality.retail)}</td><td class={`activity activity--${activityClass(municipality.cultivation)}`}>{activityLabel(municipality.cultivation)}</td><td class={`activity activity--${activityClass(municipality.manufacturing)}`}>{activityLabel(municipality.manufacturing)}</td><td class={`activity activity--${activityClass(municipality.testing)}`}>{activityLabel(municipality.testing)}</td></tr>)}
+            {statusGroups.no_recorded_retail_authorization.map((municipality) => <tr data-municipality-row data-status="no_recorded_retail_authorization" data-search={`${municipality.name} ${municipality.county} ${municipality.municipality_type}`.toLowerCase()}><td>{municipality.name}{municipality.name === 'Warren' && <><br /><a href="#warren-local-ordinance">Local ordinance note</a></>}</td><td>{municipality.county}</td><td>{typeLabel(municipality.municipality_type)}</td><td class={`activity activity--${activityClass(municipality.retail)}`}>{activityLabel(municipality.retail)}</td><td class={`activity activity--${activityClass(municipality.cultivation)}`}>{activityLabel(municipality.cultivation)}</td><td class={`activity activity--${activityClass(municipality.manufacturing)}`}>{activityLabel(municipality.manufacturing)}</td><td class={`activity activity--${activityClass(municipality.testing)}`}>{activityLabel(municipality.testing)}</td></tr>)}
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section id="warren-local-ordinance">
+      <h2>Warren: the state flag and town ordinance differ</h2>
+      <p class="metadata">Warren note updated <time datetime="2026-12-09">December 9, 2026</time>. The statewide table and counts still use the July snapshot.</p>
+      <p>The July OCP snapshot shows <strong>N</strong> for Warren retail; the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities">live OCP report</a> still showed N when checked December 9. Warren’s <a href="https://warrenmaine.org/uploads/dm/3978/Cannabis_Ordinance__62023#page=10">town-posted cannabis ordinance (§V.B)</a> provides for up to six permitted adult-use retail stores. Neither record confirms a current permit for a specific address. The <a href="/guides/warren-dispensary-guide">Warren guide</a> includes the dated state license listing and explains what to verify before visiting.</p>
     </section>
 
     <section>

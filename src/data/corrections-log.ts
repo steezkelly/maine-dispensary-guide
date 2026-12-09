@@ -64,6 +64,25 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: "2026-12-09",
+    slug: "warren-retail-records",
+    title: "Warren: distinguish the state retail flag, town ordinance and dated license record",
+    severity: "critical",
+    category: "city-guide",
+    what_was_wrong: "The tracker did not explain why Warren’s dated state retail flag and local ordinance differ. The town guide described a currently operating store and both adult-use and medical licensing without evidence for those claims, and listed unverified local prices.",
+    what_is_correct: "The July state snapshot is unchanged. The live state report still showed retail N on December 9, while Warren’s posted ordinance provides for permitted adult-use retail. The October 31 state roster listed one active adult-use Store license in Warren; that record does not confirm current operation, a current town permit or medical registration. The guide now labels the record by date and cites the state sales-tax rates.",
+    verified_via: [
+      { label: "Warren cannabis ordinance, §V.B", url: "https://warrenmaine.org/uploads/dm/3978/Cannabis_Ordinance__62023#page=10" },
+      { label: "OCP adult-use opt-in communities", url: "https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities" },
+      { label: "OCP October 31, 2026 adult-use roster", url: "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_31_Oct_2026.csv" },
+      { label: "Maine Revenue Services sales tax rates", url: "https://www3.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates" },
+    ],
+    published_in: [
+      { name: "Warren dispensary guide", href: "/guides/warren-dispensary-guide" },
+      { name: "Municipal authorization tracker: Warren note", href: "/guides/maine-cannabis-opt-in-tracker" },
+    ],
+  },
+  {
     date: "2026-12-08",
     slug: "statewide-consumer-medical-rules",
     title: "Statewide consumer guides: medical tax, possession, purchase and cultivation rules",
