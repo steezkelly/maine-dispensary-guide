@@ -65,6 +65,22 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-09',
+    slug: 'visiting-patient-credentials-and-limits',
+    title: 'Visiting medical patients: required documents and 15-day limits',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The guide implied that a medical card alone was enough and that Maine residents had the same 15-day limit as visitors. It also incorrectly said Maine requires medical operators to use statewide inventory tracking.',
+    what_is_correct: 'Qualifying visitors need a valid medical credential and photo identification from the same recognized jurisdiction. OCP describes a 2.5-ounce combined purchase limit per 15 days; the statutes separately specify a 2.5-ounce harvested-cannabis visitor possession and dispensing limit. Resident dispensing rules are separate. The unsupported product and tracking comparisons were removed.',
+    verified_via: [
+      { label: 'Maine OCP: Visiting patients and officially recognized jurisdictions', url: 'https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients' },
+      { label: 'Maine law: Visiting qualifying patients, 22 M.R.S. §2423-D', url: 'https://legislature.maine.gov/statutes/22/title22sec2423-D.html' },
+      { label: 'Maine law: Dispensary limits, 22 M.R.S. §2428', url: 'https://legislature.maine.gov/statutes/22/title22sec2428.html' },
+    ],
+    published_in: [{ name: 'Out-of-State Medical Cannabis Patients in Maine', href: '/guides/maine-out-of-state-patient-reciprocity' }],
+  },
+
+  {
+    date: '2026-12-09',
     slug: 'maine-federal-cannabis-scope',
     title: 'Maine cannabis legality: federal rescheduling, Acadia and interstate travel',
     severity: 'critical',
