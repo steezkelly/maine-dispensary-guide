@@ -3,113 +3,130 @@ import Layout from '../layouts/Layout.astro';
 import Callout from '../components/Callout.astro';
 import Faq from '../components/Faq.astro';
 
+const ocpProcess = 'https://www1.maine.gov/dafs/ocp/adult-use/application-process';
+const ocpForms = 'https://www1.maine.gov/dafs/ocp/adult-use/applications-forms/';
+const ocpRules = 'https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules';
+const optIn = 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities';
+const section205 = 'https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html';
+const section207 = 'https://legislature.maine.gov/statutes/28-B/title28-Bsec207.html';
+const section402 = 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html';
+const medicalProgram = 'https://www1.maine.gov/dafs/ocp/medical-use';
+
 const faqItems = [
   {
-    question: "How long does it take to open a dispensary in Maine?",
-    answer: "Most entrepreneurs complete the full licensing process in 12-18 months from start to first sale. The conditional license application takes 90-120 days for OCP review, while municipal approvals vary by municipality. Build-out typically requires an additional 3-6 months after securing your location."
+    question: "How long does it take to open an adult-use cannabis store in Maine?",
+    answer: "There is no single opening timeline. OCP describes a 90-day window for a decision on the conditional license after it determines the application, attachments, and background checks are complete. Local authorization is separate. Under Maine law, local inaction generally counts as a denial after 90 days from submission, or after 180 days if the municipality gives timely written notice. Neither window includes every step to opening."
   },
   {
-    question: "How much capital do I need to start a dispensary in Maine?",
-    answer: "Total investment ranges from $300,000 to $850,000 depending on location, size, and build-out quality. This includes $10,000-$20,000 for licensing fees, $150,000-$400,000 for build-out and security systems, $50,000-$100,000 for initial inventory, and $50,000-$100,000 for operating capital during the ramp-up period."
+    question: "Is there a statewide minimum startup budget?",
+    answer: "This checklist does not set a budget floor. Use the state's fee schedule and the municipality's published fees, then price rent, build-out, inventory, and operating expenses for the specific site. State fees are not a total startup-cost estimate."
   },
   {
-    question: "What municipalities in Maine have opted in for adult-use cannabis dispensaries?",
-    answer: "As of 2026, over 30 Maine municipalities have formally opted in to allow adult-use cannabis establishments. Key markets include Portland, Bangor, Lewiston, Augusta, South Portland, Auburn, Brunswick, Biddeford, and Sanford. You must verify your specific location is in an opted-in municipality before proceeding with licensing."
+    question: "Does municipal opt-in mean my site is approved?",
+    answer: "No. Verify that the municipality allows adult-use cannabis stores and that the proposed address meets its zoning and other local requirements. An opt-in ordinance is not a site approval."
   },
   {
-    question: "Do I need a business plan to apply for a Maine dispensary license?",
-    answer: "Yes. A comprehensive 3-year business plan is required for both your conditional license application to the Maine OCP and for municipal authorization applications. Your business plan must include detailed security protocols, operations procedures, financial projections, and staff training programs."
+    question: "Do I need a three-year business plan to apply?",
+    answer: "A business plan can help you test a budget, but this checklist does not treat a three-year plan as a statewide requirement. Follow OCP's current application and supplemental forms and check what the municipality asks for separately."
   },
   {
-    question: "Can I operate a dispensary while my license application is pending?",
-    answer: "No. You cannot legally operate or even conduct business from your proposed location until you receive final approval from both the Maine OCP and your local municipality. Conducting business without a license is a criminal offense under Maine cannabis regulations."
-  },
-  {
-    question: "What is the difference between a conditional license and a final license?",
-    answer: "A conditional license confirms you meet the basic requirements to operate a cannabis business in Maine. It allows you to proceed with location build-out and prepare for operations. A final license is granted only after successful completion of pre-license inspection, final documentation review, and verification that all conditions have been met."
-  },
-  {
-    question: "What are the biggest mistakes first-time dispensary owners make in Maine?",
-    answer: "The most common pitfalls include: underestimating total capital requirements, choosing a location that hasn't opted in for cannabis, failing to budget for the 90-120 day OCP review timeline, neglecting to secure a lease with a cannabis contingency clause, and skipping the required Metrc seed-to-sale training. Many owners also fail to build adequate operating reserves for the ramp-up period after opening."
+    question: "Can I sell adult-use cannabis with a conditional license?",
+    answer: "No. Maine law bars cultivation, manufacture, testing, and sale under a conditional license; OCP must issue an active license first. Local authorization is part of the path to an active license, not a substitute for it."
   }
 ];
 
 const checklistItems = [
   {
-    category: "Phase 1: Foundation",
-    duration: "Weeks 1-8",
+    category: "Phase 1: Plan and screen locations",
+    short: "Before you commit",
     items: [
       {
-        title: "Form your Legal Entity (LLC/Corp)",
-        description: "Register your business with the <a href='https://www.maine.gov/sos/corporations-commissions/corporations-business-services' target='_blank' rel='noopener noreferrer'>Maine Secretary of State</a>. Choosing an LLC or Corporation is vital for protecting your personal assets and is a prerequisite for state licensing.",
+        title: "Plan your business structure",
+        analyticsLabel: "Form your Legal Entity (LLC/Corp)",
+        description: `Check <a href='${ocpForms}'>OCP’s application and disclosures</a> for the ownership information you need. Pick a business structure for your situation; this checklist does not require an LLC or corporation.`,
         link: "/guides/maine-dispensary-business-plan",
         cta: "Business Entity Guide"
       },
       {
-        title: "Secure initial startup capital",
-        description: "Maine dispensaries typically require $300k-$850k. Ensure your funds are documented and held in a <a href='/guides/maine-cannabis-banking-solutions'>cannabis-friendly bank account</a> to pass the OCP's financial integrity checks.",
+        title: "Build a site-specific budget",
+        analyticsLabel: "Secure initial startup capital",
+        description: `Start with <a href='${section207}'>Maine’s state fee schedule</a> and the municipality’s published fees. Price the rest separately, including rent, build-out, security, inventory, and operating expenses. Older cost guides are planning references, not current quotes.`,
         link: "/guides/maine-dispensary-costs",
         cta: "Startup Costs Guide"
       },
       {
-        title: "Draft your 3-year Business Plan",
-        description: "A professional <a href='/guides/maine-dispensary-business-plan'>business plan</a> is required for investors and local municipal applications. It must include detailed security and operations protocols.",
+        title: "Write a working business plan",
+        analyticsLabel: "Draft your 3-year Business Plan",
+        description: `Use a business plan to test assumptions about costs and operations. Follow <a href='${ocpForms}'>OCP’s current forms</a> and check your town’s application separately rather than assuming a three-year plan is required everywhere.`,
         link: "/guides/maine-dispensary-business-plan",
         cta: "Business Plan Guide"
-      }
-    ]
-  },
-  {
-    category: "Phase 2: The Search",
-    duration: "Weeks 6-16",
-    items: [
+      },
       {
-        title: "Identify OCP-compliant municipalities",
-        description: "You can only open a store in a town that has formally 'Opted-In.' Consult the <a href='https://www.maine.gov/dafs/ocp/adult-use' target='_blank' rel='noopener noreferrer'>Official OCP Opt-In List</a> to verify your target location.",
+        title: "Check whether the town allows adult-use stores",
+        analyticsLabel: "Identify OCP-compliant municipalities",
+        description: `Start with <a href='${optIn}'>OCP’s municipal data</a>, then read the ordinance for the address. Under <a href='${section402}'>28-B §402</a>, you cannot operate unless the municipality allows that type of establishment and you have all required local approvals.`,
         link: "/guides/maine-dispensary-locations",
         cta: "Municipal Opt-In Guide"
       },
       {
-        title: "Secure a lease with a 'Cannabis Clause'",
-        description: "Your lease must explicitly permit cannabis activities. Ensure you have a 'contingency clause' allowing you to terminate if <a href='/guides/maine-cannabis-real-estate'>zoning</a> or licensing is denied.",
+        title: "Check site and lease restrictions",
+        analyticsLabel: "Secure a lease with a 'Cannabis Clause'",
+        description: "Check zoning and permitted uses before signing or paying for work. If leasing, consider negotiating a way out if approval is denied. That is a planning precaution, not a statewide lease requirement.",
         link: "/guides/maine-cannabis-real-estate",
         cta: "Real Estate Guide"
       }
     ]
   },
   {
-    category: "Phase 3: State Submission",
-    duration: "Weeks 12-24",
+    category: "Phase 2: Apply for a conditional license",
+    short: "State step 1",
     items: [
       {
-        title: "Submit Maine OCP IIC applications",
-        description: "Every owner and employee must hold an <a href='/glossary#iic-(individual-identification-card)'>Individual Identification Card (IIC)</a>. This requires a $52 fee, fingerprinting, and a background check.",
+        title: "Check Individual Identification Card requirements",
+        analyticsLabel: "Submit Maine OCP IIC applications",
+        description: `Use <a href='${ocpForms}'>OCP’s Individual Identification Card forms</a> for who must apply, current fees, and instructions for fingerprinting and background checks.`,
         link: "/guides/maine-cannabis-staffing-licensing",
         cta: "Staffing License Guide"
       },
       {
-        title: "Complete the Conditional License app",
-        description: "The <a href='/guides/maine-dispensary-license'>Conditional License</a> is your first state-level 'Green Light.' It proves you are eligible to operate before you invest in local build-outs.",
+        title: "Submit the conditional license application",
+        analyticsLabel: "Complete the Conditional License app",
+        description: `Follow the <a href='${ocpProcess}'>OCP application process</a>. OCP describes a 90-day decision window once it determines that all required forms, attachments and criminal history checks are complete. A conditional license does not authorize cannabis sales under <a href='${section205}'>28-B §205</a>.`,
         link: "/guides/maine-dispensary-license",
         cta: "License Application Guide"
       }
     ]
   },
   {
-    category: "Phase 4: Build & Launch",
-    duration: "Weeks 20-52",
+    category: "Phase 3: Obtain local authorization",
+    short: "State step 2",
     items: [
       {
-        title: "Install OCP-compliant security",
-        description: "Your surveillance and alarm systems must meet <a href='/guides/maine-dispensary-security'>OCP Security Standards</a>, including 24/7 recording and restricted access monitoring.",
+        title: "Request local authorization for the proposed store",
+        analyticsLabel: "Request local authorization for the proposed store",
+        description: `Apply to the municipality after OCP issues the conditional license. Under <a href='${section402}'>28-B §402</a>, no decision generally means denial after 90 days from submission, or 180 days if the municipality gives written notice before the initial period ends. Confirm the process and site requirements locally.`,
+        link: "/guides/maine-dispensary-locations",
+        cta: "Municipal Opt-In Guide"
+      }
+    ]
+  },
+  {
+    category: "Phase 4: Obtain an active license",
+    short: "State step 3",
+    items: [
+      {
+        title: "Prepare security and final application materials",
+        analyticsLabel: "Install OCP-compliant security",
+        description: `After certification of local authorization, follow OCP’s instructions for any additional material and the applicable license fee. Use the <a href='${ocpRules}'>current adult-use program rules</a> for your security plan and see <a href='${section205}'>28-B §205</a> for active licensing.`,
         link: "/guides/maine-dispensary-security",
         cta: "Security Requirements Guide"
       },
       {
-        title: "Implement Metrc Tracking",
-        description: "<a href='/glossary#metrc'>Metrc</a> is Maine's mandatory track-and-trace system. You must complete state training and tag all inventory before your first sale.",
+        title: "Set up required inventory tracking",
+        analyticsLabel: "Implement Metrc Tracking",
+        description: `Plan for the adult-use inventory tracking requirements in the <a href='${ocpRules}'>current program rules</a>. Do not sell cannabis until OCP has issued the active license.`,
         link: "/guides/maine-cannabis-inventory-management",
-        cta: "Metrc & Inventory Guide"
+        cta: "Inventory Tracking Guide"
       }
     ]
   }
@@ -118,18 +135,15 @@ const checklistItems = [
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "How to Open a Cannabis Dispensary in Maine",
-  "description": "Complete step-by-step roadmap for opening a licensed cannabis dispensary in Maine, covering entity formation, municipal approval, state licensing, and operational setup.",
-  "totalTime": "P12M",
-  "step": checklistItems.flatMap((section, sIdx) =>
-    section.items.map((item, iIdx) => ({
-      "@type": "HowToStep",
-      "position": sIdx * section.items.length + iIdx + 1,
-      "name": item.title,
-      "text": item.description.replace(/<[^>]+>/g, ''),
-      "url": `https://mainedispensaryguide.com${item.link}`
-    }))
-  )
+  "name": "Maine Adult-Use Cannabis Store Launch Checklist",
+  "description": "Planning checklist for conditional state licensing, local authorization, and an active adult-use cannabis store license in Maine.",
+  "step": checklistItems.flatMap(section => section.items).map((item, index) => ({
+    "@type": "HowToStep",
+    "position": index + 1,
+    "name": item.title,
+    "text": item.description.replace(/<[^>]+>/g, ''),
+    "url": `https://mainedispensaryguide.com${item.link}`
+  }))
 };
 
 const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
@@ -164,9 +178,9 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
 
 <Layout
   title="Maine Dispensary Launch Checklist"
-  description="The complete Maine cannabis dispensary launch checklist — 12-18 month timeline covering LLC formation, OCP licensing, municipal approval, build-out, and opening day."
+  description="Plan a Maine adult-use cannabis store: check local rules, apply for a conditional license, obtain local authorization, and follow OCP’s active-license instructions."
   heroImage="/images/heroes/launch-checklist.jpg"
-  article={{ author: "Eliot Nash", authorTitle: "Editorial", authorId: "eliot-nash", publishDate: "2026-01-05", modifiedDate: "2026-06-07", section: "Guides" }}
+  article={{ author: "Eliot Nash", authorTitle: "Editorial", authorId: "eliot-nash", publishDate: "2026-01-05", modifiedDate: "2026-12-09", section: "Guides" }}
 >
   <style>
 
@@ -376,47 +390,6 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
     margin-bottom: 1rem;
   }
 
-  .timeline-visual {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin: 1.5rem 0;
-    flex-wrap: wrap;
-  }
-
-  .timeline-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .timeline-phase {
-    font-weight: 700;
-    font-size: 0.75rem;
-    color: var(--color-text);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .timeline-duration {
-    font-size: 0.875rem;
-    color: var(--color-text-light);
-  }
-
-  .timeline-arrow {
-    color: var(--color-accent);
-    font-weight: 700;
-  }
-
-  .timeline-note {
-    font-size: 0.875rem;
-    color: var(--color-text-light);
-    text-align: center;
-    font-style: italic;
-  }
-
   .common-mistakes {
     max-width: 800px;
     margin: 0 auto 4rem;
@@ -477,10 +450,6 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
   @media (max-width: 768px) {
     .two-column {
       grid-template-columns: 1fr;
-    }
-
-    .timeline-visual {
-      justify-content: center;
     }
 
     .section-header {
@@ -651,90 +620,6 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
     margin-bottom: 0.125rem;
   }
 
-  .key-stat {
-    text-align: center;
-    padding: 1rem;
-    background: var(--color-surface);
-    border-radius: 1rem;
-    margin-top: 1rem;
-  }
-
-  .key-stat .stat-value {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--color-text);
-    font-family: var(--font-serif);
-  }
-
-  .key-stat .stat-label {
-    font-size: 0.7rem;
-    color: var(--color-text-light);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  /* Recreational vs Medical Comparison */
-  .recreational-vs-medical {
-    max-width: 900px;
-    margin: 0 auto 5rem;
-    text-align: center;
-  }
-
-  .recreational-vs-medical h2 {
-    font-size: 1.75rem;
-    color: var(--color-text);
-    margin-bottom: 2rem;
-  }
-
-  .comparison-table {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 1.5rem;
-    overflow: hidden;
-    text-align: left;
-  }
-
-  .compare-row {
-    display: grid;
-    grid-template-columns: 1.5fr 1.5fr 1fr;
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .compare-row:last-child {
-    border-bottom: none;
-  }
-
-  .compare-row.header {
-    background: var(--color-surface);
-    font-weight: 700;
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-text);
-  }
-
-  .compare-row span {
-    font-size: 0.9375rem;
-    color: var(--color-text-light);
-  }
-
-  .compare-row.header span {
-    color: var(--color-text);
-  }
-
-  .compare-row:not(.header):hover {
-    background: color-mix(in oklab, var(--color-soft-green) 3%, transparent);
-  }
-
-  .compare-note {
-    margin-top: 1.5rem;
-    font-size: 0.9375rem;
-    color: var(--color-text-light);
-    font-style: italic;
-  }
-
   /* Quick Links Grid */
   .quick-links {
     max-width: 900px;
@@ -814,37 +699,12 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
       justify-content: center;
     }
 
-    .compare-row {
-      grid-template-columns: 1fr;
-      gap: 0.5rem;
-    }
-
-    .compare-row.header {
-      display: none;
-    }
-
-    .compare-row span:first-child {
-      font-weight: 700;
-      color: var(--color-text);
-    }
   }
 
   /* Dark Mode Fixes */
   [data-theme="dark"] .overview-card,
   [data-theme="dark"] .link-card {
     background: var(--color-surface);
-  }
-
-  [data-theme="dark"] .comparison-table {
-    background: var(--color-surface);
-  }
-
-  [data-theme="dark"] .compare-row {
-    border-bottom-color: var(--color-border);
-  }
-
-  [data-theme="dark"] .compare-row.header {
-    background: var(--color-primary);
   }
 
   [data-theme="dark"] .btn-detail {
@@ -863,22 +723,13 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
     background: var(--color-surface);
   }
 
-  [data-theme="dark"] .comparison-table {
-    background: var(--color-surface);
-  }
-
-  [data-theme="dark"] .link-card {
-    background: var(--color-surface);
-  }
-
 </style>
 <section class="checklist-header">
-    <div class="hero-badge">2026 Interactive Roadmap</div>
+    <div class="hero-badge">Adult-Use Retail</div>
     <h1>Maine Dispensary Launch Checklist</h1>
-    <p class="lead">A complete 12-18 month roadmap for opening your cannabis dispensary in Maine. Each phase builds toward your final license and first sale.</p>
-    <aside class="related-callout" aria-label="Editor's note" style="background: color-mix(in oklab, var(--color-soft-green) 8%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 1.25rem auto; max-width: 720px; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.5;">
-      <strong>2026 update:</strong> Three new Maine laws take effect July 29, 2026 — <a href="/guides/maine-cannabis-caregiver-trade-show-sales">LD 1840</a>, <a href="/guides/maine-cannabis-sun-grown-caregiver-150-plants">LD 1897</a>, and <a href="/guides/maine-cannabis-2026-operator-cost-update">LD 1654</a> — and the April 28, 2026 <a href="/guides/maine-cannabis-schedule-iii-dual-license-280e">Schedule III reclassification</a> creates a major dual-license tax planning opportunity. Read these before you finalize your Phase 1 capital structure.
-    </aside>
+    <p class="lead">A planning checklist for opening an adult-use cannabis store in Maine. There is no fixed opening date or universal startup budget.</p>
+    <p>Updated <time datetime="2026-12-09">December 9, 2026</time> · <a href="/about/corrections#adult-use-launch-checklist">What changed</a></p>
+    <p>Opening a medical dispensary or a caregiver retail store? That is a separate program. Start with <a href={medicalProgram}>Maine’s Medical Use of Cannabis Program</a> or our <a href="/start-here">operator roadmap</a>.</p>
 
     <div class="view-toggle" role="tablist" aria-label="Choose your view">
       <!-- analytics:cta-injected id=cta-inline-launch-checklist-01 -->
@@ -907,34 +758,13 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
     <div class="two-column">
       <div class="audience-card">
         <h2>Who This Guide Is For</h2>
-        <p>This roadmap is built for entrepreneurs and investors who are serious about entering Maine's adult-use cannabis market. Whether you're a Maine native or an out-of-state operator, this checklist will walk you through every required step from concept to grand opening. For a visual overview of the entire process, see our <a href="/guides/maine-dispensary-license">step-by-step guide to opening a dispensary in Maine</a>.</p>
-        <p>If you're visiting Maine and curious about the consumer side of things — what to expect at a dispensary, how to read THC labels, where the 420 events are — check out our <a href="/learn">Consumer Guide to Cannabis in Maine</a>.</p>
-        <p>You should have access to at least $300,000 in capital and a clear understanding of Maine's regulatory environment before proceeding.</p>
+        <p>For people researching or preparing to open an adult-use cannabis store. Follow <a href={ocpForms}>OCP’s current forms</a> and the requirements for your proposed location rather than treating this checklist as an application.</p>
+        <p>Looking for information as a shopper or patient? See the <a href="/learn">Consumer Guide to Cannabis in Maine</a>.</p>
       </div>
       <div class="timeline-card">
-        <h2>Expected Timeline</h2>
-        <div class="timeline-visual">
-          <div class="timeline-item">
-            <span class="timeline-phase">Phase 1</span>
-            <span class="timeline-duration">Weeks 1-8</span>
-          </div>
-          <div class="timeline-arrow">→</div>
-          <div class="timeline-item">
-            <span class="timeline-phase">Phase 2</span>
-            <span class="timeline-duration">Weeks 6-16</span>
-          </div>
-          <div class="timeline-arrow">→</div>
-          <div class="timeline-item">
-            <span class="timeline-phase">Phase 3</span>
-            <span class="timeline-duration">Weeks 12-24</span>
-          </div>
-          <div class="timeline-arrow">→</div>
-          <div class="timeline-item">
-            <span class="timeline-phase">Phase 4</span>
-            <span class="timeline-duration">Weeks 20-52</span>
-          </div>
-        </div>
-        <p class="timeline-note">Most operators complete the full process in 12-18 months from start to first sale.</p>
+        <h2>How the approvals fit together</h2>
+        <p>First screen the location. Then follow <a href={ocpProcess}>OCP’s three licensing steps</a>: get a conditional license, obtain local authorization, and get an active license.</p>
+        <p>State and local decision windows apply to different requests. Neither is a promise of when you can open.</p>
       </div>
     </div>
   </section>
@@ -943,11 +773,9 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
     <Callout type="warning">
       <h3>Common Mistakes to Avoid</h3>
       <ul class="mistakes-list">
-        <li><strong>Underestimating capital:</strong> Total investment often runs $300k-$850k. Budget for overruns.</li>
-        <li><strong>Wrong location:</strong> Your site must be in a municipality that has formally opted in to cannabis retail.</li>
-        <li><strong>No contingency clause:</strong> Your commercial lease must include an exit clause if licensing is denied.</li>
-        <li><strong>Skipping Metrc training:</strong> All staff must complete state-approved seed-to-sale tracking training before handling inventory.</li>
-        <li><strong>Insufficient operating reserves:</strong> Plan for 3-6 months of operating costs after opening before revenue covers expenses.</li>
+        <li><strong>Budgeting from a generic estimate:</strong> Look up <a href={section207}>state fees</a> and confirm local costs and site-specific expenses.</li>
+        <li><strong>Assuming town opt-in is site approval:</strong> Check the ordinance, zoning, and local authorization for the proposed address.</li>
+        <li><strong>Confusing conditional and active licensure:</strong> A conditional license lets you apply for local authorization; it does not let you sell cannabis.</li>
       </ul>
     </Callout>
   </section>
@@ -957,11 +785,11 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
       <div class="checklist-section">
         <div class="section-header">
           <h2>{section.category}</h2>
-          <span class="duration-badge">{section.duration}</span>
+          <span class="duration-badge">{section.short}</span>
         </div>
         <div class="item-list">
           {section.items.map(item => {
-            const perItem = analyticsCtaId(item.title);
+            const perItem = analyticsCtaId(item.analyticsLabel ?? item.title);
             return (
             <details class="check-card">
               <summary>
@@ -991,125 +819,23 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
     <section class="overview-hero">
       <div class="overview-intro">
         <h2>What You Need to Start a Cannabis Dispensary in Maine</h2>
-        <p>Opening a dispensary in Maine takes 12-18 months and requires navigating both state and local regulations. Here's the simplified path.</p>
+        <p>Screen the site first. <a href={ocpProcess}>Maine OCP’s licensing process</a> then runs from conditional license to local authorization to active license.</p>
       </div>
 
       <div class="overview-grid">
-        <div class="overview-card phase-card">
-          <div class="card-header">
-            <span class="phase-number">1</span>
-            <h3>Foundation</h3>
-            <span class="phase-time">Weeks 1-8</span>
+        {checklistItems.map((section, index) => (
+          <div class="overview-card phase-card">
+            <div class="card-header">
+              <span class="phase-number">{index + 1}</span>
+              <h3>{section.category.replace(/^Phase \d+: /, '')}</h3>
+              <span class="phase-time">{section.short}</span>
+            </div>
+            <ul class="phase-items">
+              {section.items.map(item => <li>{item.title}</li>)}
+            </ul>
           </div>
-          <ul class="phase-items">
-            <li><strong>Form your LLC</strong> — Register with Maine Secretary of State</li>
-            <li><strong>Secure capital</strong> — $300k-$850k total investment</li>
-            <li><strong>Write business plan</strong> — Required for licensing and investors</li>
-          </ul>
-          <div class="key-stat">
-            <span class="stat-value">$300K+</span>
-            <span class="stat-label">Minimum Capital Needed</span>
-          </div>
-        </div>
-
-        <div class="overview-card phase-card">
-          <div class="card-header">
-            <span class="phase-number">2</span>
-            <h3>Location</h3>
-            <span class="phase-time">Weeks 6-16</span>
-          </div>
-          <ul class="phase-items">
-            <li><strong>Find opted-in town</strong> — Only 30+ Maine towns allow dispensaries</li>
-            <li><strong>Sign lease with cannabis clause</strong> — Must permit cannabis activities</li>
-            <li><strong>Verify zoning</strong> — 1,000ft buffer from schools may apply</li>
-          </ul>
-          <div class="key-stat">
-            <span class="stat-value">30+</span>
-            <span class="stat-label">Opted-In Municipalities</span>
-          </div>
-        </div>
-
-        <div class="overview-card phase-card">
-          <div class="card-header">
-            <span class="phase-number">3</span>
-            <h3>State License</h3>
-            <span class="phase-time">Weeks 12-24</span>
-          </div>
-          <ul class="phase-items">
-            <li><strong>Apply for IIC cards</strong> — $52/owner, fingerprinting, background check</li>
-            <li><strong>Submit conditional license</strong> — $500 application fee</li>
-            <li><strong>Wait for OCP review</strong> — 90-120 day processing time</li>
-          </ul>
-          <div class="key-stat">
-            <span class="stat-value">90-120</span>
-            <span class="stat-label">Days for OCP Review</span>
-          </div>
-        </div>
-
-        <div class="overview-card phase-card">
-          <div class="card-header">
-            <span class="phase-number">4</span>
-            <h3>Build & Launch</h3>
-            <span class="phase-time">Weeks 20-52</span>
-          </div>
-          <ul class="phase-items">
-            <li><strong>Install security</strong> — OCP-compliant cameras and alarm systems</li>
-            <li><strong>Complete Metrc training</strong> — State seed-to-sale tracking</li>
-            <li><strong>Pass pre-license inspection</strong> — Final OCP approval</li>
-          </ul>
-          <div class="key-stat">
-            <span class="stat-value">12-18</span>
-            <span class="stat-label">Months Total Timeline</span>
-          </div>
-        </div>
+        ))}
       </div>
-    </section>
-
-    <section class="recreational-vs-medical">
-      <h2>Recreational vs. Medical Dispensaries in Maine</h2>
-      <div class="comparison-table">
-        <div class="compare-row header">
-          <span>Requirement</span>
-          <span>Adult-Use (Recreational)</span>
-          <span>Medical</span>
-        </div>
-        <div class="compare-row">
-          <span>License Type</span>
-          <span>Retail Dispensary License</span>
-          <span>Dispensary License</span>
-        </div>
-        <div class="compare-row">
-          <span>Annual License Fee</span>
-          <span>$3,000-$15,000</span>
-          <span>$500-$15,000</span>
-        </div>
-        <div class="compare-row">
-          <span>Municipal Approval</span>
-          <span>Required (opt-in)</span>
-          <span>Required</span>
-        </div>
-        <div class="compare-row">
-          <span>OCP Application</span>
-          <span>Conditional + Final</span>
-          <span>Single application</span>
-        </div>
-        <div class="compare-row">
-          <span>Product Testing</span>
-          <span>Required</span>
-          <span>Required</span>
-        </div>
-        <div class="compare-row">
-          <span>Metrc Tracking</span>
-          <span>Required</span>
-          <span>Required</span>
-        </div>
-        <div class="compare-row">
-          <span>Security Requirements</span>
-          <span>Full OCP compliance</span>
-          <span>Full OCP compliance</span>
-        </div>
-      </div>
-      <p class="compare-note">Both license types require IIC (Individual Identification Card) applications for all owners and key employees. The regulatory path is nearly identical, but adult-use has additional marketing and packaging restrictions.</p>
     </section>
 
     <section class="quick-links">
@@ -1121,7 +847,7 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
         </a>
         <a href="/guides/maine-dispensary-costs" class="link-card">
           <span class="link-title">Startup Costs</span>
-          <span class="link-desc">$300K-$850K breakdown</span>
+          <span class="link-desc">Older planning reference; confirm current costs</span>
         </a>
         <a href="/guides/maine-cannabis-real-estate" class="link-card">
           <span class="link-title">Real Estate & Zoning</span>
@@ -1146,15 +872,15 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
   <section class="checklist-print-cta">
     <div class="print-box">
       <h3>Ready to Go Offline?</h3>
-      <p>Download the high-resolution, printable PDF version of this roadmap including OCP form numbers and fee schedules.</p>
+      <p>The older PDF is a planning reference, not a current source for timing or fees. Use <a href={ocpForms} style="color: inherit; text-decoration: underline;">OCP’s current forms and instructions</a> for an application.</p>
       <!-- analytics:cta-injected id=cta-inline-launch-checklist-04 -->
-<a href="/download-checklist" class="btn-main" data-cta-id="cta-inline-launch-checklist-04">Get the PDF Version &rarr;</a>
+<a href="/download-checklist" class="btn-main" data-cta-id="cta-inline-launch-checklist-04">See the older PDF page &rarr;</a>
     </div>
   </section>
   <section class="content-verification">
     <div class="verification-badge">
       <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
+      <span class="verification-text"> Previous editorial review: <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong>. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
     </div>
   </section>
 </Layout>

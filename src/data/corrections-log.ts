@@ -64,6 +64,23 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: '2026-12-09',
+    slug: 'adult-use-launch-checklist',
+    title: 'Adult-use store launch checklist: licensing stages, fees, and timing',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The checklist presented generic startup costs and opening timelines as expectations, quoted a stale identification-card fee, and treated adult-use and medical licensing as nearly the same.',
+    what_is_correct: 'This checklist covers adult-use stores only. OCP’s three licensing steps are conditional license, local authorization, and active license. State and local decision windows are separate and do not predict an opening date. Use official forms and the statutory fee schedule instead of the old estimates.',
+    verified_via: [
+      { label: 'Maine OCP: Adult-use application process', url: 'https://www1.maine.gov/dafs/ocp/adult-use/application-process' },
+      { label: 'Maine law: State license process, 28-B §205', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html' },
+      { label: 'Maine law: Application and license fees, 28-B §207', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec207.html' },
+      { label: 'Maine law: Municipal authorization, 28-B §402', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html' },
+    ],
+    published_in: [{ name: 'Maine Dispensary Launch Checklist', href: '/launch-checklist' }],
+  },
+
+  {
     date: "2026-12-09",
     slug: "warren-retail-records",
     title: "Warren: distinguish the state retail flag, town ordinance and dated license record",
