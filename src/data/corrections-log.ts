@@ -65,6 +65,24 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-09',
+    slug: 'cross-border-travel-rules',
+    title: 'Cannabis travel: Maine–New Hampshire and Canada are different legal questions',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The guide conflated interstate and international rules, treated personal transport as generally proving intent to distribute, attached blanket penalty estimates, and overstated what changed at airports after rescheduling.',
+    what_is_correct: 'A state medical credential does not authorize cross-border transport. Maine OCP advises against taking cannabis across state lines or approaching a border crossing with it. Canada prohibits import and export without authorization and has separate requirements for prescription medicines containing cannabis. New Hampshire’s recognition of eligible credentials is an in-state rule. The unsupported penalty, enforcement, and screening claims were removed.',
+    verified_via: [
+      { label: 'Maine OCP: Consumer and traveler guidance', url: 'https://www11.maine.gov/dafs/ocp/resources/faq' },
+      { label: 'New Hampshire: Therapeutic Use of Cannabis Protections', url: 'https://gc.nh.gov/rsa/html/X/126-X/126-X-2.htm' },
+      { label: 'Canada: Cannabis Act, section 11', url: 'https://laws-lois.justice.gc.ca/eng/acts/C-24.5/section-11.html' },
+      { label: 'Canada Border Services Agency: Crossing the border with cannabis', url: 'https://www.cbsa-asfc.gc.ca/travel-voyage/cannabis-eng.html' },
+      { label: 'Federal Register: limited Schedule III rule', url: 'https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm' },
+    ],
+    published_in: [{ name: 'Can I Bring Medical Marijuana from Maine to New Hampshire or Canada?', href: '/guides/bring-cannabis-from-maine-to-new-hampshire-or-canada' }],
+  },
+
+  {
+    date: '2026-12-09',
     slug: 'visiting-patient-credentials-and-limits',
     title: 'Visiting medical patients: required documents and 15-day limits',
     severity: 'critical',
