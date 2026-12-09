@@ -65,6 +65,23 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-09',
+    slug: 'maine-federal-cannabis-scope',
+    title: 'Maine cannabis legality: federal rescheduling, Acadia and interstate travel',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The legality guide made blanket claims about all cannabis on federal property and in transit and described the broader rulemaking by its July hearing alone.',
+    what_is_correct: 'The April 28 federal rule applies to FDA-approved products containing marijuana and marijuana subject to a state medical marijuana license, not adult-use cannabis. The broader rulemaking is separate. Acadia’s published rules prohibit possession and use, and Maine OCP advises against crossing state lines with cannabis.',
+    verified_via: [
+      { label: 'Federal Register: limited Schedule III rule, 91 FR 22714', url: 'https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm' },
+      { label: 'DEA: separate broader rulemaking', url: 'https://www.dea.gov/NPRM2026' },
+      { label: 'National Park Service: Acadia park rules', url: 'https://www.nps.gov/acad/planyourvisit/park-rules-and-regulations.htm' },
+      { label: 'Maine OCP: consumer FAQs', url: 'https://www1.maine.gov/dafs/ocp/resources/faq' },
+    ],
+    published_in: [{ name: 'Is Weed Legal in Maine?', href: '/blog/is-weed-legal-in-maine' }],
+  },
+
+  {
+    date: '2026-12-09',
     slug: 'adult-use-retail-site-authorization',
     title: 'Adult-use store real estate: state and local approval order and school setback',
     severity: 'critical',
