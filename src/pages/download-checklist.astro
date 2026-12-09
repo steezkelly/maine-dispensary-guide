@@ -1,48 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Callout from '../components/Callout.astro';
 import PineTree from '../components/ui/PineTree.astro';
 import LeadMailtoForm from '../components/LeadMailtoForm.astro';
 
-const roadmapFeatures = [
-  {
-    title: "Phase 1. Entity + municipal pre-clearance",
-    desc: "Week-by-week checklist: Maine entity formation, municipal opt-in verification, 500-ft school buffer, surety bond pre-qualification.",
-    icon: "◆",
-  },
-  {
-    title: "Phase 2. OCP application",
-    desc: "The 80-150 page packet demystified: 9 sub-deliverables, conditional license mechanics, 60-120 day review clock.",
-    icon: "◆",
-  },
-  {
-    title: "Phase 3. The 12-step operator's plan",
-    desc: "Personnel + badges, security infrastructure, Metrc integration, banking, insurance, vendor contracts — with parallel workstreams.",
-    icon: "◆",
-  },
-  {
-    title: "Phase 4. Pre-opening + activate",
-    desc: "Soft-open cadence, OCP inspection walkthrough, the 8 ongoing compliance obligations every Maine dispensary owes the state.",
-    icon: "◆",
-  },
-  {
-    title: "280E tax strategy with a Maine CPA",
-    desc: "§280E apportionment, management-entity structure (the one move that saves 20-40% federal tax), COGS maximization per Notice 2018-200.",
-    icon: "◆",
-  },
-  {
-    title: "Schedule III rescheduling implications",
-    desc: "April 28, 2026 federal Schedule III rule + PL 2025 ch. 512 dual-license apportionment framework for Maine operators.",
-    icon: "◆",
-  },
-];
+const currentOcpProcess = 'https://www1.maine.gov/dafs/ocp/adult-use/application-process';
+const currentOcpForms = 'https://www1.maine.gov/dafs/ocp/adult-use/applications-forms/';
+const localRequirements = 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html';
 ---
 
 <Layout 
-  title="Free Maine Dispensary Roadmap" 
-  description="Free 12-page Founders Roadmap for launching a Maine cannabis dispensary. Licensing timeline, 280E strategy, security requirements, and financial benchmarks."
+  title="Archived Maine Dispensary Roadmap"
+  description="The July 2026 Maine dispensary roadmap is a historical reference. Find the updated adult-use launch checklist and Maine’s official licensing sources."
   heroImage="/images/heroes/download-checklist.jpg"
-  article={{ author: "Calvin Waters", authorId: "calvin-waters", publishDate: "2026-01-05", modifiedDate: "2026-07-08", section: "Tools" }}
+  article={{ author: "Calvin Waters", authorId: "calvin-waters", publishDate: "2026-01-05", modifiedDate: "2026-12-09", section: "Tools" }}
 >
   <style>
 
@@ -133,13 +103,6 @@ const roadmapFeatures = [
 
   .btn-primary:active { transform: scale(0.98); }
 
-  .form-disclaimer {
-    font-size: 0.75rem;
-    color: var(--color-text-light);
-    margin-top: 1rem;
-    padding-left: 1rem;
-  }
-
   .hero-visual {
     display: flex;
     justify-content: center;
@@ -186,117 +149,20 @@ const roadmapFeatures = [
   }
   .preview-lines .line.short { width: 60%; }
 
-  .feature-overview {
-    margin-bottom: 8rem;
-    text-align: center;
+  .current-sources {
+    max-width: 70ch;
+    margin: 0 auto 4rem;
+    padding: 0 1rem;
+    line-height: 1.65;
   }
 
-  .feature-overview h2 {
-    font-family: var(--font-serif);
-    font-size: 2.5rem;
-    margin-bottom: 4rem;
-  }
-
-  .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 2rem;
-  }
-
-  .feature-card {
-    background: var(--color-surface);
-    padding: 3rem 2rem;
-    border-radius: 2rem;
-    border: 1px solid var(--color-border);
-    transition: all 0.3s;
-  }
-
-  .feature-card:hover {
-    border-color: var(--color-primary);
-    transform: translateY(-5px);
-  }
-
-  .feature-icon { font-size: 2.5rem; display: block; margin-bottom: 1.5rem; }
-  .feature-card h3 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--color-text); }
-  .feature-card p { font-size: 0.9375rem; color: var(--color-text-light); line-height: 1.6; }
-
-  .trust-footer {
-    text-align: center;
-    border-top: 1px solid var(--color-border);
-    padding-top: 4rem;
-    color: var(--color-text-light);
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  .roadmap-deep-dive {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 2.5rem;
-    padding: 4rem;
-    margin-bottom: 4rem;
-  }
-
-  .roadmap-deep-dive h2 {
-    font-family: var(--font-serif);
-    font-size: 2rem;
-    color: var(--color-text);
-    margin-top: 0;
-    margin-bottom: 1.5rem;
-    text-align: center;
-  }
-
-  .roadmap-deep-dive > p {
-    font-size: 1.1rem;
-    color: var(--color-text-light);
-    line-height: 1.7;
-    max-width: 700px;
-    margin: 0 auto 3rem;
-    text-align: center;
-  }
-
-  .phase-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .phase-item {
-    padding: 2rem;
-    background: var(--color-background);
-    border-radius: 1.5rem;
-    border-left: 4px solid var(--color-primary);
-  }
-
-  .phase-item h3 {
-    margin-top: 0;
-    margin-bottom: 0.75rem;
-    color: var(--color-text);
-    font-size: 1.1rem;
-  }
-
-  .phase-item p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--color-text-light);
-    line-height: 1.7;
-  }
+  .current-sources li + li { margin-top: 0.75rem; }
 
   @media (max-width: 900px) {
     .hero-container { grid-template-columns: 1fr; text-align: center; }
     .hero-visual { display: none; }
     .input-stack { flex-direction: column; padding: 1.5rem; gap: 1.5rem; border-radius: 2rem; }
     .input-stack input { text-align: center; }
-  }
-
-  [data-theme="dark"] .phase-card {
-    background: var(--color-surface);
-  }
-
-  [data-theme="dark"] .timeline-item {
-    background: var(--color-surface);
   }
 
   [data-theme="dark"] .input-stack {
@@ -307,10 +173,14 @@ const roadmapFeatures = [
 <section class="download-hero">
     <div class="hero-container">
       <div class="hero-text">
-        <div class="hero-badge">Verified Founder Asset</div>
-        <h1>Your Professional Roadmap to the Maine Market</h1>
-        <p class="lead">Stop guessing at regulations. Download the definitive 12-page founder's guide to launching and scaling a Maine cannabis dispensary — a primary-source-anchored roadmap from entity formation through pre-opening inspection.</p>
-        
+        <div class="hero-badge">Historical reference</div>
+        <h1>Archived Maine Dispensary Roadmap</h1>
+        <p class="lead">The July 2026 PDF contains outdated licensing timelines and unreliable regulatory and tax claims. Don’t use it to make licensing, site, or tax decisions.</p>
+        <p><a href="/launch-checklist">Read the updated adult-use launch checklist</a> or go straight to <a href={currentOcpProcess}>Maine’s official licensing process</a>. No form is needed to read either.</p>
+        <p>Updated <time datetime="2026-12-09">December 9, 2026</time> · <a href="/about/corrections#archived-founder-roadmap">What changed</a></p>
+
+        <h2>Request the July 2026 PDF</h2>
+        <p>Use this form only if you want the older edition for reference.</p>
         <LeadMailtoForm
           formId="download-checklist-lead-form"
           leadTo="leads@mainedispensaryguide.com"
@@ -342,30 +212,25 @@ const roadmapFeatures = [
               <option value="not-sure">Not sure yet</option>
             </select>
             <!-- analytics:cta-injected id=cta-inline-download-checklist-01 -->
-<button type="submit" class="btn-primary" data-cta-id="cta-inline-download-checklist-01">Send Me the Roadmap &rarr;</button>
+<button type="submit" class="btn-primary" data-cta-id="cta-inline-download-checklist-01">Request the archived PDF &rarr;</button>
           </div>
-          <p class="form-disclaimer">Join 500+ Maine entrepreneurs. 100% Privacy. Zero Spam.</p>
         </LeadMailtoForm>
 
         <div id="download-checklist-success" class="form-success" style="display: none;">
-          <h3>Check your inbox — your Roadmap is on its way!</h3>
-          <p>If it doesn't arrive in a few minutes, check spam.</p>
-          <p>
-            While you wait, the
-            <a href="/launch-checklist">interactive 2026 Launch Checklist</a>
-            is also live on the site.
-          </p>
+          <h3>Archived roadmap request</h3>
+          <p>This page does not confirm that an email was sent or delivered. If your email app opened a draft, you still need to send it.</p>
+          <p><a href="/launch-checklist">Read the updated adult-use checklist now</a>, without waiting for a reply.</p>
         </div>
       </div>
       
-      <div class="hero-visual">
+      <div class="hero-visual" aria-hidden="true">
         <div class="document-preview">
           <div class="preview-badge">PDF</div>
           <div class="preview-content">
             <div class="preview-logo">
               <PineTree size={40} color="var(--color-primary)" />
             </div>
-            <div class="preview-title">2026 ROADMAP</div>
+            <div class="preview-title">JULY 2026 ARCHIVE</div>
             <div class="preview-lines">
               <div class="line"></div>
               <div class="line short"></div>
@@ -377,56 +242,18 @@ const roadmapFeatures = [
     </div>
   </section>
 
-  <section class="feature-overview">
-    <h2>What's inside the guide?</h2>
-    <div class="feature-grid">
-      {roadmapFeatures.map(feature => (
-        <div class="feature-card">
-          <span class="feature-icon">{feature.icon}</span>
-          <h3>{feature.title}</h3>
-          <p>{feature.desc}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="roadmap-deep-dive">
-    <h2>Detailed Timeline: From Concept to Opening Day</h2>
-    <p>The guide walks founders through four phases, each with actionable checklists, estimated timelines, and Common Pitfall warnings from real operators who have navigated this process before.</p>
-    <div class="phase-list">
-      <div class="phase-item">
-        <h3>Phase 1: Entity Formation (Months 1-2)</h3>
-        <p>Form your Maine LLC or corporation, obtain an EIN, open a cannabis-friendly bank account, and begin your OCP Individual Identification Card (IIC) application. The guide includes a bank comparison chart of Maine's seven cannabis-friendly financial institutions.</p>
-      </div>
-      <div class="phase-item">
-        <h3>Phase 2: Location & Zoning (Months 2-5)</h3>
-        <p>Identify municipalities that have Opted-In to adult-use retail. Execute a lease with a cannabis clause. Complete municipal zoning approval and site plan review. The guide provides a contact list for planning offices in all 15 Opted-In communities.</p>
-      </div>
-      <div class="phase-item">
-        <h3>Phase 3: State Licensing (Months 4-8)</h3>
-        <p>Submit your Conditional License application to the Maine OCP. Prepare for the 60-day public comment period. Complete buildout to OCP specifications. Pass final inspection. The guide includes a $12,000 contingency budget for unexpected licensing delays.</p>
-      </div>
-      <div class="phase-item">
-        <h3>Phase 4: Opening & Compliance (Month 9+)</h3>
-        <p>Launch with a compliant inventory, trained staff, and Metrc seed-to-sale integration. Navigate IRS Section 280E tax obligations from day one. The guide includes a 90-day post-launch checklist for maintaining compliance.</p>
-      </div>
-    </div>
-  </section>
-
-  <Callout title="Who is this roadmap for?" type="info">
-    This guide is best suited for first-time cannabis entrepreneurs, investors evaluating Maine market entry, and existing medical marijuana operators transitioning to the adult-use market. It is not a substitute for legal counsel or a licensed Maine cannabis attorney.
-  </Callout>
-
-  <section class="trust-footer">
-    <p>Authored by industry experts. Updated for 2026 Maine OCP Statutes.</p>
+  <section class="current-sources">
+    <h2>Where to check current requirements</h2>
+    <ul>
+      <li><strong>State licensing:</strong> Maine’s <a href={currentOcpProcess}>Office of Cannabis Policy</a> explains the conditional, local authorization, and active stages. Use its <a href={currentOcpForms}>official application forms</a>, not the PDF’s timeline.</li>
+      <li><strong>Location:</strong> For sites within a municipality, <a href={localRequirements}>28-B M.R.S. §402</a> sets a 1,000-foot school buffer measured from the property line of a preexisting public or private school, unless the municipality has adopted a shorter distance of at least 500 feet. Check the applicable local ordinance and the specific parcel.</li>
+    </ul>
   </section>
 
 </Layout>
 
 <script is:inline>
-  // mailto: post-submit success card. The LeadMailtoForm component redirects
-  // to ?success=true after the user submits; render the form differently so
-  // the user sees "check your inbox" instead of the empty form.
+  // This URL state alone cannot confirm a request or email delivery.
   (function () {
     var params = new URLSearchParams(window.location.search);
     if (params.get('success') !== 'true') return;
