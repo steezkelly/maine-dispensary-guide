@@ -65,6 +65,22 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-09',
+    slug: 'adult-use-retail-site-authorization',
+    title: 'Adult-use store real estate: state and local approval order and school setback',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The guide put local approval before the initial state license, cited the wrong statute for school setbacks, and presented broad zoning and timing assumptions as statewide rules. Its graphic also suggested a fixed 500-foot setback.',
+    what_is_correct: 'For a site within a municipality, obtain a conditional state license before requesting local authorization, then seek an active state license. Section 402 defaults to 1,000 feet from a preexisting covered school’s property line and lets municipalities adopt a shorter distance down to 500 feet. Confirm the address and current local rules rather than relying on generic timelines.',
+    verified_via: [
+      { label: 'Maine OCP: Adult-use application process', url: 'https://www1.maine.gov/dafs/ocp/adult-use/application-process' },
+      { label: 'Maine law: State application and licensure, 28-B §205', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html' },
+      { label: 'Maine law: Municipal authorization and school setback, 28-B §402', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html' },
+    ],
+    published_in: [{ name: 'Cannabis Zoning & Real Estate', href: '/guides/maine-cannabis-real-estate' }],
+  },
+
+  {
+    date: '2026-12-09',
     slug: 'archived-founder-roadmap',
     title: 'July 2026 founder roadmap: archive notice and corrected references',
     severity: 'critical',
