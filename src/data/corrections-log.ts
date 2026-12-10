@@ -65,6 +65,21 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'ellsworth-cannabis-license-snapshot',
+    title: 'Ellsworth guide: separate medical registration, adult-use licensing and store hours',
+    severity: 'material',
+    category: 'city-guide',
+    what_was_wrong: 'The guide treated a fixed storefront count, program labels and store hours as current without distinguishing municipal approval, state license status and actual operations.',
+    what_is_correct: 'The adult-use export checked December 10 showed no Active Store row with Ellsworth as the license city. The separate medical export showed DSP105 as active under Curaleaf Maine and Maine Organic Therapy, both names on the same record. Neither export verifies current hours or provides a complete storefront count.',
+    verified_via: [
+      { label: 'City of Ellsworth: store licensing', url: 'https://www.ellsworthmaine.gov/services/licensing/' },
+      { label: 'Maine OCP: adult-use state records', url: 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search' },
+      { label: 'Maine OCP: medical state records', url: 'https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search' },
+    ],
+    published_in: [{ name: 'Ellsworth, Maine Dispensary Guide', href: '/guides/ellsworth-dispensary-guide' }],
+  },
+  {
+    date: '2026-12-10',
     slug: 'acadia-park-boundaries-and-visitor-guidance',
     title: 'Acadia visitor guide: park boundaries, local listings and the Canada ferry',
     severity: 'material',
