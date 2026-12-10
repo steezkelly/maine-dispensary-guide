@@ -65,6 +65,24 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-09',
+    slug: 'municipal-opt-in-approval-and-setback',
+    title: 'Municipal opt-in: state and local approvals, school setbacks, and town records',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The guide told applicants to get local approval before applying to the state, gave a blanket 500-foot school buffer measured by walking route, and treated missing state listings as proof of no opt-in.',
+    what_is_correct: 'For adult-use establishments covered by §402, the applicable town vote and a conditional state license precede the local authorization request; an active state license follows local approval. The default distance is 1,000 feet from a covered school’s property line; a locally adopted shorter distance cannot be below 500 feet. Check adopted local records when state listings and town records differ.',
+    verified_via: [
+      { label: 'Maine law: Municipal regulations, §401', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec401.html' },
+      { label: 'Maine law: Local authorization and setbacks, §402', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html' },
+      { label: 'Maine law: State licensing, §205', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html' },
+      { label: 'Maine OCP: Adult-use application process', url: 'https://www1.maine.gov/dafs/ocp/adult-use/application-process' },
+      { label: 'Maine OCP: Opt-in community data', url: 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities' },
+    ],
+    published_in: [{ name: 'Maine Cannabis Municipal Opt-In Guide', href: '/guides/maine-cannabis-municipal-opt-in-guide' }],
+  },
+
+  {
+    date: '2026-12-09',
     slug: 'cross-border-travel-rules',
     title: 'Cannabis travel: Maine–New Hampshire and Canada are different legal questions',
     severity: 'critical',
