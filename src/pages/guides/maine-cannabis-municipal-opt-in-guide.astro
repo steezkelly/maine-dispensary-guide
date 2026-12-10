@@ -45,13 +45,15 @@ const faqPageJsonLd = JSON.stringify({
   <style>
     #municipal-opt-in-guide { max-width: 46rem; }
     .article-header { margin-bottom: 1.5rem; }
-    .hero-image { width: 100%; max-height: 400px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 1.5rem; }
     section { margin-bottom: 2rem; }
     .lead { font-size: 1.125rem; line-height: 1.65; }
     .faq-section details { border-bottom: 1px solid var(--color-border); padding: .75rem 0; }
     .faq-section summary { color: var(--color-primary); cursor: pointer; font-weight: 600; }
     :global(body:has(#municipal-opt-in-guide) .guide-sidebar .author-badge) { display: none; }
-    @media (max-width: 480px) { #municipal-opt-in-guide .lead::first-letter { float: none; font: inherit; color: inherit; padding: 0; } }
+    @media (max-width: 480px) {
+      .article-header h1 { font-size: 2.125rem; line-height: 1.15; }
+      #municipal-opt-in-guide .lead::first-letter { float: none; font: inherit; color: inherit; padding: 0; }
+    }
   </style>
   <article id="municipal-opt-in-guide">
     <header class="article-header">
@@ -59,11 +61,6 @@ const faqPageJsonLd = JSON.stringify({
       <p>By {article.author}. Published <time datetime={article.publishDate}>April 20, 2026</time>.<br />
         <strong>Updated <time datetime={article.modifiedDate}>December 9, 2026</time>.</strong></p>
     </header>
-    <picture>
-      <source type="image/avif" srcset="/images/heroes/maine-cannabis-real-estate-640w.avif 640w" sizes="(max-width: 640px) 640px, 1280px" />
-      <source type="image/webp" srcset="/images/heroes/maine-cannabis-real-estate-640w.webp 640w" sizes="(max-width: 640px) 640px, 1280px" />
-      <img src="/images/heroes/maine-cannabis-real-estate.jpg" srcset="/images/heroes/maine-cannabis-real-estate-640w.jpg 640w" sizes="(max-width: 640px) 640px, 1280px" alt="Maine town meeting hall" class="hero-image" loading="eager" />
-    </picture>
     <section aria-labelledby="short-answer">
       <h2 id="short-answer">The short answer</h2>
       <p class="lead">For a proposed adult-use establishment within a municipality, first confirm the town has voted to allow your type of business. Then the licensing order is <strong>conditional state license, local authorization for the proposed premises, active state license</strong>. A town vote is not site approval, and neither is a conditional license. See <a href={sources.localApproval}>Maine law, §402</a> and <a href={sources.ocp}>OCP’s application steps</a>.</p>
