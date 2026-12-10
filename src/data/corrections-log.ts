@@ -65,6 +65,23 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'cannabis-store-license-stages-and-fees',
+    title: 'Adult-use store license: approval stages, state fees, and timing',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The guide told applicants to get municipal approval first, offered unsupported opening timelines and startup estimates, and overstated several eligibility and operating requirements.',
+    what_is_correct: 'For an adult-use store within a municipality, get a conditional state license, then local authorization for the premises, then an active state license. The state application fee is $250 and the license fee is capped at $2,500. Neither the fees nor the conditional and municipal decision windows are a total startup budget or an opening timeline.',
+    verified_via: [
+      { label: 'Maine Legislature: Conditional and active licensure, §205', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html' },
+      { label: 'Maine Legislature: State application and license fees, §207', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec207.html' },
+      { label: 'Maine Legislature: Municipal authorization, §402', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html' },
+      { label: 'Maine OCP: Adult-use application process', url: 'https://www1.maine.gov/dafs/ocp/adult-use/application-process' },
+    ],
+    published_in: [{ name: 'How to Open a Dispensary in Maine', href: '/guides/maine-dispensary-license' }],
+  },
+
+  {
+    date: '2026-12-10',
     slug: 'municipal-approval-checklist-sequence',
     title: 'Municipal approval checklist: conditional licensure comes first',
     severity: 'critical',
