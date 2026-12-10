@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 const article = {
   publishDate: '2026-06-05',
-  modifiedDate: '2026-08-03',
+  modifiedDate: '2026-12-10',
   section: 'Lifestyle & Travel',
 };
 const topics = ['travel', 'tourism', 'consumer law'];
@@ -12,7 +12,7 @@ const topics = ['travel', 'tourism', 'consumer law'];
 const faqItems = [
   {
     question: 'Is weed legal in Maine?',
-    answer: 'Yes. Maine voters approved adult-use cannabis in 2016, and adults 21 or older may buy it from a licensed store. Tourists can buy too — a government-issued photo ID is required and residency is not. Consumption is limited to a private residence or private property where the owner has explicitly permitted it. For the full statutes, penalties, and exceptions, see the dedicated <a href="/blog/is-weed-legal-in-maine">Is Weed Legal in Maine guide</a>.',
+    answer: 'Yes. Maine voters approved adult-use cannabis in 2016, and adults 21 or older may buy it from a licensed store. Tourists can buy too — a government-issued photo ID is required and residency is not. Adult-use consumption is limited to a private residence or private property not generally open to the public where the owner explicitly permits it. For the full statutes, penalties, and exceptions, see the dedicated <a href="/blog/is-weed-legal-in-maine">Is Weed Legal in Maine guide</a>.',
   },
   {
     question: 'Can tourists buy cannabis in Maine?',
@@ -28,7 +28,7 @@ const faqItems = [
   },
   {
     question: 'Can I take Maine cannabis to another state or Canada?',
-    answer: 'No. State legalization does not authorize cannabis to cross state lines or the international border. Buy and consume lawfully in Maine and leave all cannabis products in Maine.',
+    answer: 'No. Maine’s Office of Cannabis Policy advises against crossing state lines or approaching an international border with cannabis. A state medical credential is not permission to carry it across a border.',
   },
   {
     question: 'Does an out-of-state medical credential work in Maine?',
@@ -36,7 +36,7 @@ const faqItems = [
   },
   {
     question: 'Can I smoke weed at a campground or state park in Maine?',
-    answer: 'No. Cannabis consumption is lawful only in a private residence or on private property where the owner has explicitly permitted it and that is not generally accessible to the public (28-B M.R.S. §1501). Maine state parks and Public Reserved Lands prohibit smoking and intoxicating beverages in developed and common areas, and national parks such as Acadia are federal land where cannabis is illegal. A public campsite is not a lawful place to consume.',
+    answer: 'Not at a public campsite. Maine’s adult-use rules do not allow consumption in public places, and the National Park Service says marijuana possession and use are prohibited in Acadia. At a privately owned campground, the owner must explicitly allow it in an area not generally accessible to the public.',
   },
   {
     question: 'Are there 420-friendly campgrounds or rentals in Maine?',
@@ -47,12 +47,13 @@ const faqItems = [
 
 <Layout
   title="Maine Cannabis Travel Guide: Camp, Stay & Consume Rules"
-  description="Tourists 21+ can buy cannabis in Maine. Purchase limits, legal consumption, camping and lodging rules, Acadia's federal ban, and fall foliage trip planning."
+  description="Tourists 21+ can buy cannabis in Maine. Purchase limits, legal consumption, camping and lodging rules, Acadia National Park rules, and fall foliage trip planning."
   heroImage="/images/heroes/cannabis-friendly-maine-travel.jpg"
   article={article}
   topics={topics}
 >
   <style>
+    :global(body:has(#maine-cannabis-travel-guide) .guide-sidebar .author-badge) { display: none; }
     article { max-width: var(--reading-column, 60ch); margin: 0 auto; }
     .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
     .subtitle { color: var(--color-text-light); font-size: 1.2rem; }
@@ -77,12 +78,12 @@ const faqItems = [
     .byline, .last-updated { color: var(--color-text-light); font-size: 0.9rem; }
   </style>
 
-  <article>
+  <article id="maine-cannabis-travel-guide">
     <header class="article-header">
       <h1>Maine Cannabis Travel Guide: Camp, Stay & Consume Rules</h1>
       <p class="subtitle">Yes for adults 21+. What visitors may buy, where consumption is legal, and the rules that follow you through the trip — including fall foliage season.</p>
-      <p class="byline">By Maine Dispensary Guide Editorial Team. Editorially reviewed against the cited primary sources on July 22, 2026.</p>
-      <p class="last-updated">Published June 5, 2026 · Corrected and editorially updated July 22, 2026 · Updated for fall foliage season August 3, 2026</p>
+      <p class="byline">By Maine Dispensary Guide Editorial Team.</p>
+      <p class="last-updated"><strong>Updated <time datetime={article.modifiedDate}>December 10, 2026</time></strong> · Originally published <time datetime={article.publishDate}>June 5, 2026</time></p>
     </header>
 
     <section class="answer-capsule" aria-labelledby="travel-answer">
@@ -98,20 +99,20 @@ const faqItems = [
 
     <section>
       <h2>How much can a tourist buy?</h2>
-      <p>Maine's adult-use transaction limit is up to 2.5 ounces total, including no more than 10 grams of cannabis concentrate. Flower, concentrate, edibles, and other cannabis products share one combined limit rather than separate category allowances. For the full breakdown of edible THC caps and packaging rules, see <a href="/blog/are-edibles-legal-in-maine">Are Edibles Legal in Maine?</a></p>
+      <p>Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html">28-B M.R.S. §1501</a>, the adult-use purchase limit is 2.5 ounces of cannabis, or 2.5 ounces of cannabis and concentrate combined, with no more than 10 grams of concentrate. Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">store sales rule</a> applies the limit per transaction. Do not use the weight of an edible, such as an entire chocolate bar, to calculate the amount of cannabis or concentrate in it. For the full breakdown of edible THC caps and packaging rules, see <a href="/blog/are-edibles-legal-in-maine">Are Edibles Legal in Maine?</a></p>
       <p>The possession limit still applies after checkout. Visiting multiple stores does not authorize a traveler to carry more than the lawful total. See the focused <a href="/blog/how-much-weed-can-you-buy-in-maine">Maine purchase-limit guide</a> for the statute, mixed-cart explanation, and home-grow exception.</p>
     </section>
 
     <section>
       <h2>Where is adult-use consumption legal?</h2>
-      <p><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html" rel="noopener noreferrer">28-B M.R.S. §1501</a> permits consumption at a private residence, including its curtilage, or on private property where the owner has explicitly permitted it and the property is not generally accessible by the public.</p>
+      <p><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html" rel="noopener noreferrer">28-B M.R.S. §1501</a> permits consumption at a private residence, including the area immediately around the home, or on private property where the owner has explicitly permitted it and the property is not generally accessible by the public.</p>
       <p>“Private property” does not mean every privately owned business is a legal consumption space. A store, hotel, rental, campground, venue, or employer can prohibit possession or consumption. Get explicit permission and review the property's written policy before consuming.</p>
       <ul>
         <li>No sidewalks, beaches, trailheads, parking lots, or other public places.</li>
         <li>No consumption inside an adult-use cannabis store.</li>
         <li>No consumption by a driver or passenger in a vehicle on a public way.</li>
         <li>No assumption that a balcony, porch, campground site, or rental yard is permitted; ask the owner.</li>
-        <li>No cannabis on federal property, and no reliance on Maine law as protection under federal rules.</li>
+        <li>Maine’s adult-use permission does not override federal rules. Check the rules for the specific site you’re visiting.</li>
       </ul>
     </section>
 
@@ -131,38 +132,38 @@ const faqItems = [
 
     <section>
       <h2>Camping, RVs, and "420-friendly" rentals</h2>
-      <p>There is no such thing as a legal public cannabis campground in Maine. Consumption is lawful only in a private residence or on private property where the owner has explicitly permitted it and that is not generally accessible to the public (28-B M.R.S. §1501). That rule controls every camping and rental scenario:</p>
+      <p>A camping reservation does not make a public campsite a lawful place to consume adult-use cannabis. Apply the private-location test in <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html">§1501</a> and check the rules for your specific site:</p>
       <ul>
-        <li><strong>State parks and public lands.</strong> Maine's Bureau of Parks and Lands prohibits smoking tobacco or any other substance in, on, or within 20 feet of beaches, playgrounds, picnic shelters, and other developed areas, and bans intoxicating beverages in day-use and common campground areas. Public Reserved Lands rules prohibit conduct that impairs others' use. A campsite in a state park or on public land is not a lawful place to consume cannabis.</li>
-        <li><strong>National parks and federal land.</strong> Acadia National Park and other federal land are under federal jurisdiction, where cannabis remains illegal. Possession or use there is a federal matter regardless of Maine law.</li>
-        <li><strong>Private campgrounds and RV parks.</strong> A privately owned campground or RV park may permit cannabis only if the owner explicitly allows it and the area is not generally open to the public. Many do not. Confirm the written policy before you book, exactly as you would for a rental.</li>
+        <li><strong>State parks and public lands.</strong> Do not consume cannabis at a public campsite. The <a href="https://www11.maine.gov/dacf/parks/park_passes_fees_rules/park_rules.shtml">state park and historic site rules</a> also restrict smoking in and near specified areas; those rules are not permission to consume cannabis elsewhere in the park.</li>
+        <li><strong>Acadia National Park.</strong> The <a href="https://www.nps.gov/acad/planyourvisit/park-rules-and-regulations.htm">National Park Service’s Acadia rules</a> say marijuana possession and use are prohibited in the park. Do not rely on Maine’s adult-use rules or a state medical credential for entry with cannabis.</li>
+        <li><strong>Private campgrounds and RV parks.</strong> A privately owned campground or RV park may permit cannabis only if the owner explicitly allows it and the area is not generally open to the public. Confirm the written policy before you book, exactly as you would for a rental.</li>
         <li><strong>"420-friendly" rentals and cabins.</strong> A listing labeled 420-friendly, cannabis-friendly, or smoking-allowed is a marketing claim, not a legal authorization. Verify in writing what is permitted, where, and whether the property is subject to lease, condominium, or local restrictions. "Smoking allowed" may mean tobacco only.</li>
       </ul>
-      <p>The practical takeaway: a legal purchase does not create a legal place to camp and consume. The only reliably lawful option is private property where the owner has given you explicit, documented permission.</p>
+      <p>The practical takeaway: a legal purchase does not create a legal place to camp and consume. An owner’s permission alone does not make a public-facing area eligible.</p>
     </section>
 
     <section>
       <h2>Planning a fall foliage trip?</h2>
-      <p>Foliage season is Maine's busiest travel window, and the same purchase and consumption rules apply leaf-peeping as in summer. Fall color follows a north-to-south progression: northern Maine typically peaks in the last week of September into early October, the central interior and western mountains around the Indigenous Peoples' Day weekend, and the southern and mid-coast regions from mid-October through the end of the month. Check the <a href="https://www.maine.gov/dacf/mfs/projects/fall_foliage/whenandwhere/" rel="noopener noreferrer">Maine Department of Agriculture, Conservation & Forestry foliage reports</a> for the current season's timing before booking.</p>
+      <p>The same purchase and consumption rules apply in fall as in summer. Fall color follows a north-to-south progression: northern Maine typically peaks in the last week of September into early October, the central interior and western mountains around the Indigenous Peoples' Day weekend, and the southern and mid-coast regions from mid-October through the end of the month. Check the <a href="https://www11.maine.gov/dacf/mfs/projects/fall_foliage/whenandwhere/" rel="noopener noreferrer">Maine Department of Agriculture, Conservation & Forestry foliage reports</a> for the current season's timing before booking.</p>
       <ul>
         <li><strong>Bar Harbor and Acadia.</strong> Peak foliage here usually lands early-to-mid October. Before you go, know that <a href="/blog/recreational-cannabis-near-acadia">Acadia National Park is federal land where cannabis is prohibited</a>, and town rules still apply. Plan lodging and any lawful consumption outside the park with the town guide: <a href="/guides/bar-harbor-dispensary-guide">Bar Harbor</a>.</li>
         <li><strong>Camden, Rockland, and the mid-coast.</strong> Coastal color typically peaks mid-to-late October. See the <a href="/guides/camden-dispensary-guide">Camden guide</a> for local purchase options and lodging considerations.</li>
         <li><strong>Bethel, Rangeley, and the western mountains.</strong> Mountain peaks arrive around the second week of October. The <a href="/guides/bethel-dispensary-guide">Bethel guide</a> covers the Sunday River corridor.</li>
-        <li><strong>Downeast and Aroostook.</strong> The earliest color and the fewest crowds, with stores spread thin — plan around the <a href="/guides/downeast-acadia-aroostook-cannabis-guide">Downeast, Acadia, and Aroostook regional guide</a>.</li>
+        <li><strong>Downeast and Aroostook.</strong> For local details, see the <a href="/guides/downeast-acadia-aroostook-cannabis-guide">Downeast, Acadia, and Aroostook regional guide</a>.</li>
       </ul>
-      <p>Two foliage-specific cautions: state parks, trailheads, and scenic overlooks are public land where consumption is never permitted, and foliage weekends fill lodging early — get any cannabis-permission from a host in writing before you book, exactly as the lodging checklist above describes.</p>
+      <p>Skip consumption at public trailheads and overlooks. If you are staying at a rental or private campground, check the host’s written rules before booking.</p>
     </section>
 
     <section>
       <h2>Vehicles, airports, and borders</h2>
       <p>Do not consume cannabis in a vehicle on a public way, whether you are driving or riding as a passenger. Never drive while impaired. A legal retail purchase is not a defense to operating under the influence.</p>
-      <p>Do not bring cannabis to an airport or attempt to fly with it. Airports and air travel involve federal jurisdiction and carrier rules. Likewise, do not take cannabis to New Hampshire, Massachusetts, Vermont, Canada, or any other jurisdiction. Crossing a state or international border is not authorized by Maine's adult-use law. For the statutes, penalties, and legal alternatives for both borders, see our <a href="/guides/bring-cannabis-from-maine-to-new-hampshire-or-canada">guide to bringing cannabis from Maine to New Hampshire or Canada</a>.</p>
+      <p>Do not pack Maine dispensary cannabis for a flight. A legal Maine sale or a state medical credential does not give you permission to fly with it. <a href="https://www11.maine.gov/dafs/ocp/resources/faq">Maine’s Office of Cannabis Policy</a> advises against crossing state lines or approaching an international border with cannabis. For the rules on both borders, see our <a href="/guides/bring-cannabis-from-maine-to-new-hampshire-or-canada">guide to bringing cannabis from Maine to New Hampshire or Canada</a>.</p>
     </section>
 
     <section>
       <h2>What changes for visiting medical patients?</h2>
       <p>Maine's medical program is separate from adult use. A visiting patient must be a resident of a jurisdiction on OCP's current approved list, carry the patient credential issued under that jurisdiction's laws, and present photo identification or a driver's license from the same jurisdiction.</p>
-      <p>Check <a href="https://www.maine.gov/dafs/ocp/medical-use/visiting-patients" rel="noopener noreferrer">OCP's visiting-patient guidance</a> immediately before the trip. An out-of-state credential does not change the prohibition on carrying cannabis across state or international borders.</p>
+      <p>Check <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients" rel="noopener noreferrer">OCP's visiting-patient guidance</a> immediately before the trip. Reciprocity may let an eligible patient obtain medical cannabis in Maine. It does not authorize carrying cannabis into or out of Maine.</p>
     </section>
 
     <section>
@@ -171,10 +172,10 @@ const faqItems = [
         <li>Choose a licensed adult-use store and confirm its current hours and payment methods.</li>
         <li>Bring acceptable, unexpired government-issued photo ID.</li>
         <li>Confirm a lawful consumption location in writing before buying.</li>
-        <li>Buy no more than you can lawfully possess and use during the Maine stay.</li>
+        <li>Stay within Maine’s purchase and possession limits. There is no need to finish anything before leaving.</li>
         <li>Keep products secured away from minors and pets.</li>
-        <li>Leave enough time after consumption that no one needs to drive impaired.</li>
-        <li>Dispose of or lawfully leave behind all cannabis before crossing a border or going to an airport.</li>
+        <li>Arrange a sober ride if anyone might be impaired.</li>
+        <li>Do not pack Maine dispensary cannabis for a flight or take it across a border.</li>
       </ul>
     </section>
 
@@ -185,7 +186,7 @@ const faqItems = [
     <Faq items={faqItems} />
 
     <aside class="source-note">
-      <strong>Primary sources:</strong> <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html" rel="noopener noreferrer">28-B M.R.S. §1501</a> covers possession, consumption, and vehicle restrictions. <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html" rel="noopener noreferrer">§504</a> covers store sales and age verification. The <a href="https://www.maine.gov/dafs/ocp/resources/faq" rel="noopener noreferrer">OCP FAQ</a> summarizes consumer rules. The <a href="https://www.maine.gov/dacf/parks/park_passes_fees_rules/park_rules.shtml" rel="noopener noreferrer">Bureau of Parks and Lands park rules</a> and <a href="https://www.maine.gov/dacf/parks/about/lands_rules.shtml" rel="noopener noreferrer">Public Lands rules</a> govern smoking and intoxicating beverages in state parks and on public lands.
+      <strong>Primary sources:</strong> <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html" rel="noopener noreferrer">28-B M.R.S. §1501</a> covers possession, consumption, and vehicle restrictions. <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html" rel="noopener noreferrer">§504</a> covers store sales and age verification. The <a href="https://www11.maine.gov/dafs/ocp/resources/faq" rel="noopener noreferrer">OCP FAQ</a> summarizes consumer rules. See the <a href="https://www11.maine.gov/dacf/parks/park_passes_fees_rules/park_rules.shtml">Bureau of Parks and Lands</a> and <a href="https://www.nps.gov/acad/planyourvisit/park-rules-and-regulations.htm">Acadia National Park</a> for site-specific rules.
     </aside>
 
     <AutoRelated currentPath="/blog/cannabis-friendly-maine-travel" currentTopics={topics} section="Lifestyle & Travel" limit={6} />
@@ -203,6 +204,6 @@ const faqItems = [
     </ul>
   </section>
 
-<p class="editorial-note"><strong>Editorial correction.</strong> The July 21, 2026 revision removed stale product limits, unsafe air-travel advice, false medical-reciprocity language, unsupported lodging and enforcement claims, and unsupported pricing comparisons. See the <a href="/about/corrections">corrections policy</a>.</p>
+<p class="editorial-note"><strong>Editorial correction.</strong> The July 21, 2026 revision removed stale product limits, unsafe air-travel advice, false medical-reciprocity language, unsupported lodging and enforcement claims, and unsupported pricing comparisons. The <a href="/about/corrections#maine-travel-air-and-park-rules">December 2026 correction</a> clarifies air travel, public and private campsites, and Acadia’s published rules.</p>
   </article>
 </Layout>
