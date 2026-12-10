@@ -65,6 +65,24 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'municipal-approval-checklist-sequence',
+    title: 'Municipal approval checklist: conditional licensure comes first',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The checklist told applicants to obtain municipal authorization before applying to OCP and presented unsupported statewide claims about local hearing, plan, fee and appeal requirements.',
+    what_is_correct: 'For adult-use establishments covered by §402, municipal authorization for the business type and a conditional state license are prerequisites to seeking local authorization for the proposed premises. Verify local forms and conditions, use OCP’s Local Authorization Form, and obtain an active state license before operating. The 90- and 180-day rules concern inaction, not guaranteed approval dates.',
+    verified_via: [
+      { label: 'Maine Legislature: Local authorization, §402', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html' },
+      { label: 'Maine Legislature: State licensing, §205', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html' },
+      { label: 'Maine OCP: Adult-use application process', url: 'https://www1.maine.gov/dafs/ocp/adult-use/application-process' },
+      { label: 'Maine OCP: Current adult-use forms', url: 'https://www1.maine.gov/dafs/ocp/adult-use/applications-forms' },
+      { label: 'Maine OCP: Establishment application instructions', url: 'https://www1.maine.gov/dafs/ocp/adult-use/application-process/establishment-application-instructions' },
+    ],
+    published_in: [{ name: 'Maine Municipal Approval Checklist', href: '/guides/maine-municipal-approval-checklist' }],
+  },
+
+  {
+    date: '2026-12-10',
     slug: 'dispensary-location-site-checks',
     title: 'Dispensary locations: school setback, eligibility, and site comparisons',
     severity: 'critical',
