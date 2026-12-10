@@ -65,6 +65,21 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'maine-travel-air-and-park-rules',
+    title: 'Maine travel guide: air travel and campsite rules',
+    severity: 'material',
+    category: 'regulation',
+    what_was_wrong: 'The travel guide generalized across airports and federal property, and mixed smoking and alcohol rules into its explanation of public campsites.',
+    what_is_correct: 'A Maine retail sale or state medical credential does not grant permission to fly with dispensary cannabis or cross borders with it. Maine’s adult-use private-location rule governs consumption; Acadia has its own published prohibition on marijuana possession and use.',
+    verified_via: [
+      { label: 'Maine Legislature: adult-use consumption and possession', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html' },
+      { label: 'Maine Office of Cannabis Policy: travel FAQ', url: 'https://www11.maine.gov/dafs/ocp/resources/faq' },
+      { label: 'National Park Service: Acadia park rules', url: 'https://www.nps.gov/acad/planyourvisit/park-rules-and-regulations.htm' },
+    ],
+    published_in: [{ name: 'Maine Cannabis Travel Guide', href: '/blog/cannabis-friendly-maine-travel' }],
+  },
+  {
+    date: '2026-12-10',
     slug: 'cannabis-store-license-stages-and-fees',
     title: 'Adult-use store license: approval stages, state fees, and timing',
     severity: 'critical',
