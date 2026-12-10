@@ -1,68 +1,99 @@
---- import Layout from '../../layouts/Layout.astro';
-import AutoRelated from '../../components/AutoRelated.astro'; import Callout from '../../components/Callout.astro'; import Faq from '../../components/Faq.astro'; const article = { author: "Eliot Nash", authorId: "eliot-nash", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Market & Real Estate Analyst", publishDate: "2026-01-13", modifiedDate: "2026-06-07", section: "Business Essentials" }; const topics = ["real-estate"]; const locationsFaqs = [ { question: "Which Maine towns have opted in to allow cannabis dispensaries?", answer: "As of 2026, about 30 of Maine's 500+ municipalities have opted in to allow adult-use cannabis retail (roughly 6% statewide). Key markets include Portland, Lewiston, Bangor, Augusta, Biddeford, Brunswick, and many smaller towns. Always verify current opt-in status before committing to a location since municipal decisions change." }, { question: "How do I verify a location iscompliant with Maine's school buffer requirements?", answer: "Maine requires a minimum 500-foot buffer from schools (some municipalities set stricter 1,000-foot requirements). Measure from your entrance to the school property line. OCP inspectors verify this during licensing. Use Maine's municipal maps or consult with a real estate agent experienced in cannabis locations to confirm compliance before signing a lease." }, { question: "What traffic count should I look for when selecting a dispensary location in Maine?", answer: "Aim for locations with 8,000+ vehicles per day for optimal visibility and customer access. However, underserved markets in rural Maine may perform well with lower traffic counts due to less competition. Balance visibility against rent costs — a high-traffic location in Portland costs significantly more than a moderate-traffic location in an underserved market." } ]; const faqPageJsonLd = JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Maine towns have opted in to allow cannabis dispensaries?","acceptedAnswer":{"@type":"Answer","text":"As of 2026, about 30 of Maine's 500+ municipalities have opted in to allow adult-use cannabis retail (roughly 6% statewide). Key markets include Portland, Lewiston, Bangor, Augusta, Biddeford, Brunswick, and many smaller towns. Always verify current opt-in status before committing to a location since municipal decisions change."}},{"@type":"Question","name":"What traffic count should I look for when selecting a dispensary location in Maine?","acceptedAnswer":{"@type":"Answer","text":"Aim for locations with 8,000+ vehicles per day for optimal visibility and customer access. However, underserved markets in rural Maine may perform well with lower traffic counts due to less competition. Balance visibility against rent costs — a high-traffic location in Portland costs significantly more than a moderate-traffic location in an underserved market."}}]});
+---
+import Layout from '../../layouts/Layout.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
+import Faq from '../../components/Faq.astro';
 
---- <Layout title="Maine Dispensary Locations Guide" description="Maine cannabis dispensary location guide. Municipal opt-in, 1,000ft buffer rules, commercial real estate, and site selection for 2026." heroImage="/images/heroes/maine-dispensary-locations.jpg" article={article} topics={topics} > <style>
- article { max-width: 720px; margin: 0 auto; }.article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }.subtitle { font-size: 1.25rem; color: var(--color-text-light); } section { margin-bottom: 2rem; } section h2 { margin-top: 0; color: var(--color-primary); font-family: var(--font-serif); } section h3 { margin-top: 1.5rem; color: var(--color-primary); font-family: var(--font-serif); } table { width: 100%; border-collapse: collapse; margin: 1rem 0; } th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); } th { background: var(--color-background); } ul, ol { padding-left: 1.5rem; } li { margin-bottom: 0.5rem; }.disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; color: var(--color-disclaimer-text); }.further-reading { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1.5rem; border-radius: 1rem; margin-top: 3rem; }.further-reading h2 { margin-top: 0; font-size: 1.25rem; }.fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); margin-bottom: 2rem; }.fact-box h2 { margin-top: 0; font-size: 1.25rem; }.fact-box table { margin: 0; width: 100%; border-collapse: collapse; }.fact-box td { padding: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 0.95rem; } .related-guides { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1.5rem; border-radius: 1rem; margin-top: 2rem; } .related-guides ul { list-style: none; padding: 0; margin: 0; } .related-guides li { margin-bottom: 0.75rem; padding-left: 0; } .related-guides a { font-weight: 500; }
-</style>
-<article> <div class="article-header"> <h1>Best Locations for a Dispensary in Maine</h1> <p class="subtitle">How to pick the right spot for your Maine cannabis shop</p> </div> <section class="fact-box"> <h2>Location Requirements</h2> <table aria-label="Maine dispensary location requirements"> <tbody> <tr><td><strong>School Buffer</strong></td><td>500ft minimum from schools</td></tr> <tr><td><strong>Opt-In Required</strong></td><td>Municipality must allow cannabis retail</td></tr> <tr><td><strong>Traffic Target</strong></td><td>8,000+ vehicles per day recommended</td></tr> <tr><td><strong>Lease Term</strong></td><td>5+ years recommended</td></tr> <tr><td><strong>Parking</strong></td><td>Accessible spaces required</td></tr> </tbody> </table> </section> <section> <h2>Why Location Matters</h2> <p>Your location determines who walks through your door. It sets your rent. It shapes your competition. It affects how long you stay in business.</p> <p>Maine gives you options. You can open in Portland. You can open in a town of 5,000 people. Each choice has tradeoffs. This guide helps you think through them.</p> </section> <Callout title="Portland Isn't the Only Answer" type="passion"> A town with one licensed dispensary and 20,000 people nearby beats a oversaturated Portland block every time. Look at the whole market before you sign a lease. <a href="/market-stats">See our Maine Market Analysis ?</a> </Callout> <section> <h2>The Opt-In Rule</h2> <p>Maine requires municipalities to approve cannabis retail before you can open. Not every town has opted in. Some have voted no. Others have never voted at all.</p> <p>Check the OCP municipal opt-in list. This tells you where retail is allowed. It also shows which towns have approved but have no open stores yet. Those gaps are opportunities.</p> <p>Some towns that voted no have changed their minds. Politics shift. If your preferred town is off the list, attend a city council meeting. Change takes effort. But it happens.</p> </section> <section> <h2>The School Buffer</h2> <p>Maine law requires a 500-foot buffer between dispensaries and schools. This is measured from the school property line to your entrance.</p> <p>This rule limits where you can open. Commercial zones near schools are off-limits. This affects Portland and other dense areas. Many first-floor retail spaces fail this test.</p> <p>Before you sign a lease, verify the buffer. Use the OCP's mapping tool or measure it yourself. A lease means nothing if you cannot get licensed because of the buffer.</p> </section> <section> <h2>What to Look For</h2> <h3>Traffic Counts</h3> <p>More traffic means more customers. Aim for 8,000 vehicles per day on your primary road. This is a baseline. Higher is better. Corner locations with good visibility beat mid-block spots.</p> <h3>Parking and Accessibility</h3> <p>Customers need somewhere to park. Spaces near the entrance matter. If customers have to walk far or fight for parking, they go elsewhere. Accessibility matters too. Maine requires accessible entrances and paths.</p> <h3>Competition</h3> <p>Know who is nearby. Check the OCP license list. Find out how many dispensaries operate in your target area. One or two is manageable. More than that means price pressure and market saturation.</p> <h3>Rent and Lease Terms</h3> <p>Cannabis retail rents vary widely in Maine. Portland commands higher costs. A 1,000 square foot space can cost $4,000-10,000 monthly in Portland. Smaller towns might run $1,500-3,000. Budget realistically. High rent kills thin margins.</p> <p>Get a 5-year lease minimum. Licensing takes 3-6 months. You need stability while you wait. Negotiate renewal options. Your landlord is taking a risk on a cannabis tenant. They should get something for it.</p> </section> <section> <h2>Municipal Opt-In Status by Region</h2> <p>Maine's cannabis retail map is uneven. Some regions have more licensed stores than they can support. Others have none. Here is where the opportunities are:</p> <ul> <li><strong>Portland:</strong> Oversaturated. 8+ licensed stores for a city of 68,000. Price competition is fierce. Rent is prohibitive for new entrants. Unless you have a specific niche, avoid Portland unless you found a rare affordable space.</li> <li><strong>Lewiston-Auburn:</strong> Moderate saturation. 4-5 stores for 60,000 metro residents. Room for one more if positioned well. Lisbon Street and Center Street corridors have viable options.</li> <li><strong>Bangor:</strong> Underserved. 2 licensed stores for a metro of 64,000. real opportunity. Hammond Street and Main Street corridors are strong locations.</li> <li><strong>Midcoast:</strong> Very underserved. Brunswick, Bath, and Topsham have one combined dispensary. These communities want local access. Real estate is affordable.</li> <li><strong>Western Maine:</strong> Rumford, Farmington, and Skowhegan have no licensed adult-use stores as of 2026. Rural markets require patient customers but lack competition.</li> <li><strong>Washington County:</strong> No licensed stores. The nearest options are 45 minutes away in Hancock County. A location in Calais or Machias could capture an entire region.</li> </ul> </section> <section> <h2>Demographics to Consider</h2> <p>Think about who lives nearby. Year-round residents provide steady traffic. Tourists add seasonal volume. College towns have young adults who use cannabis. Retirement areas have different patterns.</p> <p>Run the numbers. How many adults live within 15 miles? What is the local income level? Is the population growing or shrinking? These factors affect your revenue projections.</p> <p><strong>Maine cannabis customer demographics by region:</strong></p> <ul> <li><strong>Coastal tourist towns:</strong> Summer spikes in traffic, lower winter volumes. Cannabanical's 2024 survey showed 40% of Maine coastal dispensary revenue comes from June-September.</li> <li><strong>College towns:</strong> Steady young adult traffic. Augusta University area, Orono, and Brunswick serve students who are a core demographic.</li> <li><strong>Rural areas:</strong> Lower foot traffic but fiercely loyal customers. A dispensary in a town with no competition becomes a destination.</li> </ul> </section> <section> <h2>Real Estate Considerations</h2> <p>Before you sign, verify the space meets dispensary requirements. Not every retail space works:</p> <ul> <li><strong>ADA compliance:</strong> Accessible parking, entrance, and bathroom required. Buildings with steps may need ramps or lifts. Budget $15,000-40,000 for ADA buildout if the space isn't ready.</li> <li><strong>Ventilation:</strong> Cannabis retail requires adequate ventilation. HVAC systems may need upgrading. Plan for $8,000-25,000 in ventilation costs.</li> <li><strong>Security:</strong> The space needs to accommodate security cameras, alarm systems, and a vault or safe for cash handling. Maine dispensaries handle significant cash — most banks still won't work with cannabis businesses.</li> <li><strong>Display windows:</strong> Some municipalities restrict what you can display in windows. Check local ordinances. Portland and Bangor have specific signage rules layered on top of OCP requirements.</li> </ul> </section> <section> <h2>Site Selection Process</h2> <p>Start with the opt-in list. Narrow it to towns that allow retail. Eliminate any with existing oversaturation. Drive the remaining areas. Look for available retail spaces.</p> <p>When you find a space, verify the school buffer first. If it passes, dig into the lease. Negotiate terms that protect you during the licensing wait. Then submit your license application to the OCP.</p> <p><strong>The timeline:</strong> Maine OCP licensing takes 3-6 months after application. You will likely be paying rent on an empty space during this period. Budget accordingly. Six months of dead rent at $2,500/month is $15,000 in pre-opening costs before you sell a single product.</p> </section> <section> <h2>Common Mistakes</h2> <ul> <li><strong>Skipping the buffer check.</strong> Signing a lease before verifying the 500ft rule wastes time and money.</li> <li><strong>Ignoring competition.</strong> Portland has too many dispensaries. A town with room beats a crowded prime location.</li> <li><strong>Signing short leases.</strong> You need stability during licensing and setup. Five years minimum.</li> <li><strong>Overpaying for location.</strong> High rent kills margins. Cannabis retail is competitive. Thin margins plus high rent is a losing combination.</li> </ul> </section> <section> <h2>Key Takeaways</h2> <ul> <li>Check the opt-in list before anything else</li> <li>Verify the 500ft school buffer on every potential site</li> <li>Study the competition in your target area</li> <li>Budget for realistic rent in your chosen market</li> <li>Negotiate 5+ year leases with renewal options</li> </ul> </section>
+const article = {
+  author: "Eliot Nash",
+  authorId: "eliot-nash",
+  authorTitle: "Market & Real Estate Analyst",
+  publishDate: "2026-01-13",
+  modifiedDate: "2026-12-10",
+  reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" },
+  section: "Business Essentials",
+};
 
+const path = "/guides/maine-dispensary-locations";
+const topics = ["real-estate"];
+const sources = {
+  localApproval: "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html",
+  localRules: "https://legislature.maine.gov/statutes/28-B/title28-Bsec401.html",
+  application: "https://www1.maine.gov/dafs/ocp/adult-use/application-process",
+  optIn: "https://www11.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities",
+  licenses: "https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search",
+  traffic: "https://www1.maine.gov/dot/publications/traffic-engineering/yearly-traffic-counts",
+};
+const locationsFaqs = [
+  { question: "Which Maine towns have opted in to allow cannabis dispensaries?", answer: "Use Maine OCP’s adult-use opt-in community data and the town’s adopted ordinance or warrant article to check whether it allows adult-use stores. A missing state listing is not proof that the town has never opted in, and an opt-in vote does not approve a specific site." },
+  { question: "How do I verify a location complies with Maine’s school setback?", answer: "Under §402(2)(A), the default is 1,000 feet from the property line of a preexisting covered school. A municipality can adopt a shorter distance, but not below 500 feet. Confirm the applicable distance and the parcel boundaries with the municipality before committing to a site." },
+  { question: "What traffic count should I look for when selecting a dispensary location in Maine?", answer: "Use MaineDOT traffic counts to compare roads, not as a universal minimum. Check sight lines, turning access, parking and how traffic changes by season. A traffic count is not a forecast of customers." },
+];
+---
 
+<Layout title="Maine Dispensary Locations Guide" description="How to evaluate a Maine adult-use cannabis retail location: municipal opt-in, school setbacks, traffic, and lease due diligence." heroImage="/images/heroes/maine-cannabis-real-estate.jpg" article={article} topics={topics}>
+  <style>
+    article { max-width: 45rem; margin: 0 auto; }
+    .article-header { margin-bottom: 1.5rem; }
+    section { margin-bottom: 2rem; }
+    .lead { font-size: 1.125rem; line-height: 1.65; }
+    :global(body:has(#dispensary-locations-guide) .guide-sidebar .author-badge) { display: none; }
+    @media (max-width: 480px) {
+      .article-header h1 { font-size: 2.125rem; line-height: 1.15; }
+      #dispensary-locations-guide .lead::first-letter { float: none; font: inherit; color: inherit; padding: 0; }
+    }
+  </style>
 
-  <section class="further-reading">
-    <h2>External Resources</h2>
-    <ul>
-        <li><a href="https://www.maine.gov/dafs/ocp/adult-use" target="_blank" rel="noopener noreferrer">Maine dafs/ocp/adult-use</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/resources" target="_blank" rel="noopener noreferrer">Maine dafs/ocp/resources</a></li>
-        <li><a href="https://www.maine.gov/sos/" target="_blank" rel="noopener noreferrer">Maine sos/</a></li>
-    </ul>
-  </section>
-  <section class="related-guides">
-    <AutoRelated currentPath="/guides/maine-dispensary-locations" currentTopics={['real-estate']} section="Business Essentials" limit={6} />
-  </section>
-  <section class="disclaimer"> <p><em>Location rules change. Verify current regulations with the Maine OCP and local authorities before signing any lease.</em></p> </section>
-  <section>
-    <h2>Zoning in Portland, Bangor, and Lewiston</h2>
-    <p>Understanding zoning differences between Maine's major markets helps you target locations that match your business model and budget. Each city interprets state cannabis regulations differently, creating distinct compliance landscapes.</p>
+  <article id="dispensary-locations-guide">
+    <header class="article-header">
+      <h1>Best Locations for a Dispensary in Maine</h1>
+      <p>By {article.author}. Published <time datetime={article.publishDate}>January 13, 2026</time>.<br />
+        <strong>Updated <time datetime={article.modifiedDate}>December 10, 2026</time>.</strong></p>
+    </header>
 
-    <h3>Portland Zoning</h3>
-    <p>Portland permits cannabis retail in Commercial Zone A (C-1), Commercial Zone B (C-2), and Innovation Zone (I-Z) districts. The Old Port Heritage District and most residential zones prohibit dispensary operations. Portland also has a unique conditional use process that requires Planning Board review and City Council approval for new dispensary locations.</p>
-    <p>Portland's zoning enforcement has rejected applications for spaces that appeared compliant on paper but failed specific interpretation of buffer requirements. Always confirm with Portland's Office of Planning and Development before committing to a location.</p>
+    <section aria-labelledby="short-answer">
+      <h2 id="short-answer">The short answer</h2>
+      <p class="lead">Before comparing rents or traffic, confirm that the municipality allows an adult-use store and that the proposed address can meet its rules. <a href={sources.localApproval}>Maine’s default school setback</a> is <strong>1,000 feet from the covered school’s property line</strong>, with a shorter distance allowed only if adopted locally and not below 500 feet. A town vote does not approve a particular storefront.</p>
+    </section>
 
-    <h3>Bangor Zoning</h3>
-    <p>Bangor allows cannabis retail in Commercial Central, Commercial General, and Industrial zones. The city has adopted Maine's 500-foot school buffer but does not impose additional local restrictions beyond state minimums. Bangor's streamlined process makes it attractive for operators seeking faster entry than Portland provides.</p>
-    <p>Bangor's economic development office has expressed interest in attracting cannabis businesses to underutilized commercial corridors. Operators who commit to locations in targeted areas may receive city cooperation on zoning questions and faster permit processing.</p>
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#check-the-town">Check the town and address</a></li>
+        <li><a href="#school-setback">Verify the school setback</a></li>
+        <li><a href="#compare-sites">Compare viable sites</a></li>
+        <li><a href="#locations-faq">Frequently asked questions</a></li>
+      </ul>
+    </nav>
 
-    <h3>Lewiston Zoning</h3>
-    <p>Lewiston permits cannabis retail in Commercial Center, Commercial Highway, and Planned Development zones. The city has adopted moderate restrictions on top of state requirements, including enhanced security requirements for stores near residential areas. Local license fees run lower than Portland, making Lewiston attractive for budget-conscious operators.</p>
-    <p>Lewiston's Franco-American demographic creates cultural preferences for product selection and pricing that differ from Portland. Operators who adapt their offerings to local preferences rather than replicating Portland concepts tend to perform better in this market.</p>
-  </section>
-  <section>
-    <h2>Site Selection Criteria for Maine Dispensaries</h2>
-    <p>Successful dispensary site selection evaluates multiple factors beyond just zoning compliance. The right location balances visibility, accessibility, cost, and competition intensity in ways that match your specific business model.</p>
+    <section aria-labelledby="check-the-town">
+      <h2 id="check-the-town">Check the town and address</h2>
+      <ol>
+        <li><strong>Verify that the municipality allows adult-use stores.</strong> Start with <a href={sources.optIn}>OCP’s opt-in community data</a> and our <a href="/guides/maine-cannabis-opt-in-tracker">dated tracker</a>, then check the adopted ordinance or warrant article. A missing entry is not proof of no opt-in. See the <a href="/guides/maine-cannabis-opt-in-tracker#warren-local-ordinance">Warren example</a> for why the records can differ.</li>
+        <li><strong>Check the particular site.</strong> Under <a href={sources.localRules}>§401</a>, municipalities can set local land-use rules, license requirements and caps. Ask the local permitting office which rules apply to the address, including zoning, any cap or moratorium, and the approvals you would need.</li>
+        <li><strong>Keep the approvals in order.</strong> OCP issues a conditional state license before you request local authorization under <a href={sources.localApproval}>§402</a>. At the local stage, show that you possess or are entitled to possess the premises. Obtain the applicable municipal approvals, then return to OCP for an active license before operating. See <a href={sources.application}>OCP’s application steps</a> and our <a href="/guides/maine-cannabis-municipal-opt-in-guide">Municipal Opt-In Guide</a>.</li>
+      </ol>
+      <p>This guide covers adult-use stores proposed within municipalities, not the separate medical program.</p>
+    </section>
 
-    <p>Traffic counts matter but not in the way beginners assume. A location with 20,000 vehicles per day sounds impressive until you realize the entrance requires a dangerous left turn that drivers avoid. Primary access from a side street with easier ingress and egress may outperform a higher-traffic location with complicated access.</p>
+    <section aria-labelledby="school-setback">
+      <h2 id="school-setback">Verify the school setback</h2>
+      <p><a href={sources.localApproval}>§402(2)(A)</a> uses the property line of a preexisting covered school, including covered preschool and K–12 facilities. The default is 1,000 feet. A municipality can adopt a shorter distance no lower than 500 feet. Do not assume a storefront entrance or walking route is the measurement point. Check the applicable local rule and confirm the relevant parcel boundaries with the municipality before signing an unconditional lease.</p>
+    </section>
 
-    <p>Parking availability affects customer experience and return visits. Dispensaries in areas with limited parking see customers leave and not return. A location with dedicated parking or easy street parking within 100 feet of the entrance converts browsers into buyers more consistently.</p>
+    <section aria-labelledby="compare-sites">
+      <h2 id="compare-sites">Compare viable sites</h2>
+      <ul>
+        <li><strong>Traffic and access.</strong> Check <a href={sources.traffic}>MaineDOT traffic counts</a>, then visit the site at different times. Check turning access, visibility, parking, pedestrian routes and any accessibility work the space needs. Vehicle counts do not predict sales on their own.</li>
+        <li><strong>Nearby stores.</strong> Use the <a href={sources.licenses}>OCP adult-use license search</a> to distinguish applications from active licenses. Check separately whether stores are open. Our <a href="/market-stats">Maine market data</a> provides broader context, not a forecast for an individual address.</li>
+        <li><strong>Lease and buildout.</strong> Compare rent, buildout quotes and carrying costs for each site. Discuss contingencies tied to local and state approvals and confirm the owner permits the proposed use. There is no fixed lease term or opening timeline recommended for every site. See the <a href="/guides/maine-cannabis-real-estate">real-estate guide</a> for more on evaluating a property.</li>
+      </ul>
+    </section>
 
-    <p>Demographic alignment between your location and your target customer matters more than raw population numbers. A location in an area with high homeownership and older demographics may underperform for recreational dispensaries targeting younger renters. Similarly, a location near colleges serves different customers than one near retirement communities.</p>
+    <section aria-labelledby="locations-faq">
+      <h2 id="locations-faq">Frequently asked questions</h2>
+      <Faq faqs={locationsFaqs} />
+    </section>
 
-    <p>Competition proximity analysis should evaluate not just distance but directional relationship. A location on the opposite side of a competitor from the primary customer base may underperform relative to one positioned between the customer base and the competitor.</p>
-  </section>
-  <section>
-    <h2>Evaluating Municipal Opt-In Status</h2>
-    <p>Municipal opt-in status changes as town councils and voters make decisions. What was true 12 months ago may not reflect current status. Verifying opt-in status directly with municipal authorities before investing in site selection prevents wasted effort on locations that cannot legally operate.</p>
-    <p>OCP maintains a list of municipalities that have opted in, but the list updates periodically and may not reflect recent changes. Direct confirmation with town offices provides current status and identifies any pending votes that could affect your plans.</p>
-    <p>Some municipalities have opted in but not established local licensing processes. In these towns, operators can apply for state licenses but local licensing may require separate ordinance adoption that has not yet occurred. Understanding the full local process, not just opt-in status, prevents discovering midway through the process that additional steps are required.</p>
-    <p>Opt-out municipalities can change. Operators who believe a town might eventually opt in should monitor council meetings and engage with local cannabis advocacy efforts. Being early in an opt-in process can mean entering a market with less competition than waiting until after multiple operators have already established presence.</p>
-  </section>
-  
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p></article>
+    <p>This guide is for general information, not legal advice. <a href="/about/corrections#dispensary-location-site-checks">See the correction</a> or read about our <a href="/about/authors">editorial bylines</a> and <a href="/about">methodology</a>.</p>
+    <AutoRelated currentPath={path} currentTopics={topics} section="Business Essentials" limit={6} />
+  </article>
 </Layout>
-  <Faq faqs={locationsFaqs} />

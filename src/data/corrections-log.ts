@@ -64,6 +64,25 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: '2026-12-10',
+    slug: 'dispensary-location-site-checks',
+    title: 'Dispensary locations: school setback, eligibility, and site comparisons',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The guide used a blanket 500-foot school setback, gave an entrance-based measurement, and listed unsupported store counts, costs, traffic and lease targets, opening timelines and city zoning claims.',
+    what_is_correct: 'The default setback is 1,000 feet from a covered school’s property line, with a locally adopted shorter distance no lower than 500 feet. Verify the adopted town authorization and the exact site, distinguish licensing stages, and check official traffic and license records without treating them as forecasts or proof of open stores.',
+    verified_via: [
+      { label: 'Maine Legislature: Local authorization and school setbacks, §402', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html' },
+      { label: 'Maine Legislature: Local regulation, §401', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec401.html' },
+      { label: 'Maine OCP: Adult-use licensing process', url: 'https://www1.maine.gov/dafs/ocp/adult-use/application-process' },
+      { label: 'Maine OCP: Adult-use opt-in community data', url: 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities' },
+      { label: 'Maine OCP: Adult-use licensee search', url: 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search' },
+      { label: 'MaineDOT: Yearly traffic counts', url: 'https://www1.maine.gov/dot/publications/traffic-engineering/yearly-traffic-counts' },
+    ],
+    published_in: [{ name: 'Maine Dispensary Locations Guide', href: '/guides/maine-dispensary-locations' }],
+  },
+
+  {
     date: '2026-12-09',
     slug: 'municipal-opt-in-approval-and-setback',
     title: 'Municipal opt-in: state and local approvals, school setbacks, and town records',
