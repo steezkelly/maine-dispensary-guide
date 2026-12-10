@@ -65,6 +65,22 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'acadia-park-boundaries-and-visitor-guidance',
+    title: 'Acadia visitor guide: park boundaries, local listings and the Canada ferry',
+    severity: 'material',
+    category: 'regulation',
+    what_was_wrong: 'The guide made sweeping claims about park boundaries and enforcement, listed contradictory license types, and gave unsupported prices, hours, lodging policies and a medical tax exemption.',
+    what_is_correct: 'The park publishes a prohibition on marijuana use and possession. Use the official maps for trip planning, Maine law for adult-use consumption outside the park, and Canadian border guidance for the ferry. Unverified store-specific claims were removed rather than treated as a current directory.',
+    verified_via: [
+      { label: 'National Park Service: Acadia park rules', url: 'https://www.nps.gov/acad/planyourvisit/park-rules-and-regulations.htm' },
+      { label: 'National Park Service: Acadia maps', url: 'https://www.nps.gov/acad/planyourvisit/maps.htm' },
+      { label: 'Maine Legislature: adult-use rules', url: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html' },
+      { label: 'Canada Border Services Agency: cannabis at the border', url: 'https://www.cbsa-asfc.gc.ca/travel-voyage/cannabis-eng.html' },
+    ],
+    published_in: [{ name: 'Cannabis in Acadia National Park', href: '/blog/recreational-cannabis-near-acadia' }],
+  },
+  {
+    date: '2026-12-10',
     slug: 'maine-travel-air-and-park-rules',
     title: 'Maine travel guide: air travel and campsite rules',
     severity: 'material',
