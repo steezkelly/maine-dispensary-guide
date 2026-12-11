@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "medical-caregiver-event-rules",
+    "title": "Medical caregiver events: what changed and what did not",
+    "severity": "critical",
+    "category": "regulation",
+    "what_was_wrong": "The guide still treated the July 2026 change as pending. It asserted requirements for Metrc manifests, described municipal safe zones as consumption areas, and said adult-use stores could not sell off premises at permitted events.",
+    "what_is_correct": "The medical event provision took effect July 29, 2026. OCP says medical trip-ticket and other existing requirements continue without a new OCP permit for the authorized medical off-premises sales; this is not public-consumption authority. Adult-use stores have a separate specified-event permit under Title 28-B §504-A.",
+    "verified_via": [
+      {
+        "label": "Maine law: medical caregiver conduct",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html"
+      },
+      {
+        "label": "OCP: September 2026 guidance for municipalities",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Recently%20Enacted%20Legislation%20Guidance%20for%20Municipalities%20September%202026.pdf#page=1"
+      },
+      {
+        "label": "Maine law: adult-use specified-event sales",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec504-A.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine medical cannabis at trade shows",
+        "href": "/guides/maine-cannabis-caregiver-trade-show-sales"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "maine-caregiver-eligibility-and-registration",
     "title": "Maine caregiver guide: patient designation, registration and outdoor-only rules",
     "severity": "critical",
