@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "portland-operator-site-and-license-checklist",
+    "title": "Portland, Maine operator guide: verify site, approvals, and fees",
+    "severity": "critical",
+    "category": "city-guide",
+    "what_was_wrong": "The separate operator guide misstated the city’s licensing authority, retail hours, and school setback framework, and presented unsupported local fees, approval timelines, store counts, rents and market estimates.",
+    "what_is_correct": "Use the city’s Chapter 35 and the Maine adult-use licensing sequence. Verify the exact use and address before leasing, confirm fees by license type, and distinguish a license record from a storefront’s operation. The city’s published retail window is 7 a.m. to 10 p.m.",
+    "verified_via": [
+      {
+        "label": "City of Portland, Maine: Chapter 35, Marijuana Businesses",
+        "url": "https://content.civicplus.com/api/assets/me-portland/56a46e28-75c3-4d81-9882-91ef8844353a?cache=1800"
+      },
+      {
+        "label": "Maine law: application and issuance of state license",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html"
+      },
+      {
+        "label": "Maine law: formal local authorization",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Portland, Maine Cannabis: Operator’s Guide",
+        "href": "/guides/portland-maine-cannabis"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "portland-reader-guide-hours-and-store-data",
     "title": "Portland, Maine reader guide: retail hours and license counts",
     "severity": "material",
