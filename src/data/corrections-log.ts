@@ -65,6 +65,31 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "terpene-labels-chemistry-and-effects",
+    "title": "Cannabis terpene explainer: chemical categories do not predict effects",
+    "severity": "material",
+    "category": "compliance",
+    "what_was_wrong": "The explainer overstated the sample count of a U.S. chemistry study and gave unsupported terpene-specific effects, rankings and claims about universal access to lab reports.",
+    "what_is_correct": "Smith et al. studied 89,923 samples across six states, with usable terpene results for 42,843. Retail labels did not closely align with chemistry in that dataset, which did not measure individual effects. Maine's optional terpene report is not a measure of safety, quality or likely effects.",
+    "verified_via": [
+      {
+        "label": "Smith et al. (2022): observed commercial cannabis chemistry",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0267498"
+      },
+      {
+        "label": "OCP: current adult-use testing rules",
+        "url": "https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Cannabis terpenes, explained",
+        "href": "/blog/cannabis-terpenes-explained-maine-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "maine-coa-testing-rules-effective",
     "title": "Maine lab report guide: current testing rules and what a COA can show",
     "severity": "material",
