@@ -10,12 +10,12 @@ const article = {
   authorId: 'calvin-waters',
   authorTitle: 'Licensing & Compliance Analyst',
   publishDate: '2026-05-13',
-  modifiedDate: '2026-07-26',
+  modifiedDate: '2026-12-11',
   section: 'Medical Cannabis'
 };
 
 const topics = ['medical', 'operations', 'compliance'];
-const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Does Maine issue a medical cannabis courier license?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"OCP does not list a general courier registration or courier endorsement for the medical program. Legal delivery must be tied to authorized medical-program conduct by the responsible caregiver or dispensary.\"}}, {\"@type\": \"Question\", \"name\": \"Can any delivery app bring medical cannabis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Ask which registered caregiver or dispensary is responsible for the transfer. A generic app or gig driver is not proof of medical-program authority.\"}}, {\"@type\": \"Question\", \"name\": \"Can a visiting patient receive delivery?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Potentially, if the patient and transaction satisfy §2423-D, current OCP visiting-patient requirements, and the provider's lawful delivery procedures. Verify directly before ordering.\"}}, {\"@type\": \"Question\", \"name\": \"Can cannabis be mailed to a patient?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Maine medical authorization does not permit shipment through the U.S. mail or transport across state lines.\"}}]}";
+const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Does Maine issue a medical cannabis courier license?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"OCP does not list a general courier registration or courier endorsement for the medical program. Legal delivery must be tied to authorized medical-program conduct by the responsible caregiver or dispensary.\"}}, {\"@type\": \"Question\", \"name\": \"Can any delivery app bring medical cannabis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Ask which registered caregiver or dispensary is responsible for the transfer. A generic app or gig driver is not proof of medical-program authority.\"}}, {\"@type\": \"Question\", \"name\": \"Can a visiting patient receive delivery?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A visiting patient must have a valid medical cannabis credential and photo ID or driver’s license from the same approved jurisdiction. Ask the registered provider whether they offer delivery and what they require at handoff.\"}}, {\"@type\": \"Question\", \"name\": \"Can cannabis be mailed to a patient?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Maine medical authorization does not permit shipment through the U.S. mail or transport across state lines.\"}}]}";
 ---
 
 <Layout
@@ -74,11 +74,11 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
   <section>
     <h2>Patient checklist before accepting delivery</h2>
     <ol>
-      <li><strong>Verify your own eligibility.</strong> Maine patients need a current written certification from an authorized medical provider. Visiting patients must satisfy Maine's visiting-patient rule and present the required home-state credentials and identification.</li>
+      <li><strong>Verify your own eligibility.</strong> Maine patients need a current written certification from an authorized medical provider. Visiting patients need a valid medical cannabis credential and photo ID or driver’s license from the <em>same</em> jurisdiction, which must be on <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">OCP’s approved list</a>.</li>
       <li><strong>Identify the provider.</strong> Ask whether the seller is a registered caregiver or registered dispensary and which medical-program registration supports the transfer.</li>
       <li><strong>Confirm what you must present.</strong> Ask the provider what written certification, registry credential, and government-issued identification are required at handoff.</li>
-      <li><strong>Confirm the order and transfer limit.</strong> Medical transaction limits and visiting-patient limits differ from adult-use limits.</li>
-      <li><strong>Use a lawful destination.</strong> Medical deliveries may not be knowingly made to a municipally designated safe zone unless otherwise authorized.</li>
+      <li><strong>Confirm the order and transfer limit.</strong> See the <a href="/blog/how-much-weed-can-you-buy-in-maine#medical-limits">medical purchase limits</a>. Do not use adult-use limits to plan a medical transaction.</li>
+      <li><strong>Use a lawful destination.</strong> For a caregiver delivery under <a href="https://legislature.maine.gov/statutes/22/title22sec2423-A.html">22 M.R.S. §2423-A(2)(O)</a>, confirm that the handoff location qualifies. Do not assume that any public meeting point or private address is allowed.</li>
       <li><strong>Do not accept shipment by mail or across state lines.</strong> Maine's medical authorization does not override federal restrictions.</li>
     </ol>
   </section>
@@ -95,8 +95,8 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
 
   <section>
     <h2>Caregiver delivery</h2>
-    <p>A caregiver may assist qualifying patients within the authority and limits of §2423-A. Caregiver activity is not a general on-demand courier marketplace. The caregiver remains responsible for lawful possession, transfer, patient eligibility, applicable registration, and records.</p>
-    <p>OCP publishes a <a href="https://www.maine.gov/dafs/ocp/open-data/medical-use/registrant-search" target="_blank" rel="noopener noreferrer">Medical Use Applicant and Registrant Search</a> and downloadable caregiver data. The public file is a dated snapshot and may not resolve every DBA, delivery identity, or storefront relationship, so compare the provider's identifying information with the current OCP record and ask the provider to resolve any mismatch.</p>
+    <p>For authorized caregiver delivery to a qualifying patient or registrant, <a href="https://legislature.maine.gov/statutes/22/title22sec2423-A.html">§2423-A(2)(O)</a> addresses property owned, leased or rented by the caregiver, patient or registrant, subject to any lease or rental terms. The law also addresses deliveries on public property and excludes municipal <a href="https://legislature.maine.gov/statutes/30-A/title30-Asec3253.html">safe zones</a> and other public spaces where the activity is prohibited. This is a caregiver provision; do not assume the same location rules apply to registered dispensaries.</p>
+    <p>OCP publishes a <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search" target="_blank" rel="noopener noreferrer">Medical Use Applicant and Registrant Search</a> and downloadable caregiver data. The public file is a dated snapshot and may not resolve every DBA, delivery identity, or storefront relationship, so compare the provider's identifying information with the current OCP record and ask the provider to resolve any mismatch.</p>
   </section>
 
   <section>
@@ -108,7 +108,7 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
   <section>
     <h2>Visiting patients</h2>
     <p>Maine permits qualifying patients from approved jurisdictions to participate under <a href="https://legislature.maine.gov/statutes/22/title22sec2423-D.html" target="_blank" rel="noopener noreferrer">§2423-D</a>. OCP maintains the current approved-jurisdiction list and explains the documents a visiting patient must present. The patient's home jurisdiction may impose additional restrictions.</p>
-    <p>Review the <a href="https://www.maine.gov/dafs/ocp/medical-use/visiting-patients" target="_blank" rel="noopener noreferrer">OCP visiting-patient page</a> before ordering. Do not rely on a fixed number of reciprocity states or an assumed validity period from an old guide.</p>
+    <p>Review the <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients" target="_blank" rel="noopener noreferrer">OCP visiting-patient page</a> before ordering. Do not rely on a fixed number of reciprocity states or an assumed validity period from an old guide.</p>
   </section>
 
   <section>
@@ -127,10 +127,10 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
     <h2>Primary sources</h2>
     <ul>
       <li><a href="https://legislature.maine.gov/statutes/22/title22ch558-Csec0.html" target="_blank" rel="noopener noreferrer">Title 22, chapter 558-C — Maine Medical Use of Cannabis Act</a></li>
-      <li><a href="https://www.maine.gov/dafs/ocp/medical-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP medical-use rules and statutes index</a></li>
-      <li><a href="https://www.maine.gov/dafs/ocp/open-data/medical-use/registrant-search" target="_blank" rel="noopener noreferrer">OCP medical-use applicant and registrant search</a></li>
-      <li><a href="https://www.maine.gov/dafs/ocp/resources/faq" target="_blank" rel="noopener noreferrer">OCP medical-program FAQ</a></li>
-      <li><a href="https://www.maine.gov/dafs/ocp/medical-use/visiting-patients" target="_blank" rel="noopener noreferrer">OCP visiting-patient guidance</a></li>
+      <li><a href="https://www11.maine.gov/dafs/ocp/medical-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP medical-use rules and statutes index</a></li>
+      <li><a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search" target="_blank" rel="noopener noreferrer">OCP medical-use applicant and registrant search</a></li>
+      <li><a href="https://www11.maine.gov/dafs/ocp/resources/faq" target="_blank" rel="noopener noreferrer">OCP medical-program FAQ</a></li>
+      <li><a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients" target="_blank" rel="noopener noreferrer">OCP visiting-patient guidance</a></li>
     </ul>
   </section>
 
@@ -151,17 +151,13 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
     <script type="application/ld+json" set:html={faqPageJsonLd} is:inline></script>
     <details data-faq data-faq-id="medical-courier-license"><summary>Does Maine issue a medical cannabis courier license?</summary><p>OCP does not list a general courier registration or courier endorsement for the medical program. Legal delivery must be tied to authorized medical-program conduct by the responsible caregiver or dispensary.</p></details>
     <details data-faq data-faq-id="medical-delivery-app"><summary>Can any delivery app bring medical cannabis?</summary><p>No. Ask which registered caregiver or dispensary is responsible for the transfer. A generic app or gig driver is not proof of medical-program authority.</p></details>
-    <details data-faq data-faq-id="visiting-patient-delivery"><summary>Can a visiting patient receive delivery?</summary><p>Potentially, if the patient and transaction satisfy §2423-D, current OCP visiting-patient requirements, and the provider's lawful delivery procedures. Verify directly before ordering.</p></details>
+    <details data-faq data-faq-id="visiting-patient-delivery"><summary>Can a visiting patient receive delivery?</summary><p>A visiting patient must have a valid medical cannabis credential and photo ID or driver’s license from the same approved jurisdiction. Ask the registered provider whether they offer delivery and what they require at handoff.</p></details>
     <details data-faq data-faq-id="medical-cannabis-mail"><summary>Can cannabis be mailed to a patient?</summary><p>No. Maine medical authorization does not permit shipment through the U.S. mail or transport across state lines.</p></details>
   </section>
 
   <p class="disclaimer"><strong>Disclaimer:</strong> This guide provides general information, not legal or medical advice. Patient, caregiver, dispensary, transfer, and municipal requirements can change. Verify current requirements with OCP and qualified counsel.</p>
 
-  <section class="content-verification">
-    <div class="verification-badge"><span class="verification-icon">◆</span><span class="verification-text"> Last reviewed <strong>2026-07-26</strong> against Title 22, chapter 558-C, OCP's current medical-use rules index and FAQ, and OCP visiting-patient guidance. Editorial methodology and reviewer bios are available at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>.</span></div>
-  </section>
-
-  <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a>.</p>
+  <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections#medical-delivery-handoff-and-id" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a>.</p>
   <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> See the publisher-managed <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">editorial bylines and reviewer roles</a>.</p>
   </article>
 </Layout>
