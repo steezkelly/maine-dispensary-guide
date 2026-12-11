@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "maine-rso-medical-and-safety-claims",
+    "title": "Rick Simpson oil: treatment claims, strength and accidental exposure",
+    "severity": "critical",
+    "category": "compliance",
+    "what_was_wrong": "The article gave numerical and visual dosing instructions, applied evidence from other cannabis products to RSO, and described appearance as evidence of strength or authenticity.",
+    "what_is_correct": "RSO is not an FDA-approved cancer treatment. Evidence or approval for specific cannabinoid medicines is not interchangeable with a concentrated oil. Visual cues cannot establish strength or safety. The revised guide points readers to clinicians, reliable label information and Poison Control.",
+    "verified_via": [
+      {
+        "label": "National Cancer Institute: cannabis and cannabinoids patient summary",
+        "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/cannabis-pdq"
+      },
+      {
+        "label": "FDA: cannabis research and approved drug products",
+        "url": "https://www.fda.gov/news-events/public-health-focus/fda-and-cannabis-research-and-drug-approval-process"
+      },
+      {
+        "label": "Maine CDC: cannabis and safe storage",
+        "url": "https://www5.maine.gov/dhhs/mecdc/healthy-living/substance-use-and-behavioral-health/substance-use/cannabis"
+      },
+      {
+        "label": "Poison Control: first aid for poisonings",
+        "url": "https://www.poison.org/first-aid-for-poisonings"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Rick Simpson oil: what to know",
+        "href": "/blog/maine-rso-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "cannabis-menu-effect-claims",
     "title": "Cannabis effect labels: terpene percentages are not an effects forecast",
     "severity": "material",
