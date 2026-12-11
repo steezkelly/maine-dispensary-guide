@@ -1,24 +1,5 @@
 ---
-/**
- * /contribute — Editorial contributor guidelines for Maine Dispensary Guide
- *
- * Subtle inbound guest-post landing page. NOT linked from main nav. Discoverable
- * via:
- *   - /for-journalists ("Want to contribute? See our contributor guidelines")
- *   - footer "Stay Connected" (small text link)
- *   - robots.txt allow + sitemap entry (SEO-discoverable for journalists/researchers
- *     searching "maine cannabis write for us" or "maine dispensary guide guest post")
- *
- * Purpose: inbound link-building via reciprocal-link guest posts. MDG publishes
- * a contributor's bylined piece in exchange for a relevant reciprocal link from
- * the contributor's domain. Editorial standards live in the middle of the page
- * (NOT the headline) so the casual visitor doesn't immediately see "we'll trade
- * you a link for a link" — that's tacky. Professional editorial framing first,
- * reciprocity policy buried in the standards section.
- *
- * Design tokens: matches the for-journalists.astro pattern (--color-primary,
- * --color-text-light, .stat-grid, .citation, .toc, .data-table).
- */
+// Editorial contributor guidelines for Maine Dispensary Guide.
 
 import Layout from '../layouts/Layout.astro';
 import Callout from '../components/Callout.astro';
@@ -28,13 +9,13 @@ const article = {
   authorId: "steve-kelly",
   authorTitle: "Founder & Publisher",
   publishDate: "2026-07-13",
-  modifiedDate: "2026-07-13",
+  modifiedDate: "2026-12-11",
   section: "Editorial"
 };
 ---
 <Layout
   title="Contributor Guidelines | Maine Dispensary Guide"
-  description="Editorial standards, submission process, and topic-fit guidelines for prospective contributors to Maine Dispensary Guide. Bylined research, operator interviews, and case studies from Maine cannabis practitioners."
+  description="How to pitch a Maine cannabis explainer, case study, research piece, or policy analysis for consumers, patients, and industry readers."
   heroImage="/images/heroes/ocp-license-map.jpg"
   article={article}
   isHub={true}
@@ -66,17 +47,16 @@ const article = {
   li { margin-bottom: 0.5rem; }
   .contact-block { background: #143027; color: white; padding: 2rem; border-radius: 0.75rem; margin: 2rem 0; }
   .contact-block h2 { color: white; margin-top: 0; }
-  .contact-block a { color: #ffd9a8; }
+  .contact-block a { color: #ffd9a8; overflow-wrap: anywhere; }
   .citation { font-family: monospace; background: var(--color-surface); padding: 0.5rem 0.75rem; border-radius: 0.25rem; font-size: 0.875rem; }
   .toc { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 1.25rem; margin: 1.5rem 0; }
   .toc h2 { margin-top: 0; font-size: 1.125rem; }
   .toc ul { columns: 1; }
   .toc a { text-decoration: none; color: var(--color-text); }
-  .submission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+  .submission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
   .submission-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 1.25rem; }
   .submission-card h3 { margin-top: 0; color: var(--color-text); font-size: 1.05rem; }
   .submission-card .word-count { font-size: 0.75rem; color: var(--color-text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.5rem; }
-  .submission-card .turnaround { font-size: 0.875rem; color: var(--color-text-light); margin-top: 0.5rem; }
   .policy-note { background: var(--color-surface-2); border-left: 3px solid var(--color-accent); padding: 1rem 1.25rem; border-radius: 0.25rem; margin: 1.5rem 0; }
   .policy-note strong { color: var(--color-text); }
   [data-theme="dark"] .submission-card { background: var(--color-surface); }
@@ -85,11 +65,11 @@ const article = {
 
 <div class="article-header">
   <h1>Contributor Guidelines</h1>
-  <p class="lead">Editorial standards, submission process, and topic-fit guidelines for prospective contributors. We publish bylined research, operator interviews, and case studies from Maine cannabis practitioners, researchers, and policy specialists.</p>
+  <p class="lead">Have a Maine cannabis question you can answer with reporting, records, or firsthand experience? Send a short pitch before writing a draft.</p>
 </div>
 
 <Callout title="Who we're looking for" type="passion">
-  Maine-licensed operators (cultivators, manufacturers, retailers), CPAs and attorneys with cannabis practices, OCP compliance consultants, real estate brokers who've worked the Maine cannabis market, agricultural researchers with a Maine focus, and independent policy analysts. Bylined submissions only — we do not run anonymous or sponsored content.
+  We’re interested in pitches from people with relevant Maine experience, including adult-use consumers, patients and caregivers, industry workers and operators, and researchers and specialists. Submissions must be bylined; we don’t run anonymous or sponsored editorial pieces.
 </Callout>
 
 <nav class="toc">
@@ -107,9 +87,8 @@ const article = {
 
 <section id="audience">
   <h2>Audience &amp; Editorial Voice</h2>
-  <p>Maine Dispensary Guide is read primarily by people building, investing in, or advising Maine cannabis businesses — current and prospective operators, their CPAs and attorneys, and the financial and real estate professionals who support them. About a quarter of our readers are journalists, policy researchers, and academic readers who cite our data in their own work.</p>
-  <p>Our editorial voice is first-person, direct, and specific. We name towns, statutes, and dollar figures. We write for someone who already knows what a cultivator license is and wants to know what their neighbor paid for theirs. We avoid generic business writing, motivational framing, and "what's next for the industry" speculation unless we have data backing the claim.</p>
-  <p>Contributors whose work reads like McKinsey output or cannabis-marketing copy will not be a fit. Work that reads like an experienced practitioner explaining something to a peer will.</p>
+  <p>We write for adult-use consumers, medical patients and caregivers, and people who work in or follow Maine’s cannabis industry. Choose one reader and one Maine question. Tell us what your piece would help that reader understand or do.</p>
+  <p>Write plainly. Explain unfamiliar terms, name the town or program when rules differ, and make clear where the evidence ends and your opinion begins. Skip the sales pitch.</p>
 </section>
 
 <section id="what-we-publish">
@@ -117,7 +96,7 @@ const article = {
   <div class="stat-grid" aria-label="Contributor program standards">
     <div class="stat-card">
       <div class="num">Maine</div>
-      <div class="label">Local business, policy, and operations focus</div>
+      <div class="label">Maine readers, rules, and firsthand reporting</div>
     </div>
     <div class="stat-card">
       <div class="num">Named</div>
@@ -135,8 +114,8 @@ const article = {
   <p>Contributor pieces slot into four buckets:</p>
   <ul>
     <li><strong>Operator case studies.</strong> A specific Maine decision, constraint, or lesson: a municipal opt-in process, a 280E audit, a real-estate deal affected by transfer rules, or a cultivation operation built for a Maine winter. Promotional content dressed as a case study is not a fit.</li>
-    <li><strong>Specialist explainers.</strong> Practical technical pieces by CPAs, attorneys, compliance consultants, or real-estate professionals with relevant Maine experience. The best submissions explain the question clients repeatedly ask because no clear public answer exists.</li>
-    <li><strong>Original research.</strong> Data-driven work based on a contributor's own, reviewable data. We can collaborate on the analysis and will ask to understand the source, methods, and limits before publication.</li>
+    <li><strong>Specialist explainers.</strong> Practical pieces grounded in relevant experience. Show the question readers keep asking, such as how to read a product label or where to confirm a local rule.</li>
+    <li><strong>Original research.</strong> Original work based on data that can be checked. Explain where the data came from, how you analyzed it, and what it can’t tell us.</li>
     <li><strong>Policy analysis.</strong> Independent analysis of a pending OCP rule, LD-prefixed bill, or municipal ordinance. Claims must be grounded in the primary documents—not industry rumor or a press release.</li>
   </ul>
 </section>
@@ -148,32 +127,28 @@ const article = {
       <h3>Operator Case Study</h3>
       <p>A first-person account of a specific decision, dispute, or outcome. Names the operator, the town, the dollar figures, and what was learned.</p>
       <div class="word-count">1,200–2,000 words</div>
-      <div class="turnaround">Decision in 5 business days</div>
     </div>
     <div class="submission-card">
       <h3>Specialist Explainer</h3>
-      <p>Long-form technical piece written for a peer audience. Includes the legal/accounting/technical citations the audience needs to act on it.</p>
+      <p>A practical guide for a specific reader. Link to the official sources people can use to verify the answer.</p>
       <div class="word-count">1,500–3,000 words</div>
-      <div class="turnaround">Decision in 7 business days</div>
     </div>
     <div class="submission-card">
       <h3>Original Research</h3>
-      <p>Co-authored with the MDG editorial team. Contributor supplies data; we handle the analysis and write-up.</p>
+      <p>An original finding backed by a clear method and a source the editors can review.</p>
       <div class="word-count">2,000–4,000 words</div>
-      <div class="turnaround">Co-design before commitment</div>
     </div>
     <div class="submission-card">
       <h3>Policy Analysis</h3>
-      <p>Analysis of a specific OCP rule, LD-prefixed bill, or municipal ordinance. Cites primary sources verbatim.</p>
+      <p>Analysis of a specific OCP rule, LD-prefixed bill, or municipal ordinance. Link to the text and say whether it is proposed or in effect.</p>
       <div class="word-count">1,000–2,000 words</div>
-      <div class="turnaround">Decision in 5 business days</div>
     </div>
   </div>
 </section>
 
 <section id="editorial-process">
   <h2>Editorial Process</h2>
-  <p>Before you send a draft, send a short pitch. Include a working title, the format you are proposing, the specific Maine question it answers, and a sentence on what a reader can do with it. If the topic is a fit, we will reply with the next step and any reporting or citation requirements.</p>
+  <p>Before you send a draft, send a short pitch. Include a working title, the format you are proposing, the specific Maine question it answers, and a sentence on what a reader can do with it. If we want to move forward, we’ll follow up about the draft and any sourcing questions. There’s no fixed response window.</p>
   <ol>
     <li><strong>Pitch.</strong> Email <a href="mailto:admin@mainedispensaryguide.com?subject=Contributor%20pitch%20for%20Maine%20Dispensary%20Guide">admin@mainedispensaryguide.com</a> with a 3–5 sentence pitch, a working title, a format (case study / explainer / research / policy), and one example of relevant prior work.</li>
     <li><strong>Fit review.</strong> We review the proposal for audience fit, novelty, conflicts, and source availability. A decline may reflect timing or overlap with existing coverage rather than the quality of the idea.</li>
@@ -187,11 +162,11 @@ const article = {
   <h2>Editorial Standards</h2>
   <p>These are non-negotiable. Pieces that don't meet them will be returned for revision or declined.</p>
   <ul>
-    <li><strong>Primary sources for every claim of fact.</strong> Statute citations include the section number (e.g., 28-B M.R.S. §703(1)(F)). Market figures cite the underlying OCP report or a specific filing. Operator case studies name the operator and the town.</li>
+    <li><strong>Primary sources for factual claims.</strong> Link to the relevant source, such as <a href="https://legislature.maine.gov/statutes/28-B/title28-Bch1sec0.html">Maine’s adult-use law</a>, <a href="https://legislature.maine.gov/statutes/22/title22ch558-Csec0.html">Maine’s medical-use law</a>, the underlying dataset, or the issuing municipality. For local rules, check the town, state, and issuing authority. Make clear whether a rule applies to adult use or medical cannabis.</li>
     <li><strong>No undisclosed conflicts.</strong> If you sell a product or service that the piece mentions, we run a disclosure footnote naming the relationship. We do not run sponsored content in the editorial section.</li>
     <li><strong>No AI-generated prose without disclosure and human editing.</strong> AI-assisted drafting is acceptable as long as every claim is verified by the human contributor and the byline reflects human authorship. Fully AI-generated pieces are declined.</li>
     <li><strong>No competitor disparagement.</strong> We will publish critical analysis of competitors' claims, products, or business practices when it is grounded in evidence. We will not publish pieces whose primary purpose is to undermine a named competitor without an evidence basis.</li>
-    <li><strong>Correction policy.</strong> Pieces that ship with errors get a dated correction note appended. We do not silently edit. Contributors agree to publish corrections to their own work on the same terms.</li>
+    <li><strong>Correction policy.</strong> See the <a href="/about/corrections">public corrections log</a> for how we record factual fixes. Contributors are expected to help verify and correct their work.</li>
     <li><strong>Right of reply.</strong> If a piece names a person, business, or product in a critical context, we offer a right of reply in the same publication. The reply runs alongside the original piece or in a clearly linked follow-up.</li>
   </ul>
 </section>
@@ -201,7 +176,7 @@ const article = {
   <p>Accepted pieces carry a named human byline and a concise author bio. A bio may include a relevant professional site or profile when it helps readers evaluate the contributor's perspective. We do not sell editorial links, guarantee a follow link, or exchange publication for a backlink.</p>
 
   <div class="policy-note">
-    <p><strong>Editorial independence.</strong> A contribution is considered on its merit: whether it gives a Maine operator, adviser, researcher, or policy reader useful information they cannot get from a generic article. It is not a placement service. If you choose to share a published MDG piece from your own site, newsletter, or social account, do so because it is useful to your audience—not as a condition of publication.</p>
+    <p><strong>Editorial independence.</strong> A contribution is considered on its merit: whether it gives Maine readers a useful answer grounded in reporting, experience, or evidence. It is not a placement service. If you choose to share a published MDG piece from your own site, newsletter, or social account, do so because it is useful to your audience—not as a condition of publication.</p>
   </div>
 
   <p>We do not charge a publication fee and do not accept paid editorial submissions. Commercial partnerships belong under our <a href="/advertising">Advertising Policy</a>; affiliate relationships are disclosed under our <a href="/affiliate-disclosure">Affiliate Disclosure</a>.</p>
@@ -224,7 +199,7 @@ const article = {
   </div>
 
   <Callout title="Before you pitch" type="info">
-    Read <a href="/for-journalists">/for-journalists</a> for our research data, citation formats, and the kind of primary-source material we can supply to support your piece. If your piece depends on data we have, mention that in your pitch — we can usually pre-stage the numbers.
+      See our <a href="/for-journalists">resources for journalists</a> for citation formats and data references. If your piece depends on a particular dataset, name it in your pitch.
   </Callout>
 </section>
 
