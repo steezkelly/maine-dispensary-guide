@@ -7,13 +7,16 @@ import Faq from '../../components/Faq.astro';
 const article = {
   author: "Calvin Waters",
   authorId: "calvin-waters",
-  reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" },
+
   authorTitle: "Licensing & Compliance Analyst",
   publishDate: "2026-08-06",
-  modifiedDate: "2026-08-06",
+  modifiedDate: "2026-12-10",
   section: "Compliance & Legal"
 };
 const topics = ["compliance", "licensing"];
+const federalDefinition = "https://www.govinfo.gov/content/pkg/PLAW-119publ37/html/PLAW-119publ37.htm";
+const federalSchedule = "https://www.govinfo.gov/content/pkg/PLAW-119publ103/pdf/PLAW-119publ103.pdf#page=17";
+const maineHempNotice = "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/2026-11/BABLO-OCP%20Notice%20of%20Federal%20Hemp%20Changes%20Effective%20December%2011%2C%202026.pdf";
 
 const hempFaqs = [
   {
@@ -26,7 +29,7 @@ const hempFaqs = [
   },
   {
     question: "What is the hemp THC limit in Maine?",
-    answer: "All hemp licensed in Maine meets the USDA definition: total THC at or below 0.3% on a dry-weight basis. The Maine statute defines hemp as Cannabis sativa L. and its parts and derivatives with a delta-9-THC concentration of not more than 0.3% on a dry-weight basis, or as otherwise defined in federal law. Hemp containing higher levels of THC must be destroyed if remediation is not feasible, at the grower's expense."
+    answer: "Maine’s USDA-approved production plan uses a 0.3% dry-weight total-THC threshold for crop testing. That test does not decide whether a finished cannabinoid product qualifies as hemp. Maine’s statute also refers to the federal definition, which has separate product exclusions."
   },
   {
     question: "How much does a Maine hemp growing license cost?",
@@ -66,7 +69,7 @@ const hempFaqs = [
   },
   {
     question: "What does the federal hemp definition change mean for Maine growers?",
-    answer: "The federal FY2026 Agriculture appropriations law signed in November 2025 reworks the federal definition of hemp and hemp-derived cannabinoid products toward a total-THC standard that is scheduled to take effect around November 2026, effectively banning intoxicating hemp in consumer products. DACF has noted this definition may also affect full-spectrum wellness products (tinctures, topicals) that are the core market for many Maine growers. The change is contested by pending bills (including H.R. 7024 and H.R. 7010) and is a federal watch item, not current Maine law. Maine's operative definition remains the 0.3% total-THC dry-weight standard in Title 7 M.R.S. §2231."
+    answer: "Federal law sets December 11, 2026 for the broader hemp-definition changes, after two narrower exclusions for products containing cannabinoids the cannabis plant cannot naturally produce took effect November 12. One broader exclusion applies to a finished hemp-derived cannabinoid product containing more than 0.4 mg of covered cannabinoids combined per container, not per serving. Passing a crop test does not settle a finished product’s status."
   }
 ];
 
@@ -83,13 +86,19 @@ const faqPageJsonLd = JSON.stringify({
 
 <Layout
   title="Maine Hemp Cultivation: Regulations & Licensing Guide"
-  description="Complete Maine hemp cultivation regulations and guidelines. DACF hemp grower licenses, fees, FBI background checks, FSA reporting, THC limits, potentially intoxicating hemp rules, and consumer guidance. Reviewed 2026-08-06."
+  description="Maine hemp growing and licensing, crop testing and the federal timeline for finished hemp-derived cannabinoid products."
   heroImage="/images/heroes/maine-cannabis-regulations.jpg"
   article={article}
   topics={topics}
 >
   <style>
+    :global(body:has(#maine-hemp-guide) .guide-sidebar .author-badge) { display: none; }
     article { max-width: 720px; margin: 0 auto; }
+    .hemp-date { font-size: 0.9rem; color: var(--color-text-light); }
+    #hemp-federal-rules { scroll-margin-top: 6rem; }
+    @media (max-width: 480px) {
+      td, th { overflow-wrap: anywhere; padding-inline: 0.35rem; }
+    }
     .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
     .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
     section { margin-bottom: 2rem; }
@@ -113,10 +122,12 @@ const faqPageJsonLd = JSON.stringify({
   </style>
   <script type="application/ld+json" set:html={faqPageJsonLd}></script>
 
-  <article>
+  <article id="maine-hemp-guide">
     <div class="article-header">
       <h1>Maine Hemp Cultivation: Regulations &amp; Guidelines</h1>
-      <p class="subtitle">The complete rules for growing, licensing, reporting, and selling hemp in Maine — for consumers and the industry</p>
+      <p class="subtitle">Maine’s rules for growers, and the separate federal rules for finished products.</p>
+      <p class="hemp-date">By <a href="/about/authors#calvin-waters">Calvin Waters</a> · <strong>Updated <time datetime={article.modifiedDate}>December 10, 2026</time></strong> · Originally published <time datetime={article.publishDate}>August 6, 2026</time></p>
+      <p><strong>Federal timeline:</strong> <a href={federalSchedule}>Federal law sets December 11, 2026</a> for the broader definition changes. <a href="#hemp-federal-rules">See the separate product rules.</a></p>
     </div>
 
     <aside class="related-callout" aria-label="Editor's note" style="background: color-mix(in oklab, var(--color-soft-green) 8%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.5;">
@@ -129,7 +140,7 @@ const faqPageJsonLd = JSON.stringify({
         <tbody>
           <tr><td><strong>Licensing Authority</strong></td><td>Maine DACF (not OCP)</td></tr>
           <tr><td><strong>Legal Basis</strong></td><td>Title 7 M.R.S. §2231; DACF Ch. 274 rules; USDA-approved plan</td></tr>
-          <tr><td><strong>THC Limit</strong></td><td>0.3% total THC, dry weight</td></tr>
+          <tr><td><strong>Crop testing threshold</strong></td><td>0.3% total THC, dry weight</td></tr>
           <tr><td><strong>Application Fee</strong></td><td>$100 non-refundable</td></tr>
           <tr><td><strong>License Fee</strong></td><td>$100–$500 plus per-acre / per-sq-ft charges (max $20,000)</td></tr>
           <tr><td><strong>Background Check</strong></td><td>FBI 10-year report required; 10-yr ban after controlled-substance felony</td></tr>
@@ -164,7 +175,7 @@ const faqPageJsonLd = JSON.stringify({
       <h3>2. The agency rules — DACF Chapter 274 (Rules for Growing Hemp)</h3>
       <p>DACF implements the statute through <a href="https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/001c274.docx" target="_blank" rel="noopener noreferrer">Chapter 274, Rules for Growing Hemp</a>. These rules cover application, licensing, fees, monitoring, sampling, testing, and criminal background checks for growers and key participants. DACF adopted revised licensing rules in February 2023 that reduced fees for growers who choose grain or fiber production. The rules do not license hemp processors.</p>
       <h3>3. The federal program — USDA-approved Maine plan</h3>
-      <p>Maine operates under a USDA-approved <a href="https://www.ams.usda.gov/rules-regulations/hemp/state-and-tribal-plan-review" target="_blank" rel="noopener noreferrer">state hemp production plan</a>, with the <a href="https://www.ams.usda.gov/sites/default/files/media/StateofMaineHempProgramPlan.pdf" target="_blank" rel="noopener noreferrer">Maine Hemp Program Plan</a> on file with USDA. This is what lets Maine-licensed hemp (at ≤0.3% total THC) be marketed nationwide.</p>
+      <p>Maine operates under a USDA-approved <a href="https://www.ams.usda.gov/rules-regulations/hemp/state-and-tribal-plan-review" target="_blank" rel="noopener noreferrer">state hemp production plan</a>, with the <a href="https://www.ams.usda.gov/sites/default/files/media/StateofMaineHempProgramPlan.pdf" target="_blank" rel="noopener noreferrer">Maine Hemp Program Plan</a> on file with USDA. The plan governs production and crop testing; it does not authorize every finished product or sale in other states.</p>
       <div class="answer-capsule">
         <strong>Frame:</strong> Maine hemp law is a three-layer stack — the codified statute (Title 7 §2231), DACF's implementing rules (Ch. 274), and the USDA-approved state plan. All three must be read together; the statute and rules must stay aligned with federal law.
       </div>
@@ -172,7 +183,7 @@ const faqPageJsonLd = JSON.stringify({
 
     <section>
       <h2>Who Regulates Hemp in Maine</h2>
-      <p>The Maine Department of Agriculture, Conservation and Forestry (DACF) is the licensing authority for growing hemp in Maine. It operates Maine's <a href="https://www.ams.usda.gov/rules-regulations/hemp/state-and-tribal-plan-review" target="_blank" rel="noopener noreferrer">USDA-approved hemp production plan</a>. All hemp licensed in Maine meets the USDA definition of hemp (total THC at or below 0.3% on a dry-weight basis) and can be marketed nationwide.</p>
+      <p>The Maine Department of Agriculture, Conservation and Forestry (DACF) is the licensing authority for growing hemp in Maine. It operates Maine's <a href="https://www.ams.usda.gov/rules-regulations/hemp/state-and-tribal-plan-review" target="_blank" rel="noopener noreferrer">USDA-approved hemp production plan</a>. The plan applies crop testing requirements to licensed growers. A grower license does not establish a crop’s test result or a finished product’s legal status.</p>
       <p>Three boundaries keep the program distinct:</p>
       <ul>
         <li><strong>DACF licenses growing only.</strong> It does not license or regulate the processing of hemp and keeps no list of processors or markets.</li>
@@ -330,13 +341,13 @@ const faqPageJsonLd = JSON.stringify({
         <li><strong>Stay within 0.3% total THC.</strong> Destroy over-limit crop if remediation is not feasible; you pay the cost.</li>
         <li><strong>Meet reporting deadlines:</strong> planting report within 14 days, FSA-578 at planting, 30-day pre-harvest notice if unsampled, post-harvest report.</li>
         <li><strong>DACF does not regulate processing.</strong> If your business is extraction or manufacturing, confirm your licensing path separately — DACF keeps no processor list, and hemp-derived food/products have separate food-safety licensing requirements.</li>
-        <li><strong>Watch the federal definition change.</strong> The FY2026 federal redefinition of hemp could affect full-spectrum products and is scheduled to take effect around November 2026 unless contested legislation changes course.</li>
+        <li><strong>Check finished products separately.</strong> Federal law sets December 11, 2026 for the broader changes; read the <a href="#hemp-federal-rules">federal definition and product exclusions</a> before making sale or distribution decisions.</li>
       </ul>
     </section>
 
     <section>
       <h2>Where Hemp Law Stands Now: Status Table</h2>
-      <p>The different legal states around Maine hemp should not be collapsed into one "current law" bucket. This table separates what is operative, what was enacted and is operative, what failed, and what is federal-pending.</p>
+      <p>Maine’s production rules, state retail rules and the federal definition have different scopes.</p>
       <table class="comparison-table" aria-label="Maine hemp legal status summary">
         <thead>
           <tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Notes</th></tr>
@@ -344,10 +355,10 @@ const faqPageJsonLd = JSON.stringify({
         <tbody>
           <tr><td>Title 7 M.R.S. §2231 (definitions, grower license, fees, annual report)</td><td>Operative</td><td>Core Maine hemp statute; DACF implements it.</td></tr>
           <tr><td>DACF Chapter 274 rules (Ch. 274, Rules for Growing Hemp)</td><td>Operative</td><td>Revised February 2023; reduced grain/fiber fees; no processor licensing.</td></tr>
-          <tr><td>Maine USDA-approved hemp plan</td><td>Operative</td><td>Allows Maine hemp marketed at ≤0.3% total THC nationwide.</td></tr>
+          <tr><td>Maine USDA-approved hemp plan</td><td>Operative</td><td>Governs Maine hemp production and crop testing; does not clear finished products for sale.</td></tr>
           <tr><td>PL 2025, c. 416 (LD 1920) — potentially intoxicating hemp, 21+, packaging</td><td>Operative (emergency)</td><td>Effective June 24, 2025; also amended Title 28-A liquor provisions.</td></tr>
           <tr><td>LD 1983 — regulate intoxicating hemp under adult-use cannabis</td><td>Dead</td><td>Withdrawn (Leave to Withdraw) January 13, 2026; not law, not pending.</td></tr>
-          <tr><td>Federal FY2026 hemp definition change</td><td>Pending federal watch</td><td>Enacted in Nov 2025 appropriations; total-THC standard effective ~Nov 2026; contested by H.R. 7024 / H.R. 7010.</td></tr>
+          <tr><td>Federal hemp definition</td><td>Enacted in stages</td><td>Two product exclusions apply from November 12, 2026. The broader amendments have a December 11, 2026 statutory date.</td></tr>
         </tbody>
       </table>
     </section>
@@ -358,10 +369,11 @@ const faqPageJsonLd = JSON.stringify({
       <p>Current Maine law instead regulates potentially intoxicating hemp products under Title 7 M.R.S. §2231 and related liquor-code provisions. Because LD 1983 is dead, do not rely on it as pending law. A separate stakeholder group convened by DACF at the Legislature's request recommended age-gating all hemp products (other than fiber and grain) to 21+, but that is a recommendation, not enacted law.</p>
     </section>
 
-    <section>
-      <h2>Federal Watch: Total-THC Definition Change</h2>
-      <p>At the federal level, hemp policy is in flux. The federal FY2026 Agriculture appropriations law signed in November 2025 significantly reworks the federal definition of hemp and hemp-derived cannabinoid products toward a total-THC standard, with an effective date around November 2026. DACF's FY2024 annual report observes this new definition will effectively ban intoxicating hemp in consumer products and may also criminalize full-spectrum hemp oil products (tinctures, topicals) that are the core market for many Maine growers.</p>
-      <p>The change is contested by pending federal bills (including H.R. 7024 and H.R. 7010) and Senate delay efforts. This is a federal watch item, not current Maine law. Maine's operative definition remains the 0.3% total-THC dry-weight standard in Title 7 M.R.S. §2231 as implemented by DACF. Recheck federal status before relying on any national hemp definition.</p>
+    <section id="hemp-federal-rules">
+      <h2>Federal hemp rules: crops and finished products</h2>
+      <p><a href={federalDefinition}>Public Law 119-37, §781</a> changes the federal hemp definition. <a href={federalSchedule}>Public Law 119-103, §2019</a> sets December 11, 2026 for the broader amendments. Before that date, §781 applies only to the two exclusions for intermediate and finished cannabinoid products containing cannabinoids the cannabis plant cannot naturally produce. Those exclusions took effect November 12, 2026.</p>
+      <p><strong>Crop testing and finished products use different measurements.</strong> Crop testing uses a total-THC percentage on a dry-weight basis. The amended federal definition includes THCA in total THC and separately excludes finished hemp-derived cannabinoid products containing <strong>more than 0.4 mg per container</strong> of covered cannabinoids combined: total THC including THCA, plus other cannabinoids the federal health secretary determines have similar effects or are marketed that way. This is not a per-serving limit. The law has other exclusions, so passing a crop test or meeting that amount by itself does not establish a product’s legal status.</p>
+      <p>In their <a href={maineHempNotice}>November 17 joint notice</a>, Maine’s Bureau of Alcoholic Beverages and Lottery Operations and Office of Cannabis Policy distinguish these federal hemp changes from products sold in compliance with Maine’s medical or adult-use program that do not contain hemp-derived cannabinoids. Check current federal and Maine guidance for the specific product before making business decisions. This section describes the enacted schedule, not the status of litigation or enforcement.</p>
     </section>
 
     <section>
@@ -406,11 +418,11 @@ const faqPageJsonLd = JSON.stringify({
     <section class="content-verification">
       <div class="verification-badge">
         <span class="verification-icon">◆</span>
-        <span class="verification-text"> Last reviewed <strong>2026-08-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the DACF Hemp Program, USDA, and Maine Legislature primary sources cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
+        <span class="verification-text">The December 10 update reviewed the federal timeline and the crop-versus-product distinction. The August 6 review by Calvin Waters and Margaret Finch covered the original Maine cultivation guide. Fee and program data were not refreshed in December.</span>
       </div>
     </section>
 
-    <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
+    <p class="editorial-note"><strong>Editorial note.</strong> See the <a href="/about/corrections#hemp-federal-definition-timeline">federal timeline correction</a> and its primary sources.</p>
     <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
 
     <AutoRelated currentPath="/guides/maine-hemp-cultivation-guide" currentTopics={topics} section="Compliance &amp; Legal" limit={6} />

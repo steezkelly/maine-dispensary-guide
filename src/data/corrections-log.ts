@@ -65,6 +65,21 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'hemp-federal-definition-timeline',
+    title: 'Maine hemp guide: federal dates and the finished-product rule',
+    severity: 'material',
+    category: 'regulation',
+    what_was_wrong: 'The guide listed an approximate November date for the whole federal change and implied that passing a crop test qualified hemp products for nationwide sale.',
+    what_is_correct: 'The enacted schedule distinguishes two product exclusions that took effect November 12 from the broader December 11 amendments. One of the broader exclusions is measured per finished container. The crop test does not decide whether a finished product qualifies.',
+    verified_via: [
+      { label: 'Public Law 119-37, section 781', url: 'https://www.govinfo.gov/content/pkg/PLAW-119publ37/html/PLAW-119publ37.htm' },
+      { label: 'Public Law 119-103, section 2019', url: 'https://www.govinfo.gov/content/pkg/PLAW-119publ103/pdf/PLAW-119publ103.pdf#page=17' },
+      { label: 'Maine BABLO and OCP: joint hemp notice', url: 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/2026-11/BABLO-OCP%20Notice%20of%20Federal%20Hemp%20Changes%20Effective%20December%2011%2C%202026.pdf' },
+    ],
+    published_in: [{ name: 'Maine Hemp Cultivation Guide', href: '/guides/maine-hemp-cultivation-guide' }],
+  },
+  {
+    date: '2026-12-10',
     slug: 'ellsworth-cannabis-license-snapshot',
     title: 'Ellsworth guide: separate medical registration, adult-use licensing and store hours',
     severity: 'material',
