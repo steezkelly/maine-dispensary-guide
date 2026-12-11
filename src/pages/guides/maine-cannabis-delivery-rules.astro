@@ -10,12 +10,12 @@ const article = {
   authorId: 'eliot-nash',
   authorTitle: 'Market & Real Estate Analyst',
   publishDate: '2026-01-22',
-  modifiedDate: '2026-07-26',
+  modifiedDate: '2026-12-11',
   section: 'Compliance'
 };
 
 const topics = ['compliance'];
-const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Does Maine issue a cannabis courier license?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No standalone adult-use courier or delivery-service license appears in Title 28-B. Authorized existing licensees may deliver within their license authority, and cannabis stores may not use a third-party delivery service.\"}}, {\"@type\": \"Question\", \"name\": \"Can adult-use cannabis be delivered to a town without a retail store?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, an authorized licensee may deliver to an eligible destination even when the municipality has not authorized a local adult-use store. The municipality may regulate time, place, and manner but may not prohibit the authorized delivery or require a separate delivery permit.\"}}, {\"@type\": \"Question\", \"name\": \"Can a friend receive my adult-use order?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The employee must verify that the recipient is at least 21 and is the same person who placed the order.\"}}, {\"@type\": \"Question\", \"name\": \"Can a hotel accept delivery?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only if an authorized hotel representative has given express written permission using the OCP process and the location is otherwise eligible.\"}}, {\"@type\": \"Question\", \"name\": \"Is medical delivery the same as adult-use delivery?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Medical activity is governed by Title 22 and the Maine Medical Use of Cannabis Program; adult-use delivery is governed by Title 28-B and the adult-use rules.\"}}]}";
+const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Does Maine issue a cannabis courier license?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No standalone adult-use courier or delivery-service license appears in Title 28-B. Authorized existing licensees may deliver within their license authority, and cannabis stores may not use a third-party delivery service.\"}}, {\"@type\": \"Question\", \"name\": \"Can adult-use cannabis be delivered to a town without a retail store?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, an authorized licensee may deliver to an eligible destination even when the municipality has not authorized a local adult-use store. The safe-zone, location and applicable hours rules still matter.\"}}, {\"@type\": \"Question\", \"name\": \"Can a friend receive my adult-use order?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The employee must verify that the recipient is at least 21 and is the same person who placed the order.\"}}, {\"@type\": \"Question\", \"name\": \"Can a hotel accept delivery?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only if an authorized hotel representative has given express written permission using the OCP process and the location is otherwise eligible.\"}}, {\"@type\": \"Question\", \"name\": \"Is medical delivery the same as adult-use delivery?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Medical activity is governed by Title 22 and the Maine Medical Use of Cannabis Program; adult-use delivery is governed by Title 28-B and the adult-use rules.\"}}]}";
 ---
 
 <Layout
@@ -37,14 +37,15 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
     summary { font-weight: 700; cursor: pointer; }
     .source-note { font-size: 0.9rem; color: var(--color-text-light); }
     article { max-width: 42rem; margin: 0 auto; }
+    :global(body:has(#adult-use-delivery-reference) .guide-sidebar .author-badge) { display: none; }
   </style>
-  <article>
+  <article id="adult-use-delivery-reference">
 
   <h1>Maine Cannabis Delivery Laws</h1>
   <p class="lede">Maine permits delivery in both the adult-use and medical programs, but they operate under different statutes and credentials. Adult-use delivery is performed by authorized adult-use licensees—not by a separate state “cannabis courier” license.</p>
 
-  <Callout title="The key correction" type="warning">
-    Maine does not issue a standalone adult-use cannabis courier or delivery-service license. Title 28-B authorizes specific existing licensees to make consumer deliveries, and the current compliance rule prohibits a cannabis store from using a third-party delivery service.
+  <Callout title="Medical and adult-use delivery are different" type="warning">
+    This page covers adult-use delivery. For a medical cannabis order, start with the <a href="/blog/maine-medical-patient-delivery-services-2026">medical patient delivery guide</a>. Maine does not issue a standalone adult-use courier license; state law authorizes certain existing licensees.
   </Callout>
 
   <section>
@@ -52,7 +53,7 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
     <div class="fact-grid">
       <div class="fact"><strong>Who may deliver</strong>Cannabis stores, tier 1 and tier 2 cultivation facilities, nursery cultivation facilities, and products manufacturing facilities, within the limits of their licenses.</div>
       <div class="fact"><strong>Who may receive</strong>An adult-use consumer age 21 or older whose age and identity are verified.</div>
-      <div class="fact"><strong>Where</strong>A private residence, hotel, or other business; hotel and business deliveries require written authorization.</div>
+      <div class="fact"><strong>Where</strong>An eligible private residence, hotel, or other business outside a municipal safe zone. Hotels and other businesses require written authorization.</div>
       <div class="fact"><strong>When</strong>Between 7 a.m. and 10 p.m. local time, or narrower locally permitted hours.</div>
       <div class="fact"><strong>Tracking</strong>Each order needs a sales delivery manifest generated by the state tracking system.</div>
       <div class="fact"><strong>Who may not deliver</strong>An unlicensed marketplace, gig driver, or third-party delivery service acting independently of the authorized licensee.</div>
@@ -61,7 +62,7 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
 
   <section>
     <h2>What 28-B M.R.S. §504(9) authorizes</h2>
-    <p><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html" target="_blank" rel="noopener noreferrer">Title 28-B, section 504(9)</a> permits an authorized licensee to deliver a sales order to an adult-use consumer at a private residence. It also permits delivery to a hotel or other private business when the business has given express written permission.</p>
+    <p><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html" target="_blank" rel="noopener noreferrer">Title 28-B, section 504(9)</a> authorizes limited delivery and excludes municipal safe zones. <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf">Chapter 30 §1(8)(F)</a> limits adult-use store deliveries to eligible private residences, hotels and other businesses; a hotel or other business must give express written consent.</p>
     <p>The authorized license types are:</p>
     <ul>
       <li>a cannabis store;</li>
@@ -78,8 +79,8 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
       <thead><tr><th>Destination</th><th>Current rule</th></tr></thead>
       <tbody>
         <tr><td>Private residence</td><td>Permitted if the location is not in a municipally designated drug-free safe zone.</td></tr>
-        <tr><td>Hotel</td><td>Permitted only with express written permission from an authorized hotel representative, using OCP's form.</td></tr>
-        <tr><td>Other private business</td><td>Permitted only with express written permission from an authorized representative, using OCP's form.</td></tr>
+        <tr><td>Hotel</td><td>Permitted only with express written permission from an authorized hotel representative, using OCP's form, and only if the destination is outside a municipally designated safe zone.</td></tr>
+        <tr><td>Other private business</td><td>Permitted only with express written permission from an authorized representative, using OCP's form, and only if the destination is outside a municipally designated safe zone.</td></tr>
         <tr><td>Public place or roadside handoff</td><td>Not an authorized consumer-delivery destination.</td></tr>
         <tr><td>Across state lines or through the mail</td><td>Not permitted. Maine authorization does not override federal law.</td></tr>
       </tbody>
@@ -100,7 +101,7 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
 
   <section>
     <h2>Operational requirements for adult-use licensees</h2>
-    <p>The <a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">current Chapter 30 compliance rules</a>, effective November 6, 2024, require more than simply sending an employee in a vehicle:</p>
+    <p>The <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">current Chapter 30 compliance rules</a>, effective November 6, 2024, require more than simply sending an employee in a vehicle:</p>
     <ul>
       <li>Delivery must appear in the licensee's approved facility plan of record.</li>
       <li>Delivering employees must hold the required individual identification card and be trained to verify age and identity.</li>
@@ -115,26 +116,25 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
 
   <section>
     <h2>What municipalities may regulate</h2>
-    <p>Section 504(9) limits local barriers to adult-use delivery. A municipality may not prohibit an authorized licensee from delivering to a private residence, hotel, or business in the municipality. It may regulate the time, place, and manner of delivery, including restricting hours and delivery locations, but it may not require the delivering licensee to obtain a separate local delivery license or permit.</p>
+    <p>Section 504(9) says a municipality cannot prohibit delivery authorized under that subsection. The state rule recognizes narrower retail hours permitted by local regulation, and bars delivery to private residences, hotels and other businesses in a municipal safe zone. This does not establish that a particular address is eligible; check the destination and applicable local rules.</p>
     <p>This is different from local authorization for a cannabis establishment's physical licensed premises. Delivery into a municipality does not mean the town has authorized an adult-use store there.</p>
   </section>
 
   <section>
     <h2>Medical cannabis delivery is a separate program</h2>
-    <p>Maine's medical-use law defines “medical use” to include delivery, transfer, and transportation related to treating or alleviating a qualifying patient's diagnosis or symptoms. Medical transfers are governed by <a href="https://legislature.maine.gov/statutes/22/title22ch558-Csec0.html" target="_blank" rel="noopener noreferrer">Title 22, chapter 558-C</a> and <a href="https://www.maine.gov/dafs/ocp/medical-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP's medical-program rules</a>.</p>
-    <p>The relevant state registrations are medical-program roles such as registered caregiver and registered dispensary—not a general “medical cannabis courier” license. Patients should verify the provider's program status and the credentials required for the transaction. Medical rules, patient qualifications, transfer limits, and visiting-patient requirements are distinct from the adult-use delivery framework above.</p>
+    <p><a href="https://legislature.maine.gov/statutes/22/title22sec2423-A.html">Title 22 §2423-A(2)(O)</a> governs authorized caregiver conduct under the medical program. Do not apply the adult-use destination or recipient rules above to medical orders. See the <a href="/blog/maine-medical-patient-delivery-services-2026">medical delivery reference</a> for patient credentials and what the July 2026 law changed.</p>
   </section>
 
   <section>
     <h2>Primary sources</h2>
     <ul>
       <li><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html" target="_blank" rel="noopener noreferrer">28-B M.R.S. §504 — authorized retail and delivery activity</a></li>
-      <li><a href="https://www.maine.gov/dafs/ocp/adult-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP adult-use rules and statutes index</a></li>
-      <li><a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">18-691 C.M.R. ch. 30 — compliance rules, effective November 6, 2024</a></li>
-      <li><a href="https://www.maine.gov/dafs/ocp/resources/faq" target="_blank" rel="noopener noreferrer">OCP frequently asked questions</a></li>
+      <li><a href="https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP adult-use rules and statutes index</a></li>
+      <li><a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">18-691 C.M.R. ch. 30 — compliance rules, effective November 6, 2024</a></li>
+      <li><a href="https://www11.maine.gov/dafs/ocp/resources/faq" target="_blank" rel="noopener noreferrer">OCP frequently asked questions</a></li>
       <li><a href="https://legislature.maine.gov/statutes/22/title22ch558-Csec0.html" target="_blank" rel="noopener noreferrer">Title 22, chapter 558-C — Maine Medical Use of Cannabis Act</a></li>
     </ul>
-    <p class="source-note">Sources reviewed July 26, 2026. If a summary here conflicts with a current statute, rule, license condition, or municipal ordinance, follow the controlling authority and obtain legal advice.</p>
+    <p class="source-note">Adult-use destination and municipal rules, and the medical delivery reference, checked December 11, 2026. If a summary here conflicts with a current statute, rule, license condition, or municipal ordinance, follow the controlling authority and obtain legal advice.</p>
   </section>
 
   <section id="hub-cross-links">
@@ -155,7 +155,7 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
     <h2>Frequently asked questions</h2>
     <script type="application/ld+json" set:html={faqPageJsonLd} is:inline></script>
     <details data-faq data-faq-id="maine-courier-license"><summary>Does Maine issue a cannabis courier license?</summary><p>No standalone adult-use courier or delivery-service license appears in Title 28-B. Authorized existing licensees may deliver within their license authority, and cannabis stores may not use a third-party delivery service.</p></details>
-    <details data-faq data-faq-id="delivery-no-local-store"><summary>Can adult-use cannabis be delivered to a town without a retail store?</summary><p>Yes, an authorized licensee may deliver to an eligible destination even when the municipality has not authorized a local adult-use store. The municipality may regulate time, place, and manner but may not prohibit the authorized delivery or require a separate delivery permit.</p></details>
+    <details data-faq data-faq-id="delivery-no-local-store"><summary>Can adult-use cannabis be delivered to a town without a retail store?</summary><p>Yes, an authorized licensee may deliver to an eligible destination even when the municipality has not authorized a local adult-use store. The safe-zone, location and applicable hours rules still matter.</p></details>
     <details data-faq data-faq-id="delivery-recipient"><summary>Can a friend receive my adult-use order?</summary><p>No. The employee must verify that the recipient is at least 21 and is the same person who placed the order.</p></details>
     <details data-faq data-faq-id="delivery-hotel"><summary>Can a hotel accept delivery?</summary><p>Only if an authorized hotel representative has given express written permission using the OCP process and the location is otherwise eligible.</p></details>
     <details data-faq data-faq-id="delivery-medical-vs-adult-use"><summary>Is medical delivery the same as adult-use delivery?</summary><p>No. Medical activity is governed by Title 22 and the Maine Medical Use of Cannabis Program; adult-use delivery is governed by Title 28-B and the adult-use rules.</p></details>
@@ -164,10 +164,10 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
   <p class="disclaimer"><strong>Disclaimer:</strong> This page provides general information, not legal advice. Cannabis law and local rules can change. Verify the current statute, OCP rules, license conditions, and municipal requirements.</p>
 
   <section class="content-verification">
-    <div class="verification-badge"><span class="verification-icon">◆</span><span class="verification-text"> Last reviewed <strong>2026-07-26</strong> against Title 28-B §504(9), Title 22 chapter 558-C, OCP's FAQ, and the effective Chapter 30 compliance rule. Editorial methodology and reviewer bios are available at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>.</span></div>
+    <div class="verification-badge"><span class="verification-icon">◆</span><span class="verification-text"> July 26, 2026 editorial review on record. This update separately checked adult-use destinations and medical-delivery scope on December 11, 2026. Editorial methodology and reviewer bios are available at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>.</span></div>
   </section>
 
-  <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a>.</p>
+  <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections#adult-use-delivery-safe-zones" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a>.</p>
   <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> See the publisher-managed <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">editorial bylines and reviewer roles</a>.</p>
   </article>
 </Layout>

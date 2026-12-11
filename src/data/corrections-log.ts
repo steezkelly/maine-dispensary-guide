@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "adult-use-delivery-safe-zones",
+    "title": "Maine adult-use delivery: safe zones and the separate medical program",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The destination table did not apply the safe-zone condition to hotels and other businesses, and the guide made a categorical claim about local delivery permits without citing an applicable provision.",
+    "what_is_correct": "Chapter 30 §1(8)(F) limits adult-use store deliveries to private residences, hotels and other businesses outside municipal safe zones. Hotels and other businesses also require express written consent on the OCP form. Title 28-B §504(9) bars municipalities from prohibiting delivery authorized by that subsection. Medical caregiver delivery follows separate Title 22 authority.",
+    "verified_via": [
+      {
+        "label": "Maine law: adult-use limited delivery",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html"
+      },
+      {
+        "label": "OCP: Chapter 30 compliance rule",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf"
+      },
+      {
+        "label": "Maine law: medical caregiver conduct",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine cannabis delivery laws",
+        "href": "/guides/maine-cannabis-delivery-rules"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "maine-rso-medical-and-safety-claims",
     "title": "Rick Simpson oil: treatment claims, strength and accidental exposure",
     "severity": "critical",
