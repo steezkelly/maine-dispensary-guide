@@ -76,7 +76,7 @@ export const GET: APIRoute = () => {
   <channel>
     <title>Maine Dispensary Guide — Editorial Corrections Log</title>
     <link>${xmlEscape(PAGE_URL)}</link>
-    <description>Every material correction to a Maine Dispensary Guide guide, blog post, or compliance citation, with severity, topic, what was wrong, what is correct, and primary sources.</description>
+    <description>Published corrections to Maine Dispensary Guide, with severity, topic, what changed, and the sources behind the correction.</description>
     <language>en-US</language>
     <atom:link href="${xmlEscape(FEED_URL)}" rel="self" type="application/rss+xml" />
     <lastBuildDate>${rfc822(LATEST_CORRECTION_DATE)}</lastBuildDate>

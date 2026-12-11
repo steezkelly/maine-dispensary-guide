@@ -92,7 +92,7 @@ const correctionListJsonLd = {
 
 <Layout
   title="Editorial Corrections Log — Maine Dispensary Guide"
-  description="Public corrections log for Maine Dispensary Guide. Every material correction to a guide, blog post, or compliance citation is documented here with date, severity, category, what was wrong, what is correct, and the primary sources that confirm the fix."
+  description="Published corrections to Maine Dispensary Guide, with dates, severity, what changed, and the sources behind the correction."
   breadcrumbs={breadcrumbs}
   article={article}
 >
@@ -388,6 +388,7 @@ const correctionListJsonLd = {
   }
 
   .methodology {
+    scroll-margin-top: 7rem;
     background: var(--color-surface);
     border-radius: 1rem;
     padding: 2rem;
@@ -573,7 +574,9 @@ const correctionListJsonLd = {
 <article>
   <section class="corrections-hero">
     <h1>Editorial Corrections Log</h1>
-    <p class="lead">Every material correction to a Maine Dispensary Guide guide, blog post, or compliance citation is documented here, reverse-chronologically, with the date, what was wrong, what is correct, and the primary sources that confirm the fix. We publish this log publicly because transparent self-correction is the strongest signal of editorial trustworthiness an E-E-A-T site can offer.</p>
+    <p class="lead">This log records corrections we’ve published: what was wrong, what changed, and which sources support the correction. It is not a complete audit of every page. If an issue is not listed here, that does not mean the claim has been checked.</p>
+    <p><a href="#methodology">How we handle corrections</a> · <a href="/about#report-an-error">Report an error</a></p>
+    <p><small>Methodology updated <time datetime="2026-12-11">December 11, 2026</time>.</small></p>
     <div class="correction-summary" aria-label="Summary of corrections published">
       <div class="summary-item">
         <div class="summary-value">{totalCorrections}</div>
@@ -586,10 +589,6 @@ const correctionListJsonLd = {
       <div class="summary-item">
         <div class="summary-value">{counts.severity.material}</div>
         <div class="summary-label">Material severity</div>
-      </div>
-      <div class="summary-item">
-        <div class="summary-value">100%</div>
-        <div class="summary-label">Primary-source backed</div>
       </div>
     </div>
     <div
@@ -667,18 +666,16 @@ const correctionListJsonLd = {
     </div>
     <p
       class="corrections-empty"
-      role="status"
-      aria-live="polite"
       data-corrections-empty
       hidden
     >No corrections match this combination. <button type="button" class="filter-chip" data-corrections-reset>Clear filters</button></p>
   </section>
 
   <Callout title="How to use this page" type="info">
-    If you used one of our guides before {latestCorrectionDate} and want to know whether anything you read has since been corrected, search the descriptions below for keywords from the article you read (operator name, address, statute citation, dollar figure). When in doubt about operator data — addresses, hours, license types — verify directly with the operator before making business decisions.
+    Read a guide before {latestCorrectionDate}, the latest date in this log? Use your browser’s Find command to look for its title, a key term, or a section of law. Check licensing against the regulator’s records and confirm current hours with the business. A dated correction is not a fresh check of every detail.
   </Callout>
 
-  <section class="corrections-section" aria-labelledby="recent-corrections-heading">
+  <section class="corrections-section" id="correction-records" aria-labelledby="recent-corrections-heading">
     <h2 id="recent-corrections-heading">Recent corrections (most recent first)</h2>
     {corrections.map((c) => {
       const sev = severityMeta[c.severity];
@@ -758,21 +755,17 @@ const correctionListJsonLd = {
 
     </section>
 
-  <section class="methodology">
+  <section class="methodology" id="methodology">
     <h2>How we handle corrections</h2>
-    <p>Editorial corrections are a leading indicator of editorial integrity. Here is how our process works:</p>
     <ul>
-      <li><strong>Detection.</strong> Corrections come from primary-source research, internal re-audits, operator feedback, and reader reports. AI-assisted spotting is used as a starting point but every entry on this page is reviewed by a human editor before publication.</li>
-      <li><strong>Severity.</strong> Every claim touching YMYL (regulatory, financial, operator data) is checked against statute, the operator's own current site, the relevant municipal office, and primary news sources. Material errors are corrected, not papered over. <strong>Critical</strong> = a YMYL-impacting factual error (statute cap, vote outcome, fabricated citation). <strong>Material</strong> = wrong but non-irreversible (drift in operator data, missing primary-source hyperlink, regulator-vs-regulator conflation). <strong>Minor</strong> = navigational or formatting drift; no body-text fact was wrong.</li>
-      <li><strong>Action.</strong> Each correction updates the affected guide with a primary-source citation, modifies the article date, and pushes an entry into this log on the same commit.</li>
-      <li><strong>Re-review.</strong> After a correction, we add a quarterly reviewer spot-check on the topic to catch any reintroduced error.</li>
-      <li><strong>No fabrication.</strong> When a house number is unknown or a statute citation is unverified, we say so explicitly in the article — we do not invent a plausible-looking value.</li>
-      <li><strong>Reader reports.</strong> Spot an error? Email <a href="mailto:corrections@mainedispensaryguide.com">corrections@mainedispensaryguide.com</a>. Confirmed reports are corrected within five business days; nothing about the reporter is published without consent.</li>
+      <li><strong>Find and check the claim.</strong> Reviews and reader reports can surface errors. AI can help spot issues; it is not a source. We look for the relevant evidence, such as a current statute, an agency record, or a municipal decision. When the evidence is incomplete or conflicts, we say what remains uncertain.</li>
+      <li><strong>Record the change.</strong> Entries describe the error, the correction, and the evidence behind it. The date applies to the correction described, not to every claim on the affected page.</li>
+      <li><strong>Report an error.</strong> Email <a href="mailto:corrections@mainedispensaryguide.com">corrections@mainedispensaryguide.com</a> with the page link, the claim, and a source if you have one. Please leave out personal details that aren’t needed to check the claim.</li>
     </ul>
 
     <details class="methodology-details">
       <summary><strong>How we classify correction severity — full rubric</strong></summary>
-      <p>The severity tag on each entry is assigned by the editor who files the correction, with peer review by a second editor for Critical entries. The decision is binary: <em>could a reader act on the wrong number?</em> If yes, escalate to Critical. If the wrong value is visible only in a footnote or a link target, it stays Minor.</p>
+      <p>Severity labels describe how much a mistake could matter to a reader. Critical errors can affect a decision about health, legal obligations, or finances. Material errors affect understanding but generally pose less risk. Minor corrections fix navigation, formatting, or similar issues without changing a factual claim.</p>
 
       <table class="rubric-table" aria-label="Severity rubric">
         <thead>
@@ -812,10 +805,10 @@ const correctionListJsonLd = {
         </tbody>
       </table>
 
-      <p>When two severity definitions could plausibly apply, the more severe wins. The error log is not the place to be generous to ourselves.</p>
+      <p>An entry’s severity is about the mistake it records, not a rating of the updated page or of all earlier entries.</p>
     </details>
 
-    <p style="margin-top: 1rem; font-size: 0.9375rem; color: var(--color-text-light);">Last updated: {today}. This page is the canonical source for corrections published on mainedispensaryguide.com. <a href="/about/corrections/feed.xml" rel="alternate" type="application/rss+xml">Subscribe via RSS</a>.</p>
+    <p style="margin-top: 1rem; font-size: 0.9375rem; color: var(--color-text-light);">Latest correction entry: {today}. <a href="/about/corrections/feed.xml" rel="alternate" type="application/rss+xml">Subscribe via RSS</a>.</p>
   </section>
 </article>
 
@@ -823,8 +816,7 @@ const correctionListJsonLd = {
   // Corrections-log filter: two-axis (severity x category) interactive
   // filter. No framework, no build. State is two strings — current
   // severity + current category — kept on the root element as
-  // data-active-* so URLs can be deep-linked and the DOM stays the
-  // source of truth. Entries are hidden via the standard `hidden`
+  // data-active-* on the filter controls. Entries are hidden via the standard `hidden`
   // attribute so they remain in the DOM (and screen-reader-accessible
   // when re-shown) without layout flicker.
 
@@ -839,7 +831,7 @@ const correctionListJsonLd = {
 
   function applyFilter(root: HTMLElement): void {
     const state = readState(root);
-    const entries = root.querySelectorAll<HTMLElement>('.correction-entry');
+    const entries = document.querySelectorAll<HTMLElement>('#correction-records > .correction-entry');
     let visible = 0;
     entries.forEach((entry) => {
       const matchSeverity = !state.severity || entry.dataset.severity === state.severity;
@@ -863,26 +855,18 @@ const correctionListJsonLd = {
       btn.setAttribute('aria-pressed', String(v === state.category));
     });
 
-    // Announce the resulting view count for screen-reader users. The
-    // empty-state <p> already has aria-live=polite and is toggled via
-    // the [hidden] attribute above, so when no entries match the
-    // announcement is automatic.
-    if (visible > 0) {
-      const activeSeverity = state.severity ? `severity=${state.severity}` : 'all severities';
-      const activeCategory = state.category ? `topic=${state.category}` : 'all topics';
-      // Set a status message that screen readers will announce on the
-      // next focus, without polluting the visible DOM.
-      let status = document.getElementById('corrections-filter-status');
-      if (!status) {
-        status = document.createElement('p');
-        status.id = 'corrections-filter-status';
-        status.setAttribute('role', 'status');
-        status.setAttribute('aria-live', 'polite');
-        status.className = 'corrections-sr-only';
-        document.body.appendChild(status);
-      }
-      status.textContent = `Showing ${visible} of ${entries.length} corrections (${activeSeverity}, ${activeCategory}).`;
+    let status = document.getElementById('corrections-filter-status');
+    if (!status) {
+      status = document.createElement('p');
+      status.id = 'corrections-filter-status';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      status.className = 'corrections-sr-only';
+      document.body.appendChild(status);
     }
+    status.textContent = visible === 0
+      ? 'No corrections match these filters.'
+      : `Showing ${visible} of ${entries.length} corrections.`;
   }
 
   function init(): void {
@@ -913,13 +897,13 @@ const correctionListJsonLd = {
         applyFilter(root);
         return;
       }
-      // Reset (in the empty-state row)
-      if (target.hasAttribute('data-corrections-reset')) {
-        root.dataset.activeSeverity = '';
-        root.dataset.activeCategory = '';
-        applyFilter(root);
-        return;
-      }
+    });
+
+    document.querySelector('[data-corrections-reset]')?.addEventListener('click', () => {
+      root.dataset.activeSeverity = '';
+      root.dataset.activeCategory = '';
+      applyFilter(root);
+      root.querySelector<HTMLButtonElement>('[data-filter-severity=""]')?.focus();
     });
   }
 
