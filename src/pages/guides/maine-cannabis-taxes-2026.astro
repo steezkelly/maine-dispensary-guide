@@ -65,7 +65,7 @@ const faqs = [
   article={article}
   topics={topics}
 >
-  <article>
+  <article id="maine-cannabis-tax-guide">
     <header class="article-header">
       <h1>Maine Weed &amp; Cannabis Tax in 2026: 14% Rate &amp; 280E</h1>
       <p class="subtitle">What buyers pay at checkout, what cultivators pay separately, and where federal §280E applies</p>
@@ -163,6 +163,8 @@ const faqs = [
   </article>
 
   <style>
+    /* This guide uses its own dated editorial review, not the fixed July sidebar badge. */
+    :global(body:has(#maine-cannabis-tax-guide) .guide-sidebar .author-badge) { display: none; }
     article { max-width: 720px; margin: 0 auto; }
     .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
     .subtitle { font-size: 1.2rem; color: var(--color-text-light); }
