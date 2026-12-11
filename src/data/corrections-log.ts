@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "medical-delivery-handoff-and-id",
+    "title": "Medical delivery: caregiver handoff locations and visiting patient ID",
+    "severity": "critical",
+    "category": "regulation",
+    "what_was_wrong": "The delivery checklist mentioned safe zones without explaining the caregiver handoff location rule and did not clearly say visiting patients’ medical credentials and photo ID must come from the same approved jurisdiction.",
+    "what_is_correct": "The guide now explains the location rules for caregiver delivery under §2423-A(2)(O), including lease or rental terms and public-space restrictions. Visiting patients must present a valid medical credential and photo ID or driver’s license from the same approved jurisdiction.",
+    "verified_via": [
+      {
+        "label": "Maine law: caregiver authorized conduct",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html"
+      },
+      {
+        "label": "Maine law: visiting qualifying patients",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2423-D.html"
+      },
+      {
+        "label": "Maine OCP: visiting patient guidance",
+        "url": "https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine Medical Marijuana Patient Delivery Services in 2026",
+        "href": "/blog/maine-medical-patient-delivery-services-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "medical-pesticide-advisory-scope",
     "title": "January medical pesticide advisory: scope, source, and bill status",
     "severity": "critical",
