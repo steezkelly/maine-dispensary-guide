@@ -680,6 +680,8 @@ const correctionListJsonLd = {
     {corrections.map((c) => {
       const sev = severityMeta[c.severity];
       const cat = categoryMeta[c.category];
+      // Avoid adding new duplicate fragment IDs for legacy entries sharing a slug.
+      const hasUniqueSlug = corrections.filter(entry => entry.slug === c.slug).length === 1;
       return (
         <article
           class="correction-entry"
@@ -734,7 +736,7 @@ const correctionListJsonLd = {
             Verified via: {c.verified_via.map((src, i) => (
               <span>
                 {i > 0 && '; '}
-                <a href={src.url} rel="noopener noreferrer">{src.label}</a>
+                <a id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined} href={src.url} rel="noopener noreferrer">{src.label}</a>
               </span>
             ))}
           </p>
