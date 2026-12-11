@@ -181,35 +181,21 @@ const categories = [
   }
 ];
 
-const totalGuides = categories.reduce((sum, cat) => sum + cat.guides.length, 0);
 ---
 
 <Layout 
-  title="Maine Cannabis Resource Library — 150+ Expert Guides" 
-  description="Complete index of 150+ technical guides for Maine cannabis operators. Business licensing, compliance, Schedule III dual-license taxation, caregiver trade show sales, sun-grown 150-plant outdoor cultivation, city guides, and operational resources."
+  title="Maine Cannabis Resource Library | Guides by Topic"
+  description="Browse Maine Dispensary Guide’s resource library for consumer information, town guides, cannabis licensing, and industry reference material."
   heroImage="/images/heroes/all-guides.jpg"
-  article={{ author: "Eliot Nash", authorId: "eliot-nash", publishDate: "2026-01-05", modifiedDate: "2026-05-14", section: "Reference" }}
+  article={{ author: "Eliot Nash", authorId: "eliot-nash", publishDate: "2026-01-05", modifiedDate: "2026-12-11", section: "Reference" }}
   isHub={true}
 >
   <style>
 
   .page-header {
     text-align: center;
-    margin-bottom: 5rem;
-    padding-top: 2rem;
-  }
-
-  .hero-badge {
-    display: inline-block;
-    background: #143027;
-    color: var(--color-background);
-    padding: 0.5rem 1rem;
-    border-radius: 2rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
     margin-bottom: 1.5rem;
+    padding-top: 2rem;
   }
 
   .page-header h1 {
@@ -357,15 +343,15 @@ const totalGuides = categories.reduce((sum, cat) => sum + cat.guides.length, 0);
 
 </style>
 <section class="page-header">
-    <div class="hero-badge">{totalGuides} Expert Guides</div>
     <h1>Maine Cannabis Resource Library</h1>
-    <p class="lead">Everything you need to open, operate, and scale a compliant cannabis business in the Pine Tree State.</p>
+    <p class="lead">Find a starting point for consumers, town-by-town information, and industry guides.</p>
   </section>
 
   <section class="library-intro">
-    <p>This library covers every phase of the Maine cannabis business lifecycle — from navigating the Maine Office of Cannabis Policy (OCP) application process and securing municipal authorization, to day-to-day operations including Metrc inventory tracking, compliance reporting, and staff management.</p>
-    <p>City and town guides provide granular market analysis for 109 Maine municipalities, from Portland's competitive landscape to underserved opportunities in rural towns with no dispensaries. Technical guides address specific operational challenges including POS system selection, banking access, 280E tax strategy, edibles manufacturing, and delivery logistics.</p>
-    <p>New to Maine cannabis? Start with our <a href="/launch-checklist">2026 Launch Checklist</a> — a step-by-step roadmap from entity formation to your first day of sales — or browse the <a href="/start-here">Start Here</a> page for a visual phase-by-phase timeline.</p>
+    <p><strong>For consumers and patients:</strong> Start with the <a href="/learn">Maine Cannabis Consumer Guide</a>.</p>
+    <p><strong>For local information:</strong> Use the <a href="/find-a-dispensary">dispensary finder</a> or choose a town guide below.</p>
+    <p><strong>For operators and workers:</strong> See the <a href="/start-here">operator roadmap</a> and the <a href="/launch-checklist">adult-use launch checklist</a>.</p>
+    <p>This page is an index, not a review of every linked guide. Check the dates and sources on the individual pages.</p>
   </section>
 
   <div class="category-grid">
@@ -382,7 +368,7 @@ const totalGuides = categories.reduce((sum, cat) => sum + cat.guides.length, 0);
         </ul>
         {cat.name === "City & Regional Guides" && (
           <div class="view-all">
-            <a href="/guides">See all 109 town & regional guides →</a>
+            <a href="/guides">Browse town and regional guides →</a>
           </div>
         )}
         {cat.name === "Additional Technical Guides" && (
@@ -395,6 +381,6 @@ const totalGuides = categories.reduce((sum, cat) => sum + cat.guides.length, 0);
   </div>
 
   <Callout title="Start with the Launch Checklist" type="info">
-    New to Maine cannabis? Begin with our <a href="/launch-checklist">2026 Launch Checklist</a> — a step-by-step roadmap from entity formation to your first day of sales.
+    Opening an adult-use business? The <a href="/launch-checklist">Launch Checklist</a> explains conditional licensure, local authorization, and the active state license.
   </Callout>
 </Layout>
