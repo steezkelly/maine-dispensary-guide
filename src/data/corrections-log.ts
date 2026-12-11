@@ -65,6 +65,19 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-11',
+    slug: 'our-team-publisher-and-review',
+    title: 'Our Team page: clarify publisher responsibility and review claims',
+    severity: 'material',
+    category: 'cross-reference',
+    what_was_wrong: 'The Our Team page represented every regulatory claim as reviewed by a Maine-licensed professional and presented editorial profiles as evidence of credentials.',
+    what_is_correct: 'The page identifies the project’s founder and publisher responsibility, links to the explanation of editorial credits, and no longer makes a universal licensed-review claim.',
+    verified_via: [
+      { label: 'Maine Dispensary Guide: author attribution and editorial standards', url: 'https://mainedispensaryguide.com/about/authors#bylines' },
+    ],
+    published_in: [{ name: 'Our Team', href: '/about/our-team#editorial-roles' }],
+  },
+  {
+    date: '2026-12-11',
     slug: 'authors-editorial-attribution',
     title: 'Authors page: distinguish bylines from professional review',
     severity: 'material',
