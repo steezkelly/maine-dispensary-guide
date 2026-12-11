@@ -65,6 +65,23 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-11',
+    slug: 'glossary-patient-credentials-and-programs',
+    title: 'Glossary: correct patient eligibility, credentials, labels and federal tax terms',
+    severity: 'critical',
+    category: 'regulation',
+    what_was_wrong: 'The glossary described a debilitating condition as required for medical certification, listed a separate adult-use AIC, conflated two packaging symbols, and implied a universal federal cannabis tax treatment and a 70% or higher effective rate.',
+    what_is_correct: 'The glossary now separates Maine medical certification from adult-use business credentials and labeling. It defines the federal deduction restriction without asserting a tax rate and distinguishes the limited federal medical rescheduling from adult use.',
+    verified_via: [
+      { label: 'Maine law: medical certification', url: 'https://legislature.maine.gov/statutes/22/title22sec2423-B.html' },
+      { label: 'Maine law: adult-use Individual Identification Cards', url: 'https://legislature.maine.gov/statutes/28-b/title28-Bsec106.html' },
+      { label: 'Maine Office of Cannabis Policy: universal symbol', url: 'https://www11.maine.gov/dafs/ocp/resources/universal-symbol' },
+      { label: '26 U.S.C. §280E', url: 'https://uscode.house.gov/us/usc/t26/s280E/' },
+      { label: 'Federal Register: April 2026 final rule', url: 'https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm' },
+    ],
+    published_in: [{ name: 'Maine Cannabis Glossary', href: '/glossary' }],
+  },
+  {
+    date: '2026-12-11',
     slug: 'our-team-publisher-and-review',
     title: 'Our Team page: clarify publisher responsibility and review claims',
     severity: 'material',
