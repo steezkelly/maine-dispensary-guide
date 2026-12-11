@@ -65,6 +65,22 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'maine-edibles-program-and-tax-rules',
+    title: 'Maine edibles guide: medical taxes, testing and hemp rules',
+    severity: 'material',
+    category: 'regulation',
+    what_was_wrong: 'The guide implied every medical edible was taxed at 5.5%, treated the type of seller as deciding hemp legality, and described half of a gummy as an exact dose. It did not distinguish mandatory adult-use testing from medical contaminant testing.',
+    what_is_correct: 'Medical prepared food is taxed at 8%; medical cannabis is not subject to mandatory contaminant testing. Adult-use potency limits are not a dose recommendation, and hemp products must be assessed under their separate state and federal rules.',
+    verified_via: [
+      { label: 'Maine Revenue Services: sales and use tax rates', url: 'https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates' },
+      { label: 'Maine Office of Cannabis Policy: medical and adult-use FAQs', url: 'https://www11.maine.gov/dafs/ocp/resources/faq' },
+      { label: 'Maine OCP: adult-use THC limits and variance', url: 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/FINAL%20Testing%20FAQ%2010.16.2023.pdf#page=4' },
+      { label: 'Maine Legislature: hemp', url: 'https://legislature.maine.gov/statutes/7/title7sec2231.html' },
+    ],
+    published_in: [{ name: 'Are Edibles Legal in Maine?', href: '/blog/are-edibles-legal-in-maine' }],
+  },
+  {
+    date: '2026-12-10',
     slug: 'hemp-federal-definition-timeline',
     title: 'Maine hemp guide: federal dates and the finished-product rule',
     severity: 'material',
