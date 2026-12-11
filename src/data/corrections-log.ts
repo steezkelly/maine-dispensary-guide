@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "medical-pesticide-advisory-scope",
+    "title": "January medical pesticide advisory: scope, source, and bill status",
+    "severity": "critical",
+    "category": "regulation",
+    "what_was_wrong": "The article presented a dated advisory as breaking news and included unsupported claims about current product status, an Ellsworth licensing vote, and a company response. It also gave the wrong end date and disposition for LD 1847.",
+    "what_is_correct": "The January 22 notice covered five strains of medical cannabis concentrate sold by MarijuanaVille. Maine OCP issued a patient advisory, not a recall, and reported that the company agreed to remove the contaminated products voluntarily. The Legislature records LD 1847 as having died on adjournment on April 29, 2026.",
+    "verified_via": [
+      {
+        "label": "Maine OCP: January 22 patient advisory",
+        "url": "https://www11.maine.gov/dafs/ocp/recalls/marijuanaville-1-2026"
+      },
+      {
+        "label": "Maine OCP: January advisory announcement",
+        "url": "https://www11.maine.gov/dafs/ocp/news-events/news/maine-office-cannabis-policy-issues-medical-cannabis-patient-advisory-cannabis"
+      },
+      {
+        "label": "Maine Legislature: official LD 1847 status",
+        "url": "https://legislature.maine.gov/legis/bills/display_ps.asp?LD=1847&snum=132"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine’s January 2026 medical cannabis advisory",
+        "href": "/blog/maine-medical-cannabis-pesticide-advisory-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "purchase-guide-same-day-store-limit",
     "title": "Maine purchase limits: the same-day store rule and medical limits",
     "severity": "critical",
