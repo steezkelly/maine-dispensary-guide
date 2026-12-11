@@ -65,6 +65,22 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'resources-licensing-and-tax-references',
+    title: 'Resources hub: distinguish Maine licensing and state and federal tax rules',
+    severity: 'material',
+    category: 'compliance',
+    what_was_wrong: 'The resources hub described a Maine 8.93% gross-expense tax and treated federal §280E as if medical and adult-use marijuana were still subject to identical rules.',
+    what_is_correct: 'Maine provides an income-tax subtraction for eligible expenses disallowed under federal §280E, not a gross-expense tax. The hub now distinguishes the scope of the April 2026 federal rule and links to official licensing, sales tax and excise tax guidance in place of the outdated tool description.',
+    verified_via: [
+      { label: 'Federal Register: April 28, 2026 final rule', url: 'https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm' },
+      { label: 'Maine Legislature: 36 M.R.S. §5122', url: 'https://www.legislature.maine.gov/legis/statutes/36/title36sec5122.html' },
+      { label: 'Maine Legislature: 36 M.R.S. §5200-A', url: 'https://www.legislature.maine.gov/legis/statutes/36/title36sec5200-A.html' },
+      { label: 'Maine OCP: adult-use application process', url: 'https://www1.maine.gov/dafs/ocp/adult-use/application-process' },
+    ],
+    published_in: [{ name: 'Maine Cannabis Resources', href: '/resources#official-licensing-and-tax' }],
+  },
+  {
+    date: '2026-12-10',
     slug: 'maine-edibles-program-and-tax-rules',
     title: 'Maine edibles guide: medical taxes, testing and hemp rules',
     severity: 'material',
