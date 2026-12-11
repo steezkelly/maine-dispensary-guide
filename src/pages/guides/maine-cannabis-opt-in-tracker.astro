@@ -35,6 +35,8 @@ const activityClass = (value: string) => value === 'Y' ? 'yes' : value === 'unkn
   continuationMode="pilot"
 >
   <style>
+    :global(body:has(#maine-municipal-tracker) .guide-sidebar .author-badge) { display: none; }
+    article > .county-link:first-of-type::first-letter { font: inherit; float: none; padding: 0; color: inherit; }
     .subtitle { font-size: 1.2rem; color: var(--color-text-light); margin: 0 0 1.75rem; }
     .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
     .summary-card { border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 1rem; background: var(--color-surface, #fff); }
@@ -56,12 +58,12 @@ const activityClass = (value: string) => value === 'Y' ? 'yes' : value === 'unkn
     @media (max-width: 680px) { .summary-grid { grid-template-columns: 1fr; } th, td { padding: 0.55rem; } }
   </style>
 
-  <article>
+  <article id="maine-municipal-tracker">
     <header class="article-header">
       <h1>Maine Cannabis Municipal Authorization Tracker</h1>
       <p class="subtitle">A searchable, alphabetical directory of all {meta.municipality_count} incorporated Maine municipalities: {meta.municipality_type_counts.city} cities, {meta.municipality_type_counts.town} towns, and {meta.municipality_type_counts.plantation} plantations.</p>
     </header>
-    <p>Want the statewide picture rather than a single lookup? See the <a href="/blog/which-towns-allow-dispensaries-in-maine">county-by-county breakdown of recorded adult-use retail authorizations</a> from the same dated snapshot.</p>
+    <p class="county-link">Want the statewide picture rather than a single lookup? See the <a href="/blog/which-towns-allow-dispensaries-in-maine">county-by-county breakdown of recorded adult-use retail authorizations</a> from the same dated snapshot.</p>
 
     <Callout title="Use this as a starting point, not a lease approval" type="warning">
       OCP’s activity flags show municipal authorization recorded by the state. They do not confirm zoning, a current moratorium, a local license, or an operating cannabis business. Verify your address with the town clerk and OCP before signing a lease or investing.
