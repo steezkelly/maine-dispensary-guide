@@ -3,7 +3,6 @@ import Layout from '../../layouts/Layout.astro';
 import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
-import authors from '../../data/authors.json';
 import municipalData from '../../data/maine-municipal-authorization.json';
 import optInData from '../../data/maine-opt-in-towns.json';
 
@@ -12,12 +11,12 @@ const article = {
   authorId: "calvin-waters",
   authorTitle: "Licensing & Compliance Analyst",
   publishDate: "2026-07-21",
-  modifiedDate: "2026-08-11",
+  modifiedDate: "2026-12-11",
   section: "Policy & Legislation"
 };
 const topics = ["policy", "legislation", "municipal", "operator-guide"];
 
-// Compute stats from our proprietary dataset
+// Derive county and statewide totals from the same dated OCP snapshot as the tracker.
 const municipalities = municipalData.municipalities;
 const totalMunicipalities = municipalities.length;
 const authorized = municipalities.filter(m => m.status === 'retail_authorized');
@@ -28,6 +27,13 @@ const optedOutCount = optedOut.length;
 const unknownCount = unknown.length;
 const linkedActiveStoreCount = optInData.towns.reduce((sum, town) => sum + town.dispensaries_operating, 0);
 const authorizedPct = Math.round((authorizedCount / totalMunicipalities) * 100);
+const snapshot = municipalData.meta.ocp_model_refreshed_at.split('T')[0];
+const rosterDate = optInData.meta.source_artifacts.adult_use_roster.retrieved_at;
+const { city, town, plantation } = municipalData.meta.municipality_type_counts;
+const snapshotYear = snapshot.slice(0, 4);
+const trackerSearch = '/guides/maine-cannabis-opt-in-tracker#municipality-search';
+const officialModel = 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities';
+const localAuthorization = 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html';
 
 // Group authorized towns by county
 const byCounty: Record<string, string[]> = {};
@@ -35,26 +41,31 @@ for (const m of authorized) {
   if (!byCounty[m.county]) byCounty[m.county] = [];
   byCounty[m.county].push(m.name);
 }
-const countyEntries = Object.entries(byCounty).sort((a, b) => b[1].length - a[1].length);
+const countyEntries = Object.entries(byCounty)
+  .map(([county, names]) => [county, [...names].sort()] as const)
+  .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+const maxCountyCount = countyEntries[0]?.[1].length ?? 0;
+const leadingCounties = countyEntries.filter(([, names]) => names.length === maxCountyCount).map(([county]) => county);
+const countyLeaders = new Intl.ListFormat('en-US').format(leadingCounties);
 
 // Top 10 counties for the table
 const topCounties = countyEntries.slice(0, 10);
 
 const faqItems = [
-  { question: "How many towns in Maine allow dispensaries?", answer: `As of the OCP opt-in data refreshed ${municipalData.meta.ocp_model_refreshed_at.split('T')[0]}, ${authorizedCount} of Maine's ${totalMunicipalities} incorporated municipalities (${authorizedPct}%) are recorded as authorized for adult-use retail. The canonical model has ${optedOutCount} evidence-backed explicit opt-outs and ${unknownCount} municipalities with no recorded retail authorization; an OCP N activity flag alone is not treated as proof of an opt-out.` },
+  { question: "How many towns in Maine allow dispensaries?", answer: `As of the OCP opt-in data refreshed ${snapshot}, ${authorizedCount} of Maine's ${totalMunicipalities} incorporated municipalities (${authorizedPct}%) are recorded as authorized for adult-use retail. The canonical model has ${optedOutCount} evidence-backed explicit opt-outs and ${unknownCount} municipalities with no recorded retail authorization; an OCP N activity flag alone is not treated as proof of an opt-out.` },
   { question: "Does my town allow a dispensary?", answer: "Check our Municipal Authorization Tracker, then confirm the current local record with the municipal clerk. If the tracker shows 'no recorded retail authorization,' the OCP model does not establish the municipality's present local position; do not treat that status as authorization to open." },
   { question: "Can a town change its dispensary rules after authorizing retail?", answer: "Municipal authorization and local ordinances can change, but the effect on existing licensees depends on current state law and the municipality's ordinance. Do not assume grandfathering or a transition period; verify the current rule with the municipal clerk and OCP." },
   { question: "What does 'no recorded authorization' mean?", answer: "It means only that the OCP model does not record adult-use retail authorization for that municipality. It does not establish whether the municipality took no action, rejected a proposal, adopted a prohibition, or acted in some other way. Verify the current local record with the municipal clerk." },
-  { question: "Which county has the most dispensary-friendly towns?", answer: `York County leads with ${byCounty['York']?.length || 0} authorized municipalities, followed by Kennebec (${byCounty['Kennebec']?.length || 0}), Penobscot (${byCounty['Penobscot']?.length || 0}), and Oxford (${byCounty['Oxford']?.length || 0}). Southern and central Maine counties are generally more permissive than rural northern counties.` },
+  { question: "Which county has the most towns listed as authorized?", answer: `In the ${snapshot} snapshot, ${countyLeaders} ${leadingCounties.length === 1 ? "has" : "each have"} the highest count, at ${maxCountyCount}. This ranks counts, not how permissive a county is or how many stores are open.` },
   { question: "Do I need both town approval AND a state license?", answer: "Yes. Maine's adult-use licensing process requires written municipal authorization from the host municipality and the applicable state OCP license. Confirm the current municipal and state requirements before signing a lease or beginning operations." },
   { question: "How do I ask a town to authorize adult-use retail?", answer: "Start with the municipal clerk. Local procedures are ordinance-specific and may involve a council, select board, planning board, public hearing, town meeting, referendum, or another process. Ask for the current ordinance, application requirements, meeting schedule, and decision timeline rather than relying on a statewide estimate." },
-  { question: "Are there towns with moratoriums on dispensaries?", answer: "Some Maine towns have enacted temporary moratoriums while they develop cannabis regulations. A moratorium is not a permanent ban — it pauses new applications until the town adopts rules. Check with your town clerk for current moratorium status." }
+  { question: "Are there towns with moratoriums on dispensaries?", answer: "Some Maine towns have enacted temporary moratoriums while they develop cannabis regulations. A moratorium is temporary. Check the town’s current ordinance or notice for the activities it covers and the dates it applies." }
 ];
 ---
 
 <Layout
-  title="Which Towns Allow Dispensaries in Maine? 78 of 485 (2026 Data)"
-  description="78 of Maine's 485 municipalities have authorized retail cannabis sales. Full county-by-county breakdown from OCP opt-in data, plus how to check your town and get municipal approval."
+  title={`Which Towns Allow Dispensaries in Maine? ${authorizedCount} of ${totalMunicipalities} (${snapshotYear} Data)`}
+  description={`See which Maine cities, towns, and plantations were recorded as allowing adult-use retail in the ${snapshot} OCP snapshot. County-by-county list and town lookup.`}
   heroImage="/images/heroes/ocp-license-map.jpg"
   article={article}
   topics={topics}
@@ -92,36 +103,38 @@ const faqItems = [
 <article>
   <div class="article-header">
     <h1>Which Towns Allow Dispensaries in Maine? {authorizedCount} of {totalMunicipalities} ({authorizedPct}%)</h1>
-    <p class="subtitle">The complete county-by-county breakdown of Maine's cannabis opt-in system — from OCP open data, refreshed {municipalData.meta.ocp_model_refreshed_at.split('T')[0]}</p>
+    <p class="subtitle">A county-by-county view of the Maine Office of Cannabis Policy (OCP) snapshot dated {snapshot}.</p>
     <div class="byline">
-      <p>By <a href="/about/authors#calvin-waters"><strong>Calvin Waters</strong></a>, Licensing & Compliance Analyst. <strong>Data reviewed by the Maine Cannabis editorial team.</strong></p>
+      <p>By <a href="/about/authors#calvin-waters"><strong>Calvin Waters</strong></a>, Licensing & Compliance Analyst.</p>
       <p>Published {article.publishDate} · Updated {article.modifiedDate}</p>
     </div>
   </div>
 
   <p class="answer-capsule">
-    <strong>{authorizedCount} of Maine's {totalMunicipalities} incorporated municipalities ({authorizedPct}%) are recorded as authorized for adult-use retail cannabis sales</strong> as of the OCP opt-in data refreshed {municipalData.meta.ocp_model_refreshed_at.split('T')[0]}. The canonical model has {optedOutCount} evidence-backed explicit opt-outs and {unknownCount} municipalities with no recorded retail authorization. An OCP <code>N</code> activity flag alone is not treated as proof of a local rejection vote.
+    <strong>{authorizedCount} of Maine's {totalMunicipalities} incorporated municipalities ({authorizedPct}%) are recorded as authorized for adult-use retail cannabis sales</strong> as of the OCP opt-in data refreshed {snapshot}. The canonical model has {optedOutCount} evidence-backed explicit opt-outs and {unknownCount} municipalities with no recorded retail authorization. An OCP <code>N</code> activity flag alone is not treated as proof of a local rejection vote.
   </p>
+
+  <p><strong>Looking up one town?</strong> Use the <a href={trackerSearch}>searchable Municipal Authorization Tracker</a>. If you’re trying to find an open store, use the <a href="/find-a-dispensary">dispensary finder</a> and confirm hours with the store.</p>
 
   <section>
     <h2>The Numbers at a Glance</h2>
     <div class="stat-block">
-      <h3>Maine Municipal Cannabis Authorization ({municipalData.meta.ocp_model_refreshed_at.split('T')[0]})</h3>
+      <h3>Maine Municipal Cannabis Authorization ({snapshot})</h3>
       <ul>
-        <li><strong>Total municipalities tracked:</strong> {totalMunicipalities} (23 cities, 431 towns, 31 plantations)</li>
+        <li><strong>Total municipalities tracked:</strong> {totalMunicipalities} ({city} cities, {town} towns, {plantation} plantations)</li>
         <li><strong>Retail authorized:</strong> {authorizedCount} ({authorizedPct}%)</li>
         <li><strong>Evidence-backed explicit opt-outs in canonical model:</strong> {optedOutCount} ({Math.round((optedOutCount / totalMunicipalities) * 100)}%)</li>
         <li><strong>No recorded retail authorization:</strong> {unknownCount} ({Math.round((unknownCount / totalMunicipalities) * 100)}%)</li>
-        <li><strong>Active adult-use Store licenses linked to authorized municipalities:</strong> {linkedActiveStoreCount} (OCP roster retrieved 2026-08-11)</li>
-        <li><strong>Data source:</strong> <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities" target="_blank" rel="noopener noreferrer">OCP Opt-In Communities Open Data</a></li>
+        <li><strong>Active adult-use Store licenses linked to authorized municipalities:</strong> {linkedActiveStoreCount} (separate OCP roster retrieved {rosterDate}; license records, not a count of open stores)</li>
+        <li><strong>Data source:</strong> <a href={officialModel} target="_blank" rel="noopener noreferrer">OCP Opt-In Communities Open Data</a></li>
       </ul>
     </div>
   </section>
 
   <section>
     <h2>How Maine's Opt-In System Works</h2>
-    <p>Maine's adult-use cannabis framework (Title 28-B, Chapter 1) gives municipalities the power to decide whether cannabis businesses can operate within their borders. This is an <strong>opt-in system</strong>: a town must affirmatively vote to allow retail cannabis sales before any dispensary can open there.</p>
-    <p>The practical implication: municipal authorization is required before OCP can issue an active establishment license. OCP's published sequence is conditional licensure, then local authorization, then active licensure. A "no recorded retail authorization" status in this snapshot is not proof of the municipality's current local position; confirm it with the municipal clerk.</p>
+    <p>Under <a href={localAuthorization}>Maine’s adult-use law</a>, the municipality’s legislative body must vote to allow that type of adult-use establishment. Permission for a category is not approval for a specific store or address, and this list does not cover Maine’s separate medical program.</p>
+    <p>The opening process is separate from the county list. For the state and local approval steps, use the <a href="/guides/maine-cannabis-municipal-opt-in-guide">Municipal Opt-In Guide</a>.</p>
     <Callout title="No Recorded Authorization ≠ Banned" type="info">
       {unknownCount} municipalities ({Math.round((unknownCount / totalMunicipalities) * 100)}% of Maine) show "no recorded retail authorization." This status means only that the OCP model does not record authorization; it does not establish whether the municipality took no action, rejected a proposal, adopted a prohibition, or acted in some other way. Confirm the current local record with the municipal clerk.
     </Callout>
@@ -129,10 +142,10 @@ const faqItems = [
 
   <section>
     <h2>Top Counties by Authorized Municipalities</h2>
-    <p>Southern and central Maine counties are the most dispensary-friendly. Here are the top 10:</p>
+    <p>These are the ten largest counts in this snapshot, not a ranking of how permissive each county is.</p>
     <table aria-label="Top Maine counties by number of retail-authorized municipalities">
       <thead>
-        <tr><th>County</th><th>Authorized Towns</th><th>Notable Municipalities</th></tr>
+        <tr><th>County</th><th>Recorded as Authorized</th><th>Examples</th></tr>
       </thead>
       <tbody>
         {topCounties.map(([county, towns]) => (
@@ -147,14 +160,14 @@ const faqItems = [
   </section>
 
   <section>
-    <h2>All {authorizedCount} Retail-Authorized Municipalities by County</h2>
-    <p>The complete list, grouped by county. Use our <a href="/guides/maine-cannabis-opt-in-tracker">interactive Municipal Authorization Tracker</a> to search for a specific town.</p>
+    <h2>All {authorizedCount} Municipalities Recorded as Retail-Authorized, by County</h2>
+    <p>This is the full list of recorded authorizations in the snapshot, grouped by county. Use the <a href={trackerSearch}>interactive tracker</a> for an individual municipality.</p>
     <div class="county-grid">
       {countyEntries.map(([county, towns]) => (
         <div class="county-card">
           <h4>{county} County ({towns.length})</h4>
           <ul>
-            {towns.sort().map(town => <li>{town}</li>)}
+            {towns.map(town => <li>{town}</li>)}
           </ul>
         </div>
       ))}
@@ -163,25 +176,7 @@ const faqItems = [
 
   <section>
     <h2>How to Check If Your Town Allows Dispensaries</h2>
-    <ol>
-      <li><strong>Search our tracker:</strong> The <a href="/guides/maine-cannabis-opt-in-tracker">Municipal Authorization Tracker</a> lists all {totalMunicipalities} municipalities with their current retail authorization status.</li>
-      <li><strong>Verify with the town clerk:</strong> OCP data can lag behind local votes. Call or email your town clerk to confirm current status.</li>
-      <li><strong>Check for pending votes:</strong> Some towns have cannabis ordinances on upcoming town meeting agendas. A "no recorded authorization" town may vote within weeks.</li>
-      <li><strong>Confirm zoning and school setbacks:</strong> Even in an authorized municipality, the address must satisfy local zoning and state requirements. Maine's default school setback is 1,000 feet; a municipality may adopt a smaller setback, but not less than 500 feet. Verify the current ordinance and measurement method for the specific site.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>How to Ask a Municipality About Authorization</h2>
-    <p>If the current local record does not authorize adult-use retail, start with the municipal clerk. Maine municipalities use ordinance-specific procedures, so there is no single statewide petition path or reliable statewide timeline.</p>
-    <ol>
-      <li><strong>Request the governing documents:</strong> Ask for the current cannabis ordinance, zoning map, application requirements, fee schedule, and any moratorium.</li>
-      <li><strong>Identify the decision-maker:</strong> Depending on the municipality, authority may involve a council, select board, planning board, town meeting, referendum, or another local process.</li>
-      <li><strong>Check the official schedule:</strong> Ask which meetings, notices, hearings, or votes apply and when a complete request would be considered.</li>
-      <li><strong>Confirm state sequencing:</strong> OCP's published process places conditional licensure before municipal authorization and active licensure after it.</li>
-      <li><strong>Consider legal counsel:</strong> A Maine land-use attorney can interpret the specific ordinance and advise on the proposed site.</li>
-    </ol>
-    <p>For the full step-by-step process, see our <a href="/guides/maine-cannabis-municipal-opt-in-guide">Municipal Opt-In Guide</a>.</p>
+    <p>Find the municipality in the <a href={trackerSearch}>tracker</a>, then verify the current ordinance, zoning and any pending vote with the town clerk. For a proposed business address, use the <a href="/guides/maine-cannabis-municipal-opt-in-guide">Municipal Opt-In Guide</a> for the approval sequence and school setbacks. This county list is not a licensing checklist.</p>
   </section>
 
   <section>
@@ -190,7 +185,7 @@ const faqItems = [
   </section>
 
   <section class="disclaimer">
-    <p><em>This data is sourced from the Maine Office of Cannabis Policy's open-data opt-in communities list, refreshed {municipalData.meta.ocp_model_refreshed_at.split('T')[0]}. Municipal authorization status can change between data refreshes. Always verify current status with your town clerk and the OCP before making business decisions. This is not legal advice.</em></p>
+    <p><em>This data is sourced from the Maine Office of Cannabis Policy's open-data opt-in communities list, refreshed {snapshot}. Municipal authorization status can change between data refreshes. Always verify current status with your town clerk and the OCP before making business decisions. This is not legal advice.</em> See the <a href="/about/corrections#municipal-county-snapshot-scope">editorial correction</a> for what changed.</p>
   </section>
 
   <AutoRelated currentPath="/blog/which-towns-allow-dispensaries-in-maine" currentTopics={topics} section="Policy & Legislation" limit={6} />
