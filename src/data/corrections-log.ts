@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "medical-caregiver-outdoor-only-guidance",
+    "title": "Outdoor-only medical caregiver option: fees, season and registration",
+    "severity": "critical",
+    "category": "regulation",
+    "what_was_wrong": "The guide overstated top-tier fees, treated the limit as annual production rather than a registration limit, and described unsupported Metrc and site requirements. It did not reflect the August OCP clarifications.",
+    "what_is_correct": "OCP lists $1,200 for the top outdoor-only plant-count tier and $1,500 for canopy. The March–December window applies; OCP separately addresses temporary immature-plant and seedling treatment for January and February 2027. Check the statutory site rules and current OCP change instructions. Medical cannabis is not subject to statewide inventory tracking.",
+    "verified_via": [
+      {
+        "label": "Maine law: registered caregiver cultivation",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html"
+      },
+      {
+        "label": "OCP: July registration and fee guidance",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Outdoor%20Cultivation%20Registration%20%26%20Licensing%20Requirements%20July%202026.pdf#page=1"
+      },
+      {
+        "label": "OCP: August 27 outdoor-only guidance",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Caregiver%20Outdoor%20Only%20Cultivation%20Guidance%208.27.26.pdf#page=1"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine’s outdoor-only caregiver rules",
+        "href": "/guides/maine-cannabis-sun-grown-caregiver-150-plants"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "medical-caregiver-event-rules",
     "title": "Medical caregiver events: what changed and what did not",
     "severity": "critical",
