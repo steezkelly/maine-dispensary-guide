@@ -3,94 +3,249 @@ import Layout from '../layouts/Layout.astro';
 import Callout from '../components/Callout.astro';
 
 const terms = [
-  { 
-    term: "280E (Internal Revenue Code)", 
-    definition: "A federal tax code that prohibits businesses involved in the trafficking of Schedule I or II substances (including cannabis) from deducting ordinary business expenses, often leading to effective tax rates of 70% or higher."
+  {
+    "term": "280E (Internal Revenue Code)",
+    "definition": "Section 280E bars federal business deductions and credits for trafficking in Schedule I or II controlled substances when prohibited by federal or applicable state law. It is not a tax rate. The April 2026 rule moved specified medical marijuana to Schedule III, not adult-use marijuana.",
+    "sources": [
+      {
+        "label": "26 U.S.C. §280E",
+        "href": "https://uscode.house.gov/us/usc/t26/s280E/"
+      },
+      {
+        "label": "April 2026 final rule",
+        "href": "https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm"
+      }
+    ]
   },
-  { 
-    term: "Adult Use Cannabis", 
-    definition: "Cannabis cultivated, manufactured, distributed, or sold by a cannabis establishment for recreational use by adults aged 21 and older, as regulated by Title 28-B."
+  {
+    "term": "Adult Use Cannabis",
+    "definition": "Cannabis in Maine’s regulated nonmedical market. Maine’s Adult Use Cannabis Program serves people 21 and older.",
+    "sources": [
+      {
+        "label": "Maine OCP: Adult Use Cannabis Program",
+        "href": "https://www11.maine.gov/dafs/ocp/adult-use"
+      }
+    ]
   },
-  { 
-    term: "AIC (Authorized Individual Card)", 
-    definition: "A card issued by the Maine OCP to individuals who are authorized to be owners, officers, or managers of a cannabis establishment."
+  {
+    "term": "AIC (see IIC)",
+    "definition": "Maine’s Adult Use Cannabis Program calls its identification credential an Individual Identification Card (IIC). Use the IIC entry and OCP instructions rather than treating AIC as a separate application.",
+    "sources": [
+      {
+        "label": "Maine OCP: IIC applications",
+        "href": "https://www11.maine.gov/dafs/ocp/adult-use/application-process/iic-instructions"
+      }
+    ],
+    "id": "aic-(authorized-individual-card)"
   },
-  { 
-    term: "Caregiver", 
-    definition: "A person or entity registered under the Maine Medical Use of Cannabis Act to cultivate and provide cannabis to qualifying medical patients."
+  {
+    "term": "Caregiver",
+    "definition": "An individual who assists a qualifying patient under Maine’s medical cannabis law. Conduct such as cultivating or transferring cannabis is subject to the rules for caregivers.",
+    "sources": [
+      {
+        "label": "Maine law, 22 §2421-A",
+        "href": "https://legislature.maine.gov/statutes/22/title22sec2421-A.html"
+      },
+      {
+        "label": "Maine law, 22 §2423-A",
+        "href": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html"
+      }
+    ]
   },
-  { 
-    term: "COGS (Cost of Goods Sold)", 
-    definition: "The direct costs associated with producing products. Under 280E, cannabis businesses are generally only allowed to deduct COGS from their gross income."
+  {
+    "term": "COGS (Cost of Goods Sold)",
+    "definition": "The properly calculated cost assigned to goods sold. It reduces gross receipts to determine gross income; it is not the same as deducting ordinary operating expenses under federal tax law.",
+    "sources": [
+      {
+        "label": "IRS: §280E and cost of goods sold",
+        "href": "https://www.irs.gov/newsroom/irs-announces-launch-of-new-enforcement-campaign-highlights-importance-of-whistleblowers-and-proper-disclosure-statements"
+      }
+    ]
   },
-  { 
-    term: "Conditional License", 
-    definition: "The first stage of Maine's licensing process. A conditional license allows an applicant to seek local authorization but does not permit the operation of a cannabis business."
+  {
+    "term": "Conditional License",
+    "definition": "An initial Maine adult-use license that lets an applicant pursue the applicable local authorization. It does not permit cannabis operations; an active state license is needed.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §205",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec205.html"
+      }
+    ]
   },
-  { 
-    term: "Culpability", 
-    definition: "The level of responsibility or liability a licensee has for violations occurring on their premises or by their employees."
+  {
+    "term": "Culpability",
+    "definition": "How much responsibility or fault is attributed to someone for an act or violation. The applicable law and facts determine responsibility in a particular case."
   },
-  { 
-    term: "IIC (Individual Identification Card)", 
-    definition: "A mandatory identification card issued by the OCP for all employees and contractors working within a licensed Maine cannabis establishment."
+  {
+    "term": "IIC (Individual Identification Card)",
+    "definition": "The Maine adult-use identification card OCP issues to eligible individuals, including licensees and qualifying principals, contractors, employees or support staff. Limited-access entry rules have specific exceptions.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §106",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec106.html"
+      },
+      {
+        "label": "Maine law, 28-B §510",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec510.html"
+      }
+    ]
   },
-  { 
-    term: "Licensed Premises", 
-    definition: "The specific physical location and building(s) identified in a license where cannabis activity is authorized to take place."
+  {
+    "term": "Licensed Premises",
+    "definition": "The area identified in an adult-use license where a cannabis establishment may perform activities authorized by that license.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §102-A",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec102-A.html"
+      }
+    ]
   },
-  { 
-    term: "Limited Access Area", 
-    definition: "Specific zones within a licensed premises where cannabis or cannabis products are stored, weighed, or processed, restricted to IIC holders only."
+  {
+    "term": "Limited Access Area",
+    "definition": "An area within licensed adult-use premises where cannabis can be cultivated, stored or prepared, among other activities. A person generally must display an IIC to enter or remain; the law provides exceptions for certain contractors and visitors.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §102-A",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec102-A.html"
+      },
+      {
+        "label": "Maine law, 28-B §510",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec510.html"
+      }
+    ]
   },
-  { 
-    term: "Manufacturing", 
-    definition: "The production, blending, infusing, or preparation of cannabis products, including extraction and edible production."
+  {
+    "term": "Manufacturing",
+    "definition": "Making cannabis products, such as extracts or infused products. Maine’s adult-use program issues licenses for products manufacturing facilities.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §102-A",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec102-A.html"
+      }
+    ]
   },
-  { 
-    term: "Metrc", 
-    definition: "The official 'Seed-to-Sale' tracking system used by the State of Maine to monitor the movement of cannabis plants and products through the supply chain."
+  {
+    "term": "Metrc",
+    "definition": "The software Maine’s Office of Cannabis Policy uses for inventory tracking in the Adult Use Cannabis Program. Maine’s medical program has no mandatory statewide inventory tracking.",
+    "sources": [
+      {
+        "label": "Maine OCP: inventory tracking",
+        "href": "https://www11.maine.gov/dafs/ocp/stakeholders/inventory-tracking"
+      },
+      {
+        "label": "Maine OCP: medical program",
+        "href": "https://www11.maine.gov/dafs/ocp/medical-use"
+      }
+    ]
   },
-  { 
-    term: "Municipal Opt-In", 
-    definition: "The requirement that a Maine city or town must formally vote to allow adult-use cannabis businesses before any state licenses can be activated in that jurisdiction."
+  {
+    "term": "Municipal Opt-In",
+    "definition": "A municipality’s decision, by ordinance or warrant article, to permit specified types of adult-use cannabis establishments. It is not approval for an individual location or an active state license.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §402",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec402.html"
+      }
+    ]
   },
-  { 
-    term: "OCP (Office of Cannabis Policy)", 
-    definition: "The division within the Maine Department of Administrative and Financial Services responsible for regulating and overseeing the state's cannabis programs."
+  {
+    "term": "OCP (Office of Cannabis Policy)",
+    "definition": "The Office of Cannabis Policy, within Maine’s Department of Administrative and Financial Services, administers the state’s adult-use and medical cannabis programs.",
+    "sources": [
+      {
+        "label": "Maine Office of Cannabis Policy",
+        "href": "https://www11.maine.gov/dafs/ocp"
+      }
+    ]
   },
-  { 
-    term: "Qualifying Patient", 
-    definition: "A person who has been diagnosed by a medical professional as having a debilitating medical condition and is authorized to use medical cannabis."
+  {
+    "term": "Qualifying Patient",
+    "definition": "For Maine’s medical program, a person who has lived in Maine for at least 30 days and has valid written certification. An eligible medical provider evaluates whether cannabis may alleviate the patient’s diagnosis; the law does not require a diagnosis from a fixed list of debilitating conditions. Visiting patients follow separate rules.",
+    "sources": [
+      {
+        "label": "Maine law, 22 §2421-A",
+        "href": "https://legislature.maine.gov/statutes/22/title22sec2421-A.html"
+      },
+      {
+        "label": "Maine law, 22 §2423-B",
+        "href": "https://legislature.maine.gov/statutes/22/title22sec2423-B.html"
+      },
+      {
+        "label": "Maine law: visiting patients",
+        "href": "https://legislature.maine.gov/statutes/22/title22sec2423-D.html"
+      }
+    ]
   },
-  { 
-    term: "Seed-to-Sale", 
-    definition: "A regulatory system that tracks cannabis from the initial seed/clone stage through cultivation, harvesting, processing, and final retail sale."
+  {
+    "term": "Seed-to-Sale",
+    "definition": "Inventory records that follow regulated adult-use cannabis from cultivation through transfers and sales or other final disposition.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §105",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec105.html"
+      }
+    ]
   },
-  { 
-    term: "Track and Trace", 
-    definition: "The real-time monitoring process used by regulators to prevent diversion and ensure product safety within the legal market."
+  {
+    "term": "Track and Trace",
+    "definition": "Another term for following cannabis inventory and movements through recorded events. In Maine, the statewide inventory tracking requirement is for the adult-use program.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §105",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec105.html"
+      },
+      {
+        "label": "Maine OCP: medical program",
+        "href": "https://www11.maine.gov/dafs/ocp/medical-use"
+      }
+    ]
   },
-  { 
-    term: "THC (Tetrahydrocannabinol)", 
-    definition: "The primary psychoactive cannabinoid found in cannabis. Maine regulations set strict limits on THC concentration per serving in edibles."
+  {
+    "term": "THC (Tetrahydrocannabinol)",
+    "definition": "Tetrahydrocannabinol, the main intoxicating compound in cannabis. The label symbol warns that an adult-use product contains THC; it does not give the strength or dose.",
+    "sources": [
+      {
+        "label": "Maine OCP: universal symbol",
+        "href": "https://www11.maine.gov/dafs/ocp/resources/universal-symbol"
+      }
+    ]
   },
-  { 
-    term: "Tier 1-4 Cultivation", 
-    definition: "Maine's tiered licensing system for cultivation facilities based on canopy size, ranging from Tier 1 (up to 500 sq ft) to Tier 4 (up to 20,000 sq ft)."
+  {
+    "term": "Tier 1-4 Cultivation",
+    "definition": "Four adult-use cultivation license tiers. Tier 1 has plant-count and canopy options. Tier 4 normally allows up to 20,000 square feet of plant canopy, with a separate process for approved increases. Nursery licenses are a different category.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §301",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec301.html"
+      },
+      {
+        "label": "Maine law, 28-B §304",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec304.html"
+      }
+    ]
   },
-  { 
-    term: "Universal Symbol", 
-    definition: "The mandatory red 'NOT SAFE FOR KIDS' image required on all cannabis packaging in Maine to identify products containing THC."
+  {
+    "term": "Universal Symbol",
+    "definition": "Maine’s “Contains THC” symbol is required on applicable adult-use labels. The “Not Safe for Kids” icon is separate and optional. OCP encourages medical operators to use the universal symbol but does not require it.",
+    "sources": [
+      {
+        "label": "Maine law, 28-B §701",
+        "href": "https://legislature.maine.gov/statutes/28-b/title28-Bsec701.html"
+      },
+      {
+        "label": "Maine OCP: universal symbol",
+        "href": "https://www11.maine.gov/dafs/ocp/resources/universal-symbol"
+      }
+    ]
   }
 ];
 ---
 
 <Layout 
   title="Maine Cannabis Glossary" 
-  description="Complete glossary of Maine cannabis industry terminology. Covers licensing, 280E tax compliance, Metrc tracking, OCP regulations, and dispensary operations." 
+  description="Plain-language definitions of common Maine cannabis terms, with adult-use, medical, and federal rules identified separately."
   heroImage="/images/heroes/glossary.jpg"
-  article={{ author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-01-10", modifiedDate: "2026-05-14", section: "Reference" }}
+  article={{ author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-01-10", modifiedDate: "2026-12-11", section: "Reference" }}
   isHub={true}
 >
   <style>
@@ -175,20 +330,20 @@ const terms = [
 </style>
 <section class="glossary-header">
     <h1>Maine Cannabis Glossary</h1>
-    <p class="lead">Understanding the specific language of the Maine market is essential for compliance and success. Use this resource to master the technical terms used by regulators and professionals.</p>
+    <p class="lead">A quick reference for patients, consumers, and industry workers. The linked statutes and agency guidance give the full rules.</p>
   </section>
 
   <div class="glossary-container">
     {terms.map(item => (
-      <div class="glossary-item" id={item.term.toLowerCase().replace(/\s+/g, '-')}>
+      <div class="glossary-item" id={item.id ?? item.term.toLowerCase().replace(/\s+/g, '-')}>
         <h2>{item.term}</h2>
-        <p>{item.definition}</p>
+        <p>{item.definition}{item.sources && <> <span class="term-sources">See {item.sources.map((source, index) => <>{index > 0 && '; '}<a href={source.href}>{source.label}</a></>)}.</span></>}</p>
       </div>
     ))}
   </div>
 
-  <Callout title="Knowledge is Power" type="tip">
-    Whether you're talking to a lawyer or a state inspector, using the correct terminology shows that you are a serious, professional operator. Bookmark this page as your quick-reference guide!
+  <Callout title="Check which program applies" type="tip">
+    Maine’s adult-use and medical programs use different credentials and rules. A state license or patient certification does not decide federal tax treatment.
   </Callout>
 
   <section class="glossary-cta">
