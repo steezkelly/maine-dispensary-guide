@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "banking-fincen-december-2026",
+    "title": "Banking guide: distinguish new FinCEN guidance from account eligibility",
+    "severity": "critical",
+    "category": "compliance",
+    "what_was_wrong": "The banking guide described marijuana as uniformly Schedule I, published unverified institution, fee and timing claims, and suggested that setting aside cash reserves reduces taxable income.",
+    "what_is_correct": "The guide now distinguishes the limited federal medical rescheduling, the December 10 FinCEN guidance and separate enforcement statement, and each institution’s account decision. Unsupported provider, price and tax assertions were removed.",
+    "verified_via": [
+      {
+        "label": "FinCEN: December 10 guidance and enforcement policy",
+        "url": "https://www.fincen.gov/news/news-releases/fincen-issues-guidance-statement-enforcement-policy-concerning-bsa-obligations-financial-institutions-serving-marijuana-related-businesses"
+      },
+      {
+        "label": "Federal Register: April 2026 rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm"
+      },
+      {
+        "label": "U.S. Code: Section 280E",
+        "url": "https://uscode.house.gov/us/usc/t26/s280E/"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Cannabis Banking in Maine",
+        "href": "/guides/maine-cannabis-banking-solutions#fincen-guidance"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "contact-operator-faq-and-reporting",
     "title": "Contact page: correct operator FAQs and contact expectations",
     "severity": "critical",
