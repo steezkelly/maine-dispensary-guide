@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "purchase-guide-same-day-store-limit",
+    "title": "Maine purchase limits: the same-day store rule and medical limits",
+    "severity": "critical",
+    "category": "regulation",
+    "what_was_wrong": "The purchase guide described the adult-use store limit only as per-transaction, gave a generic product-equivalency explanation, and did not state medical dispensing limits.",
+    "what_is_correct": "Maine’s adult-use law caps each transaction; Chapter 30 also limits what a store may knowingly sell to one person within one day, including applicable samples, and counts concentrate in edibles and inhalants. Medical dispensing has separate transaction and visiting-patient rules.",
+    "verified_via": [
+      {
+        "label": "Maine OCP: Adult-use Chapter 30 Sales Limits",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf#page=36"
+      },
+      {
+        "label": "Maine law: adult-use store restrictions",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html"
+      },
+      {
+        "label": "Maine law: medical caregiver dispensing",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html"
+      },
+      {
+        "label": "Maine law: medical dispensary limits",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2428.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "How Much Weed Can You Buy in Maine?",
+        "href": "/blog/how-much-weed-can-you-buy-in-maine"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "portland-operator-site-and-license-checklist",
     "title": "Portland, Maine operator guide: verify site, approvals, and fees",
     "severity": "critical",

@@ -4,14 +4,14 @@ import Faq from '../../components/Faq.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 const article = {
   publishDate: '2026-07-22',
-  modifiedDate: '2026-07-22',
+  modifiedDate: '2026-12-11',
   section: 'Consumer Guide',
 };
 const topics = ['consumer', 'law', 'purchase limits'];
 const faqItems = [
-  { question: 'Is the Maine cannabis limit per day or per transaction?', answer: 'The store limit applies to each transaction, while the possession limit applies to the cannabis you possess. A second purchase does not permit you to possess more than the legal total.' },
+  { question: 'Is the Maine cannabis limit per day or per transaction?', answer: 'Both matter. Maine statute caps each adult-use transaction, and Chapter 30 also bars a store from knowingly exceeding the limit for one person within a day, including its samples. The possession limit applies to what you already have.' },
   { question: 'How much concentrate can I buy in Maine?', answer: 'No more than 10 grams of concentrate may be included within the combined 2.5-ounce adult-use transaction limit.' },
-  { question: 'Do edibles have a separate purchase allowance?', answer: 'No. Edibles and other products count toward the same combined limit through Maine product-equivalency rules.' },
+  { question: 'Do edibles have a separate purchase allowance?', answer: 'No separate allowance. Chapter 30 counts concentrate in edibles and inhalants toward the 10-gram concentrate cap. The weight of the finished edible and the THC amount on the label are different figures.' },
   { question: 'Can a tourist buy cannabis in Maine?', answer: 'Yes. An adult age 21 or older may buy from a licensed adult-use store with acceptable government-issued photo identification. Maine residency is not required.' },
   { question: 'Can I give cannabis to another adult?', answer: 'Maine law permits limited transfers without remuneration to an adult age 21 or older. A sale or exchange for money, services, donations, or another thing of value is not a gift and requires the authorization provided by law.' },
 ];
@@ -19,7 +19,7 @@ const faqItems = [
 
 <Layout
   title="How Much Weed Can You Buy in Maine? 2026 Limits"
-  description="Adults 21+ can buy up to 2.5 ounces total in one Maine adult-use transaction, including no more than 10 grams of concentrate. See flower, concentrate, edible, and possession rules."
+  description="Maine’s adult-use cannabis purchase, same-day store and possession limits, plus separate rules for medical patients and visitors."
   heroImage="/images/heroes/maine-cannabis-purchase-limits.jpg"
   article={article}
   topics={topics}
@@ -38,10 +38,13 @@ const faqItems = [
     .answer-capsule p { margin: 0; font-size: 1.08rem; }
     .limit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 1rem;
       margin: 1.5rem 0 2rem;
     }
+    .article-content { max-width: 68ch; margin-inline: auto; overflow-wrap: anywhere; }
+    .article-content h2 { scroll-margin-top: 6rem; }
+    .purchase-toc { padding: 1rem 1.2rem; border: 1px solid var(--color-border); border-radius: .5rem; }
     .limit-card {
       padding: 1.25rem;
       border: 1px solid var(--color-border);
@@ -59,16 +62,25 @@ const faqItems = [
   </style>
 
   <article class="article-content">
-    <div class="eyebrow">Maine cannabis law · Updated July 22, 2026</div>
+    <div class="eyebrow">Maine cannabis law · Updated <time datetime="2026-12-11">December 11, 2026</time></div>
     <h1>How Much Weed Can You Buy in Maine?</h1>
-    <p class="byline">By Maine Dispensary Guide Editorial Team. Editorially reviewed against the cited primary sources on July 22, 2026.</p>
+    <p class="byline">By Maine Dispensary Guide Editorial Team. Published <time datetime="2026-07-22">July 22, 2026</time>.</p>
 
     <section class="answer-capsule" aria-labelledby="short-answer">
       <h2 id="short-answer">The short answer</h2>
-      <p><strong>An adult age 21 or older can buy up to 2.5 ounces of adult-use cannabis in one Maine retail transaction.</strong> That total may include no more than <strong>10 grams of cannabis concentrate</strong>. A store may sell less, and product equivalency can make a mixed cart reach the limit before it looks like 2.5 ounces of flower.</p>
+      <p><strong>An adult age 21 or older can buy up to 2.5 ounces of adult-use cannabis in one Maine retail transaction.</strong> No more than <strong>10 grams of cannabis concentrate</strong> can be part of that total. <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf#page=36">Maine’s store rule</a> also applies within one day at that store, including samples it gave you.</p>
     </section>
 
-    <p class="lead">Maine uses one combined adult-use limit for flower, concentrate, and other cannabis products. The concentrate amount is part of—not added on top of—the total. These limits only apply where recreational cannabis is legal; for the full picture of what is permitted in 2026, start with <a href="/blog/is-weed-legal-in-maine">Is Weed Legal in Maine?</a></p>
+    <p class="lead">Purchase, possession, and medical rules are separate questions. For the broader statewide rules, see <a href="/blog/is-weed-legal-in-maine">Is Weed Legal in Maine?</a></p>
+
+    <nav class="purchase-toc" aria-label="On this page">
+      <ul>
+        <li><a href="#buying-and-possession">Buying versus possession</a></li>
+        <li><a href="#edibles-and-concentrates">Edibles and concentrates</a></li>
+        <li><a href="#same-day">Same-day store rule</a></li>
+        <li><a href="#medical-limits">Medical limits</a></li>
+      </ul>
+    </nav>
 
     <picture class="article-hero">
       <source media="(max-width: 700px)" srcset="/images/heroes/maine-cannabis-purchase-limits-640w.avif" type="image/avif" />
@@ -84,21 +96,21 @@ const faqItems = [
       <div class="limit-card"><strong>21+</strong><span>Minimum age with valid photo identification</span></div>
     </div>
 
-    <h2>Is the purchase limit the same as the possession limit?</h2>
-    <p>For ordinary adult-use purchases, yes. Maine law prohibits a cannabis store from selling more than the personal adult-use limits in a single transaction, and adults 21 or older may possess up to the same 2.5-ounce combined amount away from the place where they lawfully grow cannabis.</p>
+    <h2 id="buying-and-possession" tabindex="-1">Buying versus possession</h2>
+    <p><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">Title 28-B §504(2)(B)</a> sets the individual transaction rule by reference to <a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec1501.html">§1501(1)</a>. Section 1501 also limits ordinary possession at any one time to 2.5 ounces total, including no more than 10 grams of concentrate. What you already possess matters even if a purchase by itself is below the limit.</p>
     <p>The home-grow exception is different: at the adult's residence or cultivation location, Maine law permits possession of all cannabis produced by that adult's lawful plants. Once cannabis leaves that location, the ordinary 2.5-ounce possession limit applies.</p>
 
-    <h2>How do flower, concentrates, and edibles count?</h2>
+    <h2 id="edibles-and-concentrates" tabindex="-1">How flower, concentrates and edibles count</h2>
     <ul>
       <li><strong>Flower and pre-rolls:</strong> count toward the 2.5-ounce combined total.</li>
       <li><strong>Concentrates and vape oil:</strong> count toward the total and cannot exceed 10 grams of concentrate.</li>
-      <li><strong>Edibles and infused products:</strong> count through Maine's product-equivalency rules. The retail system calculates the equivalent amount for the cart. For the full legality and THC-limit breakdown, see <a href="/blog/are-edibles-legal-in-maine">Are Edibles Legal in Maine?</a></li>
-      <li><strong>Mixed purchases:</strong> do not create separate limits for each category. A cart can combine products only up to the equivalent of the single legal maximum.</li>
+      <li><strong>Edibles and infused products:</strong> <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf#page=36">Chapter 30’s sales rule</a> expressly counts concentrate contained in edibles and inhalants. The finished product’s weight, the amount of concentrate it contains, and the labeled milligrams of THC are different figures. For the full legality and THC-limit breakdown, see <a href="/blog/are-edibles-legal-in-maine">Are Edibles Legal in Maine?</a></li>
+      <li><strong>Mixed purchases:</strong> do not create separate limits for each category. The concentrate is included in the combined maximum, not added on top.</li>
     </ul>
-    <p>There is no separate statewide rule allowing another 100 milligrams of edible THC after a shopper has reached the combined limit. If a menu or older article gives different concentrate or edible figures, ask the licensed store to confirm the current equivalency calculation before checkout.</p>
+    <p>Edible serving and package THC limits are separate from the purchase limit. Do not use the package’s THC number as a conversion for the concentrate limit.</p>
 
-    <h2>Can you visit another dispensary the same day?</h2>
-    <p>Maine's store rule applies to each individual sales transaction, but the possession limit applies to what you possess. Visiting more than one store does not authorize you to carry more than 2.5 ounces total, including no more than 10 grams of concentrate. Buying again while already at the possession limit can put you over the legal limit.</p>
+    <h2 id="same-day" tabindex="-1">How the same-day store limit works</h2>
+    <p>Under <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf#page=36">Chapter 30</a>, a store may not knowingly sell more than the allowed amounts to the same person at one time or within one day. The calculation includes any applicable samples the store provided. A second transaction does not reset that store’s day limit or the amount you may possess.</p>
 
     <h2>Can you gift cannabis in Maine?</h2>
     <p>Maine law allows limited transfers without remuneration to another adult age 21 or older. Selling home-grown or purchased cannabis—or tying a transfer to money, services, donations, admission, or another thing of value—is not a gift. Review the transfer language in <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html" rel="noopener noreferrer">28-B M.R.S. §1501</a> before relying on this exception.</p>
@@ -106,14 +118,15 @@ const faqItems = [
     <h2>Do tourists have the same adult-use limit?</h2>
     <p>Yes. Maine adult-use stores serve adults 21 or older who present acceptable government-issued photo identification; Maine residency is not required. Tourists have the same purchase and possession limits and the same ban on public consumption. Cannabis cannot legally cross state lines or the international border.</p>
 
-    <h2>What changes for medical cannabis patients?</h2>
-    <p>Medical purchases follow Maine's medical-use law rather than the adult-use retail statute. Maine qualifying patients and approved visiting patients have separate documentation and transaction rules. If you are using an out-of-state patient credential, read the <a href="/guides/maine-out-of-state-patient-reciprocity">visiting-patient guide</a> and verify that your issuing jurisdiction remains on Maine's current approved list.</p>
+    <h2 id="medical-limits" tabindex="-1">Medical patients have separate rules</h2>
+    <p>Maine’s medical law generally allows a caregiver or registered dispensary to transfer or dispense up to <strong>2.5 ounces of harvested cannabis in one transaction</strong> to a qualifying patient. For a qualifying visiting patient, the dispensing limit is <strong>2.5 ounces over 15 days</strong>. See <a href="https://legislature.maine.gov/statutes/22/title22sec2423-A.html">22 M.R.S. §2423-A(2)(A-1)</a> and <a href="https://legislature.maine.gov/statutes/22/title22sec2428.html">§2428(7)</a>. These are medical dispensing rules, not an extension of the adult-use cart limit.</p>
+    <p>See the <a href="/blog/maine-medical-marijuana-patient-guide">Maine patient guide</a> or the <a href="/guides/maine-out-of-state-patient-reciprocity">visiting-patient guide</a>, and check <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">OCP’s current list of recognized jurisdictions</a> and documentation rules.</p>
 
     <h2>What should a first-time buyer bring?</h2>
-    <p>Bring an unexpired, government-issued photo ID showing you are at least 21. Decide whether you want an adult-use store or qualify for the separate medical program, check the store's payment options, and leave enough room in your budget for Maine's 14% adult-use cannabis sales tax. Our <a href="/guides/first-time-maine-dispensary-buyer">first-time Maine dispensary buyer guide</a> covers the full visit flow.</p>
+    <p>Bring an unexpired, government-issued photo ID showing you are at least 21. Decide whether you want an adult-use store or qualify for the separate medical program, and check the store’s identification policies. Maine Revenue Services lists the <a href="https://www3.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">14% adult-use cannabis sales tax rate</a> separately from medical rates. Our <a href="/guides/first-time-maine-dispensary-buyer">first-time Maine dispensary buyer guide</a> covers the full visit flow.</p>
 
     <aside class="source-note">
-      <strong>Primary-source check:</strong> The transaction rule is in <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html" rel="noopener noreferrer">28-B M.R.S. §504(2)(B)</a>. The personal possession limits are in <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html" rel="noopener noreferrer">28-B M.R.S. §1501</a>. Maine's <a href="https://www.maine.gov/dafs/ocp/resources/faq" rel="noopener noreferrer">Office of Cannabis Policy FAQ</a> summarizes the consumer rules. Statutes and agency guidance can change; verify before relying on a limit.
+      <strong>Primary-source check:</strong> The transaction rule is in <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html" rel="noopener noreferrer">28-B M.R.S. §504(2)(B)</a>. The personal possession limits are in <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html" rel="noopener noreferrer">28-B M.R.S. §1501</a>. Maine's <a href="https://www11.maine.gov/dafs/ocp/resources/faq" rel="noopener noreferrer">Office of Cannabis Policy FAQ</a> summarizes the consumer rules. Statutes and agency guidance can change; verify before relying on a limit. See the <a href="/about/corrections#purchase-guide-same-day-store-limit">dated correction</a>.
     </aside>
 
     <section>
