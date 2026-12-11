@@ -65,6 +65,31 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "terpene-drying-study-measurement",
+    "title": "Terpene research: the one-week comparison measured total volatile oil",
+    "severity": "material",
+    "category": "compliance",
+    "what_was_wrong": "The article used the one-week result as a monoterpene loss rate in finished cannabis and presented unsupported numerical storage and curing claims.",
+    "what_is_correct": "Ross and ElSohly compared total steam-distilled volatile oil yield from fresh and air-dried samples. The one-week comparison is not a weekly rate for storing finished flower. Later experiments used different conditions and endpoints; they do not establish a universal method or label guarantee.",
+    "verified_via": [
+      {
+        "label": "Ross and ElSohly, 1996: fresh and air-dried cannabis samples",
+        "url": "https://diverdi.colostate.edu/C442/references/analysis/GC/j_nat_prod_1996_v59_p49.pdf#page=1"
+      },
+      {
+        "label": "Milay et al., 2020: postharvest storage experiment",
+        "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.583605/full"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "What drying and storage studies tell us about terpenes",
+        "href": "/blog/terpene-preservation-drying-curing-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "medical-caregiver-outdoor-only-guidance",
     "title": "Outdoor-only medical caregiver option: fees, season and registration",
     "severity": "critical",
