@@ -65,6 +65,22 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'cannabis-tax-calculator-model',
+    title: 'Cannabis tax calculator: correct modeled profit and explain scope',
+    severity: 'material',
+    category: 'compliance',
+    what_was_wrong: 'The profit result ignored operating expenses, the initial results did not match the inputs, and the page presented a simplified estimate as applicable to any Maine cannabis scenario.',
+    what_is_correct: 'Modeled profit now subtracts operating expenses and illustrative federal tax. The retail tax example is adult-use only; the federal example is limited to an adult-use retailer taxed as a C corporation. It does not calculate cultivation excise or actual liability.',
+    verified_via: [
+      { label: 'Maine Revenue Services: Sales and Use Tax Rates', url: 'https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates' },
+      { label: 'IRS: Cannabis industry frequently asked questions', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/cannabis-industry-frequently-asked-questions' },
+      { label: 'IRS: Instructions for Form 1120', url: 'https://www.irs.gov/instructions/i1120' },
+      { label: 'Federal Register: April 28, 2026 final rule', url: 'https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm' },
+    ],
+    published_in: [{ name: 'Maine Cannabis Tax + 280E Cost Calculator', href: '/maine-cannabis-tax-calculator#model-scope' }],
+  },
+  {
+    date: '2026-12-10',
     slug: 'resources-licensing-and-tax-references',
     title: 'Resources hub: distinguish Maine licensing and state and federal tax rules',
     severity: 'material',
