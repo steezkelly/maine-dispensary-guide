@@ -65,6 +65,21 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-10',
+    slug: 'cannabis-tax-guide-medical-and-federal',
+    title: 'Maine cannabis tax guide: medical prepared food and federal §280E scope',
+    severity: 'material',
+    category: 'compliance',
+    what_was_wrong: 'The guide treated 5.5% as the rate for all medical cannabis sales and summarized §280E without distinguishing the April 2026 change for qualifying medical marijuana.',
+    what_is_correct: 'Medical cannabis generally uses 5.5%, while prepared food containing medical cannabis is taxed at 8%. The April federal rule is limited to qualifying medical marijuana, not adult use. Maine’s separate income-tax subtraction does not change the federal return.',
+    verified_via: [
+      { label: 'Maine Revenue Services: Sales and Use Tax Rates', url: 'https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates' },
+      { label: 'Federal Register: April 28, 2026 final rule', url: 'https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm' },
+      { label: 'Maine Legislature: 36 M.R.S. §4923', url: 'https://legislature.maine.gov/statutes/36/title36sec4923-2.html' },
+    ],
+    published_in: [{ name: 'Maine Cannabis Tax Guide', href: '/guides/maine-cannabis-taxes-2026' }],
+  },
+  {
+    date: '2026-12-10',
     slug: 'cannabis-tax-calculator-model',
     title: 'Cannabis tax calculator: correct modeled profit and explain scope',
     severity: 'material',
