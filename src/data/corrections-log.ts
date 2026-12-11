@@ -65,6 +65,31 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "medical-patient-grow-caregiver-scope",
+    "title": "Medical home grow: who shares the patient plant allowance",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The guide applied the patient’s shared limit to any caregiver and presented the general registered-caregiver limits without noting the later outdoor-only provision.",
+    "what_is_correct": "The shared 6-mature and 12-immature limit in §2423-A(1)(B) expressly covers the patient and a designated caregiver operating under the subsection 3(C) exemption. Registered-caregiver rules, including the outdoor-only provision, are separate from the patient’s home-grow allowance.",
+    "verified_via": [
+      {
+        "label": "Maine law: patient and caregiver authorized conduct",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html"
+      },
+      {
+        "label": "Maine law: medical cannabis definitions",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2421-A.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Can Maine Medical Cannabis Patients Grow Their Own?",
+        "href": "/blog/maine-medical-cannabis-patient-grow-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "municipal-county-snapshot-scope",
     "title": "County cannabis list: adult-use authorization is not local store approval",
     "severity": "material",

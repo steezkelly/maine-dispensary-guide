@@ -11,7 +11,7 @@ const article = {
   authorId: 'margaret-finch',
   authorTitle: 'Finance & Taxation Analyst',
   publishDate: '2026-07-16',
-  modifiedDate: '2026-07-16',
+  modifiedDate: '2026-12-11',
   section: 'Medical Cannabis',
   reviewer: complianceReviewer
     ? { name: complianceReviewer.name, jobTitle: complianceReviewer.role, id: complianceReviewer.id }
@@ -33,12 +33,12 @@ const layoutArticle = {
 };
 const topics = ['medical-cannabis', 'home-grow', 'maine-law'];
 
-const patientLaw = 'https://www.legislature.maine.gov/legis/statutes/22/title22sec2423-A.html';
+const patientLaw = 'https://legislature.maine.gov/statutes/22/title22sec2423-A.html';
 const definitionsLaw = 'https://legislature.maine.gov/statutes/22/title22sec2421-A.html';
 const protectionsLaw = 'https://legislature.maine.gov/statutes/22/title22sec2430-C.html';
 const manufacturingLaw = 'https://legislature.maine.gov/statutes/22/title22sec2423-F-1.html';
-const ocpFaq = 'https://www.maine.gov/dafs/ocp/resources/faq';
-const medicalRule = 'https://www.maine.gov/dafs/ocp/medical-use/rules-statutes/18-691-C.M.R.-ch.-2';
+const ocpFaq = 'https://www11.maine.gov/dafs/ocp/resources/faq';
+const medicalRule = 'https://www11.maine.gov/dafs/ocp/medical-use/rules-statutes/18-691-C.M.R.-ch.-2';
 ---
 
 <Layout
@@ -78,12 +78,12 @@ const medicalRule = 'https://www.maine.gov/dafs/ocp/medical-use/rules-statutes/1
       <p class="subtitle">A patient-first guide to plant limits, grow areas, caregiver designation, possession, and transport</p>
       <div class="byline">
         <p>By <a href="/about/authors#margaret-finch"><strong>Margaret Finch</strong></a>, Finance &amp; Taxation Analyst. <strong>Reviewed by <a href="/about/authors#thalia-greene">Thalia Greene</a>, Cultivation &amp; Horticulture Reviewer.</strong></p>
-        <p>Published 2026-07-16 · Last reviewed 2026-07-16</p>
+        <p><time datetime={article.publishDate}>Published July 16, 2026</time> · <time datetime={article.modifiedDate}>Updated December 11, 2026</time></p>
       </div>
     </header>
 
     <div class="answer-capsule">
-      <strong>Yes.</strong> A Maine qualifying patient may cultivate up to 6 mature cannabis plants, 12 immature cannabis plants, and unlimited seedlings for that patient under 22 M.R.S. §2423-A. If a caregiver grows for the patient, the patient and caregiver share that allocation; their combined total for that patient may not exceed 6 mature and 12 immature plants.
+      <strong>Yes.</strong> A Maine qualifying patient may cultivate for their own medical use under <a href={patientLaw}>22 M.R.S. §2423-A</a>. The patient limit is 6 mature plants, 12 immature plants and unlimited seedlings. If a caregiver exempt from registration under subsection 3(C) grows as the patient’s designee, the two share that patient allocation.
     </div>
 
     <section id="choose-your-path">
@@ -98,20 +98,20 @@ const medicalRule = 'https://www.maine.gov/dafs/ocp/medical-use/rules-statutes/1
 
     <section id="qualifying-first">
       <h2>Start With a Valid Patient Certification</h2>
-      <p>A qualifying patient needs a valid written certification from an authorized Maine medical provider. The statutory definition also includes Maine-residency requirements. Read the current definition in <a href={definitionsLaw} target="_blank" rel="noopener noreferrer">22 M.R.S. §2421-A(39)</a>.</p>
+      <p>The law defines a qualifying patient as someone who has lived in Maine for at least 30 days and has a valid written medical cannabis certification. See the <a href="/blog/maine-medical-marijuana-patient-guide">patient certification guide</a> for how certification works. Read the current definition in <a href={definitionsLaw} target="_blank" rel="noopener noreferrer">22 M.R.S. §2421-A(39)</a>.</p>
       <p>OCP says it <strong>does not maintain a list or registry</strong> of qualifying patients or patient certifications. That does not eliminate the need to hold and present valid documentation when required. See the <a href={ocpFaq} target="_blank" rel="noopener noreferrer">OCP medical cannabis FAQ</a> and <a href={protectionsLaw} target="_blank" rel="noopener noreferrer">22 M.R.S. §2430-C(7)(A)</a>.</p>
     </section>
 
     <section id="patient-plant-allocation">
       <h2>Count the Patient's Single Plant Allocation</h2>
-      <p>A patient may grow—or designate an eligible caregiver to grow—up to <strong>6 mature cannabis plants, 12 immature cannabis plants, and an unlimited number of seedlings</strong> for that patient. The patient and caregiver may split the plants, but the combined total for that patient remains 6 mature and 12 immature plants. See <a href={patientLaw} target="_blank" rel="noopener noreferrer">22 M.R.S. §2423-A(1)(B)</a>.</p>
-      <p>Caregiver ceilings of <strong>30 mature cannabis plants</strong> and 60 immature plants, or <strong>500 square feet of mature plant canopy</strong> and 1,000 square feet of immature canopy, describe the registered-caregiver framework. They are <strong>not the patient's personal plant allowance</strong> and do not create another allocation for the same patient. See <a href={patientLaw} target="_blank" rel="noopener noreferrer">§2423-A(2)(B)</a>.</p>
+      <p>The patient limit is <strong>6 mature plants, 12 immature plants and unlimited seedlings</strong>. If a caregiver exempt from registration under §2423-A(3)(C) grows for the patient as their designee, the statute counts that caregiver’s plants and the patient’s own plants together for the 6 mature and 12 immature limits. See <a href={patientLaw} target="_blank" rel="noopener noreferrer">22 M.R.S. §2423-A(1)(B)</a>.</p>
+      <p>Registered-caregiver limits are a separate topic. The law now has separate provisions for qualifying outdoor-only caregiver cultivation; those do not change a patient’s home-grow allowance. See <a href={patientLaw} target="_blank" rel="noopener noreferrer">§2423-A(2)(B) and (B-1)</a> or the <a href="/guides/maine-cannabis-caregiver-guide">caregiver guide</a>.</p>
       <p>This guide does not add medical and personal adult-use allowances together. The reviewed statutes do not supply a general stacking formula for mixed-program cultivation, so ask OCP or Maine counsel about a mixed-status grow.</p>
     </section>
 
     <section id="cultivation-area">
       <h2>Keep Patient Plants in a Cultivation Area</h2>
-      <p>A self-cultivating patient's plants must remain in a cultivation area except during transport authorized by the medical statute. Access is limited to the patient, with narrow supervised exceptions for emergency, testing, repair, maintenance, or construction personnel. See <a href={patientLaw} target="_blank" rel="noopener noreferrer">22 M.R.S. §2423-A(3)(A)</a>. A cultivation area may include contiguous or noncontiguous indoor or outdoor areas on the same parcel under the <a href={definitionsLaw} target="_blank" rel="noopener noreferrer">Title 22 definition in §2421-A(17)</a>.</p>
+      <p>A self-cultivating patient's plants must remain in a cultivation area except during transport authorized by the medical statute. Access is limited to the patient, with exceptions under the patient’s direct supervision for emergency services personnel, a testing-facility assistant, or someone doing necessary repairs, maintenance or construction. See <a href={patientLaw} target="_blank" rel="noopener noreferrer">22 M.R.S. §2423-A(3)(A)</a>. A cultivation area may include contiguous or noncontiguous indoor or outdoor areas on the same parcel under the <a href={definitionsLaw} target="_blank" rel="noopener noreferrer">Title 22 definition in §2421-A(17)</a>.</p>
       <p><strong>Security wording requires care.</strong> The current statute controls today's patient access and plant limits but does not itself say the patient's cultivation area must be locked. OCP still posts Chapter 2 as effective from 2018, and that older rule broadly describes medical cultivation in an enclosed, locked area. The rule uses older terminology and can conflict with later statutory amendments. Do not assume either that a patient lock is categorically required or that no lock is required; review the <a href={medicalRule} target="_blank" rel="noopener noreferrer">current OCP Chapter 2 posting</a> and ask OCP or Maine counsel about the present application to your site.</p>
       <p>By contrast, the current statute expressly requires a caregiver's cultivation areas to be enclosed and secured and limits caregiver access. See <a href={patientLaw} target="_blank" rel="noopener noreferrer">§2423-A(3)(B)</a>. Do not import that caregiver wording into a categorical patient rule.</p>
     </section>
@@ -142,13 +142,13 @@ const medicalRule = 'https://www.maine.gov/dafs/ocp/medical-use/rules-statutes/1
 
     <section id="patient-caregiver-comparison">
       <h2>Patient Growing for Self vs. Caregiver Growing for Patient</h2>
-      <div class="table-wrap">
-        <table aria-label="Comparison of a Maine medical patient growing for self and a caregiver growing for the patient">
-          <thead><tr><th scope="col">Question</th><th scope="col">Patient growing for self</th><th scope="col">Caregiver growing for patient</th></tr></thead>
+      <div class="table-wrap" role="region" aria-label="Patient and caregiver comparison; scroll to see all columns" tabindex="0">
+        <table aria-label="Comparison of a Maine medical patient growing for self and a registration-exempt caregiver growing for the patient">
+          <thead><tr><th scope="col">Question</th><th scope="col">Patient growing for self</th><th scope="col">Registration-exempt caregiver growing for patient</th></tr></thead>
           <tbody>
             <tr><td>Who authorizes the grow</td><td>The patient's valid written certification supports the patient's authorized conduct.</td><td>The patient designates an eligible caregiver under Title 22.</td></tr>
             <tr><td>Plant allocation relationship</td><td>Up to the patient's 6 mature/12 immature/unlimited-seedling allocation.</td><td>Shares that same patient allocation; it is not a duplicate 6/12 allowance.</td></tr>
-            <tr><td>Registration/certification</td><td>Patient certification is required; OCP says it keeps no patient-certification registry.</td><td>Caregiver registration generally applies, with limited family/household exceptions.</td></tr>
+            <tr><td>Registration/certification</td><td>Patient certification is required; OCP says it keeps no patient-certification registry.</td><td>This column applies to caregivers who fall within one of the family or household exemptions in §2423-A(3)(C).</td></tr>
             <tr><td>Cultivation-area security</td><td>Current statute limits location and access; the effective 2018 rule's enclosed/locked wording creates an unresolved fit requiring current guidance.</td><td>Current statute expressly requires enclosed, secured cultivation areas.</td></tr>
             <tr><td>Possession/transfer purpose</td><td>For the patient's medical use and only the patient transfers expressly allowed by statute.</td><td>For assistance and transfers authorized by the caregiver provisions; business rules are separate.</td></tr>
             <tr><td>When professional guidance is prudent</td><td>Rental/property restrictions, mixed adult-use status, security ambiguity, excess possession, or extraction.</td><td>Registration exceptions, multiple patients, assistants, wholesale activity, pesticides, stores, or canopy elections.</td></tr>
@@ -158,7 +158,7 @@ const medicalRule = 'https://www.maine.gov/dafs/ocp/medical-use/rules-statutes/1
       <p class="source-note">The patient column summarizes <a href={patientLaw} target="_blank" rel="noopener noreferrer">§2423-A(1) and (3)(A)</a>; the caregiver column summarizes <a href={patientLaw} target="_blank" rel="noopener noreferrer">§2423-A(2) and (3)(B)-(C-1)</a>. Read the cited provisions for the complete conditions.</p>
 
       <Callout title="Need caregiver-business rules?" type="info">
-        This page explains the patient’s side of the law. Registered-caregiver plant limits, registration fees, assistants, wholesale transfers, retail stores, pesticides, and canopy elections are a separate operator topic and should be covered in a dedicated caregiver guide.
+        This page explains the patient’s side of the law. For registration and business rules, see the <a href="/guides/maine-cannabis-caregiver-guide">Maine caregiver guide</a> and the current statute.
       </Callout>
     </section>
 
@@ -182,11 +182,11 @@ const medicalRule = 'https://www.maine.gov/dafs/ocp/medical-use/rules-statutes/1
         },
         {
           question: 'How many plants may a Maine qualifying patient grow?',
-          answer: 'Up to 6 mature cannabis plants, 12 immature cannabis plants, and an unlimited number of seedlings for that patient under §2423-A(1)(B). The patient and any designated cultivating caregiver share that patient allocation.',
+          answer: 'Up to 6 mature cannabis plants, 12 immature cannabis plants, and an unlimited number of seedlings for that patient under §2423-A(1)(B). The patient shares that allocation with a designated caregiver who is exempt from registration under §2423-A(3)(C).',
         },
         {
-          question: 'Can my caregiver and I each grow six mature plants for me?',
-          answer: 'No. For one patient, the combined patient-and-caregiver total may not exceed 6 mature and 12 immature plants. Caregiver-wide ceilings do not create a duplicate allocation for that patient.',
+          question: 'Can my registration-exempt caregiver and I each grow six mature plants for me?',
+          answer: 'No. For the patient and a designated caregiver exempt under §2423-A(3)(C), the combined total for that patient is no more than 6 mature and 12 immature plants. Separate rules apply to registered caregivers.',
         },
         {
           question: 'Does Maine keep a registry of medical cannabis patients?',
@@ -215,14 +215,7 @@ const medicalRule = 'https://www.maine.gov/dafs/ocp/medical-use/rules-statutes/1
       <p><em><strong>Legal disclaimer:</strong> This article provides general information, not legal advice. Cannabis statutes, rules, agency interpretations, property terms, and local requirements can change or apply differently to particular facts. Check the linked primary sources, ask the Maine Office of Cannabis Policy for current program guidance, and consult a qualified Maine attorney for legal advice.</em></p>
     </section>
 
-    <section class="content-verification">
-      <div class="verification-badge">
-        <span aria-hidden="true">◆</span>
-        <span>Last reviewed <strong>2026-07-16</strong> by <strong>Margaret Finch + Thalia Greene</strong> against the Maine Legislature and OCP sources cited on this page. Review methodology and attribution: <a href="/about/corrections">corrections log</a> and <a href="/about/authors">authors</a>.</span>
-      </div>
-    </section>
-
-    <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the source supporting the change.</p>
+    <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections#medical-patient-grow-caregiver-scope" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the source supporting the change.</p>
     <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide uses a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> and reviewer attribution; the legal interpretation is the publisher's reading of the cited primary sources.</p>
 
     <AutoRelated currentPath="/blog/maine-medical-cannabis-patient-grow-guide" currentTopics={topics} section="Medical Cannabis" limit={6} />
