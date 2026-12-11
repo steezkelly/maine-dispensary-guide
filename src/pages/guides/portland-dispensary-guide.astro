@@ -2,71 +2,90 @@
 import CityGuide from '../../components/CityGuide.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 import CrossLinkFromGuide from '../../components/signal/CrossLinkFromGuide.astro';
-import Callout from '../../components/Callout.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", publishDate: "2026-01-15", modifiedDate: "2026-06-06", section: "City Guides" };
-const topics = ["city", "market"];
-const portlandToc = [
-  { id: 'portland-at-a-glance', label: 'Portland at a Glance' },
-  { id: 'the-portland-opportunity', label: 'The Portland Opportunity' },
-  { id: 'the-real-talk', label: 'The Real Talk' },
-  { id: 'portland-market-data', label: 'Portland Market Data' },
-  { id: 'local-x-factor-portlands-craft-consumer', label: "Local X-Factor: Portland's Craft Consumer" },
-  { id: 'portlands-competitive-landscape', label: "Portland's Competitive Landscape" },
-  { id: 'local-regulations', label: 'Local Regulations' },
-  { id: 'best-locations-in-portland', label: 'Best Locations in Portland' },
-  { id: 'nearby-towns-and-related-guides', label: 'Nearby Towns & Related Guides' },
-  { id: 'next-steps', label: 'Next Steps' },
-  { id: 'frequently-asked-questions', label: 'Frequently Asked Questions' },
-  { id: 'external-resources', label: 'External Resources' },
-  { id: 'see-also-maine-dispensary-guides-nearby', label: 'See also: Maine dispensary guides nearby' },
+const article = { author: "Eliot Nash", authorId: "eliot-nash", publishDate: "2026-01-15", modifiedDate: "2026-12-11", section: "City Guides" };
+const toc = [
+  { id: 'portland-at-a-glance', label: 'Adult-use and medical' },
+  { id: 'best-locations-in-portland', label: 'Check a shop' },
+  { id: 'local-regulations', label: 'Hours and local rules' },
+  { id: 'portland-market-data', label: 'What the state data shows' },
+  { id: 'frequently-asked-questions', label: 'Common questions' },
 ];
-
+const faq = [
+  ["Can I buy adult-use cannabis in Portland, Maine without a medical card?", "Yes. Maine’s adult-use program is for people 21 or older. A medical card is not needed for an adult-use purchase. Medical sellers follow separate rules."],
+  ["Does an active license mean a storefront is open?", "No. Check the license status and address in the state records, then confirm current hours directly with the business."],
+  ["How do I check a medical seller?", "Start with Maine OCP’s medical program records. Visiting patients should also check whether Maine recognizes their home jurisdiction and credentials."],
+  ["Does the city set a retail-hours window?", "Portland’s published Chapter 35 allows marijuana retail stores and dispensaries to open to the public from 7 a.m. to 10 p.m. daily. Individual businesses can keep shorter hours."],
+  ["Can I use cannabis on the premises of a shop?", "No. Portland’s published Chapter 35 prohibits on-premises consumption at cannabis businesses. Maine’s statewide rules also restrict public consumption."]
+];
+const faqSchema = JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))});
 ---
-<CityGuide title="Where to Buy Cannabis in Portland, Maine: 2026 Buyer's Guide" description="Consumer's guide to buying cannabis in Portland Maine: 12+ dispensaries, menus, pricing, hours." heroImage="/images/heroes/maine-portland-harbor-hero.jpg" article={article} topics={["city", "market"]} toc={portlandToc}>
+<CityGuide title="Where to Buy Cannabis in Portland, Maine: 2026 Buyer's Guide" description="How to verify a Portland, Maine cannabis store, distinguish adult-use and medical access, and check the city’s retail rules." heroImage="/images/heroes/maine-portland-harbor-hero.jpg" article={article} topics={["city", "market"]} toc={toc}>
 <style>
-  .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
-  section { margin-bottom: 2rem; }
-  .fact-box { background: linear-gradient(135deg, color-mix(in oklab, var(--color-soft-green) 8%, transparent) 0%, rgba(163, 177, 138, 0.06) 100%); padding: 2rem; border-radius: 1rem; border: 1px solid var(--color-border); position: relative; overflow: hidden; }
-  .fact-box::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--color-primary), var(--color-accent)); }
-  .fact-box-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
-  .fact-box-icon { font-size: 1.25rem; color: var(--color-accent); }
-  .fact-box h2 { margin-top: 0; font-size: 1.375rem; }
-  ul { padding-left: 1.5rem; }
-  li { margin-bottom: 0.5rem; }
+  #portland-reader-guide { max-width: 68ch; margin-inline: auto; overflow-wrap: anywhere; }
+  #portland-reader-guide h2, #portland-reader-guide h3 { scroll-margin-top: 6rem; }
+  #portland-reader-guide .source-note { font-size: .925rem; }
+  :global(body:has(#portland-reader-guide) .guide-sidebar .author-badge) { display: none; }
 </style>
-<article> <div class="article-header"> <h1>Where to Buy Cannabis in Portland, Maine</h1> <p class="subtitle">A consumer's guide to the 12+ licensed dispensaries serving Portland and the greater metro area</p> <aside class="related-guides" style="background: color-mix(in oklab, var(--color-soft-green) 8%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin-top: 1.25rem; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.5;"><strong>Looking to open a dispensary in Portland?</strong> This is the consumer's buying guide. For operators, see our <a href="/guides/portland-maine-cannabis" style="color: var(--color-primary); text-decoration: underline;">Portland Maine Cannabis: The Complete Operator's Guide for 2026</a> — covers licensing, <a href="/guides/maine-cannabis-zoning-requirements">zoning</a>, real estate, and competition analysis.</aside> </div> <section class="fact-box reveal" style="animation-delay: 0.1s;"> <div class="fact-box-header"> <span class="fact-box-icon">◈</span> <h2 id="portland-at-a-glance">Portland at a Glance</h2> </div> <table aria-label="Portland dispensary requirements and market data"> <caption>Key requirements and <a href="/guides/maine-cannabis-market">market data</a> for opening a dispensary in Portland</caption> <thead><tr><th scope="col">Requirement</th><th scope="col">Details</th></tr></thead> <tbody> <tr><td><strong>License Required</strong></td><td><a href="/guides/maine-dispensary-license">Maine OCP</a> Adult-Use Retail + City of Portland local license</td></tr> <tr><td><strong>Local Fee</strong></td><td>$5,000 annually (plus state fees)</td></tr> <tr><td><strong>School Buffer</strong></td><td>500 ft minimum (Portland may require more)</td></tr> <tr><td><strong>Operating Hours</strong></td><td>8 AM - 10 PM (city-mandated)</td></tr> <tr><td><strong>Commercial Rent</strong></td><td>$25-45/sq ft annually</td></tr> <tr><td><strong>Current Dispensaries</strong></td><td>12+ (saturated market)</td></tr> </tbody> </table> </section> <section class="reveal" style="animation-delay: 0.2s;"> <h2 id="the-portland-opportunity">The Portland Opportunity</h2> <p>Portland is Maine's largest city — 68,000 residents, 130,000+ in the metro area. It is the economic and cultural center of the state, with a diverse economy built on healthcare, tourism, food service, education, and creative industries. Portland draws customers from across Maine and New England, making it the highest-traffic cannabis market in the state by a significant margin.</p> <p>The customer base here is different from anywhere else in Maine: educated, discerning, willing to pay more for quality. Portland consumers do their research before purchasing. They read menu listings, compare products, and form preferences based on cultivation methods, strain genetics, and brand reputation. Coming into this market with generic products and no story is a losing strategy.</p> <p>Tourism amplifies the Portland opportunity significantly. During peak summer and fall seasons, Portland's population effectively multiplies as visitors from Maine, New Hampshire, Massachusetts, and beyond converge on the Old Port, the waterfront, and the restaurant scene. These tourists include a disproportionate number from states without legal cannabis — Massachusetts residents who vacation in Maine, New Yorkers who drove up, Canadians exploring New England. They represent incremental demand on top of an already substantial local market.</p> </section> <Callout title="The Real Talk" type="passion" headingId="the-real-talk"> Portland isn't for everyone. It's expensive, saturated, and the locals have opinions. But if you've got a point of difference — real craft, serious knowledge, something they can't get elsewhere — Portland rewards that. This market bites back if you come in generic. The dispensaries that thrive here are the ones that stand for something specific. Find your angle and own it completely. </Callout> <section class="reveal" style="animation-delay: 0.3s;"> <h2 id="portland-market-data">Portland Market Data</h2> <table aria-label="Portland market data"> <thead> <tr><th>Factor</th><th>Assessment</th></tr> </thead> <tbody> <tr><td>City Population</td><td>68,000+</td></tr> <tr><td>Metro Area</td><td>130,000+</td></tr> <tr><td>Tourism Season</td><td>Year-round (peak May-October)</td></tr> <tr><td>Competition</td><td>High — 12+ dispensaries (saturated)</td></tr> <tr><td>Median Household Income</td><td>$62,000+</td></tr> <tr><td>Age 21+ Residents</td><td>~52,000 potential customers</td></tr> <tr><td>Primary Industries</td><td>Healthcare, Tourism, Food Service, Education, Creative</td></tr> <tr><td>Key Demographics</td><td>Young professionals, tourists, food/restaurant workers</td></tr> </tbody> </table> </section> <section class="reveal" style="animation-delay: 0.4s;"> <h2 id="local-x-factor-portlands-craft-consumer">Local X-Factor: Portland's Craft Consumer</h2> <p><strong>What sets Portland apart:</strong> This is not a price-driven market. Portland customers actively seek out local cultivators, artisanal products, and brands with genuine stories — and they will pay 15-25% more for products they perceive as quality. That high-quality is what makes the higher rent workable. Commodity flower at commodity prices in Portland is a race to the bottom that you will lose.</p> <p><strong>Strategic Implication:</strong> If you are thinking commodity retail, look elsewhere. Portland rewards the curated approach. Find Maine growers you can work with closely and build your reputation around those relationships. The dispensary that is known for carrying distinctive small-batch flower from specific cultivators has a defensible position. The dispensary that carries whatever is cheapest from the wholesaler does not.</p> <p>The Portland consumer also responds to knowledge. Budtenders who can explain cultivation methods, terpene profiles, and effects in educated terms earn trust and loyalty. This is not a market where a high school diploma and a smile will suffice. Invest in staff training. Reward expertise. Your reputation for knowledge becomes part of your brand.</p> </section> <section class="reveal" style="animation-delay: 0.4s;"> <h2 id="portlands-competitive-landscape">Portland's Competitive Landscape</h2> <p>Twelve or more dispensaries currently operate in the Portland area. This is a saturated market by any measure — more dispensaries per capita than anywhere else in Maine. Understanding what the existing landscape looks like is essential before deciding whether and how to enter.</p> <p>The existing dispensaries are not all competing for the same customers. They have differentiated, intentionally or not, across several dimensions. These include price positioning, product selection, aesthetic and atmosphere, customer service approach, and location. Some cater to the value-conscious local. Others target the high-quality buyer. Some focus on concentrates and extracts. Others are flower-forward.</p> <p>Standing out in this landscape requires a genuine point of difference that resonates with a specific customer segment. The temptation is to say you will do everything better. Better product, better service, better prices. That is not a strategy. It is a wish. Successful Portland dispensaries stand for something specific enough that customers have a reason to choose them over the alternatives.</p> <p>The local cultivator connection matters more here than in any other Maine market. Portland consumers are aware of and proud of Maine's craft cannabis culture. They want to know where products came from. They want to know who grew them and how they were cultivated. A dispensary that can credibly claim relationships with respected small-batch growers occupies a different category. This is especially true if they can explain those relationships to customers. Compare this to a dispensary that simply moves product off a wholesale menu.</p> </section> <section class="reveal" style="animation-delay: 0.5s;"> <h2 id="local-regulations">Local Regulations</h2> <p>Portland has specific local regulations for cannabis businesses that go beyond state requirements. The City of Portland has taken a cautious approach to cannabis licensing. It has its own local licensing process, separate from OCP. The city maintains stricter oversight than many other Maine municipalities.</p> <ul> <li><strong>Local license required</strong> — Separate from OCP state license, requires City of Portland approval</li> <li><strong>Local fee</strong> — $5,000 annual fee paid to the City of Portland, also state license fees</li> <li><strong>Zoning restrictions</strong> — Only permitted in certain commercial zones — the Old Port, parts of Congress Street, and designated commercial corridors; residential zones explicitly prohibited</li> <li><strong>Operating hours</strong> — City-mandated 8 AM to 10 PM for adult-use dispensaries</li> <li><strong>Signage</strong> — Strict limitations on exterior signage; the city has aesthetic standards for the historic districts that affect what you can display</li> <li><strong>Parking</strong> — Must meet commercial parking requirements; this is a genuine constraint in the Old Port where parking is already limited</li> <li><strong>Security plan</strong> — Must submit detailed <a href="/guides/maine-dispensary-security">security plan</a> as part of local application</li> </ul> <p>The local licensing process requires presentation to the City Council or appropriate licensing authority. This adds 60-90 days to the timeline. Other municipalities have faster, more automatic approval processes. Start both state and local applications simultaneously, but do not sign any lease or make any buildout commitments until you have preliminary local approval in writing.</p> </section> <section class="reveal" style="animation-delay: 0.6s;"> <h2 id="best-locations-in-portland">Best Locations in Portland</h2> <p>Portland's <a href="/guides/maine-dispensary-locations">dispensary locations</a> cluster in several distinct areas, each with different characteristics, customer bases, and tradeoffs.</p> <table aria-label="Portland best dispensary locations by area"> <caption>Recommended commercial areas for <a href="/guides/maine-dispensary-locations">dispensary locations</a> in Portland Maine with pros, cons, and rent estimates</caption> <thead> <tr><th>Area</th><th>Pros</th><th>Cons</th><th>Rent/Sq Ft</th><th>Best For</th></tr> </thead> <tbody> <tr><td><strong>Congress Street (Core)</strong></td><td>Highest foot traffic, downtown visibility, Old Port adjacency</td><td>high-quality cost, limited availability, tight spaces</td><td>$35-45</td><td>high-quality positioning, tourist capture</td></tr> <tr><td><strong>Forest Avenue</strong></td><td>Good retail corridor, more space available, parking</td><td>Less foot traffic than Congress Street core</td><td>$25-35</td><td>Volume play, convenient access</td></tr> <tr><td><strong>Outer Congress</strong></td><td>More affordable, easier parking, good highway access</td><td>Less visibility, suburban feel</td><td>$20-28</td><td>Value positioning, regional draw</td></tr> <tr><td><strong>Jetport Area</strong></td><td>Tourist traffic, unique customer base, airport visitors</td><td>Seasonal fluctuations, less residential nearby</td><td>$18-25</td><td>Visitor capture, impulse purchases</td></tr> </tbody> </table> </section> <section class="reveal" style="animation-delay: 0.7s;"><AutoRelated currentPath="/guides/portland-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} headingId="nearby-towns-and-related-guides" /></section>
-<CrossLinkFromGuide slug="portland" city="Portland" /> <section class="reveal" style="animation-delay: 0.9s;"> <h2 id="next-steps">Next Steps</h2> <ol> <li>Apply for <a href="https://www.maine.gov/dafs/ocp/adult-use/applications-forms" target="_blank" rel="noopener">state license</a> through OCP</li> <li>Secure location in permitted zone</li> <li>Apply for City of Portland local license</li> <li>Review <a >security requirements</a></li> <li>Prepare <a >business plan</a> for local approval</li> </ol> </section> <section class="faq-section"> <h2 id="frequently-asked-questions">Frequently Asked Questions</h2> <!-- analytics:faq-injected faq-id=faq-guides--portland-dispensary-guide--s1-1 -->
-      <details data-faq data-faq-id="faq-guides--portland-dispensary-guide--s1-1"> <summary>How many licensed dispensaries are currently operating in Portland?</summary> <p>Portland has 12 or more licensed adult-use dispensaries as of 2026, making it Maine's most saturated cannabis retail market. This is up from fewer than five in 2020.</p> </details> <!-- analytics:faq-injected faq-id=faq-guides--portland-dispensary-guide--s1-2 -->
-      <details data-faq data-faq-id="faq-guides--portland-dispensary-guide--s1-2"> <summary>What is Portland's local cannabis licensing fee?</summary> <p>The City of Portland charges $5,000 annually for a local cannabis retail license, also <a href="/guides/maine-dispensary-license">Maine OCP</a> state fees. This is the highest local fee in Maine.</p> </details> <!-- analytics:faq-injected faq-id=faq-guides--portland-dispensary-guide--s1-3 -->
-      <details data-faq data-faq-id="faq-guides--portland-dispensary-guide--s1-3"> <summary>Is Portland's dispensary market saturated?</summary> <p>Yes. With 12+ stores for 68,000 residents (roughly one dispensary per 5,700 residents), Portland is significantly oversaturated compared to Maine's underserved markets where ratios exceed 1 per 20,000+ residents.</p> </details> <!-- analytics:faq-injected faq-id=faq-guides--portland-dispensary-guide--s1-4 -->
-      <details data-faq data-faq-id="faq-guides--portland-dispensary-guide--s1-4"> <summary>What are the best locations in Portland for a cannabis dispensary?</summary> <p>Areas near the Westbrook border (outer Congress Street), the Riverside area, and Woodfords Corner offer lower rent than downtown while capturing Westbrook drive traffic. The Maine Mall area also provides visibility from I-95.</p> </details> <!-- analytics:faq-injected faq-id=faq-guides--portland-dispensary-guide--s1-5 -->
-      <details data-faq data-faq-id="faq-guides--portland-dispensary-guide--s1-5"> <summary>Does Portland have different rules than other Maine municipalities?</summary> <p>Yes. Portland requires a city-specific local license also the OCP state license. Portland also mandates operating hours of 8 AM to 10 PM and has additional signage restrictions beyond OCP requirements.</p> </details> </section> <section class="further-reading"> <h2 id="external-resources">External Resources</h2> <ul> <li><a href="https://www.maine.gov/dafs/ocp/adult-use" target="_blank" rel="noopener noreferrer">Maine dafs/ocp/adult-use</a></li> <li><a href="https://www.portlandmaine.gov/" target="_blank" rel="noopener noreferrer">portlandMaine </a></li> <li><a href="https://www.maine.gov/sos/" target="_blank" rel="noopener noreferrer">Maine sos/</a></li> </ul> </section> <section class="disclaimer"> <p><em>This information is for informational purposes only. Verify current requirements with OCP and the City of Portland before applying.</em></p> </section> <script type="application/ld+json">{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [ { "@type": "Question", "name": "How many licensed dispensaries are currently operating in Portland?", "acceptedAnswer": { "@type": "Answer", "text": "Portland has 12 or more licensed adult-use dispensaries as of 2026, making it Maine's most saturated cannabis retail market." } }, { "@type": "Question", "name": "What is Portland's local cannabis licensing fee?", "acceptedAnswer": { "@type": "Answer", "text": "The City of Portland charges $5,000 annually for a local cannabis retail license, also Maine OCP state fees." } }, { "@type": "Question", "name": "Is Portland's dispensary market saturated?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. With 12+ stores for 68,000 residents, Portland is significantly oversaturated compared to Maine's underserved markets." } }, { "@type": "Question", "name": "What are the best locations in Portland?", "acceptedAnswer": { "@type": "Answer", "text": "Outer Congress Street, the Riverside area, and Woodfords Corner offer lower rent while capturing Westbrook drive traffic." } }, { "@type": "Question", "name": "Does Portland have different rules than other Maine municipalities?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Portland requires a city-specific local license and mandates operating hours of 8 AM to 10 PM." } } ] }</script>
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Greater Portland and Sebago Lakes cannabis guide cluster.</strong> This town guide is one of the 18 Maine Dispensary Guides that anchor the Greater Portland and Sebago Lakes regional hub. <a href="/guides/greater-portland-sebago-lakes-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Greater Portland and Sebago Lakes regional hub →</a></aside>
+<article id="portland-reader-guide">
+  <header class="article-header">
+    <h1>Where to Buy Cannabis in Portland, Maine</h1>
+    <p><strong>First, check the program and address.</strong> Adult-use stores are for people 21 or older and do not require a medical card. Medical sellers and visiting patients follow separate rules. This page covers the City of Portland, Maine, not South Portland or Portland, Oregon.</p>
+  </header>
 
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
+  <section>
+    <h2 id="portland-at-a-glance" tabindex="-1">Adult-use and medical are different</h2>
+    <p>For adult use, see <a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec1501.html">Maine’s adult-use law</a> and check the <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">Maine Office of Cannabis Policy (OCP) adult-use license search</a>. A medical registration is not an adult-use store license. See the <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">separate OCP medical records</a> and the <a href="/blog/maine-medical-marijuana-patient-guide">Maine medical patient guide</a>.</p>
+    <h3 id="the-portland-opportunity">Visiting Portland?</h3>
+    <p>Medical access for visitors depends on their home jurisdiction and credentials. Check <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">OCP’s visiting-patient guidance</a> before relying on a card from another state.</p>
   </section>
 
+  <section>
+    <h2 id="best-locations-in-portland" tabindex="-1">How to check a shop</h2>
+    <ol>
+      <li>Match the name, address, program and active status in the state’s records. Use the license address, not the owner’s mailing address or a Portland-area search result.</li>
+      <li>Confirm current hours with the business. A licensing record does not tell you if the doors are open today.</li>
+    </ol>
+    <h3 id="local-x-factor-portlands-craft-consumer">Check labels and advisories</h3>
+    <p>The <a href="/learn">Maine Consumer Guide</a> explains labels and the difference between adult-use testing and medical advisories. Check OCP notices if you need to confirm whether a product is affected.</p>
+  </section>
+
+  <section>
+    <h2 id="local-regulations" tabindex="-1">Hours and local rules</h2>
+    <p>Portland’s published <a href="https://content.civicplus.com/api/assets/me-portland/56a46e28-75c3-4d81-9882-91ef8844353a?cache=1800">Chapter 35 (§35-43)</a> sets a <strong>7 a.m. to 10 p.m.</strong> daily public operating window for marijuana retail stores and dispensaries. It is not a promise of actual store hours. The city prohibits use on the premises of a cannabis business (§§35-43 and 35-45). See <a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec1501.html">state rules for personal use</a> before consuming anywhere.</p>
+    <h3 id="the-real-talk">Here for business rules?</h3>
+    <p>See the separate <a href="/blog/portland-maine-cannabis-rules-2026">Portland, Maine operator guide</a> for local and state approvals, zoning checks, and fees.</p>
+  </section>
+
+  <section>
+    <h2 id="portland-market-data" tabindex="-1">What the state data shows</h2>
+    <p>OCP’s <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a> lists <strong>27 distinct active Store licenses</strong> with a license address in Portland, Maine. It is a dated license count, not a count of open storefronts, and excludes the separate medical program.</p>
+    <p class="source-note" id="portlands-competitive-landscape">Method: Filter the state export by license city Portland, state ME, type Store, and status Active. Count unique license IDs, not contact or ownership rows. Nearby cities and towns are excluded.</p>
+  </section>
+
+  <section>
+    <h2 id="next-steps">Where to go next</h2>
+    <p>The <a href="/find-a-dispensary">Maine directory</a> is a starting point. For current eligibility, license status and hours, use the state records and business confirmation above.</p>
+  </section>
+
+  <section class="faq-section">
+    <h2 id="frequently-asked-questions" tabindex="-1">Frequently asked questions</h2>
+    {faq.map(([question, answer],i) => (
+      <details data-faq data-faq-id={`faq-guides--portland-dispensary-guide--s1-${i+1}`}>
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+    <script type="application/ld+json" set:html={faqSchema}></script>
+  </section>
+
+  <section>
+    <h2 id="external-resources">Official sources and corrections</h2>
+    <p>The city ordinance and state program listings above are the primary sources. See the <a href="/about/corrections#portland-reader-guide-hours-and-store-data">dated correction</a> and <a href="/about/authors">what our bylines mean</a>.</p>
+  </section>
+
+  <section id="hub-cross-links"><AutoRelated currentPath="/guides/portland-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} headingId="nearby-towns-and-related-guides" /></section>
+  <CrossLinkFromGuide slug="portland" city="Portland" />
 <section>
     <h2 id="see-also-maine-dispensary-guides-nearby">See also: Maine dispensary guides nearby</h2>
     <p>Other Cumberland County dispensary guides:</p>
@@ -79,6 +98,4 @@ const portlandToc = [
 <!-- see-also-nearby-peers -->
   </section>
 </article>
-
-
 </CityGuide>
