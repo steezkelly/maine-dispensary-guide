@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "portland-maine-ordinance-and-licensing",
+    "title": "Portland, Maine cannabis rules: municipal code and licensing sequence",
+    "severity": "critical",
+    "category": "city-guide",
+    "what_was_wrong": "The Portland operator guide cited the wrong city chapter for business licensing, reversed formal local and state adult-use approval steps, and gave incorrect retail hours and unsupported setback, fee, market, and enforcement claims.",
+    "what_is_correct": "Portland, Maine’s published Chapter 35 governs the city business license; its retail-store and dispensary window is 7 a.m. to 10 p.m. In the state adult-use process, formal local authorization follows the conditional license and precedes the active state license. Check the address, fee schedule, and license type with the issuing authority.",
+    "verified_via": [
+      {
+        "label": "City of Portland, Maine: Chapter 35, Marijuana Businesses",
+        "url": "https://content.civicplus.com/api/assets/me-portland/56a46e28-75c3-4d81-9882-91ef8844353a?cache=1800"
+      },
+      {
+        "label": "Maine law: adult-use application and license issuance",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html"
+      },
+      {
+        "label": "Maine law: municipal authorization and school setback",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Portland Maine Cannabis Rules",
+        "href": "/blog/portland-maine-cannabis-rules-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "legality-consumer-and-patient-paths",
     "title": "Maine legality guide: separate adult-use, medical, and local rules",
     "severity": "material",
