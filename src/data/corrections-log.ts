@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "maine-caregiver-eligibility-and-registration",
+    "title": "Maine caregiver guide: patient designation, registration and outdoor-only rules",
+    "severity": "critical",
+    "category": "regulation",
+    "what_was_wrong": "The guide told patients to register with a particular caregiver and applicants that Maine residency was required, presented an outdated background-check interval, and omitted the outdoor-only registration pathway.",
+    "what_is_correct": "Qualifying patients generally do not need to designate a caregiver to obtain harvested cannabis. Specific designations and registration exemptions are separate. OCP says it stopped enforcing caregiver residency and its current application instructions use a 24-month medical-program background-check lookback. The separate outdoor-only option took effect July 29, 2026.",
+    "verified_via": [
+      {
+        "label": "Maine law: authorized medical cannabis conduct",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html"
+      },
+      {
+        "label": "OCP: caregiver application instructions",
+        "url": "https://www1.maine.gov/dafs/ocp/medical-use/applications-forms/caregiver-instructions"
+      },
+      {
+        "label": "OCP: outdoor-only registration guidance",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Outdoor%20Cultivation%20Registration%20%26%20Licensing%20Requirements%20July%202026.pdf#page=1"
+      },
+      {
+        "label": "OCP: caregiver and medical dispensary residency enforcement",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/OCP%20Letter%20Residency%20Requirements%20for%20Registered%20Dispensaries%20%26%20Caregivers.pdf#page=1"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine medical cannabis caregiver guide",
+        "href": "/guides/maine-cannabis-caregiver-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "medical-patient-grow-caregiver-scope",
     "title": "Medical home grow: who shares the patient plant allowance",
     "severity": "material",
