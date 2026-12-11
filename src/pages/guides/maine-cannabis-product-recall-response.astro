@@ -10,7 +10,7 @@ const article = {
   authorTitle: 'Licensing & Compliance Analyst',
   authorSchemaType: 'Organization' as const,
   publishDate: '2026-07-30',
-  modifiedDate: '2026-07-30',
+  modifiedDate: '2026-12-11',
   section: 'Operations & Technology'
 };
 
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     question: 'What should I do first after receiving an initial failed test result?',
-    answer: 'Keep the affected batch out of sale, identify the batch and every package or location connected to it, preserve the COA and tracking records, and review the current OCP testing rules with your compliance lead and advisers. The allowed next step can depend on the failed analyte and may involve retesting, permitted remediation, destruction, or a transfer pathway allowed by current rules. Do not use a proposed rule as if it were current.'
+    answer: 'Keep the affected batch out of sale, identify the batch and every package or location connected to it, preserve the COA and tracking records, and review the current OCP testing rules with your compliance lead and advisers. The allowed next step can depend on the failed analyte and product type and may involve retesting, permitted remediation, destruction, or a transfer pathway allowed by current rules. Use the final Chapter 40 rule effective December 7, 2026, and follow any applicable OCP hold or order.'
   },
   {
     question: 'What records should a Maine operator preserve during a recall response?',
@@ -79,6 +79,10 @@ const faqs = [
       <p class="subtitle">A practical first-response checklist for adult-use operators when a batch fails testing, a customer reports a concern, or OCP issues a recall.</p>
     </div>
 
+    <Callout title="Checking a product you bought?" type="info">
+      <p>Open Maine OCP’s <a href="https://www1.maine.gov/dafs/ocp/resources/recalls">recalls and advisories list</a>. Choose the individual notice, check the program (adult-use recall or medical patient advisory), and compare the label with the identifiers the notice gives. If it appears to match, don’t use it and follow that notice’s instructions. For a medical emergency, call <a href="tel:911">911</a>.</p>
+    </Callout>
+
     <section class="fact-box">
       <h2>Start Here: The Four Questions</h2>
       <table aria-label="Maine cannabis recall and failed-test response questions">
@@ -129,19 +133,19 @@ const faqs = [
 
     <section>
       <h2>What to Do After an Initial Failed Test</h2>
-      <p>Maine OCP says adult-use cannabis and cannabis products may not be sold or distributed to a consumer unless mandatory testing demonstrates that the item is within the applicable pass/fail thresholds. OCP’s testing page lists categories including residual solvents, harmful chemicals or metals, yeast and mold, harmful microbes, pesticides, potency, homogeneity, and cannabinoid profiles.</p>
-      <p>The next step is not a one-size-fits-all destruction instruction. OCP describes retesting as available only in limited circumstances. It says remediation is not permitted for pesticides and metals, while retesting may be available, and that remediation is permitted for some other categories such as yeast, mold, microbes, or residual solvents. The current rules and the facts of the batch control.</p>
+      <p>Maine generally requires adult-use cannabis and cannabis products to pass applicable mandatory tests before consumer sale. The tests required depend on the product and processing history. Read <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec605.html">Title 28-B §605</a> and the final Chapter 40 rule before deciding which requirements apply.</p>
+      <p>Under <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2040%20Final%20Effective%2012.07.26.pdf">final Chapter 40 §2(4)</a>, a failed mandatory test is handled differently from a request to recheck potency under §2(5). Batches that fail for pesticides or heavy metals may not be remediated, but may be retested under §2(4). The product type and test result matter; do not apply the potency verification rule to a failed batch.</p>
 
       <h3>Failed-test response sequence</h3>
       <ol>
         <li><strong>Hold the batch from sale.</strong> Mark the affected scope in the operator’s internal controls and tracking workflow while the disposition and any permitted transfer pathway are evaluated under current rules.</li>
         <li><strong>Review the COA.</strong> Confirm the batch, sample, analyte category, result, testing facility, and any comments. Do not treat a public aggregate table as a substitute for the batch-specific COA.</li>
-        <li><strong>Ask what current pathway applies.</strong> Determine whether the applicable current rules allow retesting, permitted remediation followed by testing, or destruction. A proposed rule or old memo should not be presented as current without a status check.</li>
+        <li><strong>Ask what current pathway applies.</strong> Determine whether the applicable current rules allow retesting, permitted remediation followed by testing, or destruction. Under Chapter 40 §2(4)(E), the licensee must take action to retest, remediate, or destroy within 30 days of receiving the initial failed-result notice from the testing facility. That deadline is not permission to move or destroy product under an OCP hold.</li>
         <li><strong>Record the decision.</strong> Keep the date, decision-maker, supporting rule or OCP instruction, tracking entry, testing-facility communication, and final disposition.</li>
       </ol>
 
-      <Callout title="Do not use the 2026 draft Chapter 40 as current law" type="info">
-        OCP has published testing-rule materials that identify some 2026 language as a draft subject to review and further revision. For the proposed Chapter 40 text, see the <a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch.%2040%20for%20Public%20Comment%202026.pdf" target="_blank" rel="noopener noreferrer">public-comment PDF</a>; it is proposed, subject to review, and not effective. Use the current <a href="https://www.maine.gov/dafs/ocp/adult-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP rules and statutes landing page</a>, current testing-facility instructions, and any OCP notice or order. Label proposed language as proposed everywhere it appears.
+      <Callout title="Use the final December 7 testing rules" type="info">
+        OCP’s <a href="https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">adult-use rules index</a> lists final Chapters 5 and 40 as effective December 7, 2026. Use the adopted text and any incident-specific OCP notice or order, not the earlier public-comment draft.
       </Callout>
     </section>
 
@@ -163,8 +167,8 @@ const faqs = [
 
     <section>
       <h2>When OCP Issues a Public Recall</h2>
-      <p>Start at OCP’s <a href="https://www.maine.gov/dafs/ocp/resources/recalls" target="_blank" rel="noopener noreferrer">Cannabis Recalls &amp; Advisories index</a>, then open the individual incident notice. The index includes both adult-use recalls and medical cannabis patient advisories, so confirm the program type before applying the instructions to an adult-use operation.</p>
-      <p>OCP’s Green Trap adult-use recall notice shows why the individual notice matters. It identifies the producer, strain, product sizes, batch numbers, sale dates, and retail locations. It also gives consumer-facing directions. That level of detail is the model for the operator’s internal scope reconciliation—not proof that every recall will use the same fields or consumer instructions.</p>
+      <p>Start at OCP’s <a href="https://www1.maine.gov/dafs/ocp/resources/recalls" target="_blank" rel="noopener noreferrer">Cannabis Recalls &amp; Advisories index</a>, then open the individual incident notice. The index includes both adult-use recalls and medical cannabis patient advisories, so confirm the program type before applying the instructions to an adult-use operation.</p>
+      <p>Under <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf">Chapter 30 §6(10)</a>, OCP notifies the public and licensees and places affected products on hold in the tracking system when it requires a recall. It may also require licensees to notify buyers or destroy recalled product. Follow the specific order rather than assuming either action applies automatically. The <a href="https://www1.maine.gov/dafs/ocp/recalls/green-trap-6-2026">June 9, 2026 Green Trap notice</a> is an example of why the individual notice matters. It identifies the producer, strain, product sizes, batch numbers, sale dates, and retail locations. It also gives consumer-facing directions. That level of detail is the model for the operator’s internal scope reconciliation—not proof that every recall will use the same fields or consumer instructions.</p>
 
       <h3>Recall reconciliation list</h3>
       <ul>
@@ -194,8 +198,8 @@ const faqs = [
 
     <section>
       <h2>Using OCP’s Public Data Without Misreading It</h2>
-      <p>OCP’s <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/testing-data" target="_blank" rel="noopener noreferrer">Adult Use Testing Data</a> page says its public results are derived from electronic data deliverables and represent initial mandatory testing only. The tables exclude research-and-development samples and retests. That limitation matters: a public failure rate is not a complete record of every retest, remediation, destruction, or operator-specific incident.</p>
-      <p>OCP’s <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/compliance-data" target="_blank" rel="noopener noreferrer">Adult Use Compliance Data</a> page is also a specific dataset, not a guarantee that no other inquiry exists. OCP explains that the table focuses on final agency action and may differ from annual reports. Use it as one diligence source alongside the licensee’s own notices, settlement agreements, corrective-action records, and current OCP communications.</p>
+      <p>OCP’s <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/testing-data" target="_blank" rel="noopener noreferrer">Adult Use Testing Data</a> page says its public results are derived from electronic data deliverables and represent initial mandatory testing only. The tables exclude research-and-development samples and retests. That limitation matters: a public failure rate is not a complete record of every retest, remediation, destruction, or operator-specific incident.</p>
+      <p>OCP’s <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/compliance-data" target="_blank" rel="noopener noreferrer">Adult Use Compliance Data</a> page is also a specific dataset, not a guarantee that no other inquiry exists. OCP explains that the table focuses on final agency action and may differ from annual reports. Use it as one diligence source alongside the licensee’s own notices, settlement agreements, corrective-action records, and current OCP communications.</p>
     </section>
 
     <section>
@@ -225,16 +229,17 @@ const faqs = [
 
     <section class="source-notes">
       <h2>Primary Sources and Review Notes</h2>
-      <p>Reviewed 2026-07-30 against the following public authorities. The OCP pages and recall index are live resources; open the current incident notice before acting.</p>
+      <p>The OCP rules and recall index are live resources. Open the current incident notice before acting.</p>
       <ul>
-        <li><a href="https://www.maine.gov/dafs/ocp/resources/recalls" target="_blank" rel="noopener noreferrer">OCP Cannabis Recalls &amp; Advisories</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/news-events/news/maine-office-cannabis-policy-issues-health-and-safety-recall-adult-use-flower-0" target="_blank" rel="noopener noreferrer">OCP Green Trap adult-use recall notice</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/testing-data" target="_blank" rel="noopener noreferrer">OCP Adult Use Testing Data</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/compliance-data" target="_blank" rel="noopener noreferrer">OCP Adult Use Compliance Data</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch.%2040%20for%20Public%20Comment%202026.pdf" target="_blank" rel="noopener noreferrer">2026 Chapter 40 public-comment PDF (proposed, not effective)</a></li>
+        <li><a href="https://www1.maine.gov/dafs/ocp/resources/recalls" target="_blank" rel="noopener noreferrer">OCP Cannabis Recalls &amp; Advisories</a></li>
+        <li><a href="https://www1.maine.gov/dafs/ocp/recalls/green-trap-6-2026" target="_blank" rel="noopener noreferrer">OCP Green Trap adult-use recall notice</a></li>
+        <li><a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/testing-data" target="_blank" rel="noopener noreferrer">OCP Adult Use Testing Data</a></li>
+        <li><a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/compliance-data" target="_blank" rel="noopener noreferrer">OCP Adult Use Compliance Data</a></li>
+        <li><a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2040%20Final%20Effective%2012.07.26.pdf">Final Chapter 40: testing</a></li>
+        <li><a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf">Final Chapter 30: compliance and enforcement</a></li>
         <li><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec105.html" target="_blank" rel="noopener noreferrer">Maine Title 28-B, section 105: Tracking system</a></li>
         <li><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec803-A.html" target="_blank" rel="noopener noreferrer">Maine Title 28-B, section 803-A: Administrative holds</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/adult-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP Adult Use Rules and Statutes</a></li>
+        <li><a href="https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP Adult Use Rules and Statutes</a></li>
       </ul>
     </section>
 
@@ -244,17 +249,10 @@ const faqs = [
     </section>
 
     <section class="disclaimer">
-      <p><em>This guide is for general informational purposes only. It does not constitute legal, medical, regulatory, accounting, or compliance advice, and it does not replace a current OCP notice, order, rule, statute, or professional review. Maine cannabis requirements and public notices can change. Adult-use operators should consult the current <a href="https://www.maine.gov/dafs/ocp/" target="_blank" rel="noopener noreferrer">Office of Cannabis Policy</a> materials and qualified advisers before acting on a specific incident.</em></p>
+      <p><em>This guide is for general informational purposes only. It does not constitute legal, medical, regulatory, accounting, or compliance advice, and it does not replace a current OCP notice, order, rule, statute, or professional review. Maine cannabis requirements and public notices can change. Adult-use operators should consult the current <a href="https://www11.maine.gov/dafs/ocp/" target="_blank" rel="noopener noreferrer">Office of Cannabis Policy</a> materials and qualified advisers before acting on a specific incident.</em></p>
     </section>
 
-    <section class="content-verification">
-      <div class="verification-badge">
-        <span class="verification-icon" aria-hidden="true">◆</span>
-        <span class="verification-text"> Last reviewed <strong>2026-07-30</strong> against the OCP and Maine Legislature sources cited on this page. Publisher editorial review on file; methodology and author disclosures at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-      </div>
-    </section>
-
-    <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
+    <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections#recall-guide-final-december-testing-rules" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
     <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a>. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
 
     <AutoRelated currentPath="/guides/maine-cannabis-product-recall-response" currentTopics={['compliance', 'operations', 'testing']} section="Operations & Technology" limit={6} />
