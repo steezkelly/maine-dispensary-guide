@@ -64,6 +64,19 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: '2026-12-11',
+    slug: 'about-editorial-scope-and-corrections',
+    title: 'About page: clarify editorial review and correction reporting',
+    severity: 'material',
+    category: 'cross-reference',
+    what_was_wrong: 'The About page made a five-business-day correction promise and implied the public record contained every material correction to operator guides.',
+    what_is_correct: 'The About page explains what a dated editorial update means, links the correction record, and tells readers what to include in an error report without promising a response or publication deadline.',
+    verified_via: [
+      { label: 'Maine Dispensary Guide: public correction feed', url: 'https://mainedispensaryguide.com/about/corrections/feed.xml' },
+    ],
+    published_in: [{ name: 'About Maine Dispensary Guide', href: '/about#editorial-method' }],
+  },
+  {
     date: '2026-12-10',
     slug: 'cannabis-tax-guide-medical-and-federal',
     title: 'Maine cannabis tax guide: medical prepared food and federal §280E scope',
