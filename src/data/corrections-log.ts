@@ -65,6 +65,31 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "portland-reader-guide-hours-and-store-data",
+    "title": "Portland, Maine reader guide: retail hours and license counts",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The reader guide presented an unsupported count of open dispensaries as current, misstated the city retail hours, and mixed buyer information with unsupported business fees, rents, and market claims.",
+    "what_is_correct": "The published Portland, Maine Chapter 35 sets a 7 a.m. to 10 p.m. public retail window; individual hours vary. Maine’s November 30 adult-use roster has 27 distinct active Store licenses at Portland, Maine addresses, not 27 verified open shops. Medical records are separate.",
+    "verified_via": [
+      {
+        "label": "City of Portland, Maine: Chapter 35, Marijuana Businesses",
+        "url": "https://content.civicplus.com/api/assets/me-portland/56a46e28-75c3-4d81-9882-91ef8844353a?cache=1800"
+      },
+      {
+        "label": "Maine Office of Cannabis Policy: November 30, 2026 adult-use roster (CSV)",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Where to Buy Cannabis in Portland, Maine",
+        "href": "/guides/portland-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "portland-maine-ordinance-and-licensing",
     "title": "Portland, Maine cannabis rules: municipal code and licensing sequence",
     "severity": "critical",
