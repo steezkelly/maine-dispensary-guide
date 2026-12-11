@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "recall-guide-final-december-testing-rules",
+    "title": "Recall response: final December testing rules and incident-specific directions",
+    "severity": "critical",
+    "category": "regulation",
+    "what_was_wrong": "The response guide directed readers to an earlier proposal and did not identify the operative December testing rules or distinguish the failed-batch response from potency verification.",
+    "what_is_correct": "Final Chapters 5 and 40 took effect December 7, 2026. Chapter 40 separates the failed-batch response from a request to verify potency. The guide now directs readers to the final rules and separates an administrative hold or adult-use recall from a medical patient advisory.",
+    "verified_via": [
+      {
+        "label": "Maine OCP: current adult-use rules",
+        "url": "https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+      },
+      {
+        "label": "Maine OCP: final Chapter 40 testing rule",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2040%20Final%20Effective%2012.07.26.pdf"
+      },
+      {
+        "label": "Maine OCP: recalls and advisories",
+        "url": "https://www1.maine.gov/dafs/ocp/resources/recalls"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine Cannabis Product Recall & Failed-Test Response Guide",
+        "href": "/guides/maine-cannabis-product-recall-response"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "medical-delivery-handoff-and-id",
     "title": "Medical delivery: caregiver handoff locations and visiting patient ID",
     "severity": "critical",
