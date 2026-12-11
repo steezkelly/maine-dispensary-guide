@@ -65,6 +65,31 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "maine-coa-testing-rules-effective",
+    "title": "Maine lab report guide: current testing rules and what a COA can show",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The guide called Chapters 5 and 40 proposed after they took effect, promised retail access to full COAs without identifying an applicable rule, and presented arbitrary terpene quality cutoffs.",
+    "what_is_correct": "Chapters 5 and 40 took effect Dec. 7, 2026. Chapter 5 §6(5) directs the lab to provide the report to the requester and OCP. OCP's public tables are aggregate, and optional terpene results are not a quality, safety or effects rating.",
+    "verified_via": [
+      {
+        "label": "OCP: adult-use program rules and effective dates",
+        "url": "https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+      },
+      {
+        "label": "OCP: adult-use testing data and reporting",
+        "url": "https://www11.maine.gov/dafs/ocp/open-data/adult-use/testing-data"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "How to read a Maine cannabis lab report",
+        "href": "/blog/how-to-read-maine-cannabis-coa-terpenes-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "terpene-drying-study-measurement",
     "title": "Terpene research: the one-week comparison measured total volatile oil",
     "severity": "material",
