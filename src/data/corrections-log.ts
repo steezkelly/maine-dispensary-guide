@@ -65,6 +65,31 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "municipal-county-snapshot-scope",
+    "title": "County cannabis list: adult-use authorization is not local store approval",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The county article described recorded authorization as current, used county counts to characterize permissiveness, and did not consistently distinguish adult-use authorization from the ability to open a specific dispensary.",
+    "what_is_correct": "The article now labels the July OCP data as a snapshot, derives the figures and ranking from the same municipal records as the tracker, and directs readers to separate resources for town lookup, existing stores, and operator approvals. The underlying datasets were not refreshed.",
+    "verified_via": [
+      {
+        "label": "Maine OCP: municipal opt-in data",
+        "url": "https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities"
+      },
+      {
+        "label": "Maine law: adult-use local authorization",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Which Towns Allow Dispensaries in Maine?",
+        "href": "/blog/which-towns-allow-dispensaries-in-maine"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "recall-guide-final-december-testing-rules",
     "title": "Recall response: final December testing rules and incident-specific directions",
     "severity": "critical",
