@@ -65,6 +65,19 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-11',
+    slug: 'authors-editorial-attribution',
+    title: 'Authors page: distinguish bylines from professional review',
+    severity: 'material',
+    category: 'cross-reference',
+    what_was_wrong: 'The Authors page described all regulatory content as reviewed by a Maine-licensed professional and made blanket review and update promises.',
+    what_is_correct: 'Existing byline references are preserved. The page explains publisher responsibility, source checking and the scope of article updates without presenting bylines as professional credentials or promising universal review.',
+    verified_via: [
+      { label: 'Maine Dispensary Guide: editorial method and correction reporting', url: 'https://mainedispensaryguide.com/about#editorial-method' },
+    ],
+    published_in: [{ name: 'Authors and Editorial Standards', href: '/about/authors#bylines' }],
+  },
+  {
+    date: '2026-12-11',
     slug: 'about-editorial-scope-and-corrections',
     title: 'About page: clarify editorial review and correction reporting',
     severity: 'material',
