@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "legality-consumer-and-patient-paths",
+    "title": "Maine legality guide: separate adult-use, medical, and local rules",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The guide presented older store and opt-in counts as current and described medical home cultivation as having higher limits without distinguishing a patient’s personal plants from caregiver rules.",
+    "what_is_correct": "The guide distinguishes local authorization, active licensure, and actual store operation; directs readers to regulator records; and links the separate medical and adult-use requirements. Buying, travel and medical certification are now distinct sections.",
+    "verified_via": [
+      {
+        "label": "Maine law: adult-use home cultivation",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec1502.html"
+      },
+      {
+        "label": "Maine law: medical program activities",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2423-A.html"
+      },
+      {
+        "label": "Maine law: municipal authorization",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec402.html"
+      },
+      {
+        "label": "Maine Office of Cannabis Policy: adult-use data",
+        "url": "https://www11.maine.gov/dafs/ocp/open-data/adult-use"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Is Weed Legal in Maine?",
+        "href": "/blog/is-weed-legal-in-maine"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "banking-fincen-december-2026",
     "title": "Banking guide: distinguish new FinCEN guidance from account eligibility",
     "severity": "critical",
