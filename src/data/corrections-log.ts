@@ -64,6 +64,47 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    "date": "2026-12-11",
+    "slug": "contact-operator-faq-and-reporting",
+    "title": "Contact page: correct operator FAQs and contact expectations",
+    "severity": "critical",
+    "category": "regulation",
+    "what_was_wrong": "The Contact page presented unsupported opening timelines, budgets and tax rates, gave a categorical banking answer, and made deadline, vendor-vetting and data-handling promises that the page did not substantiate.",
+    "what_is_correct": "The page now separates the conditional state decision from local and active licensing, directs readers to current official banking, delivery and tax information, and explains how to report errors without making guarantees. Form routing and the Privacy Policy were not changed.",
+    "verified_via": [
+      {
+        "label": "Maine law: application process",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec205.html"
+      },
+      {
+        "label": "Maine law: state application and license fees",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec207.html"
+      },
+      {
+        "label": "FinCEN: December 10, 2026 guidance",
+        "url": "https://www.fincen.gov/news/news-releases/fincen-issues-guidance-statement-enforcement-policy-concerning-bsa-obligations-financial-institutions-serving-marijuana-related-businesses"
+      },
+      {
+        "label": "Maine law: adult-use delivery",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec504.html"
+      },
+      {
+        "label": "26 U.S.C. §280E",
+        "url": "https://uscode.house.gov/us/usc/t26/s280E/"
+      },
+      {
+        "label": "Federal Register: April 2026 final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Contact Maine Dispensary Guide",
+        "href": "/contact"
+      }
+    ]
+  },
+  {
     date: '2026-12-11',
     slug: 'glossary-patient-credentials-and-programs',
     title: 'Glossary: correct patient eligibility, credentials, labels and federal tax terms',
