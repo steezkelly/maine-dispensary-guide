@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "cannabis-menu-effect-claims",
+    "title": "Cannabis effect labels: terpene percentages are not an effects forecast",
+    "severity": "material",
+    "category": "compliance",
+    "what_was_wrong": "The article recommended specific terpene profiles and numerical thresholds to achieve effects or address symptoms, and promised access to full lab reports. The evidence did not support those recommendations.",
+    "what_is_correct": "A lab report describes measurements in a sample, not the response of a person using the product. Routine product information, warnings, and applicable tests are different from a marketing claim or medical recommendation.",
+    "verified_via": [
+      {
+        "label": "Smith et al.: measured commercial cannabis profiles and label categories",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0267498"
+      },
+      {
+        "label": "Maine CDC: cannabis effects and safety",
+        "url": "https://www5.maine.gov/dhhs/mecdc/healthy-living/substance-use-and-behavioral-health/substance-use/cannabis"
+      },
+      {
+        "label": "CDC: factors that affect cannabis-related risks",
+        "url": "https://www.cdc.gov/cannabis/about/index.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "What cannabis effect labels can’t tell you",
+        "href": "/blog/buying-cannabis-by-effect-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "terpene-labels-chemistry-and-effects",
     "title": "Cannabis terpene explainer: chemical categories do not predict effects",
     "severity": "material",
