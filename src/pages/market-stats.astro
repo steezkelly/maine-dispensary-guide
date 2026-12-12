@@ -9,6 +9,12 @@ import ChartStackedBar from '../components/ChartStackedBar.astro';
 import ChartTierList from '../components/ChartTierList.astro';
 import { chartById } from '../data/market-stats/chart-lookup.ts';
 import { getSiteStats } from '../lib/site-stats';
+
+const article = {
+  author: 'Eliot Nash', authorId: 'eliot-nash', publishDate: '2026-01-05',
+  modifiedDate: '2026-12-11', section: 'Market Data'
+};
+
 const siteStats = getSiteStats();
 // site-stats.json guarantees currentOcpLicenseeRoster when activeAdultUseRetailStores is set;
 // assert for the type-narrower.
@@ -186,11 +192,6 @@ const nhSources = {
   ocpCounties: 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/10.9.25%20Cannabis%20Conversation%20Presentation.pdf#page=24',
   sales: 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/retail-sales'
 };
-const article = {
-  author: 'Eliot Nash', authorId: 'eliot-nash', publishDate: '2026-01-05',
-  modifiedDate: '2026-12-11', section: 'Market Data'
-};
-
 const faqItems = [
   { question: "How much did Maine’s adult-use cannabis market sell in 2025?", answer: `Maine's adult-use (recreational) cannabis market generated $246.4 million in retail sales across 4.84 million individual transactions during calendar year 2025 — a 1.0% increase over the $243.9M sold in 2024 (Office of Cannabis Policy, Adult Use Cannabis Program 2025 Annual Report). As of Dec. 31, 2025, the OCP counted ${siteStats.activeAdultUseRetailStores} active licensed cannabis retail stores. Separately, the dated live OCP licensee-search roster shows ${liveOcp.auRetailStores} active Store entries in ${liveOcp.auMunicipalities} municipalities as of ${liveOcp.auAsOf}; the two counts use different definitions and do not establish a trend. Separately, preliminary January–June 2026 sales totaled $119.95M across about 2.44 million transactions. These are not full-year results.` },
   { question: "Has Maine's cannabis market kept growing, or is it plateauing?", answer: `Adult-use sales plateaued in 2025 (+1.0% YoY) after three consecutive years of double-digit growth: 2022 (+93.8%), 2023 (+36.5%), 2024 (+12.4%), 2025 (+1.0%). The plateau shows up across three OCP-reported metrics simultaneously: total dollars flat, total transactions up modestly (+4.7%), and average flower price declining (−8.6%, from $7.25 to $6.62 per gram). Together those metrics indicate the market is now a redistribution story — total consumer spend flat, but pricing is being competed away to consumers while operators absorb the margin compression. The market-pulse interpretation: Maine has moved from "growth at all costs" (2021–2023) through "rationalization" (2024) and into "maturation/consolidation" (2025–2026). Industry analysts at MJBizDaily and Cannabismarketcap describe the 2026 national picture similarly — hundreds of operators exiting, stronger MSOs absorbing market share — but Maine-specific dynamics (tourism, the caregiver program, and the Jan 1 2026 tax-restructuring) shape the local outcome.` },
