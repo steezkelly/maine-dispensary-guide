@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "raymond-eclipse-medical-and-town-records",
+    "title": "Raymond guide: Eclipse, state licenses and local authorization",
+    "severity": "critical",
+    "category": "city-guide",
+    "what_was_wrong": "The guide described Eclipse’s Raymond location as recreational, asserted an unsupported number of stores and repeated unverified operating and market information.",
+    "what_is_correct": "Eclipse describes the 1259 Roosevelt Trail location as medical. The state November 30 export lists no adult-use Store license with Raymond as the licensed city. A dated state export does not establish Raymond’s current local authorization; check the town’s adopted text.",
+    "verified_via": [
+      {
+        "label": "Eclipse: operator location and program description",
+        "url": "https://eclipsemaine.com/"
+      },
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Town of Raymond",
+        "url": "https://www.raymondmaine.org/"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Raymond, Maine Cannabis Guide",
+        "href": "/guides/raymond-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "casco-state-store-records-local-authorization",
     "title": "Casco guide: separate state license records from current operations",
     "severity": "material",

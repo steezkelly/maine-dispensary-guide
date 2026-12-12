@@ -1,188 +1,80 @@
 ---
 import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 
-const article = {
-  author: "Eliot Nash",
-  authorId: "eliot-nash",
-  authorTitle: "Market & Real Estate Analyst",
-  publishDate: "2026-05-13",
-  modifiedDate: '2026-07-25',
-  section: "City Guides"
-};
-
-const topics = ["city", "market"];
-
-
-const faqSchema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are there dispensaries in Raymond, Maine?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eclipse Cannabis Company operates at 1259 Roosevelt Trail with a 4.6-star rating. Windham's dispensaries are also within minutes of Raymond."}}, {"@type": "Question", "name": "Does Raymond allow cannabis retail?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Raymond has opted in to permit cannabis retail establishments. Eclipse Cannabis Company is already operating in town."}}, {"@type": "Question", "name": "How does Raymond compare to nearby markets?", "acceptedAnswer": {"@type": "Answer", "text": "Raymond has lower competition (1 dedicated dispensary) and lower commercial rents ($10-16/sq ft) than Portland-area markets. But seasonal variation is significant — summer tourism surges while winter months are quieter."}}, {"@type": "Question", "name": "Can I deliver to opt-out towns from a Raymond base?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Maine law allows licensed delivery operators to serve any municipality regardless of opt-in status. This includes smaller lakeside towns that do not have dispensaries of their own."}}]};
+const article = {author:'Eliot Nash',authorId:'eliot-nash',authorTitle:'Market & Real Estate Analyst',publishDate:'2026-05-13',modifiedDate:'2026-12-11',section:'City Guides'};
+const topics = ['city','market'];
+const roster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv';
+const lookup = 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search';
+const eclipse = 'https://eclipsemaine.com/';
+const town = 'https://www.raymondmaine.org/';
+const state = 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html';
+const faqs = [
+  {question:'What does the state export show for adult-use stores in Raymond?',answer:'The November 30, 2026 Maine OCP export listed no Store licenses with Raymond as the licensed city. That does not establish a current closure or the town’s legal position by itself.'},
+  {question:'Is the Raymond Eclipse location adult-use or medical?',answer:'Eclipse describes its Raymond location as medical cannabis and lists 1259 Roosevelt Trail. Confirm current details through the operator and the appropriate medical records.'},
+  {question:'Where do I check Raymond’s local authorization?',answer:'Check the current adopted ordinance and the relevant establishment type with the Town of Raymond. The absence of a Store license in a state export is not proof of an opt-in vote, prohibition, or closure.'},
+  {question:'Where should a visiting medical patient check their paperwork?',answer:'Use the Maine Office of Cannabis Policy’s visiting-patient guidance for recognized credentials and same-jurisdiction photo identification, and confirm the location’s documentation policy.'}
+];
+const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(({question,answer})=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))};
 ---
-<CityGuide
-  title="Raymond, ME Dispensaries: 3 Stores, Rec & Medical (2026)"
-  description="Raymond, ME dispensaries: addresses, hours, rec vs. medical status, and what each store stocks. Eclipse Cannabis Company — 2026 list." heroImage="/images/heroes/raymond-dispensary-guide.jpg" article={article} topics={topics} >
-<style>
-  .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
-  section { margin-bottom: 2rem; }
-  th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-  li { margin-bottom: 0.5rem; }
-  .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); }
-  details { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1rem; margin-bottom: 1rem; border-radius: 0.5rem; }
-  summary { font-weight: 600; cursor: pointer; }
-  details p { margin-top: 0.5rem; }
-</style>
-<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+<CityGuide title="Raymond, Maine Cannabis Guide: Medical Listings and Town Rules" description="Raymond’s dated adult-use license records, Eclipse’s medical listing, and where to verify local authorization." heroImage="/images/heroes/raymond-dispensary-guide.jpg" article={article} topics={topics}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="raymond-reference">
+    <header class="article-header">
+      <h1>Raymond, Maine Cannabis Guide</h1>
+      <p class="subtitle">Medical listings, state store records and town rules</p>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+    </header>
+    <p><strong>Eclipse describes its Raymond location as medical, not adult-use.</strong> It lists <a href={eclipse}>1259 Roosevelt Trail</a>. The <a href={roster}>November 30, 2026 Maine OCP export</a> lists no adult-use Store licenses with Raymond as the licensed city. An adult-use export cannot confirm whether a medical business is open.</p>
+    <nav aria-label="In this guide"><ul>
+      <li><a href="#raymond-adult-use">Adult-use license records</a></li>
+      <li><a href="#raymond-local-rules">Town authorization</a></li>
+      <li><a href="#raymond-medical">Medical information</a></li>
+    </ul></nav>
 
+    <section>
+      <h2 id="raymond-adult-use" tabindex="-1">Adult-use license records</h2>
+      <p>The snapshot uses the physical licensed city. A business name or contact address can appear in records for another town, and a conditional license is not authority to operate. Check the <a href={lookup}>current state license search</a> by location and status rather than assuming that an Eclipse record applies to Raymond.</p>
+    </section>
 
-  <div class="article-header">
-    <h1>Raymond Maine Dispensaries</h1>
-    <p class="subtitle">Cannabis dispensaries in Raymond, Maine — including Eclipse Raymond on Roosevelt Trail</p>
+    <section>
+      <h2 id="raymond-local-rules" tabindex="-1">Town authorization</h2>
+      <p>Under <a href={state}>Maine’s municipal authorization law</a>, local authorization depends on the type of adult-use establishment. For a current decision, verify the adopted text and the specific use with the <a href={town}>Town of Raymond</a>.</p>
+    </section>
+
+    <section>
+      <h2 id="raymond-medical" tabindex="-1">Medical information</h2>
+      <p>Use the <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">state’s separate medical registrant search</a> for records and verify hours directly with the operator. See our <a href="/guides/eclipse-cannabis-company">Eclipse reference</a> and the <a href="/blog/maine-medical-marijuana-patient-guide">Maine medical patient guide</a>. Visiting patients can use the <a href="/guides/maine-out-of-state-patient-reciprocity">visiting-patient guide</a> and <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">OCP’s current state guidance</a>.</p>
+    </section>
+
+    <section id="hub-cross-links">
+      <h2>Related Maine guides</h2>
+      <ul>
+        <li><a href="/learn">Consumer guide</a> and <a href="/guides/greater-portland-sebago-lakes-cannabis-guide">Greater Portland and Sebago Lakes guide</a>.</li>
+        <li><a href="/guides/maine-cannabis-regulations">Regulations</a>, <a href="/guides/maine-cannabis-conditional-license">conditional licensing</a>, <a href="/guides/maine-dispensary-license">store licensing</a>, and <a href="/guides/maine-cannabis-zoning-requirements">zoning</a>.</li>
+        <li><a href="/guides/maine-cannabis-school-buffer">School setbacks</a>, <a href="/guides/maine-cannabis-site-selection">site selection</a>, <a href="/guides/maine-cannabis-taxes-2026">taxes</a>, and <a href="/guides/maine-cannabis-market">market context</a>.</li>
+        <li>Nearby: <a href="/guides/baldwin-dispensary-guide">Baldwin</a>, <a href="/guides/bridgton-dispensary-guide">Bridgton</a>, <a href="/guides/brunswick-dispensary-guide">Brunswick</a>, <a href="/guides/casco-dispensary-guide">Casco</a>.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Frequently asked questions</h2>
+      {faqs.map(({question,answer},i)=>(
+        <details id={`faq-guides--raymond-dispensary-guide--s1-${i+1}`} data-faq data-faq-id={`faq-guides--raymond-dispensary-guide--s1-${i+1}`}>
+          <summary>{question}</summary><p>{answer}</p>
+        </details>
+      ))}
+    </section>
+    <p><a href="/about/corrections#raymond-eclipse-medical-and-town-records">See the editorial correction</a> · <a href="/about/authors">About the byline</a> · <a href="/about">About this guide</a></p>
+    <AutoRelated currentPath="/guides/raymond-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Raymond at a Glance</h2>
-    <table aria-label="Raymond dispensary requirements and market data">
-      <caption>Key requirements and <a href="/guides/maine-cannabis-market">market data</a> for opening a dispensary in Raymond</caption>
-      <thead><tr><th scope="col">Requirement</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>License Required</strong></td><td><a href="/guides/maine-dispensary-license">Maine OCP</a> Adult-Use Retail License</td></tr>
-        <tr><td><strong>Local Fee</strong></td><td>$1,500-2,000 annually (estimated)</td></tr>
-        <tr><td><strong>School Buffer</strong></td><td>500 ft minimum</td></tr>
-        <tr><td><strong>Commercial Rent</strong></td><td>$10-16/sq ft annually</td></tr>
-        <tr><td><strong>Current Dispensaries</strong></td><td>1 dedicated, with overflow from Windham</td></tr>
-        <tr><td><strong>Town Population</strong></td><td>4,600+ (2020 Census)</td></tr>
-        <tr><td><strong>Lakes Region Service Area</strong></td><td>Part of 60,000+ Sebago Lakes market</td></tr>
-        <tr><td><strong>Key Economic Drivers</strong></td><td>Sebago Lake, Jordan Bay, Raymond Community Forest</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Why Raymond?</h2>
-    <p>Raymond is the kind of town where the outdoor lifestyle and the cannabis customer overlap naturally. The town wraps around the northern shores of Sebago Lake, includes Jordan Bay for paddle sports, and has the Raymond Community Forest for hiking and birding. People who live in Raymond — and the visitors who come here — tend to be outdoors-oriented, which correlates strongly with cannabis use in Maine demographic data.</p>
-    <p>The cannabis market in Raymond is not saturated. Eclipse Cannabis Company at 1259 Roosevelt Trail is the main dedicated dispensary in town, with an established customer base and strong reviews — one of the better-rated operators in Cumberland County at 4.6+ stars. Windham's dispensaries (Maine's Alternative Caring, Alternative Essence, JAR Cannabis Co.) are also within minutes, making Raymond part of a broader micro-market.</p>
-    <p>This is a good entry point for an operator who wants to be close to the action — Windham and Route 302's established corridor — without competing directly with the density of operators that the bigger commercial stretches attract. Raymond offers proximity to the Lakes Region customer base with lower real estate costs than Portland markets and fewer direct competitors than the Route 302 hubs in Bridgton or Casco.</p>
-  </section>
-
-  <Callout title="Lower Competition, Higher Seasonality" type="tip">
-    Raymond's market is shaped by two factors: low current concentration (1 dedicated dispensary) and high seasonal variation. The outdoor lifestyle draws summer visitors while winter months are quieter. An operator should plan inventory and staffing around these seasonal swings rather than treating Raymond like a year-round stable market.
-  </Callout>
-
-  <section>
-    <h2>Dispensaries Serving Raymond</h2>
-    <h3>Eclipse Cannabis Company</h3>
-    <p>Located at 1259 Roosevelt Trail, Eclipse Cannabis Company is the primary dedicated dispensary in Raymond. Their recreational menu includes a full range of flower, edibles, concentrates, and pre-rolls. They maintain strong customer ratings (4.6+ stars) and serve as both a destination for Raymond residents and a convenient stop for lake visitors.</p>
-
-    <h3>Nearby Windham Options</h3>
-    <p>Windham is just minutes from Raymond and hosts several dispensaries: Maine's Alternative Caring (voted #1 medical dispensary in the Sebago Lakes area multiple times), Alternative Essence, and JAR Cannabis Co. (serving both medical and recreational markets). The proximity means some Raymond-area customers cross into Windham to shop — which is good for the regional market but means a Raymond-based operator needs to offer something that competes with Windham's selection.</p>
-  </section>
-
-  <section>
-    <h2>Licensing</h2>
-    <p>Standard <a href="/guides/maine-dispensary-license">Maine OCP</a> adult-use retail licensing applies. Raymond has opted in to cannabis retail, so the town does not prohibit new operations. The process:</p>
-    <ul>
-      <li><strong>OCP Conditional Licensure:</strong> $250 application fee plus background checks and Individual Identification Cards for all principals and staff.</li>
-      <li><strong>Town Authorization:</strong> Estimated $1,500-2,000 annually for a Raymond local cannabis license based on comparable Cumberland County towns.</li>
-      <li><strong>Active Licensure:</strong> Facility plan, electrical compliance, and annual OCP fees ($500-$1,500).</li>
-    </ul>
-
-    <p>The 500-foot <a href="/guides/maine-cannabis-school-buffer">school buffer</a> requirement must be satisfied. Raymond's school properties are concentrated near the town center, which leaves Roosevelt Trail and the commercial areas along Route 302 as the most viable locations.</p>
-  </section>
-
-  <section>
-    <h2>Market Positioning</h2>
-    <p>The opportunity in Raymond is not volume — it's fit. A dispensary here works best when it aligns with the community's outdoor-and-lakes identity. Product selection matters: items that complement hiking, boating, and outdoor leisure (pre-rolls, edibles for on-the-go, THC topicals for post-activity recovery) resonate more than high-concentration products aimed at heavy users.</p>
-    <p>Price sensitivity is also a factor. Raymond and the Lakes Region have a working-and-middle-class customer base alongside affluent seasonal residents. A two-tier pricing strategy — value products for locals, premium small-batch items for tourists — mirrors what Blue Lobster Cannabis does in nearby Casco with its 10% local discount program.</p>
-
-    <h3>Delivery Opportunity</h3>
-    <p>A Raymond-based operator could serve the broader Lakes Region through delivery: Naples, Sebago, Casco, Harrison, and the towns along Long Lake that lack dispensaries. Maine's delivery law (28-B M.R.S.) allows delivery to any municipality regardless of opt-in status. The smaller lakeside communities are ideal delivery targets — no competition and customers who value the convenience of not driving into Windham or Bridgton.</p>
-  </section>
-
-  <section>
-    <h2>Site Selection</h2>
-    <h3>Roosevelt Trail</h3>
-    <p>The same corridor where Eclipse Cannabis operates. High visibility, easy access from Route 302, and established cannabis retail <a href="/guides/maine-cannabis-zoning-requirements">zoning</a>. The main constraint is finding available space that meets the <a href="/guides/maine-cannabis-school-buffer">school buffer</a>.</p>
-
-    <h3>Near Route 121/Route 302 Junction</h3>
-    <p>Intersection properties capture traffic from Gray and Windham on Route 121 plus the Route 302 lake-bound flow. Good visibility, potentially lower rent than the established Roosevelt Trail corridor.</p>
-
-    <h3>Delivery-First Warehouse</h3>
-    <p>Raymond is reasonably central to the northern Lakes Region. A warehouse or light commercial space (out of sight of residential areas) can serve as a delivery hub for towns from Naples to Fryeburg. Lower overhead than a storefront and access to the full regional market.</p>
-  </section>
-
-  <section class="further-reading">
-    <h2>Related Guides</h2>
-    <ul>
-      <li><a href="/guides/eclipse-cannabis-company">Eclipse Cannabis Company — full operator guide</a></li>
-    </ul>
-  </section>
-
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Greater Portland and Sebago Lakes cannabis guide cluster.</strong> This town guide is one of the 18 Maine Dispensary Guides that anchor the Greater Portland and Sebago Lakes regional hub. <a href="/guides/greater-portland-sebago-lakes-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Greater Portland and Sebago Lakes regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Cumberland County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/baldwin-dispensary-guide">Baldwin</a></li>
-      <li><a href="/guides/bridgton-dispensary-guide">Bridgton</a></li>
-      <li><a href="/guides/brunswick-dispensary-guide">Brunswick</a></li>
-      <li><a href="/guides/casco-dispensary-guide">Casco</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/raymond-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <!-- analytics:faq-injected faq-id=faq-guides--raymond-dispensary-guide--s1-1 -->
-      <details data-faq data-faq-id="faq-guides--raymond-dispensary-guide--s1-1">
-      <summary>Are there dispensaries in Raymond, Maine?</summary>
-      <p>Yes. Eclipse Cannabis Company operates at 1259 Roosevelt Trail with a 4.6-star rating. Windham's dispensaries are also within minutes of Raymond.</p>
-    </details>
-    <!-- analytics:faq-injected faq-id=faq-guides--raymond-dispensary-guide--s1-2 -->
-      <details data-faq data-faq-id="faq-guides--raymond-dispensary-guide--s1-2">
-      <summary>Does Raymond allow cannabis retail?</summary>
-      <p>Yes. Raymond has opted in to permit cannabis retail establishments. Eclipse Cannabis Company is already operating in town.</p>
-    </details>
-    <!-- analytics:faq-injected faq-id=faq-guides--raymond-dispensary-guide--s1-3 -->
-      <details data-faq data-faq-id="faq-guides--raymond-dispensary-guide--s1-3">
-      <summary>How does Raymond compare to nearby markets?</summary>
-      <p>Raymond has lower competition (1 dedicated dispensary) and lower commercial rents ($10-16/sq ft) than Portland-area markets. But seasonal variation is significant — summer tourism surges while winter months are quieter.</p>
-    </details>
-    <!-- analytics:faq-injected faq-id=faq-guides--raymond-dispensary-guide--s1-4 -->
-      <details data-faq data-faq-id="faq-guides--raymond-dispensary-guide--s1-4">
-      <summary>Can I deliver to opt-out towns from a Raymond base?</summary>
-      <p>Yes. Maine law allows licensed delivery operators to serve any municipality regardless of opt-in status. This includes smaller lakeside towns that do not have dispensaries of their own.</p>
-    </details>
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> This guide is provided for informational purposes only and does not constitute legal advice. Cannabis licensing requirements change frequently. Always consult the Maine Office of Cannabis Policy and the Town of Raymond for current regulations before making business decisions.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
 </CityGuide>
+
+<style>
+  :global(body:has(.raymond-reference) .guide-sidebar .author-badge) { display: none; }
+  .raymond-reference { max-width: 68ch; line-height: 1.65; }
+  .raymond-reference a { text-decoration: underline; text-underline-offset: .15em; }
+  h2, details { scroll-margin-top: 7rem; }
+  details { padding-block: .6rem; border-bottom: 1px solid var(--color-border); }
+  summary { font-weight: 600; cursor: pointer; }
+  .visit-dates { font-size: .95rem; color: var(--color-text-light); }
+</style>
