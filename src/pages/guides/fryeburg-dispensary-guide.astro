@@ -4,167 +4,80 @@ import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
 
 const article = {
-  author: "Eliot Nash",
-  authorId: "eliot-nash",
-  authorTitle: "Market & Real Estate Analyst",
-  publishDate: "2026-05-13",
-  modifiedDate: "2026-07-29",
-  section: "City Guides"
+  author: 'Eliot Nash', authorId: 'eliot-nash', authorTitle: 'Market & Real Estate Analyst',
+  publishDate: '2026-05-13', modifiedDate: '2026-12-11', section: 'City Guides'
 };
-
-const topics = ["city", "market"];
-
+const topics = ['city', 'market'];
+const adultRoster = 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search';
+const snapshot = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv';
+const medicalRoster = 'https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search';
+const town = 'https://www.fryeburgmaine.org/';
+const borderGuide = '/guides/bring-cannabis-from-maine-to-new-hampshire-or-canada';
+const faqs = [
+  { question: 'How many adult-use stores does the state list in Fryeburg?', answer: 'The November 30, 2026 state export listed one distinct active adult-use Store license with Fryeburg as the licensed location. That is a license count for the export date, not a live count of open stores or medical businesses.' },
+  { question: 'What are White Mountain Craft Cannabis’s current hours?', answer: 'A state license record does not establish hours. Check the operator’s current business information before making a trip.' },
+  { question: 'Are medical and adult-use listings the same?', answer: 'No. Maine maintains separate registries and patient requirements. A caregiver registry record naming Fryeburg as a retail town does not by itself confirm a storefront address or hours.' }
+];
 ---
 
-<CityGuide
-  title="Fryeburg ME Dispensaries: 4 Stores, Rec & Medical (2026)"
-  description="Fryeburg, Maine dispensary guide — 4 stores, addresses, hours, rec-vs-medical status. White Mountain, Glass Cook, Above All, Puffin Co. Verified 2026." >
+<CityGuide title="Fryeburg, Maine Cannabis Guide: Adult-Use and Medical Records" description="What Maine’s license records show in Fryeburg, how to check medical listings, and what to know if you’re near New Hampshire." article={article} topics={topics}>
+  <div class="fryeburg-reference">
+    <header class="article-header">
+      <h1>Fryeburg, Maine Cannabis Guide</h1>
+      <p class="subtitle">Adult-use and medical listings along the New Hampshire border</p>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+    </header>
 
-  <div class="article-header">
-    <h1>Fryeburg Maine Dispensaries: 4 Stores, Rec &amp; Medical</h1>
-    <p class="subtitle">Cannabis dispensaries in Fryeburg, Maine — including Puffin Co. Fryeburg, Above All Greenery, The Glass Cook, and White Mountain Craft Cannabis</p>
+    <p>The <a href={snapshot}>Maine Office of Cannabis Policy’s November 30, 2026 export</a> lists one distinct active adult-use <strong>Store</strong> license in Fryeburg: White Mountain Craft Cannabis at 285 Main Street, license AMS1694. An active state license is not a guarantee that the storefront is open today.</p>
+    <nav aria-label="In this guide">
+      <ul>
+        <li><a href="#fryeburg-adult-use">Adult-use records</a></li>
+        <li><a href="#fryeburg-medical">Medical records</a></li>
+        <li><a href="#fryeburg-border">The New Hampshire border</a></li>
+      </ul>
+    </nav>
+
+    <section>
+      <h2 id="fryeburg-adult-use" tabindex="-1">Adult-use records</h2>
+      <p>OCP’s file repeats licenses across contact rows. The one Fryeburg store count uses the store’s licensed city, active status and unique license number. It excludes cultivation and manufacturing licenses, conditional store licenses, and licenses in other towns. Use the <a href={adultRoster}>state’s license search</a> for a newer record. Check the <a href="https://www.whitemountaincraftcannabis.com" data-cta-id="cta-referral-white-mountain-craft-cannabis" data-action-id="referral-white-mountain-craft-cannabis" data-action-family="cta_navigate" data-placement-id="city_guide" data-referral-kind="dispensary" data-partner-id="white-mountain-craft-cannabis" data-referral-surface="city_guide">operator’s own site</a> for hours and payment information rather than relying on an old listing.</p>
+      <p>For local authorization, use the <a href="/guides/maine-cannabis-opt-in-tracker">municipal opt-in tracker</a> as a starting point and check the current ordinance and location with the <a href={town}>Town of Fryeburg</a>. Town authorization and an active state business license are separate. The roster is not evidence of town permit terms or the first store to open.</p>
+    </section>
+
+    <section>
+      <h2 id="fryeburg-medical" tabindex="-1">Medical records</h2>
+      <p>Check the <a href={medicalRoster}>separate Maine medical registrant search</a>. Its caregiver and establishment exports are not the same list, and a named retail town is not a verified walk-in address. This guide does not publish a current medical storefront count. For patient documentation, use the <a href="/blog/maine-medical-marijuana-patient-guide">Maine patient guide</a> or the <a href="/guides/maine-out-of-state-patient-reciprocity">visiting-patient guide</a>.</p>
+    </section>
+
+    <section>
+      <h2 id="fryeburg-border" tabindex="-1">The New Hampshire border</h2>
+      <p>Use the <a href={borderGuide}>Maine–New Hampshire border guide</a> for separate state and travel rules. Maine’s Office of Cannabis Policy advises against crossing state lines with dispensary cannabis. For possible future changes and what Maine’s county data can and can’t show, see the <a href="/market-stats#new-hampshire-outlook">New Hampshire legislative outlook</a>.</p>
+    </section>
+
+    <section id="hub-cross-links">
+      <h2>Related Maine guides</h2>
+      <ul>
+        <li><a href="/guides/first-time-maine-dispensary-buyer">First-time visit guide</a></li>
+        <li><a href="/learn">Maine consumer guide</a></li>
+        <li><a href="/guides/maine-cannabis-conditional-license">Conditional licensing</a></li>
+        <li><a href="/guides/maine-cannabis-site-selection">Site selection for operators</a></li>
+        <li>Nearby town guides: <a href="/guides/bethel-dispensary-guide">Bethel</a>, <a href="/guides/brownfield-dispensary-guide">Brownfield</a>, <a href="/guides/denmark-dispensary-guide">Denmark</a>, <a href="/guides/harrison-dispensary-guide">Harrison</a>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="fryeburg-faq">
+      <h2 id="fryeburg-faq">Frequently asked questions</h2>
+      <Faq faqs={faqs} />
+    </section>
+
+    <p><a href="/about/corrections#fryeburg-licensed-location-and-retail-status">See the editorial correction</a> · <a href="/about/authors">About the byline</a></p>
+    <AutoRelated currentPath="/guides/fryeburg-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-  <p class="answer-capsule">Fryeburg has four cannabis dispensaries — <strong>White Mountain Craft Cannabis</strong> (adult-use), <strong>The Glass Cook</strong> (medical), <strong>Above All Greenery North</strong> (medical), and <strong>The Great Atlantic Puffin Company</strong> (medical). Adult-use shoppers 21+ need valid government-issued photo ID.</p>
-
-  <style>
-    .answer-capsule {
-      margin: 1.5rem 0 2rem;
-      padding: 1.25rem 1.5rem;
-      border-left: 4px solid var(--color-primary);
-      border-radius: 0 0.75rem 0.75rem 0;
-      background: color-mix(in oklab, var(--color-soft-green) 8%, transparent);
-      line-height: 1.65;
-      font-size: 1.03rem;
-    }
-  </style>
-
-
-  <section class="fact-box">
-    <h2>Fryeburg at a Glance</h2>
-    <table aria-label="Fryeburg cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>4+ (White Mountain Craft Cannabis, The Glass Cook, Above All Greenery, The Great Atlantic Puffin Company)</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>YES — Recreational authorized</td></tr>
-        <tr><td><strong>Nearest Medical Dispensary</strong></td><td>Above All Greenery North (48 Fair St Unit 4) and The Great Atlantic Puffin Company (235 Bridgton Rd)</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>White Mountain Craft Cannabis (285 Main St) — First rec dispensary in western Maine</td></tr>
-        <tr><td><strong>Population</strong></td><td>~3,500</td></tr>
-        <tr><td><strong>County</strong></td><td>Oxford County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Fryeburg is one of Oxford County's most significant cannabis destinations. With four or more active dispensaries serving a town of only 3,500 residents, Fryeburg punches well above its weight class in the <a href="/guides/maine-cannabis-market">Maine cannabis market</a>. The town's strategic position on the New Hampshire border, combined with its status as home to the first recreational dispensary in western Maine, makes it a regional hub that draws customers from across state lines.</p>
-    <p>The Fryeburg Fair, held annually, draws more than 200,000 visitors to the region — creating a massive seasonal surge that benefits cannabis retailers who stock appropriately for tourist traffic. Pre-rolls, single-serve edibles, and portable products perform particularly well during fair season.</p>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Fryeburg</h2>
-
-    <h3>White Mountain Craft Cannabis (Recreational)</h3>
-    <p><strong>Address:</strong> 285 Main St Ste 8, Fryeburg, ME 04037</p>
-    <p><strong>Phone:</strong> (207) 256-3082</p>
-    <p><strong>Website:</strong> <a href="https://www.whitemountaincraftcannabis.com" data-cta-id="cta-referral-white-mountain-craft-cannabis" data-action-id="referral-white-mountain-craft-cannabis" data-action-family="cta_navigate" data-placement-id="city_guide" data-referral-kind="dispensary" data-partner-id="white-mountain-craft-cannabis" data-referral-surface="city_guide">whitemountaincraftcannabis.com</a></p>
-    <p><strong>Hours:</strong> Verify current hours on <a href="https://www.google.com/maps/search/White+Mountain+Craft+Cannabis+Fryeburg">Google Maps</a> or Apple Maps — they update seasonally. Yelp shows Mon-Sat 8am–6pm as of May 2026.</p>
-    <p><a href="/guides/white-mountain-craft-cannabis">White Mountain Craft Cannabis</a> holds the distinction of being the first recreational cannabis dispensary in western Maine. Originally a medical dispensary, they became licensed for adult-use recreational sales in May 2025. Located on Main Street, they serve the adult-use market with a curated selection of cannabis products including their own lab-extracted tinctures and gummies. Their western Maine location makes them a convenient option for New Hampshire residents who can legally purchase in Maine but not in New Hampshire.</p>
-
-    <h3>The Glass Cook (Medical + Glassblowing)</h3>
-    <p><strong>Address:</strong> 295 Bridgton Rd, Fryeburg, ME 04037</p>
-    <p><strong>Phone:</strong> (207) 890-8871</p>
-    <p><strong>Hours:</strong> Mon–Sat 11am–7pm, Closed Sunday</p>
-    <p><strong>Website:</strong> <a href="https://theglasscook.com">theglasscook.com</a></p>
-    <p>The Glass Cook is a unique destination combining a licensed caregiver/medical cannabis dispensary with an on-site glassblowing studio and Cured — their own cannabis kitchen specializing in edibles. They offer over 300 medical marijuana products across flower, pre-rolls, vapes, concentrates, drinks, tinctures, and small-batch edibles. Their storefront is also a headshop with CBD products and smoking accessories. Open Mon–Sat 11am–7pm, closed Sundays.</p>
-
-    <h3>Above All Greenery North (Medical)</h3>
-    <p><strong>Address:</strong> 48 Fair St Unit 4, Fryeburg, ME 04037</p>
-    <p><strong>Phone:</strong> (207) 256-3340</p>
-    <p><strong>Hours:</strong> Mon Closed, Tue–Fri 10am–6pm, Sat 10am–5pm, Sun 9am–5pm</p>
-    <p><strong>Website:</strong> <a href="https://aboveallgreenery.net">aboveallgreenery.net</a></p>
-    <p><a href="/guides/above-all-greenery-dispensary">Above All Greenery North</a> is the Fryeburg location of a Maine-based medical cannabis company with multiple dispensaries. All cannabis products are grown in-house, pesticide-free and tested by state-accredited labs. They serve medical cannabis patients from their new Fair Street location.</p>
-
-    <h3>The Great Atlantic Puffin Company (Medical)</h3>
-    <p><strong>Address:</strong> 235 Bridgton Rd, Fryeburg, ME 04037</p>
-    <p><strong>Phone:</strong> (207) 935-5444</p>
-    <p><strong>Hours:</strong> Mon–Sat 10am–6pm, Sun 10am–4pm</p>
-    <p><strong>Website:</strong> <a href="https://greatatlanticpuffinco.com/landing-page">greatatlanticpuffinco.com</a></p>
-    <p><a href="/guides/great-atlantic-puffin-company">The Great Atlantic Puffin Company</a> operates a medical cannabis dispensary at 235 Bridgton Road. They also have a recreational location at 510 Portland Road in Bridgton. The Fryeburg location serves medical patients with cash and ATM on-site.</p>
-  </section>
-
-  <section>
-    <h2>NH Border Location — Cross-State Traffic</h2>
-    <p>Fryeburg's position on the Maine-New Hampshire border creates a significant competitive advantage. New Hampshire has not legalized recreational cannabis for adult use, despite surrounding states doing so. This means New Hampshire residents who wish to purchase cannabis legally must either travel to Massachusetts or Maine. Fryeburg, being one of the closest Maine dispensaries to southern New Hampshire, captures substantial cross-state traffic.</p>
-    <p>This border effect means that a dispensary in Fryeburg doesn't just compete for the local 3,500-person market — it serves an effective catchment area that extends deep into New Hampshire, potentially reaching customers from Conway, North Conway, Lincoln, and even Manchester (approximately 80 miles south).</p>
-  </section>
-
-  <section>
-    <h2>Town Status & Opt-In</h2>
-    <p>Fryeburg has opted in to recreational cannabis, making it one of the few western Maine towns to do so. This progressive stance has paid dividends in tax revenue and economic development, with the cannabis industry providing jobs and foot traffic to local businesses.</p>
-    <p>For current opt-in status and any municipal changes, refer to our <a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a>.</p>
-  </section>
-
-  
-  <section class="further-reading">
-    <h2>Related Guides</h2>
-    <ul>
-      <li><a href="/guides/great-atlantic-puffin-company">Puffin Co. (Great Atlantic Puffin Company) — full operator guide</a></li>
-      <li><a href="/guides/the-glass-cook-fryeburg">The Glass Cook — full operator guide</a></li>
-    </ul>
-  </section>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Oxford County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/bethel-dispensary-guide">Bethel</a></li>
-      <li><a href="/guides/brownfield-dispensary-guide">Brownfield</a></li>
-      <li><a href="/guides/denmark-dispensary-guide">Denmark</a></li>
-      <li><a href="/guides/harrison-dispensary-guide">Harrison</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/fryeburg-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "How many dispensaries are in Fryeburg, Maine?", a: "Fryeburg has 4 active dispensaries: White Mountain Craft Cannabis (recreational at 285 Main St Ste 8, 207-256-3082), The Glass Cook (medical + glassblowing at 295 Bridgton Rd, 207-890-8871), Above All Greenery North (medical at 48 Fair St Unit 4, 207-256-3340), and The Great Atlantic Puffin Company (medical at 235 Bridgton Rd, 207-935-5444)." },
-        { q: "What are the hours for White Mountain Craft Cannabis?", a: "Verify current hours on their Google Business Profile or Apple Maps listing as they update seasonally. Yelp shows Mon-Sat 8am-6pm as of May 2026. Phone: 207-256-3082." },
-        { q: "Is Fryeburg opted in to recreational cannabis?", a: "Yes. Fryeburg has authorized recreational cannabis dispensaries and is notable for having the first recreational dispensary in western Maine — White Mountain Craft Cannabis at 285 Main St Ste 8, which became licensed for recreational sales in May 2025." },
-        { q: "What makes The Glass Cook unique?", a: "The Glass Cook combines a medical cannabis dispensary with an on-site glassblowing studio and Cured — their own cannabis kitchen producing edibles. Located at 295 Bridgton Rd (207-890-8871). Open Mon-Sat 11am-7pm, closed Sundays." }
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-29</strong> by <strong>Calvin Waters + Margaret Finch</strong> against current operator listings and the OCP licensee roster. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
 </CityGuide>
+
+<style>
+  :global(body:has(.fryeburg-reference) .guide-sidebar .author-badge) { display: none; }
+  .fryeburg-reference { max-width: 68ch; line-height: 1.65; }
+  .fryeburg-reference a { text-decoration: underline; text-underline-offset: .15em; }
+  .fryeburg-reference h2 { scroll-margin-top: 7rem; }
+  .visit-dates { font-size: .95rem; color: var(--color-text-light); }
+</style>

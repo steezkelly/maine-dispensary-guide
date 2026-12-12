@@ -65,6 +65,31 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "fryeburg-licensed-location-and-retail-status",
+    "title": "Fryeburg guide: license records and storefront claims",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The guide claimed a verified total of four open dispensaries, implied current business hours, and repeated an unsupported first-in-western-Maine claim and buyer-origin assumptions.",
+    "what_is_correct": "The November 30 OCP adult-use export shows one distinct active Store license with Fryeburg as its licensed city. Contacts and conditional licenses do not establish open stores. Medical records are separate and do not establish a live storefront count.",
+    "verified_via": [
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine OCP: medical applicant and registrant search",
+        "url": "https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Fryeburg, Maine Cannabis Guide",
+        "href": "/guides/fryeburg-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "first-adult-use-visit-id-and-limit",
     "title": "First Maine adult-use visit: ID and transaction rules",
     "severity": "material",
