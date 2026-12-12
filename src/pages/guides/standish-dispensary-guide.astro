@@ -8,22 +8,26 @@ const article = {
   authorId: 'eliot-nash',
   authorTitle: 'Market & Real Estate Analyst',
   publishDate: '2026-05-13',
-  modifiedDate: '2026-07-26',
+  modifiedDate: '2026-12-11',
   section: 'City Guides'
 };
 
+const adultRoster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv';
+const medicalRoster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv';
+const cultivation = 'https://ecode360.com/50736412';
 const topics = ['city', 'market'];
-const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is there a dispensary in Standish, Maine?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Lakewood Cannabis lists a medical cannabis store at 234 Northeast Road, Unit 15, Standish.\"}}, {\"@type\": \"Question\", \"name\": \"Does Standish allow adult-use cannabis stores?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Standish Chapter 220 expressly prohibits adult-use retail stores and several other adult-use establishment categories. The ordinance separately preserves lawful medical-use activity.\"}}, {\"@type\": \"Question\", \"name\": \"Is Lakewood Cannabis medical or adult-use?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Medical. OCP's June 1, 2026 medical-establishment file lists active Standish registration DSP184, and Lakewood's own site identifies the operation as medical retail.\"}}, {\"@type\": \"Question\", \"name\": \"What should I verify before visiting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Check the operator's current hours and menu, and confirm that your medical credential and identification meet current OCP requirements.\"}}]}";
+const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is there a dispensary in Standish, Maine?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Lakewood Cannabis lists a medical cannabis store at 234 Northeast Road, Unit 15, Standish.\"}}, {\"@type\": \"Question\", \"name\": \"Does Standish allow adult-use cannabis stores?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Standish Chapter 220 expressly prohibits adult-use retail stores and several other adult-use establishment categories. The ordinance separately preserves lawful medical-use activity.\"}}, {\"@type\": \"Question\", \"name\": \"Is Lakewood Cannabis medical or adult-use?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Medical. OCP's November 30, 2026 medical-establishment file lists active Standish registration DSP184, and Lakewood's own site identifies the operation as medical retail.\"}}, {\"@type\": \"Question\", \"name\": \"What should I verify before visiting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Check the operator's current hours and menu, and confirm that your medical credential and identification meet current OCP requirements.\"}}]}";
 ---
 
 <CityGuide
   title="Standish, ME Medical Cannabis: Lakewood Dispensary"
-  description="Standish, Maine medical cannabis guide: Lakewood Cannabis location, current operator details, and the town's adult-use prohibition."
+  description="Standish, Maine medical cannabis guide: Lakewood Cannabis location, current operator details, and the town’s adult-use storefront rule and distinct state location records."
   heroImage="/images/heroes/standish-dispensary-guide.jpg"
   article={article}
   topics={topics}
 >
   <style>
+    :global(body:has(#standish-local-reference) .guide-sidebar .author-badge) { display: none; }
     .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
     .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
     section { margin-bottom: 2rem; }
@@ -37,9 +41,10 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
     details p { margin-top: 0.5rem; }
   </style>
 
-  <div class="article-header">
+  <div id="standish-local-reference" class="article-header">
     <h1>Standish Medical Cannabis Guide</h1>
-    <p class="subtitle">Lakewood Cannabis, patient access, and what Standish's local ordinance actually allows</p>
+    <p class="subtitle">Lakewood Cannabis and the separate adult-use storefront rule</p>
+    <p>Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
   </div>
 
   <section class="fact-box">
@@ -55,7 +60,7 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
     </table>
   </section>
 
-  <Callout title="Standish is medical—not an adult-use opt-in market" type="warning">
+  <Callout title="Standish prohibits adult-use storefronts" type="warning">
     Standish's current code expressly prohibits adult-use retail stores, products manufacturing facilities, testing facilities, and social clubs. The same ordinance preserves lawful medical-use activity. Do not treat the presence of a medical dispensary as proof that the town has opted in to adult-use retail.
   </Callout>
 
@@ -73,16 +78,13 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
       <li><strong>Section 220-3(B)</strong> bars a business from engaging in adult-use retail sales covered by the ordinance.</li>
       <li><strong>Section 220-3(C)</strong> says the chapter is not intended to prohibit lawful use, possession, or conduct under the Maine Medical Use of Cannabis Act.</li>
     </ul>
-    <p>This distinction explains why Standish can have a medical dispensary while prohibiting the adult-use categories named in its local ordinance.</p>
+    <p>This is not a ban on every adult-use business category. The separate <a href={cultivation}>land-use standards in Chapter 181</a> address eligible adult-use cultivation facilities and do not allow those facilities to make retail sales. See the <a href="https://www.standishme.gov/274/Planning-Development-Department">Town Planning Department</a> for the current local rules.</p>
   </section>
 
   <section>
     <h2>State records and operator status</h2>
-    <p>OCP's medical-establishment file dated June 1, 2026 identifies active registration DSP184 in Standish for Inhale Zen, LLC, doing business as “Lakewood Cananbis” in the state file. The operator's current site also labels its state licenses as medical retail. Together, the current regulator file and operator page support the medical classification; they do not establish adult-use authorization.</p>
-    <ul>
-      <li><a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_2026_06_01.csv" target="_blank" rel="noopener noreferrer">OCP medical-use establishment file — June 1, 2026</a></li>
-      <li><a href="https://lakewood-cannabis.com/" target="_blank" rel="noopener noreferrer">Lakewood Cannabis operator website</a></li>
-    </ul>
+    <p>OCP’s <a href={medicalRoster}>November 30 medical establishment export</a> lists DSP184 for Inhale Zen, LLC as an active Standish dispensary registration. The <a href="https://lakewood-cannabis.com/">operator</a> identifies the Unit 15 location as medical. The registration establishes program status in that export, not whether the location is open at a given time.</p>
+    <p>The <a href={adultRoster}>November 30 adult-use export</a> lists no Store licenses with Standish as the licensed city. It does list a separate active cultivation record in Standish. That record does not authorize a storefront or change Lakewood’s medical status.</p>
   </section>
 
   <section>
@@ -122,7 +124,7 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
       <p>No. Standish Chapter 220 expressly prohibits adult-use retail stores and several other adult-use establishment categories. The ordinance separately preserves lawful medical-use activity.</p>
     </details>
     <details data-faq data-faq-id="standish-lakewood-program"><summary>Is Lakewood Cannabis medical or adult-use?</summary>
-      <p>Medical. OCP's June 1, 2026 medical-establishment file lists active Standish registration DSP184, and Lakewood's own site identifies the operation as medical retail.</p>
+      <p>Medical. OCP's November 30, 2026 medical-establishment file lists active Standish registration DSP184, and Lakewood's own site identifies the operation as medical retail.</p>
     </details>
     <details data-faq data-faq-id="standish-visit-verification"><summary>What should I verify before visiting?</summary>
       <p>Check the operator's current hours and menu, and confirm that your medical credential and identification meet current OCP requirements.</p>
@@ -131,12 +133,7 @@ const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPa
 
   <p class="disclaimer"><strong>Disclaimer:</strong> This guide is informational and is not legal or medical advice. Municipal ordinances, operator details, and program requirements can change. Verify current information with the Town of Standish, Maine OCP, and the operator.</p>
 
-  <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-26</strong> against the Town of Standish code, Maine OCP's medical-establishment roster and FAQ, and Lakewood Cannabis's operator pages. Editorial methodology and reviewer bios are available at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
+  <p><a href="/about/corrections#standish-retail-versus-cultivation">See the editorial correction</a> for the distinction between store and cultivation records.</p>
 
   <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a>.</p>
   <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> See the publisher-managed <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">editorial bylines and reviewer roles</a>.</p>
