@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "cannabis-waste-lab-rule-scope",
+    "title": "Cannabis waste: separate requirements for certified testing laboratories",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The operating guide described Chapter 30 and sample-collector rules without distinguishing the additional Chapter 5 disposal requirements for certified testing facilities, and pointed to archived sector guidance.",
+    "what_is_correct": "Chapter 5 §8 sets laboratory disposal SOP, on-site quarantine, documentation and batch tracking requirements. Sample collectors return waste samples to the originating licensee. DEP's sector guidance is a reference, not a substitute for checking current waste requirements.",
+    "verified_via": [
+      {
+        "label": "OCP: final Chapter 5, laboratory waste disposal",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%205%20Final%20Effective%2012.07.26.pdf#page=77"
+      },
+      {
+        "label": "OCP: Chapter 30, waste management",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf"
+      },
+      {
+        "label": "DEP: environmental guidance for the cannabis sector",
+        "url": "https://www11.maine.gov/dep/sustainability/compost/depcannabiswaste.pdf"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine cannabis waste management",
+        "href": "/guides/maine-cannabis-waste-management"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "delivery-business-plan-and-destinations",
     "title": "Maine delivery businesses: facility-plan approval and safe zones",
     "severity": "material",
