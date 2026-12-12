@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "cannabis-anxiety-self-dosing",
+    "title": "Cannabis and anxiety: evidence limits and removal of self-dosing protocol",
+    "severity": "critical",
+    "category": "compliance",
+    "what_was_wrong": "The guide presented a 14-day THC escalation schedule for anxiety and applied limited CBD studies to retail products. It described specific amounts and products as appropriate for readers without a clinical assessment.",
+    "what_is_correct": "Limited studies of specific preparations are not evidence for a retail self-treatment regimen. Cannabis can cause anxiety and paranoia. Maine certification is not treatment approval. Readers with symptoms should discuss options with a qualified clinician.",
+    "verified_via": [
+      {
+        "label": "NIH NCCIH: cannabinoid research and anxiety",
+        "url": "https://www.nccih.nih.gov/health/cannabis-marijuana-and-cannabinoids-what-you-need-to-know"
+      },
+      {
+        "label": "CDC: cannabis and mental health",
+        "url": "https://www.cdc.gov/cannabis/health-effects/mental-health.html"
+      },
+      {
+        "label": "NIMH: anxiety disorders and treatment",
+        "url": "https://www.nimh.nih.gov/health/topics/anxiety-disorders"
+      },
+      {
+        "label": "FDA: approved cannabis-related products",
+        "url": "https://www.fda.gov/news-events/public-health-focus/fda-and-cannabis-research-and-drug-approval-process"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Cannabis and anxiety: what we know",
+        "href": "/guides/cannabis-microdosing-anxiety-maine"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "cannabis-waste-lab-rule-scope",
     "title": "Cannabis waste: separate requirements for certified testing laboratories",
     "severity": "material",
