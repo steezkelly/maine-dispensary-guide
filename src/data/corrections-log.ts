@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "eclipse-location-and-license-status",
+    "title": "Eclipse guide: medical location and conditional adult-use record",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The page was ambiguous about Raymond adult-use service, repeated stale hours and unsupported ratings, and described storefront services as a medical procedure in structured data.",
+    "what_is_correct": "Eclipse describes both locations as medical. The November 30 OCP export lists a conditional adult-use record with jurisdiction approval for the Mechanic Falls address, which is not active licensure. The guide keeps location and patient sources separate and removes the unsupported procedure description.",
+    "verified_via": [
+      {
+        "label": "Eclipse: operator location descriptions",
+        "url": "https://eclipsemaine.com/"
+      },
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine law: adult-use license issuance",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Eclipse Cannabis in Raymond and Mechanic Falls",
+        "href": "/guides/eclipse-cannabis-company"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "raymond-eclipse-medical-and-town-records",
     "title": "Raymond guide: Eclipse, state licenses and local authorization",
     "severity": "critical",
