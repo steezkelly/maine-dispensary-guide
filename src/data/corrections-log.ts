@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "founding-farmers-limerick-registration",
+    "title": "Founding Farmers: Limerick medical caregiver record",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The profile described fast-changing menu and delivery details without current verification and did not distinguish the medical caregiver record from a dispensary registration.",
+    "what_is_correct": "Maine’s November 30 export lists an active medical caregiver registration for Founding Farmers 207 with Limerick as the retail town. The operator’s contact page establishes the listed address, not the registration export. Hours and services are not inferred from registration.",
+    "verified_via": [
+      {
+        "label": "Maine OCP November 30 medical caregiver export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"
+      },
+      {
+        "label": "Founding Farmers contact page",
+        "url": "https://ffmaine.com/contact"
+      },
+      {
+        "label": "Maine OCP visiting patient guidance",
+        "url": "https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Founding Farmers in Limerick, Maine",
+        "href": "/guides/founding-farmers-dispensary"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "limerick-caregiver-versus-store-records",
     "title": "Limerick: medical caregiver registrations and adult-use store records",
     "severity": "material",
