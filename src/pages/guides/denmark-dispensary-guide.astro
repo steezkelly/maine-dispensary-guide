@@ -4,82 +4,58 @@ import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
 
 const article = {
-  author: "Eliot Nash", authorId: "eliot-nash",
-  authorTitle: "Founder & Publisher",
-  publishDate: "2026-05-14",
-  modifiedDate: "2026-05-14",
-  section: "City Guides"
+  author: 'Eliot Nash', authorId: 'eliot-nash',
+  authorTitle: 'Founder & Publisher',
+  publishDate: '2026-05-14',
+  modifiedDate: '2026-12-11',
+  section: 'City Guides'
 };
-
-const topics = ["city", "market"];
-
+const topics = ['city', 'market'];
+const adultRoster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv';
+const medicalRoster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv';
+const caregiverRoster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv';
+const faqs = [
+  {
+    "question": "Does Denmark, Maine allow adult-use cannabis stores?",
+    "answer": "The retail marijuana ordinance that the Town of Denmark posts prohibits adult-use stores and the other retail marijuana establishment categories it names."
+  },
+  {
+    "question": "Does that ordinance prohibit medical cannabis?",
+    "answer": "No. Section 3 says the ordinance is not intended to prohibit lawful medical use, possession or conduct under Maine’s medical cannabis law. That does not mean a specific storefront is permitted or open."
+  },
+  {
+    "question": "Where can I check nearby cannabis locations?",
+    "answer": "See the Fryeburg and Bridgton town guides, and verify the program and current storefront status separately before visiting."
+  }
+];
 ---
-
-<CityGuide title="Denmark, ME Dispensary Guide — Opted Out Since 2017 2026" description="Denmark, Maine cannabis guide. Denmark banned cannabis retail in 2017 — earliest opt-outs in Maine. Nearest dispensaries are in Fryeburg (~10-15 min)." heroImage="/images/heroes/denmark-dispensary-guide.jpg" article={article} topics={topics} >
-<style>
-  .opt-out-box { background: rgba(200, 80, 80, 0.06); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--color-border); margin-top: 1rem; }
-  .opt-out-box h3 { margin-top: 0; color: var(--color-error); }
-</style>
-
-  <div class="article-header">
-    <h1>Denmark, ME Dispensary Guide</h1>
-    <p class="subtitle">Cannabis access for Denmark, Maine residents — Nearest dispensaries in Fryeburg</p>
-  </div>
-
-  <section class="fact-box">
-    <h2>Denmark at a Glance</h2>
-    <table aria-label="Denmark cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>0 — <a href="https://denmarkmaine.org/uploads/ordinance_prohibiting_retail_marijuana_establishments_and_retail_marijuana_social_clubs-adopted_march_28_2017.pdf" target="_blank" rel="noopener noreferrer">Prohibited by ordinance adopted March 28, 2017</a></td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>OPTED OUT — March 28, 2017 (earliest opt-outs in Maine)</td></tr>
-        <tr><td><strong>Nearest Dispensaries</strong></td><td>Fryeburg (~10-15 min) — <a href="/guides/white-mountain-craft-cannabis">White Mountain</a> Craft Cannabis, The Glass Cook, others</td></tr>
-        <tr><td><strong>Population</strong></td><td>~1,100</td></tr>
-        <tr><td><strong>County</strong></td><td>Oxford County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
+<CityGuide title="Denmark, ME Cannabis Guide: Adult-Use Rules and Medical Records" description="Denmark’s posted retail marijuana ordinance, what it says about medical cannabis, and where to check nearby locations." heroImage="/images/heroes/denmark-dispensary-guide.jpg" article={article} topics={topics}>
+  <header id="denmark-local-reference">
+    <h1>Denmark, Maine Cannabis Guide</h1>
+    <p class="visit-dates">Published <time datetime={article.publishDate}>May 14, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+  </header>
+  <p><strong>Denmark’s posted ordinance prohibits adult-use cannabis stores.</strong> It does not impose a blanket ban on lawful medical cannabis conduct. The two programs have separate rules and state records.</p>
+  <nav aria-label="In this guide"><ul>
+    <li><a href="#denmark-ordinance">What the town ordinance says</a></li>
+    <li><a href="#denmark-state-records">What the state records show</a></li>
+    <li><a href="#denmark-nearby">Nearby locations and patient information</a></li>
+  </ul></nav>
   <section>
-    <h2>Overview</h2>
-    <p>Denmark is a small Oxford County town of approximately 1,100 residents in western Maine, situated near the New Hampshire border. The town is characterized by its rural character, forested landscapes, and proximity to outdoor recreation including hiking, skiing, and lakes access.</p>
-    <p>Denmark holds a notable distinction in Maine cannabis history: the town adopted its ordinance prohibiting retail marijuana establishments and retail marijuana social clubs on March 28, 2017 — making it one of the very first municipalities in Maine to formally opt out of cannabis retail after state legalization. This early opt-out signaled a clear conservative stance on cannabis that has not changed in the years since.</p>
+    <h2 id="denmark-ordinance" tabindex="-1">What the town ordinance says</h2>
+    <p>Section 3 of the <a href="https://denmarkmaine.org/uploads/ordinance_prohibiting_retail_marijuana_establishments_and_retail_marijuana_social_clubs-adopted_march_28_2017.pdf">March 28, 2017 ordinance</a> prohibits the retail marijuana stores, cultivation facilities, manufacturing facilities, testing facilities and social clubs it names. The same section expressly preserves lawful medical cannabis use, possession and conduct. See Denmark’s <a href="https://denmarkmaine.org/documents">current ordinances and documents index</a> for town materials; medical zoning or approval for a specific address is a separate question.</p>
   </section>
-
   <section>
-    <div class="opt-out-box">
-      <h3>Denmark's Opt-Out History</h3>
-      <p>Denmark's March 28, 2017 ordinance was among the earliest municipal opt-outs in Maine. While many towns took months or years to make a decision after Maine's 2016 legalization vote, Denmark acted quickly to prohibit cannabis retail establishments before the regulatory framework was even fully established.</p>
-      <p>This early opt-out means that for nearly a decade, Denmark has had no legal cannabis retail of any type — medical or adult-use — within its town limits. Residents seeking legal cannabis must travel to neighboring Fryeburg, which has four active dispensaries.</p>
-    </div>
+    <h2 id="denmark-state-records" tabindex="-1">What the state records show</h2>
+    <p>The <a href={adultRoster}>November 30 adult-use export</a> shows no Store licenses with Denmark as the licensed city. The separate <a href={medicalRoster}>medical establishment export</a> lists no dispensary with Denmark as the licensed city; the <a href={caregiverRoster}>medical caregiver export</a> lists no caregiver using Denmark as the retail town. Those are findings from the November 30, 2026 snapshots, not proof that every kind of medical activity is prohibited.</p>
   </section>
-
   <section>
-    <h2>Nearest Dispensaries to Denmark</h2>
-    <p>The nearest dispensaries to Denmark are in Fryeburg, approximately 10–15 minutes away:</p>
-
-    <h3>White Mountain Craft Cannabis (Recreational)</h3>
-    <p><strong>Address:</strong> 285 Main St Ste 8, Fryeburg, ME 04037</p>
-    <p>The first recreational dispensary in western Maine and the primary adult-use option for Denmark residents. Located on Main Street in Fryeburg.</p>
-
-    <h3>The Glass Cook (Medical — MMMP)</h3>
-    <p><strong>Address:</strong> 295 Bridgton Rd, Fryeburg, ME 04037</p>
-    <p><strong>Phone:</strong> (207) 890-8871</p>
-    <p><strong>Hours:</strong> Mon–Sat 11am–7pm, Closed Sunday</p>
-    <p>A medical cannabis dispensary with an experiential retail component — combining cannabis with an on-site glassblowing studio. Patients and caregivers appreciate the unique atmosphere.</p>
-
-    <h3>Medical Options in Fryeburg</h3>
-    <p>For medical cannabis patients, <a href="/guides/above-all-greenery-dispensary">Above All Greenery</a> North (48 Fair St Unit 4, 207-256-3340) and The Great Atlantic <a href="/guides/great-atlantic-puffin-company">Puffin</a> Company (14 Bridgton Rd, 207-935-5444) serve MMMP cardholders.</p>
+    <h2 id="denmark-nearby" tabindex="-1">Nearby locations and patient information</h2>
+    <p>Our <a href="/guides/fryeburg-dispensary-guide">Fryeburg town guide</a> and <a href="/guides/bridgton-dispensary-guide">Bridgton town guide</a> cover separate adult-use and medical records. The <a href="/guides/great-atlantic-puffin-company">Great Atlantic Puffin profile</a> distinguishes its Fryeburg medical location from its Bridgton adult-use store. Confirm the program and current hours with the operator rather than relying on an old address or travel-time estimate.</p>
+    <p>Visiting medical patients should use <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">Maine’s current rules for credentials and photo ID</a>. See the <a href="/guides/maine-cannabis-opt-in-tracker">municipal tracker</a> for broader adult-use context, not as a substitute for the town’s own documents.</p>
   </section>
-
-  <section>
-    <h2>Town Status & Opt-In</h2>
-    <p>Denmark has <strong>opted out</strong> of cannabis retail. The town's March 28, 2017 ordinance explicitly prohibits both retail marijuana establishments and retail marijuana social clubs. This is one of the earliest opt-outs on record in Maine.</p>
-    <p>Changing Denmark's status would require a citizen petition and a town vote to repeal or amend the existing ordinance — a significant political lift in a community that demonstrated early opposition to cannabis retail.</p>
-    <p>For current opt-in status and any municipal changes, refer to our <a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a>.</p>
-  </section>
-
-
+  <section><h2>Frequently asked questions</h2><Faq faqs={faqs} /></section>
+  <p><a href="/about/corrections#denmark-ordinance-medical-scope">See the latest editorial correction</a> · <a href="/about/corrections#bridgton-denmark-limerick-dispensary-guides">Earlier citation correction</a> · <a href="/about/authors">About this byline</a></p>
+  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
   <section id="hub-cross-links">
     <h2>Read the operator guide</h2>
     <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
@@ -94,7 +70,7 @@ const topics = ["city", "market"];
 
 <section>
     <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Oxford County dispensary guides:</p>
+    <p>Other western Maine dispensary guides:</p>
     <ul>
       <li><a href="/guides/bethel-dispensary-guide">Bethel</a></li>
       <li><a href="/guides/brownfield-dispensary-guide">Brownfield</a></li>
@@ -110,27 +86,12 @@ const topics = ["city", "market"];
     </div>
   </section>
 
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there any cannabis dispensaries in Denmark, Maine?", a: "No. Denmark prohibited cannabis retail via ordinance on March 28, 2017 — one of the earliest opt-outs in Maine. There are no cannabis dispensaries of any type in Denmark." },
-        { q: "Does Denmark allow cannabis dispensaries?", a: "No. Denmark adopted an ordinance on March 28, 2017 prohibiting retail marijuana establishments and social clubs, making it one of the first Maine towns to opt out." },
-        { q: "Where do Denmark residents buy legal cannabis?", a: "Denmark residents travel approximately 10-15 minutes to Fryeburg, which has recreational: White Mountain Craft Cannabis (285 Main St, 207-256-3082) and medical: The Glass Cook (295 Bridgton Rd, 207-890-8871), Above All Greenery North (48 Fair St, 207-256-3340), Great Atlantic Puffin Company (14 Bridgton Rd, 207-935-5444)." },
-        { q: "What is Denmark Maine known for?", a: "Denmark is a small Oxford County town of ~1,100 residents near the NH border. It is known for its early opt-out of cannabis retail (2017), rural character, and proximity to outdoor recreation." }
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections#bridgton denmark limerick dispensary guides" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
 </CityGuide>
+<style>
+  :global(body:has(#denmark-local-reference) .guide-sidebar .author-badge) { display:none; }
+  .visit-dates { color:var(--color-text-light); font-size:.95rem; }
+  nav, section { margin-block:1.5rem; }
+  nav ul { padding-inline-start:1.3rem; }
+  section h2 { scroll-margin-top:7rem; }
+  section a, nav a { text-decoration:underline; text-underline-offset:.15em; }
+</style>

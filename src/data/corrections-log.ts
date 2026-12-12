@@ -65,6 +65,43 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "denmark-ordinance-medical-scope",
+    "title": "Denmark: adult-use ordinance does not bar lawful medical conduct",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The page treated the town’s retail marijuana ordinance as a ban on medical and adult-use retail alike and repeated an old Fryeburg storefront address.",
+    "what_is_correct": "Section 3 expressly preserves lawful medical conduct. Separate November 30 state exports show no Store license or medical dispensary listed in Denmark and no caregiver using Denmark as a retail town. Nearby operator information is maintained in the linked town and operator guides.",
+    "verified_via": [
+      {
+        "label": "Denmark retail marijuana ordinance, Section 3",
+        "url": "https://denmarkmaine.org/uploads/ordinance_prohibiting_retail_marijuana_establishments_and_retail_marijuana_social_clubs-adopted_march_28_2017.pdf"
+      },
+      {
+        "label": "Denmark ordinance index",
+        "url": "https://denmarkmaine.org/documents"
+      },
+      {
+        "label": "Maine OCP November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine OCP November 30 medical establishment export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv"
+      },
+      {
+        "label": "Maine OCP November 30 caregiver export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Denmark, Maine Cannabis Guide",
+        "href": "/guides/denmark-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "puffin-separate-program-records",
     "title": "Great Atlantic Puffin: two locations, separate state records",
     "severity": "material",
