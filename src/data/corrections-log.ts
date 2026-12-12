@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "maine-cannabis-business-faq-worker-cards-and-taxes",
+    "title": "Maine cannabis business FAQ: worker cards, taxes and compliance",
+    "severity": "critical",
+    "category": "compliance",
+    "what_was_wrong": "The FAQ said all adult-use workers needed background checks, generalized medical cannabis tax and federal §280E treatment, and gave unsupported operating and local market claims.",
+    "what_is_correct": "Maine law distinguishes principals from employees, contractors and support staff for IIC background checks. Prepared food containing medical cannabis has a separate sales-tax rate; the federal Schedule III rule is limited to qualifying medical marijuana. The FAQ now links to the applicable rules and focused guides rather than repeating unsupported thresholds or forecasts.",
+    "verified_via": [
+      {
+        "label": "Maine law: adult-use individual identification cards",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec106.html"
+      },
+      {
+        "label": "Maine Revenue Services: current sales tax rates",
+        "url": "https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates"
+      },
+      {
+        "label": "Federal Register: April 28, 2026 final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm"
+      },
+      {
+        "label": "OCP adult-use rules",
+        "url": "https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine Cannabis Business FAQ",
+        "href": "/guides/faq"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "edible-label-math-not-dosing",
     "title": "Edible labels: product limits and arithmetic are not dosing advice",
     "severity": "critical",
