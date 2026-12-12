@@ -4,160 +4,75 @@ import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
 
 const article = {
-  author: "Eliot Nash",
-  authorId: "eliot-nash",
-  authorTitle: "Market & Real Estate Analyst",
-  publishDate: "2026-05-13",
-  modifiedDate: "2026-07-29",
-  section: "City Guides"
+  author: 'Eliot Nash', authorId: 'eliot-nash', authorTitle: 'Market & Real Estate Analyst',
+  publishDate: '2026-05-13', modifiedDate: '2026-12-11', section: 'City Guides'
 };
-
-const topics = ["city", "market"];
-
+const topics = ['city', 'market'];
+const grayCode = 'https://www.graymaine.org/DocumentCenter/View/1124/Zoning-Ordinance-PDF';
+const annual = 'https://www.graymaine.org/DocumentCenter/View/1275#page=44';
+const adultRoster = 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search';
+const snapshot = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv';
+const medicalRoster = 'https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search';
+const faqs = [
+  { question: 'Does Gray allow adult-use cannabis stores?', answer: 'The Town’s published zoning ordinance, §402.7.20, prohibits retail cannabis stores in all zoning districts. The November 30, 2026 state export listed no active adult-use Store licenses with Gray as the licensed city.' },
+  { question: 'Are medical caregiver stores the same as adult-use stores?', answer: 'No. Gray allows medical caregiver retail stores as conditional uses in designated zoning districts, with local review. That is not adult-use authorization or confirmation that a particular business is open.' },
+  { question: 'How do I check a medical listing?', answer: 'Use Maine OCP’s medical registrant search and check current details directly with the business. A registration or prior town approval is not a live listing of hours.' }
+];
 ---
 
-<CityGuide
-  title="Gray, ME Dispensaries: High Road & Token Cannabis (2026)"
-  description="Gray, ME dispensaries: addresses, hours, rec vs. medical status, and what each store stocks. High Road, Token Cannabis Co. — 2026 list." heroImage="/images/heroes/gray-dispensary-guide.jpg" article={article} topics={topics} >
+<CityGuide title="Gray, Maine Cannabis Guide: Medical Stores and Local Rules" description="Gray’s adult-use retail prohibition, conditional medical caregiver storefronts, and where to verify current records." heroImage="/images/heroes/gray-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="gray-reference">
+    <header class="article-header">
+      <h1>Gray, Maine Cannabis Guide</h1>
+      <p class="subtitle">What the town allows and how to check medical listings</p>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+    </header>
 
-  <div class="article-header">
-    <h1>Gray Maine Dispensary Guide</h1>
-    <p class="subtitle">Cannabis dispensaries in Gray, Maine — including High Road Gray and Token Cannabis Co.</p>
+    <p><strong>Gray does not allow adult-use cannabis storefronts under its published zoning ordinance.</strong> <a href={grayCode + '#page=65'}>Gray’s §402.7.20</a> prohibits retail cannabis stores in all zoning districts. The town treats medical caregiver retail stores separately.</p>
+
+    <nav aria-label="In this guide">
+      <ul>
+        <li><a href="#gray-adult-use">Adult-use rules</a></li>
+        <li><a href="#gray-medical">Medical caregiver storefronts</a></li>
+        <li><a href="#gray-faq">Common questions</a></li>
+      </ul>
+    </nav>
+
+    <section>
+      <h2 id="gray-adult-use" tabindex="-1">Adult-use rules</h2>
+      <p>The <a href={snapshot}>November 30, 2026 Maine OCP export</a> listed no active adult-use Store licenses with Gray as the licensed city. This is a dated state record, separate from the town’s decision about retail zoning. Check the <a href={adultRoster}>state’s license search</a> and the <a href="https://www.graymaine.org/1362/Town-Ordinances">town’s published ordinances</a> for changes. The local storefront rule is not a statement about personal use or delivery.</p>
+    </section>
+
+    <section>
+      <h2 id="gray-medical" tabindex="-1">Medical caregiver storefronts</h2>
+      <p><a href={grayCode + '#page=84'}>Gray’s §402.8.7</a> allows medical caregiver retail stores as conditional uses in designated districts, subject to Planning Board review and approval. The <a href={annual}>FY25 town report</a> records the amendment and names High Road Cannabis, Do Si Do Cannabis and Token Cannabis in its account of caregiver retail reviews. That is a historical record of local approvals, not a list of businesses currently open.</p>
+      <p>Use the <a href={medicalRoster}>Maine medical registrant search</a> and confirm current address and hours with the business. If you’re new to the program, see the <a href="/blog/maine-medical-marijuana-patient-guide">Maine medical patient guide</a> or the <a href="/guides/maine-out-of-state-patient-reciprocity">visiting-patient guide</a>.</p>
+    </section>
+
+    <section id="hub-cross-links">
+      <h2>Related Maine guides</h2>
+      <ul>
+        <li><a href="/guides/greater-portland-sebago-lakes-cannabis-guide">Greater Portland and Sebago Lakes</a></li>
+        <li><a href="/guides/high-road-gray">High Road Gray reference</a></li>
+        <li><a href="/guides/maine-cannabis-opt-in-tracker">Municipal opt-in tracker</a> and <a href="/guides/maine-cannabis-conditional-license">conditional licensing guide</a></li>
+        <li>Nearby guides: <a href="/guides/baldwin-dispensary-guide">Baldwin</a>, <a href="/guides/bridgton-dispensary-guide">Bridgton</a>, <a href="/guides/brunswick-dispensary-guide">Brunswick</a>, <a href="/guides/casco-dispensary-guide">Casco</a>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="gray-faq">
+      <h2 id="gray-faq" tabindex="-1">Frequently asked questions</h2>
+      <Faq faqs={faqs} />
+    </section>
+
+    <p><a href="/about/corrections#gray-adult-use-store-and-medical-zoning">See the editorial correction</a> · <a href="/about/authors">About the byline</a></p>
+    <AutoRelated currentPath="/guides/gray-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-  <p class="answer-capsule">Gray's cannabis options center on <strong>High Road</strong> and <strong>Token Cannabis Co.</strong>, both serving medical patients, with adult-use retail available in the surrounding area. Bring valid government-issued photo ID; adult-use customers must be 21 or older.</p>
-
-  <style>
-    .answer-capsule {
-      margin: 1.5rem 0 2rem;
-      padding: 1.25rem 1.5rem;
-      border-left: 4px solid var(--color-primary);
-      border-radius: 0 0.75rem 0.75rem 0;
-      background: color-mix(in oklab, var(--color-soft-green) 8%, transparent);
-      line-height: 1.65;
-      font-size: 1.03rem;
-    }
-  </style>
-
-
-  <section class="fact-box">
-    <h2>Gray at a Glance</h2>
-    <table aria-label="Gray cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>2 — High Road, Token Cannabis Co.</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>YES — Recreational authorized</td></tr>
-        <tr><td><strong>Nearest Medical</strong></td><td>High Road (21 Portland Rd Ste 7), Token Cannabis Co. (104 Lewiston Rd)</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>Naples (~15 min), Portland (~20 min), or Raymond (~15 min)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~8,200</td></tr>
-        <tr><td><strong>County</strong></td><td>Cumberland County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Gray is a commuter town positioned between Portland and Auburn on the I-95 corridor, making it a strategic location for cannabis retail. With approximately 8,200 residents and two medical dispensaries already operating in town, Gray has established cannabis infrastructure but lacks adult-use recreational dispensaries.</p>
-    <p>This gap between medical-only and recreational represents a significant market opportunity. Gray residents who want to purchase recreational cannabis currently must drive to Naples, Raymond, or Portland — creating a clear first-mover advantage for any recreational operator who establishes presence in town.</p>
-    <p>The two existing medical dispensaries, High Road and Token Cannabis Co., have both achieved perfect 5.0-star ratings, indicating a well-served patient community that could translate into adult-use customers when recreational options become available.</p>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Gray</h2>
-
-    <h3>High Road (Medical)</h3>
-    <p><strong>Address:</strong> 21 Portland Rd Ste 7, Gray, ME 04039</p>
-    <p><strong>Phone:</strong> (207) 391-9420</p>
-    <p><strong>Email:</strong> 207highroad@gmail.com</p>
-    <p><strong>Hours:</strong> Open daily 10am onwards</p>
-    <p>High Road operates a medical cannabis dispensary in Gray with a perfect 5.0-star rating from 113 Weedmaps reviews. Founded by Robert Thibodeau and Eric Dudevoir, their focus on quality and patient care has built a strong reputation in the community. The Portland Road location is on the main corridor through Gray, providing good visibility and accessibility.</p>
-
-    <h3>Token Cannabis Co. (Medical)</h3>
-    <p><strong>Address:</strong> 104 Lewiston Rd, Gray, ME 04039</p>
-    <p><strong>Phone:</strong> (207) 383-6642</p>
-    <p><strong>Hours:</strong> Open daily 8am–6pm</p>
-    <p><strong>Note:</strong> By appointment or curbside pickup only</p>
-    <p>Token Cannabis Co. is Gray's first retail cannabis location and also boasts a perfect 5.0-star rating from 40+ reviews. They offer curbside pickup service, adding convenience for medical patients who may have mobility issues or simply prefer the contactless experience. This service model could translate well to adult-use retail.</p>
-  </section>
-
-  <section>
-    <h2>The Adult-Use Opportunity</h2>
-    <p>Gray has opted in to recreational cannabis but currently has no recreational dispensaries. This creates a classic first-mover opportunity in a community of 8,200 residents plus the additional commuter population that passes through daily.</p>
-    <p>The Portland-Auburn corridor sees substantial daily traffic, with workers commuting between the two largest cities in Maine. A recreational dispensary in Gray could capture:</p>
-    <ul>
-      <li>Gray residents who currently have no local recreational option</li>
-      <li>Commuters traveling between Portland and Auburn who could stop on their route</li>
-      <li>Residents of nearby unincorporated areas and small towns without dispensaries</li>
-    </ul>
-    <p>With two highly-rated medical dispensaries already demonstrating that Gray can support cannabis retail, the transition to adult-use appears low-risk.</p>
-  </section>
-
-  <section>
-    <h2>Town Status & Opt-In</h2>
-    <p>Gray has opted in to recreational cannabis retail. The town's location on the Portland-Auburn corridor and its established cannabis-positive culture make it an attractive market for recreational operators.</p>
-    <p>For current opt-in status and any municipal changes, refer to our <a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a>.</p>
-  </section>
-
-  <section class="further-reading">
-    <h2>Related Guides</h2>
-    <ul>
-      <li><a href="/guides/high-road-gray">High Road Gray — full operator guide</a></li>
-    </ul>
-  </section>
-
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Greater Portland and Sebago Lakes cannabis guide cluster.</strong> This town guide is one of the 18 Maine Dispensary Guides that anchor the Greater Portland and Sebago Lakes regional hub. <a href="/guides/greater-portland-sebago-lakes-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Greater Portland and Sebago Lakes regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Cumberland County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/baldwin-dispensary-guide">Baldwin</a></li>
-      <li><a href="/guides/bridgton-dispensary-guide">Bridgton</a></li>
-      <li><a href="/guides/brunswick-dispensary-guide">Brunswick</a></li>
-      <li><a href="/guides/casco-dispensary-guide">Casco</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/gray-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "How many dispensaries are in Gray, Maine?", a: "Gray has 2 medical dispensaries: High Road (21 Portland Rd Ste 7, phone (207) 391-9420, 5.0 stars from 113 reviews) and Token Cannabis Co. (104 Lewiston Rd, phone (207) 383-6642, curbside pickup). No recreational dispensaries currently." },
-        { q: "Does Gray allow recreational dispensaries?", a: "Gray has opted in to recreational cannabis but currently only medical dispensaries operate in town. This represents a significant first-to-market opportunity." },
-        { q: "Why is Gray a promising location for cannabis retail?", a: "Gray sits on the Portland-Auburn commuter corridor with 8,200 residents and no recreational dispensaries, creating a clear market gap." },
-        { q: "What makes High Road and Token Cannabis notable?", a: "Both have perfect 5.0-star ratings. High Road at 21 Portland Rd Ste 7 has 113 reviews. Token Cannabis Co. at 104 Lewiston Rd is Gray's first retail location and offers curbside pickup." }
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
 </CityGuide>
+
+<style>
+  :global(body:has(.gray-reference) .guide-sidebar .author-badge) { display: none; }
+  .gray-reference { max-width: 68ch; line-height: 1.65; }
+  .gray-reference a { text-decoration: underline; text-underline-offset: .15em; }
+  .gray-reference h2 { scroll-margin-top: 7rem; }
+  .visit-dates { font-size: .95rem; color: var(--color-text-light); }
+</style>
