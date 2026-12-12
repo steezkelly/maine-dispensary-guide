@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "white-mountain-adult-use-store-record",
+    "title": "White Mountain Craft Cannabis: Fryeburg adult-use records",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The profile described the operator’s former medical activity as current alongside adult-use retail and repeated unsupported first-store and operating details.",
+    "what_is_correct": "The operator describes its current store as adult-use. Maine’s November 30 export lists an active Store license alongside separate cultivation and manufacturing licenses at 285 Main Street in Fryeburg. These records do not establish current hours or a current medical storefront.",
+    "verified_via": [
+      {
+        "label": "Maine OCP November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "White Mountain Craft Cannabis operator site",
+        "url": "https://www.whitemountaincraftcannabis.com/"
+      },
+      {
+        "label": "White Mountain Craft Cannabis contact page",
+        "url": "https://www.whitemountaincraftcannabis.com/contact/"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "White Mountain Craft Cannabis in Fryeburg",
+        "href": "/guides/white-mountain-craft-cannabis"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "founding-farmers-limerick-registration",
     "title": "Founding Farmers: Limerick medical caregiver record",
     "severity": "material",
