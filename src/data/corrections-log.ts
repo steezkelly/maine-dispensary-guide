@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "maine-dispensary-employment-iic-checks",
+    "title": "Maine dispensary work: employment IIC versus principal checks",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The guide told adult-use employment applicants to complete the principal fingerprint or criminal-history check, and did not adequately distinguish the credentials issued for medical roles.",
+    "what_is_correct": "Title 28-B §106 exempts contractors, employees and other support staff from a §204 criminal-history check before IIC issuance; principals follow the separate rules. The age and application conditions for an adult-use employment IIC remain. Covered medical roles use a registry identification card under Title 22.",
+    "verified_via": [
+      {
+        "label": "Maine law: adult-use individual identification cards",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec106.html"
+      },
+      {
+        "label": "Maine OCP: individual identification card application instructions",
+        "url": "https://www11.maine.gov/dafs/ocp/adult-use/application-process/iic-instructions"
+      },
+      {
+        "label": "Maine law: medical cannabis registry identification cards",
+        "url": "https://legislature.maine.gov/statutes/22/title22sec2425-A.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "How to work at a Maine dispensary",
+        "href": "/guides/how-to-work-at-a-maine-dispensary"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "terpene-effects-claims-evidence",
     "title": "Cannabis terpene effects: what the human evidence does and does not show",
     "severity": "material",
