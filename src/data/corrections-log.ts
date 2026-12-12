@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "topical-labels-absorption-and-claims",
+    "title": "Cannabis topicals: route, absorption and unsupported effects claims",
+    "severity": "material",
+    "category": "compliance",
+    "what_was_wrong": "The guide made broad claims about relief, onset and drug testing based on product format, and did not distinguish applicability of the adult-use transaction limit exception.",
+    "what_is_correct": "Topical application and transdermal delivery are distinct. A format or label cannot establish a medical benefit, reliable timing or a drug-test result. Maine's exception in §504(2)(B) applies to nonedible adult-use products without THC, not every topical.",
+    "verified_via": [
+      {
+        "label": "FDA: definitions of routes of administration",
+        "url": "https://www.fda.gov/drugs/data-standards-manual-monographs/route-administration"
+      },
+      {
+        "label": "Maine statute: adult-use retail sale provisions",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec504.html"
+      },
+      {
+        "label": "Maine statute: adult-use labeling and packaging",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec701.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "How to read a cannabis topical label",
+        "href": "/guides/cannabis-topicals-maine"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "maine-tincture-labels-and-timing",
     "title": "Maine cannabis tinctures: label units, packaging and timing claims",
     "severity": "critical",
