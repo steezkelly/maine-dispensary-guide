@@ -65,6 +65,43 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "limerick-caregiver-versus-store-records",
+    "title": "Limerick: medical caregiver registrations and adult-use store records",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The guide described a single medical dispensary, inferred broad adult-use policy from the opt-in list, and repeated old nearby operator names.",
+    "what_is_correct": "The dated state records show five active caregiver registrations with Limerick as retail town, no registered medical dispensary listed with Limerick as licensed city, and no adult-use Store license listed there. The Founding Farmers address comes from the operator; the town’s medical licensing ordinance is a separate source.",
+    "verified_via": [
+      {
+        "label": "Maine OCP November 30 medical caregiver export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"
+      },
+      {
+        "label": "Maine OCP November 30 medical establishments export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv"
+      },
+      {
+        "label": "Maine OCP November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Founding Farmers contact page",
+        "url": "https://ffmaine.com/contact"
+      },
+      {
+        "label": "Town of Limerick ordinances",
+        "url": "https://limerickme.org/ordinances"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Limerick, Maine Cannabis Guide",
+        "href": "/guides/limerick-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "denmark-ordinance-medical-scope",
     "title": "Denmark: adult-use ordinance does not bar lawful medical conduct",
     "severity": "material",

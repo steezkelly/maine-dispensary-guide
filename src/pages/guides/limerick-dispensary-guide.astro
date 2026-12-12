@@ -4,91 +4,59 @@ import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
 
 const article = {
-  author: "Eliot Nash",
-  authorId: "eliot-nash",
-  authorTitle: "Market & Real Estate Analyst",
-  publishDate: "2026-05-13",
-  modifiedDate: "2026-07-10",
-  section: "City Guides"
+  author: 'Eliot Nash', authorId: 'eliot-nash',
+  authorTitle: 'Market & Real Estate Analyst',
+  publishDate: '2026-05-13',
+  modifiedDate: '2026-12-11',
+  section: 'City Guides'
 };
-
-const topics = ["city", "market"];
-
-const faqPageJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Founding Farmers Limerick Maine", "acceptedAnswer": { "@type": "Answer", "text": "Founding Farmers is a medical cannabis dispensary at 16 Main Street, Limerick, ME 04048 (phone 207-315-5259). Founded in 2021, they primarily serve medical patients and carry a range of medical marijuana products. Hours vary by season; verify by phone before visiting." }},
-    { "@type": "Question", "name": "Are there any cannabis dispensaries in Limerick, Maine?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Founding Farmers operates a dispensary at 16 Main Street, Limerick, ME 04048. Founded in 2021, they primarily serve medical patients with a focus on medical marijuana products and patient services." }},
-    { "@type": "Question", "name": "What is Founding Farmers in Limerick, Maine?", "acceptedAnswer": { "@type": "Answer", "text": "Founding Farmers is a cannabis dispensary located at 16 Main Street, Limerick, ME. Established in 2021, they carry a range of medical marijuana products and offer patient-focused services. Contact: (207) 315-5259." }},
-    { "@type": "Question", "name": "Does Limerick allow recreational cannabis dispensaries?", "acceptedAnswer": { "@type": "Answer", "text": "Limerick does NOT appear on the official Maine adult-use opt-in community list. Founding Farmers operates primarily as a medical dispensary. For recreational cannabis, residents typically travel to Bridgton (approximately 18 miles away)." }},
-    { "@type": "Question", "name": "What dispensaries are near Limerick, ME?", "acceptedAnswer": { "@type": "Answer", "text": "In Limerick: Founding Farmers (medical, 16 Main St). Nearby: Sweet Dirt Cannabis and Canuvo in Bridgton (~18 mi, adult-use), The Glass Cook in Fryeburg (~20 mi, medical), and Hidden Greens in Buxton (medical, ~12 mi)." }}
-  ]
-});
+const topics = ['city', 'market'];
+const adultRoster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv';
+const medicalRoster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv';
+const caregiverRoster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv';
+const faqs = [
+  {
+    "question": "Is Founding Farmers in Limerick medical or adult-use?",
+    "answer": "The operator describes its Limerick location as medical. Maine’s November 30 caregiver export lists an active Founding Farmers 207 registration, CGR25784, with Limerick as the retail town."
+  },
+  {
+    "question": "Does Limerick have a state-listed adult-use store?",
+    "answer": "The November 30, 2026 state export lists no adult-use Store license with Limerick as the licensed city. That dated finding does not establish a permanent municipal ban."
+  },
+  {
+    "question": "Do five caregiver records mean five open storefronts?",
+    "answer": "No. The export identifies five active caregiver registrations listing Limerick as the retail town, not five verified open locations."
+  }
+];
 ---
-<CityGuide
-  title="Limerick, ME Dispensaries: Founding Farmers & More (2026)"
-  description="Limerick, ME dispensaries: addresses, hours, rec vs. medical status, and what each store stocks. Founding Farmers — 2026 list." heroImage="/images/heroes/limerick-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header">
-    <h1>Founding Farmers — Limerick Maine Dispensary</h1>
-    <p class="subtitle">Cannabis dispensaries in Limerick, Maine — Founding Farmers dispensary & nearby rec options</p>
-  </div>
-
-  <section class="fact-box">
-    <h2>Limerick Cannabis Quick Facts</h2>
-    <table aria-label="Limerick cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Statewide yes; local opt-in unclear</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>1 — Founding Farmers (medical-focused)</td></tr>
-        <tr><td><strong>Known Dispensary</strong></td><td>Founding Farmers — 16 Main St, Limerick, ME 04048, (207) 315-5259</td></tr>
-        <tr><td><strong>Established</strong></td><td>2021</td></tr>
-        <tr><td><strong>Population</strong></td><td>~3,188 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>York County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
+<CityGuide title="Limerick, ME Cannabis Guide: Medical Caregivers and State Records" description="Limerick’s dated Maine medical and adult-use records, the Founding Farmers location, and links to local licensing and patient guidance." heroImage="/images/heroes/limerick-dispensary-guide.jpg" article={article} topics={topics}>
+  <header id="limerick-local-reference">
+    <h1>Limerick, Maine Cannabis Guide</h1>
+    <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+  </header>
+  <p><strong>Founding Farmers lists a medical location at 16 Main Street in Limerick.</strong> Maine records it as a medical caregiver, not an adult-use store. In the November 30, 2026 state exports, Limerick has five active caregiver entries with Limerick as the retail town and no adult-use Store licenses listed for the town. Those are registration and licensing records, not an open-shop count.</p>
+  <nav aria-label="In this guide"><ul>
+    <li><a href="#limerick-founders">Founding Farmers location</a></li>
+    <li><a href="#limerick-state-records">State records</a></li>
+    <li><a href="#limerick-local-rules">Local rules and patient information</a></li>
+  </ul></nav>
   <section>
-    <h2>Overview</h2>
-    <p>Limerick is one of the rare small York County towns with an active cannabis dispensary. <strong>Founding Farmers</strong> has operated at 16 Main Street <a href="https://ffmaine.com/" target="_blank" rel="noopener noreferrer">since 2021</a> (per the operator's own about page), serving as a medical cannabis resource for Limerick residents and the surrounding communities of Limington, Parsonsfield, Hiram, and Cornish.</p>
-    <p>With a year-round population of roughly 3,200, Limerick is small — but its location between Bridgton (18 miles east) and Portland (35 miles southeast) puts it in a corridor where several larger towns also have dispensaries. Founding Farmers fills the gap for local residents who would otherwise need to drive to Bridgton or further for their medical cannabis needs.</p>
+    <h2 id="limerick-founders" tabindex="-1">Founding Farmers location</h2>
+    <p>The <a href="https://ffmaine.com/contact">operator’s contact page</a> lists 16 Main Street, Limerick. The <a href="https://ffmaine.com/about">operator’s history</a> distinguishes founding in 2021 from the current address listing; it does not establish when the Main Street storefront opened. Check the contact page for current hours.</p>
   </section>
-
   <section>
-    <h2>Founding Farmers</h2>
-    <p><strong>Address:</strong> 16 Main Street, Limerick, ME 04048<br>
-    <strong>Phone:</strong> (207) 315-5259<br>
-    <strong>Established:</strong> 2021</p>
-    <p>Founding Farmers is Limerick's dispensary — a medical-focused operation carrying a range of medical marijuana products. Their website emphasizes patient services and medical card information, indicating a primary focus on the patient community rather than adult-use retail. This makes them the go-to dispensary for Limerick-area residents with medical cannabis needs.</p>
-    <p>For recreational (adult-use) cannabis, Limerick residents typically travel to Bridgton (Sweet Dirt Cannabis, Canuvo) or Fryeburg (The Glass Cook), both approximately 18-20 miles away.</p>
+    <h2 id="limerick-state-records" tabindex="-1">State records</h2>
+    <p>The <a href={caregiverRoster}>November 30 medical caregiver export</a> lists five distinct active registrations with Limerick as the retail town, including Founding Farmers 207 (CGR25784). The export does not establish street addresses or operating hours. The <a href={medicalRoster}>medical establishment export</a> lists no medical dispensary registration with Limerick as the listed city, and the <a href={adultRoster}>adult-use export</a> lists no Store license with Limerick as the licensed city.</p>
   </section>
-
   <section>
-    <h2>Serving the Rural York County Corridor</h2>
-    <p>Founding Farmers in Limerick is the nearest dispensary for several small communities that have no local options of their own:</p>
-    <ul>
-      <li><strong>Limington</strong> (~6 miles, no dispensary)</li>
-      <li><strong>Parsonsfield / Kezar Falls</strong> (~8 miles, no dispensary)</li>
-      <li><strong>Cornish</strong> (~8 miles, no dispensary)</li>
-      <li><strong>Hiram</strong> (~16 miles, no dispensary — also served by Bridgton)</li>
-    </ul>
-    <p>For these communities, Limerick is often the closest option if residents have a medical card. For adult-use purchases without a medical card, Bridgton's recreational dispensaries are typically the better choice despite the longer drive.</p>
+    <h2 id="limerick-local-rules" tabindex="-1">Local rules and patient information</h2>
+    <p>The <a href="https://limerickme.org/ordinances">Town of Limerick ordinance index</a> posts a separate <a href="https://0201.nccdn.net/1_2/000/000/143/628/medicalmarijuanabusinesslicensingordinance_attested.pdf">medical marijuana business licensing ordinance</a>. A state medical registration does not determine whether adult-use stores are authorized locally. For a particular address or proposed business, verify current municipal requirements with the <a href="https://limerickme.org/contact-information">town office</a>.</p>
+    <p>Read the <a href="/blog/maine-medical-marijuana-patient-guide">Maine medical patient guide</a> or <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">Maine OCP visiting-patient rules</a> for credential and photo-ID requirements. For a nearby adult-use reference, see the <a href="/guides/bridgton-dispensary-guide">Bridgton guide</a> and verify the location and program before visiting.</p>
   </section>
-
-  <section>
-    <h2>Limerick Opt-In Status</h2>
-    <p>Limerick does not appear on the official Maine adult-use opt-in community list. This means Founding Farmers likely operates under medical cannabis licensing. The town has not publicly authorized adult-use retail dispensaries, though this can change at any time through municipal action.</p>
-    <p>If you're considering opening a recreational dispensary in Limerick, you would need to confirm current town policy with the Limerick town clerk, as opt-in decisions can change between official tracker updates.</p>
-  </section>
-
-  <section>
-    <AutoRelated currentPath="/guides/limerick-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-  </section>
-
-
+  <section><h2>Frequently asked questions</h2><Faq faqs={faqs} /></section>
+  <p><a href="/about/corrections#limerick-caregiver-versus-store-records">See the latest editorial correction</a> · <a href="/about/corrections#bridgton-denmark-limerick-dispensary-guides">Earlier citation correction</a> · <a href="/about/authors">About this byline</a></p>
+  <AutoRelated currentPath="/guides/limerick-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
+  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
   <section id="hub-cross-links">
     <h2>Read the operator guide</h2>
     <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
@@ -126,31 +94,12 @@ const faqPageJsonLd = JSON.stringify({
     </div>
   </section>
 
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      withoutSchema
-      questions={[
-        { q: "Are there any dispensaries in Limerick, Maine?", a: "Yes. Founding Farmers operates a medical-focused dispensary at 16 Main Street, Limerick, ME 04048. Established in 2021, they serve the Limerick area and nearby communities." },
-        { q: "What is Founding Farmers?", a: "Founding Farmers is a cannabis dispensary at 16 Main Street, Limerick, ME. Founded in 2021, they carry medical marijuana products and offer patient-focused services. Contact: (207) 315-5259." },
-        { q: "Does Limerick allow recreational dispensaries?", a: "Limerick does NOT appear on the official Maine adult-use opt-in list. Founding Farmers operates as a medical dispensary. For recreational purchases, residents typically travel to Bridgton (~18 mi)." },
-        { q: "What dispensaries are near Limerick?", a: "In Limerick: Founding Farmers. Nearby: Sweet Dirt and Canuvo in Bridgton (~18 mi, adult-use), The Glass Cook in Fryeburg (~20 mi), Hidden Greens in Buxton (medical, ~12 mi)." },
-        { q: "Is Founding Farmers the only dispensary between Bridgton and Portland?", a: "Founding Farmers fills an important gap between Bridgton (18 mi) and Portland (35 mi), though there are also medical options in Buxton (~12 mi south)." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections#bridgton denmark limerick dispensary guides" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
-  <script type="application/ld+json" set:html={faqPageJsonLd} is:inline></script>
-
 </CityGuide>
+<style>
+  :global(body:has(#limerick-local-reference) .guide-sidebar .author-badge) { display:none; }
+  .visit-dates { color:var(--color-text-light); font-size:.95rem; }
+  nav, section { margin-block:1.5rem; }
+  nav ul { padding-inline-start:1.3rem; }
+  section h2 { scroll-margin-top:7rem; }
+  section a, nav a { text-decoration:underline; text-underline-offset:.15em; }
+</style>
