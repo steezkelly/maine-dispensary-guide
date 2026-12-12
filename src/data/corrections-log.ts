@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "high-road-gray-medical-caregiver-records",
+    "title": "High Road Gray: medical caregiver retail and current verification",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The page misidentified caregiver retail as a registered dispensary, repeated Gray’s incorrect adult-use opt-in claim and treated old ratings and hours as current.",
+    "what_is_correct": "The FY25 town report and the November 30 state caregiver export support the medical caregiver retail classification. Gray’s zoning prohibits adult-use storefronts. High Road’s contact page is the source for its listed address and description as medical-only; its FAQ says it accepts visitors from recognized jurisdictions. Check current hours and documentation directly.",
+    "verified_via": [
+      {
+        "label": "Town of Gray FY25 report: caregiver retail reviews",
+        "url": "https://www.graymaine.org/DocumentCenter/View/1275#page=44"
+      },
+      {
+        "label": "Town of Gray zoning: adult-use stores",
+        "url": "https://www.graymaine.org/DocumentCenter/View/1124/Zoning-Ordinance-PDF#page=65"
+      },
+      {
+        "label": "Maine OCP: medical caregiver export and registrant search",
+        "url": "https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search"
+      },
+      {
+        "label": "High Road: operator contact page",
+        "url": "https://highroad207.com/contact/"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "High Road in Gray, Maine",
+        "href": "/guides/high-road-gray"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "gray-adult-use-store-and-medical-zoning",
     "title": "Gray guide: adult-use stores and medical caregiver zoning",
     "severity": "critical",
