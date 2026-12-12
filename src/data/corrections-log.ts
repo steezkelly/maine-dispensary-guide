@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "lakewood-medical-registration-types",
+    "title": "Lakewood profile: different medical registration types",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The profile described both locations as dispensaries without distinguishing the state registration types and suggested readers check for adult-use access.",
+    "what_is_correct": "Maine’s November 30 records list an active medical dispensary registration in Standish and an active medical caregiver registration with Madison as the retail town. The operator describes both locations as medical.",
+    "verified_via": [
+      {
+        "label": "Maine OCP November 30 medical establishments",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv"
+      },
+      {
+        "label": "Maine OCP November 30 medical caregivers",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"
+      },
+      {
+        "label": "Lakewood Madison location",
+        "url": "https://lakewood-cannabis.com/madison-store/"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Lakewood Cannabis in Standish and Madison",
+        "href": "/guides/lakewood-cannabis"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "standish-retail-versus-cultivation",
     "title": "Standish guide: adult-use storefronts versus cultivation",
     "severity": "material",

@@ -2,140 +2,63 @@
 import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
-
-const article = {
-  author: "Eliot Nash",
-  authorId: "eliot-nash",
-  authorTitle: "Market & Real Estate Analyst",
-  publishDate: "2026-07-04",
-  modifiedDate: "2026-07-04",
-  section: "City Guides"
-};
-
-const topics = ["city", "market"];
-
-const faqPageJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Where is Lakewood Cannabis in Maine?", "acceptedAnswer": { "@type": "Answer", "text": "Lakewood Cannabis operates two Maine stores: Standish and Madison. The Standish location is on the operator's service area for central and southern Maine. Madison is in Somerset County. Both share the same phone and brand. Confirm addresses and hours with the operator." }},
-    { "@type": "Question", "name": "Is Lakewood Cannabis a medical or adult-use dispensary?", "acceptedAnswer": { "@type": "Answer", "text": "Per the operator's site, Lakewood Cannabis is a 'premier medical marijuana provider.' Confirm directly with the operator whether adult-use (21+) customers can transact on-site at any location." }},
-    { "@type": "Question", "name": "What is the Inhale Zen product line?", "acceptedAnswer": { "@type": "Answer", "text": "Inhale Zen is Lakewood Cannabis's house brand, specializing in 'old school' / heirloom / heritage cannabis strains. The operator cultivates these strains in-house and offers them under the Inhale Zen label at both store locations." }},
-    { "@type": "Question", "name": "How do I verify Lakewood Cannabis hours and pricing?", "acceptedAnswer": { "@type": "Answer", "text": "Check lakewood-cannabis.com or the Weedmaps listing for current hours and menu. Verify by phone before visiting." }}
-  ]
-});
+const article = {author:'Eliot Nash',authorId:'eliot-nash',authorTitle:'Market & Real Estate Analyst',publishDate:'2026-07-04',modifiedDate:'2026-12-11',section:'City Guides'};
+const topics = ['city','market'];
+const dispensaries = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv';
+const caregivers = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv';
+const faqs = [
+  {question:'Is Lakewood Cannabis medical or adult-use?',answer:'The operator identifies both locations as medical. Maine’s November 30 records show an active dispensary registration in Standish and a separate active caregiver registration with Madison as the retail town.'},
+  {question:'Does the Standish dispensary registration cover Madison?',answer:'The records list different registration types and towns. The Standish dispensary registration should not be used to describe Madison’s caregiver storefront.'},
+  {question:'What should visiting medical patients bring?',answer:'Check Maine’s current visiting-patient guidance for recognized medical credentials and photo ID from the same jurisdiction.'}
+];
 ---
 
-<Layout title="Lakewood Cannabis — Standish and Madison Maine (2026)" description="Lakewood Cannabis operates two Maine dispensary locations (Standish and Madison), home of the Inhale Zen heritage-strain product line. Serves central and southern Maine with medical cannabis." heroImage="/images/heroes/lakewood-cannabis.jpg" article={article} topics={topics} >
-<style>
-  article { max-width: 720px; margin: 0 auto; }
-  .article-header { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.125rem; color: var(--color-text-light); }
-  section { margin-bottom: 2.5rem; }
-  section h2, section h3 { margin-top: 1.5rem; }
-  section h2:first-child { margin-top: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-  th, td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-  th { background: var(--color-background); }
-  ul, ol { padding-left: 1.5rem; }
-  li { margin-bottom: 0.4rem; }
-  .disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; color: var(--color-disclaimer-text); }
-  .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.75rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); }
-  .fact-box h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box table { margin: 0; }
-  .further-reading { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1.5rem; border-radius: 1rem; margin-top: 3rem; }
-  .further-reading h2 { margin-top: 0; font-size: 1.25rem; }
-  .verification { background: color-mix(in oklab, var(--color-primary) 4%, transparent); padding: 1rem 1.25rem; border-radius: 0.5rem; border-left: 3px solid var(--color-accent); font-size: 0.875rem; margin: 1.5rem 0; }
-  .verification strong { color: var(--color-text); }
-</style>
-
-<article>
-  <div class="article-header">
-    <h1>Lakewood Cannabis — Standish and Madison Maine</h1>
-    <p class="subtitle">Two-store Maine medical cannabis operator with the Inhale Zen heritage-strain product line</p>
-  </div>
-  <p class="image-source" style="font-size:0.75rem;color:var(--color-text-light);font-style:italic;margin-top:-1rem;margin-bottom:1.5rem;">Image: AI-generated illustration of a Maine small-town dispensary, generated for this guide. Not a photograph of the actual storefront.</p>
-
-  <section class="fact-box">
-    <h2>Lakewood Cannabis at a Glance</h2>
-    <table aria-label="Lakewood Cannabis dispensary overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Operator</strong></td><td>Lakewood Cannabis</td></tr>
-        <tr><td><strong>Locations</strong></td><td>Standish, ME and Madison, ME</td></tr>
-        <tr><td><strong>License Type</strong></td><td>Medical cannabis dispensary (per operator's site)</td></tr>
-        <tr><td><strong>House Brand</strong></td><td>Inhale Zen (heritage / heirloom / old-school strains)</td></tr>
-        <tr><td><strong>Service Area</strong></td><td>Central and southern Maine</td></tr>
-        <tr><td><strong>Primary Sources</strong></td><td>lakewood-cannabis.com · Weedmaps</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Lakewood Cannabis operates two Maine medical cannabis storefronts — one in Standish, one in Madison — and is the home of the Inhale Zen product line. The Inhale Zen brand specializes in "old school," heirloom, and heritage cannabis strains, positioning the operator in the craft / nostalgia segment of the Maine medical market.</p>
-    <p>The operator markets itself as "knowledge, consistency, and service," emphasizing the heritage-strain focus as a differentiator from operators that chase the newest genetics. The two-store footprint covers central Maine (Madison / Somerset County) and southern Maine (Standish / Cumberland County), with each location carrying a distinct menu tailored to the local market.</p>
-  </section>
-
-  <section>
-    <h2>Locations</h2>
-    <p><strong>Standish:</strong> Standish is a Cumberland County town on Route 25 between Windham and Gorham. The Lakewood Cannabis Standish location serves the greater Portland / Windham / Sebago Lakes region.</p>
-    <p><strong>Madison:</strong> Madison is in Somerset County along the Kennebec River. The Lakewood Cannabis Madison location serves the central Maine corridor including Skowhegan, Waterville, and the surrounding Somerset County communities.</p>
-    <p>Both locations carry the Inhale Zen house brand, but each has distinct menu options per the operator's site. Confirm addresses and hours with the operator before visiting.</p>
-  </section>
-
-  <section>
-    <h2>The Inhale Zen Product Line</h2>
-    <p>Inhale Zen is Lakewood Cannabis's in-house brand, focused on heritage / heirloom / "old school" cannabis strains. The brand markets itself around:</p>
-    <ul>
-      <li><strong>Heirloom genetics</strong> — older, time-tested cultivars rather than the latest cross-breeds</li>
-      <li><strong>Craft cultivation</strong> — small-batch, hands-on growing</li>
-      <li><strong>Consistency</strong> — same strain profile batch over batch, the way landrace and heirloom genetics are supposed to express</li>
-    </ul>
-    <p>For medical patients who specifically prefer classic cultivars over modern hybrids, the Inhale Zen line offers a curated selection that distinguishes Lakewood Cannabis from operators that lean into the latest designer genetics.</p>
-  </section>
-
-  <section>
-    <h2>How to Verify Before You Go</h2>
-    <ul>
-      <li><strong>Official site:</strong> <a href="https://lakewood-cannabis.com/" data-cta-id="cta-referral-lakewood-cannabis" data-action-id="referral-lakewood-cannabis" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="lakewood-cannabis" data-referral-surface="operator_profile">lakewood-cannabis.com</a></li>
-      <li><strong>Standish store page:</strong> <a href="https://lakewood-cannabis.com/standish-store/" data-cta-id="cta-referral-lakewood-cannabis-standish" data-action-id="referral-lakewood-cannabis-standish" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="lakewood-cannabis" data-referral-surface="operator_profile">lakewood-cannabis.com/standish-store</a></li>
-      <li><strong>Weedmaps:</strong> <a href="https://weedmaps.com/dispensaries/lakewood-cannabis-2">weedmaps.com/dispensaries/lakewood-cannabis-2</a></li>
-      <li><strong>Standish guide:</strong> <a href="/guides/standish-dispensary-guide">Town-level overview of Standish dispensaries</a></li>
-    </ul>
-    <p>Bring your Maine MMMP card and a valid government photo ID.</p>
-  </section>
-
-  <section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/lakewood-cannabis" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Where is Lakewood Cannabis in Maine?", a: "Two locations: Standish, ME and Madison, ME. Both share the same brand and house line." },
-        { q: "Is Lakewood Cannabis a medical or adult-use dispensary?", a: "Per the operator's site, a 'premier medical marijuana provider.' Confirm directly for adult-use acceptance." },
-        { q: "What is the Inhale Zen product line?", a: "Lakewood Cannabis's in-house brand focused on heirloom, heritage, and 'old school' cannabis strains." },
-        { q: "How do I verify Lakewood Cannabis hours and pricing?", a: "Check lakewood-cannabis.com or the Weedmaps listing. Call ahead before visiting." }
-      ]}
-    />
-  </section>
-
-  <div class="verification">
-    <strong>Verification:</strong> Location count, house brand, and positioning above are sourced from the operator's official site (lakewood-cannabis.com, retrieved 2026-07-04) and the Weedmaps listing. License-type framing (medical) is per the operator's public statement. Always call ahead to confirm current hours, pricing, and product availability before visiting.
-  </div>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p></article>
+<Layout title="Lakewood Cannabis in Standish and Madison: Medical Locations" description="Lakewood’s two operator-listed medical locations and the difference between the Standish dispensary and Madison caregiver records." heroImage="/images/heroes/lakewood-cannabis.jpg" article={article} topics={topics}>
+  <article id="lakewood-location-reference">
+    <header class="article-header">
+      <h1>Lakewood Cannabis in Standish and Madison</h1>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>July 4, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+    </header>
+    <p class="image-source">Image: AI-generated illustration. It does not show either actual storefront.</p>
+    <p>Lakewood lists two medical locations. Maine’s November 30, 2026 records distinguish them: <strong>Standish has a medical dispensary registration; Madison has a medical caregiver registration.</strong> These records are not confirmation of current hours.</p>
+    <nav aria-label="In this guide"><ul>
+      <li><a href="#lakewood-locations">Listed locations</a></li>
+      <li><a href="#lakewood-state-records">State registration records</a></li>
+      <li><a href="#lakewood-patients">Patient information</a></li>
+    </ul></nav>
+    <section>
+      <h2 id="lakewood-locations" tabindex="-1">Listed locations</h2>
+      <ul>
+        <li><strong>Standish:</strong> 234 Northeast Road, Unit 15. See the <a href="https://lakewood-cannabis.com/standish-store/" data-cta-id="cta-referral-lakewood-cannabis-standish" data-action-id="referral-lakewood-cannabis-standish" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="lakewood-cannabis" data-referral-surface="operator_profile">Standish location page</a> for posted hours.</li>
+        <li><strong>Madison:</strong> 364 Lakewood Road. See the <a href="https://lakewood-cannabis.com/madison-store/">Madison location page</a> for posted hours.</li>
+      </ul>
+      <p>Addresses come from <a href="https://lakewood-cannabis.com/" data-cta-id="cta-referral-lakewood-cannabis" data-action-id="referral-lakewood-cannabis" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="lakewood-cannabis" data-referral-surface="operator_profile">the operator’s site</a>. For local rules and the separate adult-use records, see our <a href="/guides/standish-dispensary-guide">Standish town guide</a>.</p>
+    </section>
+    <section>
+      <h2 id="lakewood-state-records" tabindex="-1">State registration records</h2>
+      <p>The <a href={dispensaries}>November 30 medical establishment export</a> lists Inhale Zen, LLC (DSP184) as an active dispensary in Standish. The same date’s <a href={caregivers}>medical caregiver export</a> lists Lakewood Cannabis (CGR25819) as an active caregiver registration, with Madison as the retail town. The Madison location page lists the same registration number. These are different registration categories, not two locations under one dispensary registration.</p>
+      <p>Use the <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">Maine medical registrant search</a> for more recent records.</p>
+    </section>
+    <section>
+      <h2 id="lakewood-patients" tabindex="-1">Patient information</h2>
+      <p>Maine residents can use the <a href="https://www11.maine.gov/dafs/ocp/medical-use/certification-process">state certification guide</a>. Visiting patients should check <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">Maine OCP’s visiting-patient guidance</a> for recognized medical credentials and photo ID from the same jurisdiction.</p>
+    </section>
+    <section>
+      <h2>Frequently asked questions</h2>
+      <Faq faqs={faqs} />
+    </section>
+    <p><a href="/about/corrections#lakewood-medical-registration-types">See the editorial correction</a> · <a href="/about/authors">About the byline</a></p>
+    <AutoRelated currentPath="/guides/lakewood-cannabis" currentTopics={topics} section="City Guides" limit={6} />
+  </article>
 </Layout>
+
+<style>
+  :global(body:has(#lakewood-location-reference) .guide-sidebar .author-badge) { display: none; }
+  article { max-width: 68ch; margin-inline: auto; line-height: 1.65; }
+  article a { text-decoration: underline; text-underline-offset: .15em; }
+  nav, section { margin-block: 1.5rem; }
+  nav ul { padding-inline-start: 1.3rem; }
+  section h2 { scroll-margin-top: 7rem; }
+  .visit-dates, .image-source { color: var(--color-text-light); font-size: .95rem; }
+  .image-source { font-style: italic; }
+</style>
