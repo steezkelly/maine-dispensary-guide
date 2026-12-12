@@ -1,8 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const pageIntro = "The authoritative guide to opening and operating a cannabis dispensary in Maine. Official licensing, compliance, and business resources from the <a href=\"https://www.maine.gov/dafs/ocp/\" target=\"_blank\" rel=\"noopener noreferrer\">Maine Office of Cannabis Policy</a>.";
-
 const businessGuides = [
   { title: "Maine Cannabis FAQ", description: "Answers to the most common questions about licensing, zoning, taxes, and operations.", href: "/guides/faq" },
   { title: "Maine Dispensary License Requirements", description: "Complete guide to obtaining a dispensary license in Maine, including application process, fees, and eligibility.", href: "/guides/maine-dispensary-license" },
@@ -141,13 +139,19 @@ const faqItems = [
 ---
 
 <Layout
-  title="Maine Dispensary Guides — 150+ Expert Resources for Cannabis Operators"
-  description="Complete guides for opening and operating a cannabis dispensary in Maine. Licensing, regulations, startup costs, taxation, and local market opportunities across 100+ cities and towns."
+  title="Maine Dispensary Guides | Medical, Adult-Use & Local Information"
+  description="Find Maine cannabis guides for patients, adult-use readers, and local communities. Browse town guides or find licensing and compliance resources for industry workers and owners."
   heroImage="https://images.unsplash.com/photo-1500916434205-0c77489c6cf7?auto=format&fit=crop&q=80&w=1200&h=400"
 >
 <style>
-  .page-header { margin-bottom: 3rem; text-align: center; }
-  .page-header p { font-size: 1.125rem; color: var(--color-text-light); }
+  .page-header { max-inline-size: 65ch; margin-block-end: 2.5rem; }
+  .page-header p { font-size: 1.0625rem; line-height: 1.65; }
+  .guide-start { margin-block: 1.25rem 0; padding-block-start: 1rem; border-block-start: 1px solid var(--color-border); }
+  .guide-start h2 { margin-block: 0 .5rem; }
+  .guide-start ul { margin: 0; padding-inline-start: 1.25rem; }
+  .guide-start li { margin-block-end: .5rem; line-height: 1.6; }
+  .guide-start a { text-decoration: underline; text-underline-offset: .15em; }
+  #business-essentials { scroll-margin-block-start: 7rem; }
   .category-section { margin-bottom: 4rem; }
   .category-section h2 { margin-bottom: 1.5rem; border-bottom: 2px solid var(--color-primary); display: inline-block; padding-bottom: 0.25rem; }
   .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
@@ -176,12 +180,21 @@ const faqItems = [
   }))
 })} />
 
-<section class="page-header">
+<header class="page-header">
   <h1>Maine Dispensary Guides</h1>
-  <p set:html={pageIntro}></p>
-</section>
+  <p>Start with the question you came to answer. Find guidance for patients, check Maine’s adult-use rules, or look up what applies where you live or visit.</p>
+  <nav class="guide-start" aria-labelledby="guide-start-title">
+    <h2 id="guide-start-title">Start here</h2>
+    <ul>
+      <li><a href="/blog/maine-medical-marijuana-patient-guide">Medical cannabis in Maine</a>: how certification works and what to ask a licensed provider.</li>
+      <li><a href="https://www1.maine.gov/dafs/ocp/resources/faq#Consumers">Maine’s official adult-use guidance</a>: start with the Office of Cannabis Policy’s FAQ.</li>
+      <li><a href="/find-a-dispensary">Local dispensary guides</a>: find a town or region and read its local guide.</li>
+      <li><a href="#business-essentials">Industry resources</a>: licensing, compliance, and tools for workers and owners.</li>
+    </ul>
+  </nav>
+</header>
 
-<section class="category-section">
+<section class="category-section" id="business-essentials">
   <h2>Business Essentials</h2>
   <div class="guides-grid">
     {businessGuides.map((guide) => (
