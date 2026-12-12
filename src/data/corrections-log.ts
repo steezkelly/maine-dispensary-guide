@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "edible-label-math-not-dosing",
+    "title": "Edible labels: product limits and arithmetic are not dosing advice",
+    "severity": "critical",
+    "category": "compliance",
+    "what_was_wrong": "The article recommended starting and escalating amounts, promised a precise amount when splitting edibles, and described adult poisoning as not life-threatening while suggesting CBD as a response.",
+    "what_is_correct": "Adult-use product limits are not a recommendation for an individual. Package-label arithmetic is not a measurement of a cut piece. Edible effects can be delayed and poisoning can require professional help. Use Poison Control or 911 as appropriate.",
+    "verified_via": [
+      {
+        "label": "Maine statute: adult-use edible product limits",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec703.pdf#page=1"
+      },
+      {
+        "label": "CDC: cannabis and poisoning",
+        "url": "https://www.cdc.gov/cannabis/health-effects/poisoning.html"
+      },
+      {
+        "label": "Poison Control: emergency guidance",
+        "url": "https://www.poison.org/first-aid-for-poisonings"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "How to read a cannabis edible label",
+        "href": "/guides/cannabis-edible-dose-calculator-maine"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "maine-budtender-career-claims",
     "title": "Maine budtender careers: application checks, pay and hiring claims",
     "severity": "material",
