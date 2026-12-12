@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "gray-adult-use-store-and-medical-zoning",
+    "title": "Gray guide: adult-use stores and medical caregiver zoning",
+    "severity": "critical",
+    "category": "city-guide",
+    "what_was_wrong": "The guide said Gray had opted into adult-use stores, guaranteed a current medical storefront count and inferred an investment opportunity.",
+    "what_is_correct": "Gray’s published zoning ordinance prohibits adult-use stores in all zoning districts and treats medical caregiver retail stores as conditional uses in designated districts. The state’s November 30 adult-use export showed no active Store licenses with Gray as the licensed city. The town’s FY25 approval history is not proof of current storefront operations.",
+    "verified_via": [
+      {
+        "label": "Town of Gray zoning: §402.7.20 adult-use retail",
+        "url": "https://www.graymaine.org/DocumentCenter/View/1124/Zoning-Ordinance-PDF#page=65"
+      },
+      {
+        "label": "Town of Gray zoning: §402.8.7 medical cannabis",
+        "url": "https://www.graymaine.org/DocumentCenter/View/1124/Zoning-Ordinance-PDF#page=84"
+      },
+      {
+        "label": "Town of Gray FY25 report: caregiver retail reviews",
+        "url": "https://www.graymaine.org/DocumentCenter/View/1275#page=44"
+      },
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Gray, Maine Cannabis Guide",
+        "href": "/guides/gray-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "fryeburg-licensed-location-and-retail-status",
     "title": "Fryeburg guide: license records and storefront claims",
     "severity": "material",
