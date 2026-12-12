@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "maine-budtender-career-claims",
+    "title": "Maine budtender careers: application checks, pay and hiring claims",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The article presented a state criminal-history check as a requirement for employees and claimed statewide pay bands and hiring patterns without adequate evidence.",
+    "what_is_correct": "Section 106 distinguishes principals from employees, contractors and support staff; the latter are not required to submit to a §204 check before card issuance. Applicants should confirm the pay and duties for a real opening rather than relying on statewide figures not established here.",
+    "verified_via": [
+      {
+        "label": "Maine law: adult-use identification cards",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec106.html"
+      },
+      {
+        "label": "Maine OCP: adult-use licensee search",
+        "url": "https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search"
+      },
+      {
+        "label": "Maine JobLink: job-seeker search",
+        "url": "https://joblink.maine.gov/job_seeker"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Getting a budtender job in Maine",
+        "href": "/blog/maine-cannabis-budtender-careers"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "maine-dispensary-employment-iic-checks",
     "title": "Maine dispensary work: employment IIC versus principal checks",
     "severity": "material",
