@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "greater-portland-sebago-market-and-licensing",
+    "title": "Greater Portland and Sebago Lakes guide: local rules and evidence",
+    "severity": "critical",
+    "category": "city-guide",
+    "what_was_wrong": "The regional hub misstated Gray’s adult-use store rules, used inconsistent store counts and historical dates, and presented unsupported fee, interview and traffic estimates.",
+    "what_is_correct": "The hub now distinguishes local authorization from state licenses and current operations. Gray’s ordinance prohibits adult-use stores. The November 30 state export supports dated license counts for Portland and South Portland, not traffic or purchaser origins. Town-specific licensing details belong in the linked town guides and current public ordinances.",
+    "verified_via": [
+      {
+        "label": "Town of Gray zoning: adult-use stores",
+        "url": "https://www.graymaine.org/DocumentCenter/View/1124/Zoning-Ordinance-PDF#page=65"
+      },
+      {
+        "label": "City of Portland: Chapter 35",
+        "url": "https://content.civicplus.com/api/assets/me-portland/56a46e28-75c3-4d81-9882-91ef8844353a?cache=1800"
+      },
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine law: municipal authorization",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Greater Portland and Sebago Lakes Cannabis Guide",
+        "href": "/guides/greater-portland-sebago-lakes-cannabis-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "high-road-gray-medical-caregiver-records",
     "title": "High Road Gray: medical caregiver retail and current verification",
     "severity": "material",
