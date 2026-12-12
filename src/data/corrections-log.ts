@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "maine-tincture-labels-and-timing",
+    "title": "Maine cannabis tinctures: label units, packaging and timing claims",
+    "severity": "critical",
+    "category": "compliance",
+    "what_was_wrong": "The guide treated edible limits as universal tincture rules, asserted fixed onset and duration, and recommended self-dosing steps and a timed increase.",
+    "what_is_correct": "Maine's adult-use label and multi-serving liquid packaging requirements are in §701 and depend on the product. Volume, mass of concentrate and THC content are different. Timing varies; the guide no longer offers an intake or escalation regimen.",
+    "verified_via": [
+      {
+        "label": "Maine law: adult-use labeling and packaging",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec701.html"
+      },
+      {
+        "label": "Maine CDC: cannabis and duration of effects",
+        "url": "https://www5.maine.gov/dhhs/mecdc/healthy-living/substance-use-and-behavioral-health/substance-use/cannabis"
+      },
+      {
+        "label": "CDC: cannabis and poisoning",
+        "url": "https://www.cdc.gov/cannabis/health-effects/poisoning.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "How to read a cannabis tincture label",
+        "href": "/guides/cannabis-tinctures-sublingual-maine"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "cannabis-anxiety-self-dosing",
     "title": "Cannabis and anxiety: evidence limits and removal of self-dosing protocol",
     "severity": "critical",
