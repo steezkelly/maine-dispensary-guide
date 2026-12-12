@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "westbrook-cultivation-medical-and-delivery-rules",
+    "title": "Westbrook guide: adult-use establishments, medical conditions and delivery",
+    "severity": "critical",
+    "category": "city-guide",
+    "what_was_wrong": "The guide suggested state cultivation and manufacturing licenses could bypass Westbrook’s adult-use prohibition, said medical dispensaries were categorically prohibited and overstated who could deliver and where.",
+    "what_is_correct": "Westbrook’s Chapter 335 explicitly bars adult-use establishments including cultivation and manufacturing. The medical section has separate conditional-use requirements. State law separately governs eligible adult-use delivery to a private residence. No city approval, current operating storefront or investment outcome is implied.",
+    "verified_via": [
+      {
+        "label": "Westbrook Codes in Effect",
+        "url": "https://www.westbrookmaine.gov/285/Codes-in-Effect"
+      },
+      {
+        "label": "Westbrook land-use code: adult-use establishments",
+        "url": "https://ecode360.com/37729888"
+      },
+      {
+        "label": "Westbrook land-use code: medical marijuana",
+        "url": "https://ecode360.com/42348423"
+      },
+      {
+        "label": "Maine OCP: adult-use delivery and consumer FAQ",
+        "url": "https://www11.maine.gov/dafs/ocp/resources/faq"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Westbrook, Maine Cannabis Guide",
+        "href": "/guides/westbrook-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "greater-portland-sebago-market-and-licensing",
     "title": "Greater Portland and Sebago Lakes guide: local rules and evidence",
     "severity": "critical",
