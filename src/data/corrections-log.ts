@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "standish-retail-versus-cultivation",
+    "title": "Standish guide: adult-use storefronts versus cultivation",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The broad opt-in label could be read as saying every adult-use activity was prohibited, while the medical record used a June export.",
+    "what_is_correct": "Chapter 220 prohibits adult-use stores and the other categories it lists. Chapter 181 separately regulates qualifying cultivation, not retail sales. The November 30 exports list an active cultivation record and no adult-use Store licenses in Standish; DSP184 is listed separately as an active medical dispensary registration.",
+    "verified_via": [
+      {
+        "label": "Standish Chapter 220: adult-use retail establishments",
+        "url": "https://ecode360.com/32867669"
+      },
+      {
+        "label": "Standish Chapter 181: adult-use cultivation",
+        "url": "https://ecode360.com/50736412"
+      },
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine OCP: November 30 medical establishments",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Standish Medical Cannabis Guide",
+        "href": "/guides/standish-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "naples-licensed-city-and-nearby-records",
     "title": "Naples guide: in-town license records and nearby listings",
     "severity": "material",
