@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "puffin-separate-program-records",
+    "title": "Great Atlantic Puffin: two locations, separate state records",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The profile treated the two storefronts as sharing one operator record and phone number and included changing offers and overly narrow guidance for visiting medical patients.",
+    "what_is_correct": "The November 30 state records identify a medical caregiver registration in Fryeburg and a distinct adult-use Store license in Bridgton. The operator lists different contact pages and phone numbers. Visiting patients should use Maine’s current list of recognized jurisdictions and identification rules.",
+    "verified_via": [
+      {
+        "label": "Maine OCP November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine OCP November 30 caregiver export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"
+      },
+      {
+        "label": "Fryeburg operator contact page",
+        "url": "https://greatatlanticpuffinco.com/contact-us"
+      },
+      {
+        "label": "Bridgton operator contact page",
+        "url": "https://greatatlanticpuffincorec.com/contact-us"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Great Atlantic Puffin Company in Fryeburg and Bridgton",
+        "href": "/guides/great-atlantic-puffin-company"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "bridgton-operator-status-and-license-records",
     "title": "Bridgton: store license and medical caregiver records",
     "severity": "material",
