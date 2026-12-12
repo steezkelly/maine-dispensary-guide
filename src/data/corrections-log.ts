@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "scarborough-storefront-and-facility-licensing",
+    "title": "Scarborough guide: storefronts, local licensing and delivery",
+    "severity": "critical",
+    "category": "city-guide",
+    "what_was_wrong": "The guide said adult-use cultivation could operate with only a state license, treated delivery as allowed at any address and gave unsupported fees, timelines and market forecasts.",
+    "what_is_correct": "Chapter 1018 bars adult-use stores and new medical caregiver retail stores, distinguishes medical dispensaries and qualified older uses, and requires local licensing for covered facilities. Maine law separately governs limited delivery, not delivery to every address. The state’s November export had no Store licenses with Scarborough as the licensed city.",
+    "verified_via": [
+      {
+        "label": "Scarborough Chapter 1018, as amended March 4, 2026",
+        "url": "https://resources.finalsite.net/images/v1772735167/scarboroughmaineorg/kiqqcvoighezqy8ncpmt/1018-Cannabis-Establishment-Licensing-Ordinance.pdf"
+      },
+      {
+        "label": "Scarborough adopted zoning ordinance",
+        "url": "https://code.communityscale.io/scarborough-me/zoning/"
+      },
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine OCP: consumer delivery FAQ",
+        "url": "https://www11.maine.gov/dafs/ocp/resources/faq"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Scarborough, Maine Cannabis Guide",
+        "href": "/guides/scarborough-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "westbrook-cultivation-medical-and-delivery-rules",
     "title": "Westbrook guide: adult-use establishments, medical conditions and delivery",
     "severity": "critical",
