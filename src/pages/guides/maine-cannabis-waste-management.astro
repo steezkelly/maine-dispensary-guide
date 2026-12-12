@@ -7,10 +7,10 @@ import Faq from '../../components/Faq.astro';
 const article = {
   author: 'Calvin Waters',
   authorId: 'calvin-waters',
-  reviewer: { name: 'Margaret Finch', jobTitle: 'Finance & Taxation Analyst', id: 'margaret-finch' },
   authorTitle: 'Licensing & Compliance Analyst',
   publishDate: '2026-01-23',
-  modifiedDate: '2026-07-26',
+  modifiedDate: '2026-12-11',
+  reviewer: { name: 'Margaret Finch', jobTitle: 'Finance & Taxation Analyst', id: 'margaret-finch' },
   section: 'Operations & Technology'
 };
 
@@ -35,9 +35,10 @@ export const title = 'Cannabis Waste Management';
     li { margin-bottom: 0.55rem; }
     .rule-card { padding: 1.25rem; margin: 1rem 0; border-left: 4px solid var(--color-primary); background: color-mix(in oklab, var(--color-soft-green) 7%, transparent); }
     .source-note { font-size: 0.9rem; color: var(--color-text-light); }
+    :global(body:has(#maine-waste-rule-reference) .guide-sidebar .author-badge) { display: none; }
   </style>
 
-  <article>
+  <article id="maine-waste-rule-reference">
     <header class="article-header">
       <h1>Cannabis Waste Management</h1>
       <p class="subtitle">How Maine adult-use licensees classify, secure, treat, document, and dispose of cannabis waste</p>
@@ -49,7 +50,7 @@ export const title = 'Cannabis Waste Management';
 
     <section>
       <h2>The decision starts with classification</h2>
-      <p>Current <a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">18-691 C.M.R. chapter 30, §4</a> requires all waste to be managed under applicable federal, state, and local requirements. It separates nonhazardous cannabis waste from hazardous waste and tells applicants to contact DEP for guidance.</p>
+      <p>Current <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">18-691 C.M.R. chapter 30, §4</a> requires all waste to be managed under applicable federal, state, and local requirements. It separates nonhazardous cannabis waste from hazardous waste and tells applicants to contact DEP for guidance.</p>
       <table>
         <thead><tr><th>Stream</th><th>First compliance question</th></tr></thead>
         <tbody>
@@ -66,7 +67,7 @@ export const title = 'Cannabis Waste Management';
       <h2>Plant material is not automatically hazardous waste</h2>
       <p>Chapter 30 states that a cannabis plant, cannabis, trim, and other plant material is not hazardous waste merely because it is cannabis. It becomes hazardous when it is toxic, flammable, or a listed waste regulated under DEP Chapter 850.</p>
       <p>Do not make that determination by appearance. Solvents, extraction agents, laboratory reagents, cleaning chemicals, aerosols, batteries, lamps, and contaminated absorbents can change the classification and the lawful transporter, container, manifest, storage, and destination requirements.</p>
-      <p>Maine DEP's <a href="https://www.maine.gov/dep/waste/hazardouswaste/index.html" target="_blank" rel="noopener noreferrer">hazardous-waste program page</a> notes that amended hazardous-waste rules took effect July 7, 2026. Build the waste profile from the current DEP Chapters 850–859 and obtain technical guidance when the classification is uncertain.</p>
+      <p>Maine DEP's <a href="https://www11.maine.gov/dep/waste/hazardouswaste/index.html" target="_blank" rel="noopener noreferrer">hazardous-waste program page</a> notes that amended hazardous-waste rules took effect July 7, 2026. Build the waste profile from the current DEP Chapters 850–859 and obtain technical guidance when the classification is uncertain.</p>
     </section>
 
     <section>
@@ -103,6 +104,11 @@ export const title = 'Cannabis Waste Management';
     </section>
 
     <section>
+      <h2>Testing laboratories have a separate waste rule</h2>
+      <p>Sample collectors return samples to the originating licensee; they do not dispose of cannabis waste. For certified testing facilities, the <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%205%20Final%20Effective%2012.07.26.pdf#page=77">Chapter 5 waste disposal plan, §8</a>, requires written procedures for samples and preparation waste. For cannabis goods being destroyed, it requires onsite quarantine of at least three business days and documentation of quarantine, rendering and disposal. The lab must track disposal batch by batch. The lab rule has its own mixing and solid- and hazardous-waste requirements; do not apply the establishment shortcut or treat a disposal quarantine as clearance for release or sale.</p>
+    </section>
+
+    <section>
       <h2>Choose the destination by waste type</h2>
       <table>
         <thead><tr><th>Destination or method</th><th>Key condition</th></tr></thead>
@@ -119,7 +125,7 @@ export const title = 'Cannabis Waste Management';
 
     <section>
       <h2>Composting guidance needs a current-rule check</h2>
-      <p>DEP's archived <a href="https://www.maine.gov/dep/sustainability/compost/archive/depcannabiswaste.pdf" target="_blank" rel="noopener noreferrer">Maine Environmental Guidance for the Cannabis Sector</a> explains beneficial-use and composting paths, including historical agricultural and 10-cubic-yard thresholds. It is useful background, but it predates DEP's July 2026 hazardous-waste amendments and should not be treated as a substitute for current Chapters 400, 410, and 850–859 or direct DEP confirmation.</p>
+      <p>DEP’s <a href="https://www11.maine.gov/dep/sustainability/compost/depcannabiswaste.pdf">Maine Environmental Guidance for the Cannabis Sector</a> describes composting and beneficial-use paths. Treat it as guidance, not a permit or exemption determination. Verify the applicable Chapter 410 requirements or exemption and check directly with DEP before relying on a threshold.</p>
       <p>Document the current rule or written agency guidance supporting the selected path before accepting waste from another site or sending it to a composting operation.</p>
     </section>
 
@@ -179,13 +185,13 @@ export const title = 'Cannabis Waste Management';
     <section>
       <h2>Primary sources</h2>
       <ul>
-        <li><a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">18-691 C.M.R. chapter 30 — adult-use program rule</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/adult-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP current adult-use rules and statutes</a></li>
-        <li><a href="https://www.maine.gov/dep/waste/hazardouswaste/index.html" target="_blank" rel="noopener noreferrer">Maine DEP hazardous and universal waste program</a></li>
-        <li><a href="https://www.maine.gov/dep/sustainability/compost/archive/depcannabiswaste.pdf" target="_blank" rel="noopener noreferrer">DEP cannabis-sector environmental guidance (archived)</a></li>
+        <li><a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">18-691 C.M.R. chapter 30 — adult-use program rule</a></li>
+        <li><a href="https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes" target="_blank" rel="noopener noreferrer">OCP current adult-use rules and statutes</a></li>
+        <li><a href="https://www11.maine.gov/dep/waste/hazardouswaste/index.html" target="_blank" rel="noopener noreferrer">Maine DEP hazardous and universal waste program</a></li>
+        <li><a href="https://www11.maine.gov/dep/sustainability/compost/depcannabiswaste.pdf" target="_blank" rel="noopener noreferrer">DEP cannabis-sector environmental guidance</a></li>
         <li><a href="https://legislature.maine.gov/statutes/38/title38ch13sec0.html" target="_blank" rel="noopener noreferrer">Title 38, chapter 13 — Maine waste-management law</a></li>
       </ul>
-      <p class="source-note">Sources reviewed July 26, 2026. DEP's hazardous-waste program page reports amended rules effective July 7, 2026; verify the current rule text and generator-specific requirements before relying on a waste profile.</p>
+      <p class="source-note">Laboratory waste and DEP guidance links checked December 11, 2026. See the <a href="/about/corrections#cannabis-waste-lab-rule-scope">correction record</a>. DEP's hazardous-waste program page reports amended rules effective July 7, 2026; verify the current rule text and generator-specific requirements before relying on a waste profile.</p>
     </section>
 
     <h2>Cannabis waste FAQ</h2>
@@ -216,7 +222,7 @@ export const title = 'Cannabis Waste Management';
     <p class="disclaimer"><strong>Disclaimer:</strong> This guide is general information, not legal, environmental, hazardous-materials, engineering, or waste-classification advice. Confirm the current requirements with OCP, DEP, local authorities, and qualified professionals for the specific waste stream.</p>
 
     <section class="content-verification">
-      <div class="verification-badge"><span class="verification-icon">◆</span><span class="verification-text"> Last reviewed <strong>2026-07-26</strong> against current OCP Chapter 30, Maine DEP's hazardous-waste program, and DEP's archived sector guidance. Methodology and reviewer bios: <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>.</span></div>
+      <div class="verification-badge"><span class="verification-icon">◆</span><span class="verification-text"> Prior editorial review: <strong>2026-07-26</strong>, before the December laboratory-rule check. Methodology and reviewer bios: <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>.</span></div>
     </section>
 
     <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a>.</p>
