@@ -1,185 +1,230 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
-import Faq from '../../components/Faq.astro';
 
 const article = {
-  author: "Eliot Nash",
-  authorId: "eliot-nash",
-  reviewer: { name: "Calvin Waters", jobTitle: "Licensing & Compliance Analyst", id: "calvin-waters" },
-  publishDate: "2026-04-20",
-  modifiedDate: "2026-07-26",
-  section: "Resources"
+  author: 'Eliot Nash',
+  authorId: 'eliot-nash',
+  publishDate: '2026-04-20',
+  modifiedDate: '2026-12-11',
+  section: 'Resources'
 };
 
-// Buyer-intent FAQ category. Added 2026-07-13 (Sprint 78d) to capture
-// the top-converting GSC queries from /learn+ GSC searchanalytics:
-//   "how to open a dispensary in maine"  (36 imp, pos 22.2)
-//   "how to start a dispensary in maine"  (33 imp, pos 15.8)
-//   "how much does it cost to open a dispensary"  (3 imp, pos 6.7)
-//   "cannabis workers permit"  (3 imp, pos 51.2)
-//   "cannabis business licensing in maine"  (43 imp, pos 24.5)
-// All answers link out to the deeper guides so the FAQ captures
-// search traffic at the question-query layer and routes to deep content.
-const gettingStartedFaqs = [
+type Ref = readonly [label: string, url: string];
+type Answer = { question: string; answer: string; links: Ref[] };
+const ocp = (path: string) => `https://www11.maine.gov/dafs/ocp/${path}`;
+const law = (section: number) => `https://legislature.maine.gov/statutes/28-B/title28-Bsec${section}.html`;
+const steps: Ref = ['OCP application process', ocp('adult-use/application-process')];
+const rules: Ref = ['OCP adult-use rules, including Chapter 30', ocp('adult-use/rules-statutes/rules')];
+const forms: Ref = ['OCP applications and forms', ocp('adult-use/applications-forms/')];
+const worker: Ref = ['Adult-use worker card guide', '/guides/how-to-work-at-a-maine-dispensary'];
+const licensing: Ref = ['Adult-use launch checklist', '/launch-checklist'];
+const zoning: Ref = ['Maine zoning and local authorization guide', '/guides/maine-cannabis-zoning-requirements'];
+const tax: Ref = ['Maine cannabis tax guide', '/guides/maine-cannabis-taxes-2026'];
+const tracking: Ref = ['OCP inventory tracking', ocp('stakeholders/inventory-tracking')];
+const delivery: Ref = ['Maine delivery rules guide', '/guides/maine-cannabis-delivery-rules'];
+const local: Ref = ['Municipal opt-in tracker', '/guides/maine-cannabis-opt-in-tracker'];
+const cards = 'Adult-use applicants and workers have different requirements depending on their role. Maine law requires criminal-history checks for principals before their Individual Identification Cards (IICs) are issued. Employees, contractors and other support staff do not need the state check under §204 to get an IIC. Medical registration follows a separate process.';
+
+const sections: { id: string; title: string; answers: Answer[] }[] = [
   {
-    question: "How to open a dispensary in Maine",
-    answer: "Maine's adult-use process has three controlling stages: (1) obtain an OCP conditional license, (2) request local authorization and secure every applicable municipal approval, permit, or license, and (3) return to OCP for active licensure. A business may operate only after OCP issues the active license. For the source-backed sequence, see the <a href=\"/guides/maine-cannabis-zoning-requirements\">zoning and local-authorization guide</a> and OCP's current application instructions."
+    id: 'getting-started', title: 'Getting started', answers: [
+      {
+        question: 'How do I open a dispensary in Maine?',
+        answer: 'For an adult-use store, obtain a conditional license from the Office of Cannabis Policy (OCP), then obtain local authorization and any applicable municipal approvals. Return to OCP for active licensure before operating. If you mean a medical dispensary or caregiver business, start with Maine’s separate medical program.',
+        links: [steps, ['OCP medical program', ocp('medical-use')], licensing]
+      },
+      {
+        question: 'How much does it cost to open a dispensary?',
+        answer: 'There is no statewide startup price. Check the current state and municipal fee schedules, then budget separately for the premises, code work, equipment, insurance, inventory and working capital. Treat any example budget as an estimate for that site, not a licensing requirement.',
+        links: [forms, licensing]
+      },
+      {
+        question: 'Do I need a cannabis worker permit in Maine?',
+        answer: cards,
+        links: [['Maine law: individual identification cards', law(106)], worker]
+      }
+    ]
   },
   {
-    question: "How to start a cannabis business in Maine",
-    answer: "First identify the program and establishment type: adult-use licensing under Title 28-B and medical registrations under Title 22 are separate. For an adult-use establishment, OCP conditional licensure comes before the local-authorization request. The state school buffer is 1,000 feet property line to property line unless the municipality has adopted a shorter distance of at least 500 feet. Verify the current OCP forms, municipal ordinance, parcel, and professional requirements before committing capital."
+    id: 'licensing', title: 'Licensing', answers: [
+      {
+        question: 'What kinds of cannabis business licenses does Maine issue?',
+        answer: 'Maine has separate adult-use licenses for stores, cultivation, manufacturing and testing. Medical program registrations follow a different process. The official forms are a better source for eligibility and fees than a copied table.',
+        links: [forms, ['OCP medical program', ocp('medical-use')], ['License types guide', '/guides/maine-cannabis-license-types']]
+      },
+      {
+        question: 'How long does Maine cannabis licensing take?',
+        answer: 'There is no single time from application to opening. Municipal inaction on a local authorization request can count as a denial after 90 days, or 180 days if the municipality gives timely written notice. Those are not approval deadlines or a promise of a state license.',
+        links: [['Maine law: municipal authorization', law(402)], steps]
+      },
+      {
+        question: 'How much does a Maine cannabis license application cost?',
+        answer: 'The amount depends on the establishment type and application. Use OCP’s current application materials, and check any city or town fees separately.',
+        links: [forms]
+      },
+      {
+        question: 'Can I operate with a conditional adult-use license?',
+        answer: 'No. After local authorization and applicable local approvals, the establishment still needs an active state license before operating.',
+        links: [['Maine law: license issuance', law(205)], steps]
+      },
+      {
+        question: 'Can one person own and operate a cannabis business?',
+        answer: 'Do not assume the owner can fill every role. Check who has to be disclosed or obtain an IIC, the requirements for your establishment type, and whether one person can carry out the duties in the operating plan.',
+        links: [steps, ['Maine law: individual identification cards', law(106)]]
+      }
+    ]
   },
   {
-    question: "How much does it cost to open a dispensary in Maine",
-    answer: "There is no trustworthy universal startup total. State application and license fees depend on the current OCP program and license type; municipal fees, real estate, design, construction, fire and electrical work, security, inventory, insurance, tax, and working capital are site-specific. Retrieve the current OCP application and fee forms and the host municipality's fee schedule, then build a parcel-specific budget with qualified advisers."
+    id: 'zoning', title: 'Zoning and real estate', answers: [
+      {
+        question: 'Which Maine towns allow adult-use cannabis businesses?',
+        answer: 'Check the city or town’s adopted ordinance or warrant article for the exact establishment type. Authorization for one type does not establish authorization for another. A tracker entry is a starting point, not a decision on an address.',
+        links: [['Maine law: municipal authorization', law(402)], local]
+      },
+      {
+        question: 'How far from schools can an adult-use establishment be located?',
+        answer: 'The state default prohibits an establishment within 1,000 feet of the property line of a preexisting public or private school. A municipality can adopt a shorter distance, but not less than 500 feet. Confirm how the local authority measures the distance for your parcel.',
+        links: [['Maine law: school setback', law(402)], zoning]
+      },
+      {
+        question: 'Does medical cannabis authorization mean adult-use is allowed?',
+        answer: 'No. Medical and adult-use establishments are governed separately. Check the municipality’s authorization for the specific adult-use establishment type.',
+        links: [['Maine law: municipal authorization', law(402)], ['OCP medical program', ocp('medical-use')]]
+      },
+      {
+        question: 'What zoning rules apply to a specific property?',
+        answer: 'Check the ordinance, zoning map, any recent amendments and the municipality’s application requirements. Ask the local code or planning office to confirm the parcel and establishment type before relying on a location summary.',
+        links: [zoning]
+      }
+    ]
   },
   {
-    question: "Cannabis workers permit in Maine",
-    answer: "Maine does not use the term 'cannabis workers permit' — the equivalent is the Individual Identification Card (IIC) for any employee handling cannabis, and the Authorized Individual Card (AIC) for owners, officers, and anyone with a financial interest. Both require background checks through the Maine State Police. Employees must complete state-approved responsible vendor training within 90 days of hire. The OCP-issued badges must be displayed on-site. The actual cultivation/handling permit is part of the cannabis store license, not a separate employee document. See the <a href=\"/guides/maine-cannabis-staffing-licensing\">staffing and licensing guide</a>."
+    id: 'taxes-and-banking', title: 'Taxes and banking', answers: [
+      {
+        question: 'What sales and excise taxes apply?',
+        answer: 'Maine Revenue Services lists a 14% sales tax rate on adult-use cannabis. Qualifying medical sales generally use the 5.5% rate, but prepared food containing medical cannabis is taxed at 8%. Cultivation excise tax is separate from the tax at checkout.',
+        links: [['Maine Revenue Services: rates', 'https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates'], tax]
+      },
+      {
+        question: 'Does federal §280E still apply?',
+        answer: 'Section 280E restricts federal deductions and credits for trafficking in Schedule I or II substances. The April 28, 2026 rule covers qualifying medical marijuana in Schedule III; it did not move adult-use cannabis to Schedule III. Have a qualified tax professional confirm your activity and tax year rather than relying on an example rate or assuming blanket relief.',
+        links: [['IRS cannabis industry FAQ', 'https://www.irs.gov/businesses/small-businesses-self-employed/cannabis-industry-frequently-asked-questions'], ['April 28 federal rule', 'https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm'], tax]
+      },
+      {
+        question: 'What is Maine’s cannabis income-tax subtraction?',
+        answer: 'Maine allows eligible filers to subtract certain otherwise allowable expenses disallowed under federal §280E. This is a state adjustment, not a change to the federal return or a federal workaround.',
+        links: [['Maine individual income-tax statute', 'https://www.legislature.maine.gov/legis/statutes/36/title36sec5122.html'], ['Maine corporate income-tax statute', 'https://www.legislature.maine.gov/legis/statutes/36/title36sec5200-A.html'], tax]
+      },
+      {
+        question: 'Can a Maine cannabis business get a bank account?',
+        answer: 'Ask the provider what business activities it accepts, which records it requires, and what fees and cash-handling limits apply. Confirm terms directly rather than assuming a bank or credit union will accept the business.',
+        links: [['Banking questions to ask', '/guides/maine-cannabis-banking-solutions']]
+      }
+    ]
   },
   {
-    question: "Cannabis business licensing in Maine",
-    answer: "Maine's adult-use establishment licenses include cannabis stores, cultivation facilities, products manufacturing facilities, and testing facilities, with current subtypes and tiers defined by Title 28-B and OCP forms. The medical program separately registers caregivers, caregiver retail stores, dispensaries, testing facilities, and manufacturing facilities. Maine does not issue a standalone cannabis courier or delivery-service license. For every license type and its current fee, see our <a href=\"/guides/maine-cannabis-license-types\">Maine cannabis business licensing guide</a>. Always use OCP's current applications, rules, and fee forms rather than a copied category or fee table."
+    id: 'operations', title: 'Operations and compliance', answers: [
+      {
+        question: 'Do I have to use a particular point-of-sale system?',
+        answer: 'For adult-use operations, verify that your proposed setup supports the state’s inventory tracking and recordkeeping requirements before you choose software. Start with OCP’s Metrc guidance and current rules, not a vendor’s claim that its product makes a business compliant.',
+        links: [tracking, rules, ['Point-of-sale guide', '/guides/maine-dispensary-pos']]
+      },
+      {
+        question: 'How do adult-use dispensaries track inventory?',
+        answer: 'Maine uses a statewide inventory tracking system for adult-use cannabis. Check Chapter 30 for the applicable reporting and records duties and OCP’s Metrc guidance for how to enter or reconcile records. Do not use this answer as a medical-program checklist.',
+        links: [tracking, rules, ['Inventory management guide', '/guides/maine-cannabis-inventory-management']]
+      },
+      {
+        question: 'What are Maine’s cannabis delivery rules?',
+        answer: 'Certain adult-use licensees may deliver under §504(9) and must follow Chapter 30. Medical delivery is a separate program. Check the rules for the license and delivery location; an adult-use store license is not a blanket authorization to deliver.',
+        links: [['Maine law: retail and delivery rules', law(504)], rules, delivery]
+      },
+      {
+        question: 'What security requirements apply to an adult-use storefront?',
+        answer: 'Use Chapter 30 to check the applicable premises, access, surveillance and recordkeeping rules before designing or changing a store. Confirm any additional municipal requirements separately.',
+        links: [rules, ['Store security guide', '/guides/maine-dispensary-security']]
+      },
+      {
+        question: 'What are Maine’s adult-use cannabis advertising rules?',
+        answer: 'Section 702 distinguishes signs, advertising and marketing, and limits content such as health-benefit claims and marketing appealing to people under 21. Check the specific placement, audience and medium against the current statute and rules rather than relying on one rule for every ad.',
+        links: [['Maine law: signs, advertising and marketing', law(702)], rules, ['Marketing compliance guide', '/guides/maine-cannabis-marketing-compliance']]
+      }
+    ]
   }
 ];
-
-const licensingFaqs = [
-  { question: "How long does Maine cannabis licensing take?", answer: "There is no fixed end-to-end timeline. OCP describes a conditional-license stage, local authorization, and active licensure. Section 402 also establishes municipal deemed-denial and appeal procedures after the applicable 90- or 180-day period; site work and supplemental review depend on the application and municipality." },
-  { question: "What does an OCP licensing application cost in Maine?", answer: "Fees depend on the current program, establishment type, and application. Use OCP's live applications and forms and the municipality's current fee schedule; do not rely on an old summary table." },
-  { question: "How do I get an adult-use cannabis store license in Maine?", answer: "Apply to OCP for conditional licensure first. After receiving it, obtain local authorization and all municipal approvals for the proposed store. Then return to OCP for active licensure. See: /guides/maine-cannabis-zoning-requirements/" },
-  { question: "How much does a Maine cannabis license cost?", answer: "The amount depends on the current OCP fee form and license type. Confirm both state and municipal charges from the responsible agencies before budgeting." },
-  { question: "When can an adult-use establishment begin operating?", answer: "Only after the municipality has authorized the establishment and OCP has issued an active license. A conditional license or local approval alone is not operating authority." },
-  { question: "What identification cards do adult-use applicants and employees need?", answer: "OCP's current application-process page calls for OCP-issued Individual Identification Cards for employees and applicants, with criminal-history checks for principals. Confirm the current forms and role definitions for every individual involved." },
-  { question: "Can one person own and operate a cannabis business?", answer: "Ownership and staffing depend on the entity, license, facility plan, municipal approvals, and operational duties. The rules do not replace the need for qualified legal, tax, design, safety, and compliance support." }
-];
-
-const zoningFaqs = [
-  { question: "Which Maine towns allow adult-use cannabis establishments?", answer: "Check OCP's current municipal resources and the municipality's adopted ordinance or warrant article for the exact establishment type. Authorization for one type does not prove that every adult-use type is allowed." },
-  { question: "How far from schools can an adult-use establishment be located?", answer: "Section 402 sets a 1,000-foot property-line-to-property-line buffer from covered pre-K–12 educational facilities. A municipality may adopt a shorter distance, but not less than 500 feet." },
-  { question: "Does medical cannabis authorization mean adult-use is allowed?", answer: "No. Medical establishments operate under Title 22 and local medical-cannabis rules. Adult-use establishments require the type-specific municipal vote and local authorization described in 28-B M.R.S. §402. For the consumer-facing legality rules, see our <a href=\"/blog/is-weed-legal-in-maine\">is weed legal in Maine guide</a>." },
-  { question: "What zoning requirements apply to Maine cannabis establishments?", answer: "Requirements vary by municipality, parcel, program, and establishment type. Retrieve the current ordinance, zoning map, amendments, adopted vote, and written municipal interpretation. See: /guides/maine-cannabis-zoning-requirements/" }
-];
-
-const taxFaqs = [
-  { question: "What is IRS 280E and how does it affect Maine dispensaries?", answer: "IRC Section 280E prohibits cannabis businesses from deducting ordinary business expenses at the federal level. You pay tax on gross profit, not net income. Effective tax rate is 65–75% versus 21% for normal businesses. Maine partially offsets this with state income subtraction modifications. See: /guides/maine-cannabis-taxes-2026/" },
-  { question: "What is Maine's cannabis income subtraction modification?", answer: "Maine allows cannabis businesses to subtract IRC 280E expenses from state taxable income, effectively restoring normal business deductions at the state level. This reduces effective state tax rate significantly but does not eliminate the federal 280E burden. See: /guides/maine-cannabis-taxes-2026/" },
-  { question: "What taxes do Maine cannabis businesses pay?", answer: "Maine cannabis operators pay a per-pound cultivation excise tax (reduced to $223/lb for flower, $63/lb for trim, etc., effective January 1, 2026 under P.L. 2025, c. 388, Pt. F), plus a 14% state sales tax on adult-use cannabis sales (up from 10% on the same date; the 14% replaces the general 5.5% rate for adult-use cannabis rather than stacking on top of it). Medical cannabis is taxed at the 5.5% state sales tax. Federal income tax applies with IRC §280E restrictions for the adult-use side; medical operators can reclaim ordinary deductions after the April 28, 2026 Schedule III reclassification. See: /guides/maine-cannabis-taxes-2026/" },
-  { question: "Can Maine cannabis businesses use traditional banks?", answer: "Most national banks avoid cannabis due to federal illegality. Maine credit unions are more flexible. Operators should maintain multiple banking relationships and keep 60–90 days operating reserves in case accounts close suddenly. See: /guides/maine-cannabis-banking-solutions/" },
-  { question: "How much does it cost to open a dispensary in Maine?", answer: "There is no reliable universal startup figure. Use current OCP and municipal fee schedules, then price the specific parcel, buildout, code work, security, inventory, insurance, tax, and working-capital plan with qualified advisers." },
-  { question: "Are there 280E workarounds for Maine operators?", answer: "Maine's income subtraction modification provides partial relief at the state level. The most effective federal strategy is maximizing Cost of Goods Sold through yield-based inventory costing. Work with a cannabis-specialized CPA to implement compliant COGS methodologies. See: /guides/maine-cannabis-taxes-2026/" }
-];
-
-const operationsFaqs = [
-  { question: "What POS system should a Maine dispensary use?", answer: "Your POS must sync with Metrc in real-time. Popular options include Dutchie, Flowhub, and Blaze. Discrepancies over 1% between physical and digital inventory risk fines. See: /guides/maine-dispensary-pos/" },
-  { question: "What are Maine's cannabis delivery rules?", answer: "Maine permits specified adult-use establishment licensees to deliver within 28-B M.R.S. §504(9); there is no separate OCP courier license or GPS mandate. Medical delivery operates separately under Title 22. See: /guides/maine-cannabis-delivery-rules/" },
-  { question: "What security requirements apply to Maine dispensaries?", answer: "Requirements include: cameras at all entry/exit points, POS areas, vault, and storage. 90-day footage retention. Limited Access Area signage. Vault integrity. See: /guides/maine-dispensary-security/" },
-  { question: "How do I track inventory in a Maine dispensary?", answer: "All cannabis products must be tracked through Metrc seed-to-sale system. Weekly physical-to-digital inventory counts are essential for compliance. See: /guides/maine-cannabis-inventory-management/" },
-  { question: "What are Maine's cannabis marketing restrictions?", answer: "Maine restricts marketing that targets minors, makes health claims, or uses cartoon characters. All advertising must include age-gating. See: /guides/maine-cannabis-marketing-compliance/" }
-];
-
-const cityFaqs = [
-  { question: "Where can I open a dispensary in Portland, Maine?", answer: "Portland is Maine's largest cannabis market. Key areas: Congress Street, East Bayside, and the Peninsula. See: /guides/portland-dispensary-guide/" },
-  { question: "Is Bangor a good market for a cannabis dispensary?", answer: "Bangor serves eastern Maine with limited competition. Strong medical market transitioning to adult-use. See: /guides/bangor-dispensary-guide/" },
-  { question: "What about Lewiston-Auburn?", answer: "L-A is Maine's second-largest metro with growing demand. Franco-American heritage market, lower real estate costs than Portland. See: /guides/lewiston-dispensary-guide/" },
-  { question: "Are there opportunities in smaller Maine towns?", answer: "Yes. Brunswick, Biddeford, Sanford, and Scarborough all have opt-in status and underserved markets. See our city guides for details." }
-];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: sections.flatMap(({ answers }) => answers.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer }
+  })))
+};
 ---
-
 <Layout
-  title="Maine Cannabis FAQ — Licensing, Zoning, Tax & Operations"
-  description="Complete FAQ for Maine cannabis entrepreneurs. Licensing process, 280E tax, zoning rules, security requirements, and city-specific guidance."
+  title="Maine Cannabis Business FAQ: Licensing, Zoning, Taxes and Operations"
+  description="Short answers and official sources on Maine cannabis business licensing, adult-use worker cards, zoning, taxes and operations. Includes links to consumer and patient guides."
   heroImage="/images/heroes/faq-hero.jpg"
   article={article}
 >
-<style>
-  .faq-intro { max-width: 700px; margin: 0 0 3rem; font-size: 1.125rem; color: var(--color-text-light); line-height: 1.7; }
-  .faq-category { margin-bottom: 3rem; }
-  .faq-category h2 {
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    color: var(--color-text);
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--color-primary);
-    display: inline-block;
-  }
-  .faq-category .faq-context {
-    font-size: 0.95rem;
-    color: var(--color-text-light);
-    margin-bottom: 1.25rem;
-    max-width: 720px;
-  }
-  .faq-cta { text-align: center; padding: 3rem 2rem; background: var(--color-surface); border-radius: 2rem; border: 1px solid var(--color-border); margin-top: 3rem; }
-  .faq-cta h2 { font-family: var(--font-serif); font-size: 1.75rem; color: var(--color-text); margin-bottom: 1rem; }
-  .faq-cta p { color: var(--color-text-light); max-width: 500px; margin: 0 auto 1.5rem; font-size: 1rem; }
-  .cta-link { display: inline-block; background: #143027; color: white; padding: 0.875rem 1.75rem; border-radius: 2rem; font-weight: 600; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
-  .cta-link:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(6, 26, 27, 0.2); }
-  [data-theme="dark"] .faq-cta { background: var(--color-surface); }
-  @media (max-width: 768px) {
-    .faq-category h2 { font-size: 1.25rem; }
-  }
-</style>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <article id="maine-cannabis-business-faq">
+    <header class="article-header">
+      <h1>Maine Cannabis Business FAQ</h1>
+      <p class="subtitle">Short answers on licensing, worker cards, zoning, taxes and operations.</p>
+      <p class="dates">Published <time datetime={article.publishDate}>April 20, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+    </header>
 
-<article>
-  <div class="article-header">
-    <h1>Maine Cannabis FAQ — Licensing, Zoning, Tax & Operations</h1>
-    <p class="subtitle">Frequently asked questions about opening and operating a cannabis business in Maine. Every answer links to the full guide.</p>
-  </div>
+    <p>Here for personal use rather than business requirements? Start with the <a href="/learn">Consumer Guide</a>, <a href="/blog/is-weed-legal-in-maine">Maine adult-use laws</a>, or <a href="/blog/maine-medical-marijuana-patient-guide">Maine medical patient guide</a>.</p>
+    <nav class="faq-toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+        {sections.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
+        <li><a href="#local-guides">Local guides</a></li>
+      </ul>
+    </nav>
 
-  <p class="faq-intro">
-    This FAQ answers the most common questions we hear from prospective Maine cannabis operators — from licensing timelines and startup costs to 280E tax strategy and city-specific market context. Every question links to a deeper guide so you can dig into the details that matter for your operation.
-  </p>
+    {sections.map(({ id, title, answers }) => (
+      <section class="faq-category" aria-labelledby={id}>
+        <h2 id={id} tabindex="-1">{title}</h2>
+        {answers.map(({ question, answer, links }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}{' '}{links.map(([label, url], index) => (
+              <><a href={url}>{label}</a>{index < links.length - 1 ? '; ' : '.'}</>
+            ))}</p>
+          </details>
+        ))}
+      </section>
+    ))}
 
-  <section class="faq-category">
-    <h2>Getting Started — Opening a Dispensary</h2>
-    <p class="faq-context">The questions operators ask first. Each answer links to the full guide for the step it covers.</p>
-    <Faq faqs={gettingStartedFaqs} />
-  </section>
+    <section class="faq-category" aria-labelledby="local-guides">
+      <h2 id="local-guides" tabindex="-1">Local guides</h2>
+      <p>Read the <a href="/guides/portland-dispensary-guide">Portland</a>, <a href="/guides/bangor-dispensary-guide">Bangor</a> and <a href="/guides/lewiston-dispensary-guide">Lewiston</a> guides for local context. For a proposed business, start with the <a href="/guides/maine-cannabis-opt-in-tracker">municipal opt-in tracker</a>, then confirm the current ordinance and the address with the town. A guide or listing does not establish market demand or local permission.</p>
+    </section>
 
-  <section class="faq-category">
-    <h2>Licensing</h2>
-    <Faq faqs={licensingFaqs} />
-  </section>
+    <p><a href="/all-guides" data-cta-id="cta-inline-guides--faq-01">Browse all guides</a> · <a href="/about/corrections">See the editorial corrections log</a></p>
 
-  <section class="faq-category">
-    <h2>Zoning & Real Estate</h2>
-    <Faq faqs={zoningFaqs} />
-  </section>
-
-  <section class="faq-category">
-    <h2>Taxes & Banking</h2>
-    <Faq faqs={taxFaqs} />
-  </section>
-
-  <section class="faq-category">
-    <h2>Operations & Compliance</h2>
-    <Faq faqs={operationsFaqs} />
-  </section>
-
-  <section class="faq-category">
-    <h2>City-Specific Market Context</h2>
-    <Faq faqs={cityFaqs} />
-  </section>
-
-  <section class="faq-cta">
-    <h2>Ready to dig deeper?</h2>
-    <p>Browse our complete guide library for the full picture on licensing, costs, taxes, operations, and city-specific market dynamics.</p>
-    <!-- analytics:cta-injected id=cta-inline-guides--faq-01 -->
-<a href="/all-guides" class="cta-link" data-cta-id="cta-inline-guides--faq-01">Browse All Guides →</a>
-  </section>
-
-  <section class="further-reading">
-    <AutoRelated currentPath="/guides/faq" currentTopics={['licensing', 'compliance', 'operations']} section="Resources" limit={6} />
-  </section>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-</article>
+    <section class="further-reading">
+      <AutoRelated currentPath="/guides/faq" currentTopics={['licensing', 'compliance', 'operations']} section="Resources" limit={6} />
+    </section>
+    <p><a href="/about/authors">About the editorial byline</a></p>
+  </article>
 </Layout>
+
+<style>
+  article { max-width: 68ch; margin-inline: auto; line-height: 1.65; overflow-wrap: break-word; }
+  .dates { font-size: .95rem; color: var(--color-text-light); }
+  .faq-toc { margin-block: 1.5rem 2rem; padding-inline-start: 1rem; border-inline-start: 2px solid var(--color-border); }
+  .faq-toc ul { margin: .25rem 0 0; padding-inline-start: 1.25rem; }
+  .faq-toc a { display: inline-block; padding-block: .28rem; }
+  article a { text-decoration: underline; text-underline-offset: .15em; }
+  .faq-category { margin-block: 2rem; }
+  .faq-category h2 { scroll-margin-top: 7rem; }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary { padding-block: .7rem; font-weight: 600; cursor: pointer; }
+  details p { margin: 0 0 1rem; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
