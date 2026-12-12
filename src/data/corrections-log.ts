@@ -65,6 +65,47 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "bridgton-operator-status-and-license-records",
+    "title": "Bridgton: store license and medical caregiver records",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The guide used an unsourced combined dispensary count, named Canuvo as the current operator at 152 Portland Road, and repeated overbroad delivery and setback statements.",
+    "what_is_correct": "The November 30 records list three active adult-use store licenses, including Coastal Roots at 152 Portland Road, and separate medical caregiver entries. State records do not confirm open storefronts. Local licensing, setbacks and delivery destinations require address-specific checks.",
+    "verified_via": [
+      {
+        "label": "Maine OCP November 30 adult-use establishments",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine OCP November 30 medical establishments",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv"
+      },
+      {
+        "label": "Maine OCP November 30 medical caregivers",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"
+      },
+      {
+        "label": "Bridgton Town Clerk",
+        "url": "https://bridgtonmaine.org/town-clerk/"
+      },
+      {
+        "label": "Coastal Roots contact page",
+        "url": "https://www.coastalroots.com/contact/"
+      },
+      {
+        "label": "Maine adult-use local authorization statute",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Bridgton Cannabis Guide",
+        "href": "/guides/bridgton-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "lakewood-medical-registration-types",
     "title": "Lakewood profile: different medical registration types",
     "severity": "material",
