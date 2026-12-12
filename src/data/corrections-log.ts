@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "casco-state-store-records-local-authorization",
+    "title": "Casco guide: separate state license records from current operations",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The guide mixed local business details with unverified operating, marketing and investment claims, including presumed discounts and seasonal patterns.",
+    "what_is_correct": "Maine’s November 30 export shows two distinct active Store license records with Casco as the licensed city. The dated list establishes neither current hours, medical storefronts nor local permit availability. Confirm local zoning and authorization with Casco Code Enforcement.",
+    "verified_via": [
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Casco Code Enforcement",
+        "url": "https://www.cascomaine.org/243/Code-Enforcement"
+      },
+      {
+        "label": "Maine law: municipal authorization",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Casco, Maine Cannabis Guide",
+        "href": "/guides/casco-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "windham-store-records-and-local-cap",
     "title": "Windham guide: state Store records and town licensing",
     "severity": "material",
