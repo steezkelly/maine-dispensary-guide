@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "first-adult-use-visit-id-and-limit",
+    "title": "First Maine adult-use visit: ID and transaction rules",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The first-visit guide treated government-issued photo ID as the only acceptable form and described the one-transaction limit without the statutory exception.",
+    "what_is_correct": "Section 504 allows valid government-issued photo ID or other photo ID accepted under OCP rules and exempts nonedible adult-use products with no THC from the transaction cap. The guide now separates checkout from personal possession and cites current state consumer and storage guidance.",
+    "verified_via": [
+      {
+        "label": "Maine law: age and transaction rules for cannabis stores",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html"
+      },
+      {
+        "label": "Maine law: adult-use possession and consumption",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.pdf"
+      },
+      {
+        "label": "Maine Office of Cannabis Policy: consumer FAQ",
+        "url": "https://www11.maine.gov/dafs/ocp/resources/faq"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "First-Time Maine Dispensary Buyer Guide",
+        "href": "/guides/first-time-maine-dispensary-buyer"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "market-stats-new-hampshire-border-demand",
     "title": "Market Stats: New Hampshire law and what Maine sales measure",
     "severity": "material",

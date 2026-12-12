@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 const article = {
   publishDate: '2026-07-05',
-  modifiedDate: '2026-07-22',
+  modifiedDate: '2026-12-11',
   section: 'Learn',
 };
 const topics = ['first-time', 'consumer guide', 'dispensary'];
@@ -14,6 +14,11 @@ const breadcrumbs = [
   { label: 'First-Time Maine Dispensary Buyer Guide', href: '/guides/first-time-maine-dispensary-buyer' },
 ];
 
+const storeLaw = 'https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html';
+const personalLaw = 'https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.pdf';
+const consumerFaq = 'https://www11.maine.gov/dafs/ocp/resources/faq';
+const storage = 'https://www11.maine.gov/dafs/ocp/safestorage';
+
 const faqItems = [
   {
     question: 'What should I bring to a Maine adult-use dispensary?',
@@ -21,11 +26,11 @@ const faqItems = [
   },
   {
     question: 'Can an out-of-state visitor buy adult-use cannabis in Maine?',
-    answer: 'Yes. Maine adult-use stores may serve an adult age 21 or older after verifying acceptable government-issued photo identification. The same purchase, possession, consumption, vehicle, and border rules apply to visitors.',
+    answer: 'Yes. Maine adult-use stores may serve an adult age 21 or older after checking qualifying photo identification under Maine law. The same purchase, possession, consumption, vehicle, and border rules apply to visitors.',
   },
   {
     question: 'How much cannabis can a first-time buyer purchase?',
-    answer: 'A store may not sell more than Maine’s personal adult-use limit in one transaction: up to 2.5 ounces total, including no more than 10 grams of concentrate. Flower, concentrates, edibles, and other cannabis products share one combined equivalency limit.',
+    answer: 'The general one-transaction limit follows Maine’s personal adult-use limit: up to 2.5 ounces combined, with no more than 10 grams of concentrate. Maine’s store law exempts nonedible adult-use products that contain no THC from that sales limit.',
   },
   {
     question: 'What tax applies to Maine adult-use cannabis in 2026?',
@@ -47,7 +52,12 @@ const faqItems = [
   breadcrumbs={breadcrumbs}
 >
   <style>
-    article { max-width: 760px; margin: 0 auto; }
+    :global(body:has(#first-time-maine-visit) .guide-sidebar .author-badge) { display: none; }
+    article { max-width: 68ch; margin: 0 auto; line-height: 1.65; }
+    article a { text-decoration: underline; text-underline-offset: .15em; }
+    section h2 { scroll-margin-top: 7rem; }
+    .visit-toc { padding-inline-start: 1rem; border-inline-start: 2px solid var(--color-border); margin-block: 1.5rem 2rem; }
+    .visit-toc a { display: inline-block; padding-block: .12rem; }
     .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
     .subtitle { color: var(--color-text-light); font-size: 1.2rem; }
     section { margin-bottom: 2.75rem; }
@@ -71,16 +81,16 @@ const faqItems = [
     .byline { color: var(--color-text-light); font-size: 0.9rem; }
   </style>
 
-  <article>
+  <article id="first-time-maine-visit">
     <header class="article-header">
       <h1>First-Time Maine Dispensary Buyer Guide</h1>
       <p class="subtitle">What to bring, what happens inside, and which rules matter after checkout</p>
-      <p class="byline">By Maine Dispensary Guide Editorial Team. Editorially reviewed against the cited primary sources on July 22, 2026.</p>
+      <p class="byline">Maine Dispensary Guide Editorial Team · Published <time datetime={article.publishDate}>July 5, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
     </header>
 
     <section class="answer-capsule" aria-labelledby="first-visit-answer">
       <h2 id="first-visit-answer">The short answer</h2>
-      <p><strong>For a first adult-use visit, bring an unexpired government-issued photo ID showing you are at least 21.</strong> Confirm the store is licensed for adult use, check its hours and payment methods, decide on a budget before arriving, and ask staff to explain the product label. Maine residency and a medical credential are not required for an adult-use purchase.</p>
+      <p><strong>For a first adult-use visit, bring an unexpired government-issued photo ID showing you are at least 21.</strong> <a href={storeLaw}>Maine law</a> also allows other photo ID that meets OCP’s rules. Confirm the store is licensed for adult use, check its hours and payment methods, decide on a budget before arriving, and ask staff to explain the product label. Maine residency and a medical credential are not required for an adult-use purchase.</p>
     </section>
 
     <div class="prep-grid" aria-label="First dispensary visit essentials">
@@ -89,16 +99,29 @@ const faqItems = [
       <div class="prep-card"><strong>Legal destination</strong><span>Buying does not create a lawful place to consume.</span></div>
     </div>
 
+    <nav class="visit-toc" aria-label="In this guide">
+      <strong>In this guide</strong>
+      <ul>
+        <li><a href="#store-type">Adult-use and medical stores</a></li>
+        <li><a href="#at-the-store">At the store</a></li>
+        <li><a href="#purchase-limit">Transaction and possession limits</a></li>
+        <li><a href="#checkout-tax">Checkout tax</a></li>
+        <li><a href="#read-the-label">Reading labels</a></li>
+        <li><a href="#where-to-consume">Consumption and storage</a></li>
+        <li><a href="#mistakes">Mistakes to avoid</a></li>
+      </ul>
+    </nav>
+
     <section>
-      <h2>1. Choose the correct kind of store</h2>
-      <p>Maine operates separate adult-use and medical cannabis programs. A first-time adult buyer should choose a licensed adult-use cannabis store. A medical caregiver retail store or registered dispensary follows different patient-documentation rules and may not serve an ordinary adult-use customer.</p>
+      <h2 id="store-type" tabindex="-1">1. Choose the correct kind of store</h2>
+      <p>Maine operates separate adult-use and medical cannabis programs. A first-time adult buyer should choose a licensed adult-use cannabis store. Medical stores follow separate program rules. If you’re looking for medical access, start with the <a href="/blog/maine-medical-marijuana-patient-guide">Maine patient guide</a> or the <a href="/guides/maine-out-of-state-patient-reciprocity">visiting patient guide</a> rather than treating the adult-use checklist as medical guidance.</p>
       <p>Use the <a href="/find-a-dispensary">Maine dispensary directory</a>, then verify the store's current program, address, hours, ordering process, accessibility, and payment methods on the operator's own site or by phone.</p>
     </section>
 
     <section>
-      <h2>2. What happens when you arrive</h2>
+      <h2 id="at-the-store" tabindex="-1">2. What happens when you arrive</h2>
       <ol>
-        <li><strong>ID verification:</strong> staff check acceptable government-issued photo identification before the sale.</li>
+        <li><strong>ID verification:</strong> staff check valid government-issued photo identification, or another photo ID accepted under OCP rules, to verify you are 21 or older before the sale.</li>
         <li><strong>Menu review:</strong> products may appear on a printed menu, screen, website, or display. Inventory and prices can change throughout the day.</li>
         <li><strong>Questions:</strong> tell the employee it is your first visit and ask about product type, THC and CBD label information, serving size, package total, ingredients, allergens, testing information, storage, and return policy.</li>
         <li><strong>Checkout:</strong> confirm the item, quantity, subtotal, tax, and payment method before completing the transaction.</li>
@@ -107,19 +130,19 @@ const faqItems = [
     </section>
 
     <section>
-      <h2>3. How much can you buy?</h2>
-      <p>A Maine adult-use store may not sell more than the personal adult-use limit in one transaction: up to 2.5 ounces total, including no more than 10 grams of cannabis concentrate. Product equivalency means a mixed cart can reach the limit without resembling 2.5 ounces of flower.</p>
-      <p>Do not treat flower, concentrate, and edibles as separate allowances. Our focused guide, <a href="/blog/how-much-weed-can-you-buy-in-maine">How Much Weed Can You Buy in Maine?</a>, explains the combined limit, multiple-store visits, possession, and the home-grow harvest exception with the current statutes. If you are specifically interested in gummies, chocolates, or beverages, <a href="/blog/are-edibles-legal-in-maine">Are Edibles Legal in Maine?</a> covers the 10mg-per-serving THC cap and packaging rules.</p>
+      <h2 id="purchase-limit" tabindex="-1">3. How much can you buy?</h2>
+      <p><a href={storeLaw}>Maine’s store law</a> generally applies the <a href={personalLaw}>personal adult-use limit</a> to each transaction: up to 2.5 ounces combined, including no more than 10 grams of concentrate. The law exempts nonedible adult-use products without THC from that transaction cap. Transaction and possession limits are separate; buying in more than one transaction doesn’t increase what you may possess.</p>
+      <p>Do not treat flower, concentrate, and edibles as separate allowances. Our focused guide, <a href="/blog/how-much-weed-can-you-buy-in-maine">How Much Weed Can You Buy in Maine?</a>, explains the combined limit, multiple-store visits, possession, and the home-grow harvest exception with the current statutes. If you are specifically interested in gummies, chocolates, or beverages, <a href="/blog/are-edibles-legal-in-maine">Are Edibles Legal in Maine?</a> covers Maine’s adult-use edible labeling and packaging rules.</p>
     </section>
 
     <section>
-      <h2>4. What tax should appear at checkout?</h2>
+      <h2 id="checkout-tax" tabindex="-1">4. What tax should appear at checkout?</h2>
       <p>For adult-use cannabis sales on or after January 1, 2026, <a href="https://legislature.maine.gov/statutes/36/title36sec1811.html" rel="noopener noreferrer">36 M.R.S. §1811</a> sets the applicable sales-tax rate at <strong>14%</strong>. It is one adult-use cannabis sales-tax rate. The general sales-tax rate should not be added to 14% as a second statewide sales tax on the same cannabis item.</p>
       <p>Ask for an itemized receipt and review any non-tax fee separately. Delivery, ATM, debit-processing, or other store charges are not the same thing as the statutory cannabis sales-tax rate.</p>
     </section>
 
     <section>
-      <h2>5. How to compare products without guessing</h2>
+      <h2 id="read-the-label" tabindex="-1">5. How to compare products without guessing</h2>
       <p>Start with the label and your intended use, not the most prominent THC number. Compare the same fields across products:</p>
       <ul>
         <li>product form and net quantity;</li>
@@ -134,13 +157,13 @@ const faqItems = [
     </section>
 
     <section>
-      <h2>6. Where can you consume after the visit?</h2>
-      <p>Maine prohibits public consumption. Adult use is limited to a private residence or private property where the owner has explicitly permitted consumption and the property is not generally accessible to the public. A landlord, hotel, rental host, campground, business, or venue may prohibit cannabis.</p>
-      <p>Drivers and passengers may not consume cannabis in a vehicle on a public way. Never drive while impaired. Cannabis purchased in Maine may not legally cross a state or international border.</p>
+      <h2 id="where-to-consume" tabindex="-1">6. Where can you consume after the visit?</h2>
+      <p><a href={personalLaw}>Maine law</a> does not allow public consumption. It generally permits adult use at a private residence or on private property that is not generally accessible to the public if the owner has explicitly allowed it. Other smoking rules may apply, and property owners can prohibit cannabis.</p>
+      <p><a href={consumerFaq}>Maine’s Office of Cannabis Policy</a> says drivers and passengers may not consume cannabis in a vehicle on a public way and advises against crossing state lines or approaching a border crossing with cannabis. Don’t drive while impaired. At home, follow the state’s <a href={storage}>safe-storage guidance</a>: lock products away, out of sight and reach of children and pets.</p>
     </section>
 
     <section>
-      <h2>7. First-visit mistakes to avoid</h2>
+      <h2 id="mistakes" tabindex="-1">7. First-visit mistakes to avoid</h2>
       <ul>
         <li>Arriving with an expired, damaged, or non-photo ID.</li>
         <li>Choosing a medical-only location when you intend to shop adult use.</li>
@@ -160,7 +183,7 @@ const faqItems = [
     <Faq items={faqItems} />
 
     <aside class="source-note">
-      <strong>Primary sources:</strong> <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html" rel="noopener noreferrer">28-B M.R.S. §504</a> covers adult-use stores, transaction limits, and age verification. <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html" rel="noopener noreferrer">§1501</a> covers possession and consumption. <a href="https://legislature.maine.gov/statutes/36/title36sec1811.html" rel="noopener noreferrer">36 M.R.S. §1811</a> sets the current tax rate.
+      <strong>Primary sources:</strong> <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html" rel="noopener noreferrer">28-B M.R.S. §504</a> covers adult-use stores, transaction limits, and age verification. <a href={personalLaw}>§1501</a> covers possession and consumption. <a href="https://legislature.maine.gov/statutes/36/title36sec1811.html" rel="noopener noreferrer">36 M.R.S. §1811</a> sets the current tax rate.
     </aside>
 
     <AutoRelated currentPath="/guides/first-time-maine-dispensary-buyer" currentTopics={topics} section="Learn" limit={6} />
