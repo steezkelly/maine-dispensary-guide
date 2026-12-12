@@ -65,6 +65,39 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "market-stats-new-hampshire-border-demand",
+    "title": "Market Stats: New Hampshire law and what Maine sales measure",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The market overview and FAQ treated geographic sales patterns and transactions per resident as evidence of how much demand came from residents of other states, without customer-residence data, and did not clearly distinguish OCP’s 2024 combined county figure from our modeled 2025 shares.",
+    "what_is_correct": "Maine’s Office of Cannabis Policy found a geographic association, not a measurement of where buyers live. State and county totals record where sales occurred. OCP’s 59% combined share was for 2024; the table’s 2025 county figures are modeled. The new legislative outlook distinguishes the failed 2026 New Hampshire bill, 2027 drafting requests and a hypothetical future retail market.",
+    "verified_via": [
+      {
+        "label": "Maine OCP: October 2025 market presentation, county comparison",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/10.9.25%20Cannabis%20Conversation%20Presentation.pdf#page=27"
+      },
+      {
+        "label": "Maine OCP: October 2025 market presentation, 2024 county share",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/10.9.25%20Cannabis%20Conversation%20Presentation.pdf#page=24"
+      },
+      {
+        "label": "New Hampshire General Court: HB 186 docket",
+        "url": "https://gc.nh.gov/bill_status/billinfo.aspx?id=175&inflect=2"
+      },
+      {
+        "label": "New Hampshire General Court: 2027 public drafting requests",
+        "url": "https://gc.nh.gov/lsr_search/LSR_Results.aspx"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine Cannabis Market Stats",
+        "href": "/market-stats#new-hampshire-outlook"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "maine-cannabis-business-faq-worker-cards-and-taxes",
     "title": "Maine cannabis business FAQ: worker cards, taxes and compliance",
     "severity": "critical",
