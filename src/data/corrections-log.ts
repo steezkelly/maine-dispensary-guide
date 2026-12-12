@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "windham-store-records-and-local-cap",
+    "title": "Windham guide: state Store records and town licensing",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The page mixed a four-to-five storefront estimate with separate medical and adult-use categories and repeated unsupported ratings, costs and market forecasts.",
+    "what_is_correct": "Windham’s ordinance limits adult-use store licenses to two. The November 30 state snapshot separately lists two distinct active Store licenses with Windham as the licensed city. Neither record establishes current application availability, open hours or a medical storefront total.",
+    "verified_via": [
+      {
+        "label": "Windham Town Clerk: marijuana business license",
+        "url": "https://www.windhammaine.us/677/Marijuana-Business-License"
+      },
+      {
+        "label": "Windham Chapter 128, §128-7(B)",
+        "url": "https://ecode360.com/37098232"
+      },
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Windham, Maine Cannabis Guide",
+        "href": "/guides/windham-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "scarborough-storefront-and-facility-licensing",
     "title": "Scarborough guide: storefronts, local licensing and delivery",
     "severity": "critical",
