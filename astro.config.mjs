@@ -29,7 +29,7 @@ export default defineConfig({
     }),
     // Post-process: rewrite sitemap to:
     // 1. Exclude noindex paths (by checking URL pathname, not prefix)
-    // 2. Inject lastmod from article.modifiedDate/publishDate/mtime
+    // 2. Inject lastmod from declared article.modifiedDate or publishDate only
     // 3. Inject <image:image> from heroImage frontmatter
     // The implementation lives in scripts/build/sitemap-postprocess.mjs so
     // it can be unit-tested without booting Astro (Sprint 80 refactor,

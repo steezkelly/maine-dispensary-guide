@@ -9,9 +9,8 @@
 //   1. Filter out noindex pages (by URL pathname prefix, then by source-file
 //      noindex={true} attribute — the prefix check alone misses /download/roadmap
 //      and similar files that live outside the prefix dirs).
-//   2. Inject <lastmod> from article.modifiedDate > article.publishDate >
-//      source-file mtime. The mtime fallback ensures every URL gets a real
-//      lastmod even when the page has no article prop.
+//   2. Inject <lastmod> from explicit article.modifiedDate or publishDate.
+//      A fresh checkout's filesystem timestamp is not an editorial update.
 //   3. Inject <image:image> from the heroImage frontmatter.
 //
 // All three are sensitive to the input shape (the @astrojs/sitemap stream
@@ -21,9 +20,8 @@
 //     extractMeta's image-line collapse) silently breaks the output, dropping
 //     the sitemap from 222 URLs to 7. Caught by the URL-count assertion in
 //     the test.
-//   - The lastmod gap: before the mtime fallback, 25 of 222 URLs were missing
-//     lastmod, which makes Googlebot guess (and get wrong) crawl priorities.
-//     Caught by the per-URL lastmod assertion in the test.
+//   - Checkout-time date churn: undated pages must retain their <loc> and
+//     image metadata without inheriting the build day's date.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -75,9 +73,8 @@ export function urlToSrcPath(loc, pagesDir) {
 /**
  * Extract lastmod + image from frontmatter of an .astro file.
  * Frontmatter in .astro is a JS module, not pure YAML — parse it with regex.
- * lastmod precedence: article.modifiedDate > article.publishDate > source-file
- * mtime. The mtime fallback ensures even pages without an article prop
- * (homepage, about, contact, etc.) get a real lastmod signal.
+ * lastmod precedence: article.modifiedDate, then article.publishDate.
+ * Omit lastmod when neither is declared; checkout time is not content history.
  */
 export function extractMeta(srcPath) {
   if (!srcPath || !fs.existsSync(srcPath)) return {};
@@ -93,13 +90,6 @@ export function extractMeta(srcPath) {
     const modMatch = articleBody.match(/modifiedDate\s*:\s*["']([^"']+)["']/);
     const pubMatch = articleBody.match(/publishDate\s*:\s*["']([^"']+)["']/);
     lastmod = modMatch ? modMatch[1] : (pubMatch ? pubMatch[1] : null);
-  }
-  // Fall back to source file mtime. Format as YYYY-MM-DD (sitemap standard).
-  if (!lastmod) {
-    try {
-      const stat = fs.statSync(srcPath);
-      lastmod = stat.mtime.toISOString().slice(0, 10);
-    } catch {}
   }
   if (heroImageMatch) {
     const img = heroImageMatch[1];

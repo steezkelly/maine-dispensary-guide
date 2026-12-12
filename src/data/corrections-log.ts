@@ -65,6 +65,31 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "delivery-business-plan-and-destinations",
+    "title": "Maine delivery businesses: facility-plan approval and safe zones",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The guide treated approval to add or stop delivery as uncertain, omitted safe-zone restrictions for hotel and business destinations, and asserted a categorical local permit exception without citing a controlling provision.",
+    "what_is_correct": "Starting or stopping delivery is a material facility-plan change that needs OCP approval under Chapter 30 §1(4)(D). The rule excludes destinations in municipal safe zones and requires written hotel or business consent. §504(9) bars municipalities from prohibiting the delivery it authorizes; local authorization for the business premises is separate.",
+    "verified_via": [
+      {
+        "label": "OCP: Chapter 30 compliance rules",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf"
+      },
+      {
+        "label": "Maine statute: limited adult-use delivery",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine cannabis delivery business guide",
+        "href": "/blog/maine-cannabis-delivery-business-guide-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "adult-use-delivery-safe-zones",
     "title": "Maine adult-use delivery: safe zones and the separate medical program",
     "severity": "material",
