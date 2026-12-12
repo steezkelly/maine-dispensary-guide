@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "coa-batch-report-results",
+    "title": "Maine cannabis lab reports: identifiers, status and reporting limits",
+    "severity": "material",
+    "category": "regulation",
+    "what_was_wrong": "The guide promised universal QR and on-request public report access, suggested a generic potency tolerance, and treated a pass as a broad indication of safety.",
+    "what_is_correct": "Read the report for the relevant sample and batch, distinguish reporting and detection limits, and confirm the applicable testing and final status. The lab provides the COA to the requester and OCP. A specific analysis does not guarantee every package is safe or predict individual effects.",
+    "verified_via": [
+      {
+        "label": "OCP: final Chapter 5, testing facilities and COA rules",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%205%20Final%20Effective%2012.07.26.pdf"
+      },
+      {
+        "label": "OCP: final Chapter 40, adult-use testing",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2040%20Final%20Effective%2012.07.26.pdf"
+      },
+      {
+        "label": "Maine law: adult-use labeling",
+        "url": "https://legislature.maine.gov/statutes/28-b/title28-Bsec701.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "How to read a cannabis test report",
+        "href": "/guides/cannabis-coa-maine-how-to-read"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "topical-labels-absorption-and-claims",
     "title": "Cannabis topicals: route, absorption and unsupported effects claims",
     "severity": "material",
