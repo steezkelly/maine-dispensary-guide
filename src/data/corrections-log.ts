@@ -65,6 +65,31 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "terpene-effects-claims-evidence",
+    "title": "Cannabis terpene effects: what the human evidence does and does not show",
+    "severity": "material",
+    "category": "compliance",
+    "what_was_wrong": "The guide used lab, animal and limited human results to rank terpene effects and make claims about products available to Maine consumers.",
+    "what_is_correct": "A product’s terpene measurements do not establish individual effects or a medical benefit. The small 2024 d-limonene study found a narrow short-term result for specified exposures, not a treatment for anxiety or an effects forecast for a retail product.",
+    "verified_via": [
+      {
+        "label": "Spindle et al., 2024, controlled human study (author-hosted paper)",
+        "url": "https://ethanrusso.org/wp-content/uploads/2024/03/Spindle-Zamarripa-Russo-Vaporized-D-limonene-selectively-mitigates-the-acute-anxiogenic-effects-of-delta-9-tetrahydrocannabinol-in-health-adults-who-intermittently-us.pdf#page=1"
+      },
+      {
+        "label": "CDC: cannabis and mental health",
+        "url": "https://www.cdc.gov/cannabis/health-effects/mental-health.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Do cannabis terpenes predict effects?",
+        "href": "/guides/cannabis-terpenes-effects-maine"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "coa-batch-report-results",
     "title": "Maine cannabis lab reports: identifiers, status and reporting limits",
     "severity": "material",
