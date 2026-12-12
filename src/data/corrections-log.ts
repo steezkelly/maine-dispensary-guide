@@ -65,6 +65,35 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-11",
+    "slug": "naples-licensed-city-and-nearby-records",
+    "title": "Naples guide: in-town license records and nearby listings",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The title highlighted stores in other towns, while the page made a definitive claim about local operations and gave stale hours and drive times.",
+    "what_is_correct": "The November 30 OCP export lists no adult-use Store license with Naples as the licensed city. That does not establish a local ban or current medical storefront count. The guide uses nearby town references and directs readers to current town and state records.",
+    "verified_via": [
+      {
+        "label": "Maine OCP: November 30 adult-use export",
+        "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Town of Naples planning and code",
+        "url": "https://www.townofnaples.org/index.asp?SEC=2E88462C-9030-4B10-BD43-9D967AE005EA&Type=B_BASIC"
+      },
+      {
+        "label": "Maine law: municipal authorization",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Naples, Maine Cannabis Guide",
+        "href": "/guides/naples-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "eclipse-location-and-license-status",
     "title": "Eclipse guide: medical location and conditional adult-use record",
     "severity": "material",
