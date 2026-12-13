@@ -65,6 +65,51 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-13",
+    "slug": "lovell-waterford-harrison-license-records",
+    "title": "Lovell, Waterford and Harrison: separate license records and town rules",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The guides treated the absence of confirmed storefronts as proof of local policy or lack of medical access, and listed unverified operators, distances or business details in neighboring towns.",
+    "what_is_correct": "The November 30 state exports list no active adult-use Store licenses, medical dispensary registrations, or caregiver retail-town entries for Lovell, Waterford or Harrison in the checked fields. Lovell’s published zoning ordinance expressly prohibits adult-use establishments while preserving rights under state medical law. The license absence alone does not resolve Harrison or Waterford’s local authorization rules.",
+    "verified_via": [
+      {
+        "label": "Maine OCP November 30 adult-use export",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine OCP November 30 medical establishments export",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv"
+      },
+      {
+        "label": "Maine OCP November 30 medical caregivers export",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"
+      },
+      {
+        "label": "Town of Lovell zoning ordinance §6.1(B)",
+        "url": "https://www.lovellmaine.org/DocumentCenter/View/235/Zoning-Ordinance#page=32"
+      },
+      {
+        "label": "Maine local authorization statute",
+        "url": "https://www.legislature.maine.gov/statutes/28-B/title28-Bsec402.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Lovell town guide",
+        "href": "/guides/lovell-dispensary-guide"
+      },
+      {
+        "name": "Waterford town guide",
+        "href": "/guides/waterford-dispensary-guide"
+      },
+      {
+        "name": "Harrison town guide",
+        "href": "/guides/harrison-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
     "slug": "western-maine-store-license-records",
     "title": "Western Maine town guides: Bethel, Norway and Oxford license records",
     "severity": "material",
