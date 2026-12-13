@@ -65,6 +65,55 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-13",
+    "slug": "mechanic-falls-poland-west-paris-license-records",
+    "title": "Mechanic Falls, Poland and West Paris: active store licenses and separate medical records",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "Town guides overstated active adult-use store counts in Mechanic Falls and Poland, blurred medical and adult-use records, and gave unverified pricing or operating details.",
+    "what_is_correct": "The November 30 OCP export lists one active adult-use Store license in Mechanic Falls, two in Poland, and one in West Paris. Mechanic Falls has a separate conditional Store record. West Paris Mercantile appears in the adult-use export and West Paris Provisions in the medical caregiver export. The records do not establish current opening hours or authorize another program.",
+    "verified_via": [
+      {
+        "label": "Maine OCP November 30 adult-use export",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Maine OCP November 30 medical establishments export",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv"
+      },
+      {
+        "label": "Maine OCP November 30 medical caregivers export",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"
+      },
+      {
+        "label": "Mechanic Falls land use code",
+        "url": "https://webgen1files1.revize.com/townofmechanicfallsme/Document%20Center/Departments/Code%20Enforcement%20%26%20Planning/McFalls_Land_Use_Ordinance_Updated_3.1.2021%281%29.pdf#page=93"
+      },
+      {
+        "label": "Poland land use section",
+        "url": "https://www.polandtownoffice.org/sites/g/files/vyhlif4886/f/uploads/land_use_section_506.2_2025.pdf#page=1"
+      },
+      {
+        "label": "Town of West Paris departments",
+        "url": "https://westparisme.com/pages/town-departments"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Mechanic Falls town guide",
+        "href": "/guides/mechanic-falls-dispensary-guide"
+      },
+      {
+        "name": "Poland town guide",
+        "href": "/guides/poland-dispensary-guide"
+      },
+      {
+        "name": "West Paris town guide",
+        "href": "/guides/west-paris-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
     "slug": "lovell-waterford-harrison-license-records",
     "title": "Lovell, Waterford and Harrison: separate license records and town rules",
     "severity": "material",
