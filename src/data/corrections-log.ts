@@ -64,6 +64,47 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    "date": "2026-12-13",
+    "slug": "western-maine-store-license-records",
+    "title": "Western Maine town guides: Bethel, Norway and Oxford license records",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The guides confused verified storefronts with state licenses, gave unsupported opening or pricing details, and speculated that Norway had opted into adult-use retail.",
+    "what_is_correct": "Maine’s November 30 export shows two active adult-use Store licenses in Bethel, none in Norway, and four in Oxford. Norway’s published 2017 amendment prohibits adult-use stores and leaves lawful medical conduct separate. A license is not proof of current hours, an open storefront or a medical registration.",
+    "verified_via": [
+      {
+        "label": "Maine OCP November 30 adult-use export",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "Bethel Code Chapter 46",
+        "url": "https://ecode360.com/34394200"
+      },
+      {
+        "label": "Norway published 2017 retail ordinance amendment",
+        "url": "https://norwaymaine.com/uploads/retail-marijuana-ordinance.pdf"
+      },
+      {
+        "label": "Oxford Codes and Ordinances",
+        "url": "https://www.oxfordmaine.org/1296/Codes-and-Ordinances"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Bethel town guide",
+        "href": "/guides/bethel-dispensary-guide"
+      },
+      {
+        "name": "Norway town guide",
+        "href": "/guides/norway-dispensary-guide"
+      },
+      {
+        "name": "Oxford town guide",
+        "href": "/guides/oxford-dispensary-guide"
+      }
+    ]
+  },
+  {
     "date": "2026-12-11",
     "slug": "white-mountain-adult-use-store-record",
     "title": "White Mountain Craft Cannabis: Fryeburg adult-use records",
