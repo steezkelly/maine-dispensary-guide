@@ -64,6 +64,51 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    "date": "2026-12-14",
+    "slug": "brownfield-hiram-cornish-license-records",
+    "title": "Brownfield, Hiram and Cornish: separate state license records from local rules",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The guides treated unverified medical delivery listings as Brownfield dispensaries, overlooked the Cornish caregiver retail records, and used unsupported hours, locations, or travel estimates to describe nearby access.",
+    "what_is_correct": "The November 30 OCP files show no active Store or medical dispensary record with Brownfield, Hiram or Cornish as its licensed city. One active caregiver lists Cornish as retail town; none list Brownfield or Hiram. Municipal authorization, service area and opening status require separate evidence.",
+    "verified_via": [
+      {
+        "label": "OCP adult-use export, November 30",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"
+      },
+      {
+        "label": "OCP medical establishment export, November 30",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv"
+      },
+      {
+        "label": "OCP medical caregiver export, November 30",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"
+      },
+      {
+        "label": "Hiram Planning Board’s 2024 Town Report",
+        "url": "https://img1.wsimg.com/blobby/go/7f564db5-346e-4648-974c-59e836dea411/downloads/dcaf8576-b9a6-4e7f-91e8-4a1e235afee1/2024%20Town%20Report.pdf?ver=1749154680125#page=54"
+      },
+      {
+        "label": "Cornish land-use ordinances, Chapter 17",
+        "url": "https://www.cornishme.com/wp-content/uploads/2025/04/Cornish-Land-Use-Ordinances-FINAL-05-01-24_compressed.pdf#page=232"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Brownfield Dispensary Guide",
+        "href": "/guides/brownfield-dispensary-guide"
+      },
+      {
+        "name": "Hiram Dispensary Guide",
+        "href": "/guides/hiram-dispensary-guide"
+      },
+      {
+        "name": "Cornish Dispensary Guide",
+        "href": "/guides/cornish-dispensary-guide"
+      }
+    ]
+  },
+  {
     "date": "2026-12-13",
     "slug": "mechanic-falls-poland-west-paris-license-records",
     "title": "Mechanic Falls, Poland and West Paris: active store licenses and separate medical records",

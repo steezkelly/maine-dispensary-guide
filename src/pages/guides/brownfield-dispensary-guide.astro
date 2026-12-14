@@ -8,135 +8,85 @@ const article = {
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-05-13",
-  modifiedDate: "2026-05-13",
+  modifiedDate: "2026-12-14",
   section: "City Guides"
 };
 
 const topics = ["city", "market"];
 
+
+const toc = [{"id": "adult-use", "label": "Adult-use stores"}, {"id": "medical", "label": "Medical records"}, {"id": "town-rules", "label": "Town rules"}, {"id": "nearby", "label": "Nearby resources"}, {"id": "faq", "label": "Common questions"}];
 ---
 
-<CityGuide title="Brownfield, ME Medical Cannabis and Delivery Guide" description="Brownfield, Maine dispensary guide. Two delivery-based medical dispensaries: Clean Green and Greener Evolutions serving rural Oxford County for 2026." heroImage="/images/heroes/brownfield-dispensary-guide.jpg" article={article} topics={topics} >
-
+<CityGuide title="Brownfield, ME Dispensary Guide" description="Check what Maine’s cannabis license records show for Brownfield, how medical and adult-use listings differ, and where to find local rules." heroImage="/images/heroes/brownfield-dispensary-guide.jpg" article={article} topics={topics}>
   <div class="article-header">
     <h1>Brownfield, ME Dispensary Guide</h1>
-    <p class="subtitle">Medical cannabis dispensaries in Brownfield, Maine — Rural Oxford County delivery</p>
+    <p class="subtitle">How to read the state’s cannabis records for Brownfield, Oxford County.</p>
   </div>
 
-  <section class="fact-box">
-    <h2>Brownfield at a Glance</h2>
-    <table aria-label="Brownfield cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>2 — Clean Green, Greener Evolutions</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>YES — Recreational authorized</td></tr>
-        <tr><td><strong>Nearest Medical</strong></td><td>Clean Green (349 Center Conway Rd), Greener Evolutions (both delivery-based)</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>Fryeburg (~10 min) — <a href="/guides/white-mountain-craft-cannabis">White Mountain</a> Craft Cannabis, The Glass Cook</td></tr>
-        <tr><td><strong>Population</strong></td><td>~1,200</td></tr>
-        <tr><td><strong>County</strong></td><td>Oxford County</td></tr>
-      </tbody>
-    </table>
+  <section id="adult-use" class="fact-box">
+    <h2>No active adult-use Store license in the November 30 records</h2>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">Maine Office of Cannabis Policy’s November 30, 2026 export</a> did not list an active Store license with Brownfield as the licensed city. That is a finding about a dated state record, not a conclusion about municipal rules or businesses that might serve the area. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license search</a> for changes after the export.</p>
   </section>
 
-  <section>
-    <h2>Overview</h2>
-    <p>Brownfield is a small Oxford County town of approximately 1,200 residents, yet it supports two medical cannabis dispensaries — both operating primarily through delivery service. This reflects the realities of rural Maine cannabis: small resident populations are supplemented by delivery service to a wide geographic area that would otherwise lack access.</p>
-    <p>Both Clean Green and Greener Evolutions serve the Fryeburg-Bridgton corridor and the broader rural Oxford County region. With their delivery-based models, they effectively extend cannabis access across multiple towns that lack local dispensaries, including the communities between Brownfield and Bridgton.</p>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Brownfield</h2>
-
-    <h3>Clean Green (Medical + Delivery)</h3>
-    <p><strong>Address:</strong> 349 Center Conway Rd, Brownfield, ME 04010</p>
-    <p><strong>Phone:</strong> (207) 935-1128</p>
-    <p>Clean Green operates as a medical cannabis dispensary with delivery service, serving the Brownfield area and extending across the Fryeburg-Bridgton corridor. Their delivery model allows them to reach patients in surrounding towns without requiring a physical dispensary visit.</p>
-
-    <h3>Greener Evolutions (Medical + Delivery)</h3>
-    <p><strong>Phone:</strong> (207) 370-8867</p>
-    <p>Greener Evolutions is a delivery-based medical cannabis dispensary emphasizing small-batch organic cannabis products. Their focus on organic, small-batch production differentiates them from larger-scale operations and appeals to patients seeking artisanal, craft-cannabis products.</p>
-  </section>
-
-  <section>
-    <h2>Rural Delivery Model</h2>
-    <p>The two dispensaries in Brownfield exemplify an important rural cannabis business model: delivery-based service rather than traditional retail. With only 1,200 residents, Brownfield cannot support a walk-in dispensary through foot traffic alone. The delivery model extends their market reach across multiple towns in the Fryeburg-Bridgton corridor.</p>
-    <p>This model benefits patients in:</p>
+  <nav class="town-contents" aria-label="On this page">
+    <p><strong>On this page</strong></p>
     <ul>
-      <li>Denmark, ME</li>
-      <li>Lovell, ME</li>
-      <li>Stoneham, ME</li>
-      <li>Stow, ME</li>
-      <li>And other small Oxford County communities</li>
+      {toc.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
     </ul>
-    <p>Maine law allows licensed dispensaries to deliver to any municipality in the state, regardless of opt-in status, making delivery service particularly valuable in rural areas.</p>
+  </nav>
+
+  <section id="medical">
+    <h2>What the medical records show</h2>
+    <p>Neither medical file shows an active Brownfield record in the field used to identify patient retail: the licensed city for a registered dispensary, or the retail town for a caregiver. The old guide listed Clean Green and Greener Evolutions as delivery dispensaries; the records checked do not substantiate those listings or the claimed delivery areas.</p>
+    <p>Sources: OCP’s November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. Both are linked from the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrant search</a>. For an explanation of patient handoff rules, see the <a href="/blog/maine-medical-patient-delivery-services-2026">medical delivery guide</a>.</p>
   </section>
 
-  <section>
-    <h2>Town Status & Opt-In</h2>
-    <p>Brownfield has opted in to recreational cannabis, though only medical dispensaries currently operate in town. This creates an opportunity for recreational operators interested in the Oxford County market.</p>
-    <p>For current opt-in status and any municipal changes, refer to our <a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a>.</p>
+  <section id="town-rules">
+    <h2>What the town rules say</h2>
+    <p>Use the <a href="https://www.brownfieldmaine.gov/">Brownfield Town Office</a> to confirm whether a particular business type is allowed at a proposed address. A town license for a medical facility would not establish adult-use retail authorization. <a href="https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec402.html">Maine law requires local authorization for the applicable adult-use establishment type</a>; the state Store file alone cannot tell you what the town has authorized.</p>
   </section>
 
-  <section>
-    <h2>Brownfield Town Context for Operators</h2>
-    <p>Brownfield was granted on January 23, 1764 by the Massachusetts General Court to Captain Henry Young Brown for his services in the French and Indian Wars. Settlement began around 1765 in territory that had been Pequawket Abenaki land. The township was first organized as Brownfield Plantation, named in honor of its principal proprietor, and incorporated on February 20, 1802. By the War of 1812 it had nearly 900 residents.</p>
-    <p>The town's 19th-century economy was built around sawmills, gristmills, and small-scale agriculture on the Saco River and its tributaries. Brownfield today is best known regionally for the Stone Mountain Arts Center, a performance venue that draws audiences from across western Maine, New Hampshire, and beyond. The town sits on the New Hampshire border along Route 160, with the Saco River forming part of its boundary with Hiram.</p>
-    <p>For operators, Brownfield's demographics show strong growth. The 2020 Census recorded 1,631 residents, a 21% increase from 2000 and 28% from 2000 to 2010, making it one of the faster-growing small towns in Oxford County. Per ACS 2024 5-year estimates, the population is now around 1,830. Despite this growth, the area remains rural and the 44-square-mile town supports only a handful of service businesses. The delivery model that has made the two existing dispensaries viable is the natural fit for the surrounding communities of Denmark, Lovell, Stow, and Stoneham, which collectively add several thousand more potential customers within a 25-minute drive. Routes 160 and 113 form the main road network and provide reasonable vehicle access to most of the delivery catchment.</p>
+  <section id="nearby">
+    <h2>How to check nearby options</h2>
+    <p>For adult-use records on the Maine side of the border, start with the <a href="/guides/fryeburg-dispensary-guide">Fryeburg guide</a>. Medical patients can use the state search above or read the <a href="/guides/maine-out-of-state-patient-reciprocity">visiting-patient requirements</a> before making a trip. For questions about traveling into New Hampshire, see <a href="/guides/bring-cannabis-from-maine-to-new-hampshire-or-canada">our state-line guide</a>.</p>
+    <p>Not sure which program applies to you? Start with our <a href="/learn">Maine consumer guide</a>.</p>
   </section>
 
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
+  <section id="faq" class="faq-section">
+    <h2>Common questions</h2>
+    <Faq questions={[
+  {
+    "q": "Are there dispensaries in Brownfield, Maine?",
+    "a": "The November 30 OCP files show no active adult-use Store license, medical dispensary registration, or caregiver with Brownfield listed as the retail town. This does not establish whether a provider registered elsewhere serves the area."
+  },
+  {
+    "q": "Where can I check cannabis options near Brownfield?",
+    "a": "Use the state license or registrant search linked above. Search under the right program and verify address and service directly before visiting."
+  },
+  {
+    "q": "Does Brownfield allow adult-use cannabis stores?",
+    "a": "Ask the Town Office about the applicable adult-use license type and address. Having no active Store license in a state export is not an opt-in determination."
+  },
+  {
+    "q": "Does the state export tell me who delivers to Brownfield?",
+    "a": "No. A license or registration record is not a delivery map. Verify the provider’s program and service area; see the medical delivery guide for an explanation of the rules."
+  }
+]} />
   </section>
 
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Oxford County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/bethel-dispensary-guide">Bethel</a></li>
-      <li><a href="/guides/denmark-dispensary-guide">Denmark</a></li>
-      <li><a href="/guides/fryeburg-dispensary-guide">Fryeburg</a></li>
-      <li><a href="/guides/harrison-dispensary-guide">Harrison</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/brownfield-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "How many dispensaries are in Brownfield, Maine?", a: "Brownfield has 2 medical cannabis dispensaries: Clean Green (medical/delivery at 349 Center Conway Rd, 207-935-1128) and Greener Evolutions (medical/delivery, 207-370-8867). Both are delivery-based." },
-        { q: "Does Brownfield allow recreational cannabis?", a: "Yes. Brownfield has opted in to recreational cannabis but currently only medical dispensaries operate in town." },
-        { q: "What makes Brownfield's dispensaries unique?", a: "Both operate primarily as delivery-based dispensaries. Greener Evolutions emphasizes small-batch organic cannabis products." },
-        { q: "Why is Brownfield significant for cannabis delivery?", a: "With only 1,200 residents but serving a wide rural radius via delivery, Brownfield operators fill a critical gap in the Oxford County cannabis supply chain." }
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
+  <p class="disclaimer">This guide is informational. Confirm a provider’s current registration, address and service directly before visiting.</p>
+  <p><a href="/about/corrections#brownfield-hiram-cornish-license-records">Read what we corrected in this guide</a>.</p>
   <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <section id="hub-cross-links">
+    <h2>Related guides</h2>
+    <AutoRelated currentPath="/guides/brownfield-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
+  </section>
 </CityGuide>
 
+<style>
+  .town-contents { margin-bottom: 2.5rem; }
+  .town-contents p, .town-contents ul, .town-contents li { margin-block: 0; }
+  .town-contents a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  section[id] { scroll-margin-top: 6rem; }
+</style>
