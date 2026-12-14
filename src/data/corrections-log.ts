@@ -65,6 +65,43 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-14",
+    "slug": "porter-parsonsfield-limington-license-records",
+    "title": "Porter, Parsonsfield and Limington: corrected retail license records",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "The town guides said Parsonsfield had no cannabis retailers, treated absence of records as proof of municipal policy, or repeated unverified delivery and travel claims.",
+    "what_is_correct": "The November 30 state file shows two active adult-use Store licenses with Parsonsfield as the licensed city, plus a separate conditional Store record. Neither Porter nor Limington has an active Store license in that extract. The separate medical files show no active dispensary or caregiver retail-town matches for the three towns. A record is not confirmation of service, hours or local authorization at another address.",
+    "verified_via": [
+      {
+        "label": "Maine OCP adult-use license data",
+        "url": "https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search"
+      },
+      {
+        "label": "Maine OCP medical registrant data",
+        "url": "https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search"
+      },
+      {
+        "label": "Parsonsfield Code Enforcement",
+        "url": "https://www.parsonsfield.org/1239/Code-Enforcement"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Porter Dispensary Guide",
+        "href": "/guides/porter-dispensary-guide"
+      },
+      {
+        "name": "Parsonsfield Dispensary Guide",
+        "href": "/guides/parsonsfield-dispensary-guide"
+      },
+      {
+        "name": "Limington Dispensary Guide",
+        "href": "/guides/limington-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
     "slug": "brownfield-hiram-cornish-license-records",
     "title": "Brownfield, Hiram and Cornish: separate state license records from local rules",
     "severity": "material",
