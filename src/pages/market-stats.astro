@@ -6,13 +6,12 @@ import CiteThis from '../components/CiteThis.astro';
 import LeadMailtoForm from '../components/LeadMailtoForm.astro';
 import ChartBar from '../components/ChartBar.astro';
 import ChartStackedBar from '../components/ChartStackedBar.astro';
-import ChartTierList from '../components/ChartTierList.astro';
 import { chartById } from '../data/market-stats/chart-lookup.ts';
 import { getSiteStats } from '../lib/site-stats';
 
 const article = {
   author: 'Eliot Nash', authorId: 'eliot-nash', publishDate: '2026-01-05',
-  modifiedDate: '2026-12-11', section: 'Market Data'
+  modifiedDate: '2026-12-14', section: 'Market Data'
 };
 
 const siteStats = getSiteStats();
@@ -30,24 +29,24 @@ const liveOcp = siteStats.currentOcpLicenseeRoster!;
 // MRS-adult-use-cannabis-taxable filings, reconciled to OCP annual totals.
 const auSalesHistory = [
   { year: "2020*",   sales: 4.35,      transactions: null,   avgPrice: null,  notes: "Partial year — adult-use retail launched Oct 2020" },
-  { year: "2021",    sales: 82.0,      transactions: "1.85M", avgPrice: "$11.85", notes: "First full year" },
-  { year: "2022",    sales: 158.9,     transactions: "3.05M", avgPrice: "$9.10",  notes: "+93.8% YoY" },
-  { year: "2023",    sales: 216.9,     transactions: "4.10M", avgPrice: "$8.05",  notes: "+36.5% YoY; OCP adult-use annual report" },
-  { year: "2024",    sales: 243.9,     transactions: "4.62M", avgPrice: "$7.25",  notes: "+12.4% YoY; OCP adult-use annual report (28-B M.R.S. §113)" },
+  { year: "2021",    sales: 82.0,      transactions: "1.85M", avgPrice: "$12.75", notes: "First full year" },
+  { year: "2022",    sales: 158.9,     transactions: "3.05M", avgPrice: "$9.23",  notes: "+93.8% YoY" },
+  { year: "2023",    sales: 216.9,     transactions: "4.10M", avgPrice: "$7.77",  notes: "+36.5% YoY; OCP adult-use annual report" },
+  { year: "2024",    sales: 243.9,     transactions: "4.62M", avgPrice: "$7.24",  notes: "+12.4% YoY; OCP adult-use annual report (28-B M.R.S. §113)" },
   { year: "2025",    sales: 246.4,     transactions: "4.84M", avgPrice: "$6.62",  notes: "+1.0% YoY; market plateau, OCP data release Jan 2026" },
-  { year: "H1 2026", sales: 119.95,    transactions: "2.44M", avgPrice: "$6.10",  notes: "On pace for $244–248M annualized (Jan–Jun 2026)" }
+  { year: "H1 2026", sales: 119.95,    transactions: "2.44M", avgPrice: "$6.10",  notes: "Preliminary first-half snapshot only" }
 ];
 
 // Multi-year medical program series — OCP MMCP Annual Reports, 22 M.R.S. §2430-N
 const medicalHistory = [
-  { year: 2021, certifications: 105143, providers: 611,  caregivers: 3257, dispensaries: null,  employees: null,    notes: "Provider count first published at year-end 2020 baseline" },
-  { year: 2022, certifications: 106164, providers: 649,  caregivers: 2276, dispensaries: 35,    employees: null,    notes: "Dispensary cap expired January 2021; first registration reports" },
-  { year: 2023, certifications: 109001, providers: 722,  caregivers: 1763, dispensaries: 60,    employees: null,    notes: "Caregiver exodus continues; PL 2023 c. 365 caregiver framework" },
-  { year: 2024, certifications: 110484, providers: 752,  caregivers: 1677, dispensaries: 70,    employees: 4358,   notes: "RIC system two-year cycle begins (July 1, 2024)" },
-  { year: 2025, certifications: 112547, providers: 777,  caregivers: 1539, dispensaries: 90,    employees: 5291,   notes: "Dispensaries +28.5%; employees +21.4%; providers +8.3%" }
+  { year: 2021, certifications: 105143, providers: 649,  caregivers: 3032, dispensaries: null,  employees: null,    notes: "Provider count as reported in the 2025 annual report" },
+  { year: 2022, certifications: 106164, providers: 722,  caregivers: 2276, dispensaries: 35,    employees: null,    notes: "Dispensary cap expired January 2021; first registration reports" },
+  { year: 2023, certifications: 109001, providers: 752,  caregivers: 1763, dispensaries: 60,    employees: null,    notes: "Caregiver exodus continues; PL 2023 c. 365 caregiver framework" },
+  { year: 2024, certifications: 110484, providers: 777,  caregivers: 1677, dispensaries: 70,    employees: 4358,   notes: "RIC system two-year cycle begins (July 1, 2024)" },
+  { year: 2025, certifications: 112547, providers: 808,  caregivers: 1539, dispensaries: 90,    employees: 5291,   notes: "Dispensaries +28.6%; employees +21.4%; providers +4.0%" }
 ];
 
-// Multi-year tax revenue — AUCP cumulative fund receipts (from mainecannabis.org
+// Multi-year tax revenue — Adult-use revenue reported by OCP (from mainecannabis.org
 // table reconciled to OCP annual reports) + medical sales tax to General Fund.
 const taxHistory = [
   { year: 2020, auFundRevenue: 1.55,    medSalesTaxGF: null,  notes: "Partial year — adult-use launched Oct 9, 2020" },
@@ -76,29 +75,30 @@ const countyShare = [
 
 // Establishments breakdown — OCP 2025 Annual Report (Dec 31, 2025 snapshot)
 const estabTypes: Array<{type: string; count: number; growth: string; notes?: string}> = [
-  { type: "Cannabis Retail Stores (Tier 1)",   count: 180, growth: "+11 net (2024→25)", notes: "Largest single tier; covers adult-use dispensaries" },
-  { type: "Cultivation Facilities (Tier 2)",   count: 78,  growth: "−2 net (2024→25)", notes: "Net consolidation since 2023 high" },
-  { type: "Products Manufacturing (Tier 3)",   count: 81,  growth: "+6 net (2024→25)", notes: "Edibles + concentrates growth" },
-  { type: "Testing Facilities (Tier 4)",       count: 4,   growth: "Flat", notes: "Four licensed certified testing facilities" },
-  { type: "Total Active Adult-Use Establishments", count: 343, growth: "+11% (300 → 343 across 2023→2025)", notes: "All license types" }
+  { type: "Cannabis Retail Stores",   count: 180, growth: "+11 net (2024→25)", notes: "Adult-use retail Store licenses" },
+  { type: "Cultivation Facilities",   count: 78,  growth: "−9 net (2024→25)", notes: "All cultivation tiers and nurseries" },
+  { type: "Products Manufacturing",   count: 81,  growth: "+7 net (2024→25)", notes: "Manufacturing licenses" },
+  { type: "Testing Facilities",       count: 4,   growth: "Flat", notes: "Four active testing-facility licenses" },
+  { type: "Total Active Adult-Use Establishments", count: 343, growth: "+2.7% (334 → 343)", notes: "All license types" }
 ];
 
-// Product mix snapshot — Dec 2025 OCP release
+// OCP 2025 AUCP annual report, Figure 10. Dollar figures are rounded for display.
 const productMix = [
-  { category: "Usable cannabis (flower, pre-rolls, trim)", sharePct: 52.0, dec2025Sales: 10.7, notes: "Largest segment; flower alone at ~$6.30/g in Dec 2025" },
-  { category: "Concentrates (vapes, wax, resin, dabs)",   sharePct: 30.7, dec2025Sales: 6.25, notes: "Second-largest; premium tier driving growth" },
-  { category: "Infused products (edibles, beverages, topicals)", sharePct: 17.3, dec2025Sales: 3.10, notes: "Beverages +15% YoY nationally (BDSA, Q1 2026); outpacing pre-rolls in new launches" }
+  { category: "Usable cannabis", sharePct: 55.74, annualSales: 137.353497, notes: "Flower, shake/trim and pre-rolls" },
+  { category: "Plants", sharePct: 0.07, annualSales: 0.182877, notes: "Seeds and seedlings" },
+  { category: "Concentrates", sharePct: 29.16, annualSales: 71.865777, notes: "Includes vape products and infused pre-rolls" },
+  { category: "Infused products", sharePct: 15.02, annualSales: 37.021908, notes: "Includes edibles, drinks and topicals" }
 ];
 
 // Tax-regime change effective Jan 1, 2026 (P.L. 2025, ch. 388 — biennial budget)
 const taxDelta = [
   { item: "Retail sales tax on adult-use cannabis",   before: "10.0%",  after: "14.0%",  delta: "+4.0 pp",          source: "Maine Morning Star (Dec 2025); biennial budget" },
-  { item: "Excise tax — flower (per lb)",              before: "$335",   after: "$223",   delta: "−$112 (−33.4%)",    source: "Maine Morning Star; MRS" },
-  { item: "Excise tax — trim (per lb)",                before: "$94",    after: "$63",    delta: "−$31 (−33.0%)",     source: "Maine Morning Star; MRS" },
-  { item: "Excise tax — mature plants (each)",         before: "$35",    after: "$23",    delta: "−$12 (−34.3%)",     source: "Maine Morning Star; MRS" },
-  { item: "Excise tax — immature plants (each)",       before: "$1.50",  after: "$1.00",  delta: "−$0.50 (−33.3%)",   source: "Maine Morning Star; MRS" },
-  { item: "Excise tax — seeds (each)",                 before: "$0.35",  after: "$0.20",  delta: "−$0.15 (−42.9%)",   source: "Maine Morning Star; MRS" },
-  { item: "Medical patients (sales tax only, no excise)", before: "5.5%",   after: "5.5%",   delta: "No change",        source: "22 M.R.S. §2430-N" }
+  { item: "Excise tax — flower (per lb)",              before: "$335",   after: "$223",   delta: "−$112 (−33.4%)",    source: "36 M.R.S. §4923" },
+  { item: "Excise tax — trim (per lb)",                before: "$94",    after: "$63",    delta: "−$31 (−33.0%)",     source: "36 M.R.S. §4923" },
+  { item: "Excise tax — mature plants (each)",         before: "$35",    after: "$23",    delta: "−$12 (−34.3%)",     source: "36 M.R.S. §4923" },
+  { item: "Excise tax — immature plants (each)",       before: "$1.50",  after: "$1.00",  delta: "−$0.50 (−33.3%)",   source: "36 M.R.S. §4923" },
+  { item: "Excise tax — seeds (each)",                 before: "$0.30",  after: "$0.20",  delta: "−$0.10 (−33.3%)",   source: "36 M.R.S. §4923" },
+  { item: "Medical retail sales tax", before: "5.5% general; 8% prepared food", after: "5.5% general; 8% prepared food", delta: "No change from the adult-use reset", source: "Maine Revenue Services" }
 ];
 
 // ---------------------------------------------------------------------------
@@ -156,13 +156,6 @@ const nationalPricing = [
 ];
 
 // Federal regulatory status — three-tier current as of 2026-07-09
-const federalStatus = [
-  { item: "FDA-approved marijuana products (e.g., Marinol, Epidiolex analogues)", status: "Schedule III (effective Apr 22, 2026)",  source: "DEA marijuana rescheduling page; 91 FR doc 2026-08176" },
-  { item: "State-licensed medical cannabis (incl. Maine MMCP)", status: "Schedule III (effective Apr 22, 2026)",  source: "DEA; DOJ OPA media 1437441" },
-  { item: "Adult-use (recreational) cannabis — all 24 legal states", status: "Schedule I (unchanged at federal level)",  source: "21 U.S.C. §812; 21 CFR §1308.11" },
-  { item: "Hemp / CBD / delta-8 THC products", status: "Federally legal under 0.3% delta-9 THC — changing Nov 12, 2026 to total-THC standard + 0.4 mg/container cap, contested by H.R. 7024 / H.R. 7010 / Senate delay bills", source: "2018 Farm Bill §10113; 2026 Appropriations §781; CRS IF13136" },
-  { item: "Broader Schedule I → III rescheduling NPRM (covers all marijuana)", status: "Proposed as of the July 2026 snapshot; see the DEA docket for later orders",  source: "DEA Hearing Facility; 91 FR 22777" }
-];
 
 // Criminal-justice context — federal marijuana arrest trend
 const federalArrests = [
@@ -194,15 +187,15 @@ const nhSources = {
 };
 const faqItems = [
   { question: "How much did Maine’s adult-use cannabis market sell in 2025?", answer: `Maine's adult-use (recreational) cannabis market generated $246.4 million in retail sales across 4.84 million individual transactions during calendar year 2025 — a 1.0% increase over the $243.9M sold in 2024 (Office of Cannabis Policy, Adult Use Cannabis Program 2025 Annual Report). As of Dec. 31, 2025, the OCP counted ${siteStats.activeAdultUseRetailStores} active licensed cannabis retail stores. Separately, the dated live OCP licensee-search roster shows ${liveOcp.auRetailStores} active Store entries in ${liveOcp.auMunicipalities} municipalities as of ${liveOcp.auAsOf}; the two counts use different definitions and do not establish a trend. Separately, preliminary January–June 2026 sales totaled $119.95M across about 2.44 million transactions. These are not full-year results.` },
-  { question: "Has Maine's cannabis market kept growing, or is it plateauing?", answer: `Adult-use sales plateaued in 2025 (+1.0% YoY) after three consecutive years of double-digit growth: 2022 (+93.8%), 2023 (+36.5%), 2024 (+12.4%), 2025 (+1.0%). The plateau shows up across three OCP-reported metrics simultaneously: total dollars flat, total transactions up modestly (+4.7%), and average flower price declining (−8.6%, from $7.25 to $6.62 per gram). Together those metrics indicate the market is now a redistribution story — total consumer spend flat, but pricing is being competed away to consumers while operators absorb the margin compression. The market-pulse interpretation: Maine has moved from "growth at all costs" (2021–2023) through "rationalization" (2024) and into "maturation/consolidation" (2025–2026). Industry analysts at MJBizDaily and Cannabismarketcap describe the 2026 national picture similarly — hundreds of operators exiting, stronger MSOs absorbing market share — but Maine-specific dynamics (tourism, the caregiver program, and the Jan 1 2026 tax-restructuring) shape the local outcome.` },
-  { question: "How much tax revenue does Maine collect from cannabis?", answer: `Maine collected approximately $43.72 million in Adult Use Cannabis Program (AUCP) registration-and-fee revenue during calendar year 2025 (per the OCP 2025 MMCP and AUCP annual reports via mainecannabis.org; revenue category = AUCP total revenue). On top of that, an estimated $14.28 million in sales tax revenue was deposited into the General Fund from medical cannabis in fiscal year 2025 (July 1, 2024 – June 30, 2025), reflecting the 5.5% state sales tax on cannabis sales (8% on edible cannabis products as prepared food). Cumulative AUCP revenue since adult-use sales began in 2020 totals roughly $163 million through FY2025. The January 1, 2026 biennial budget restructure (P.L. 2025, ch. 388) cut cultivation excise taxes by 30–43% but raised the retail sales tax on adult-use cannabis from 10.0% to 14.0% — a net ~$5.2M annual revenue uplift to the General Fund per the Dept. of Administrative and Financial Services fiscal note.` },
-  { question: "What is the average price per gram of cannabis flower in Maine?", answer: `The OCP-reported average retail price of adult-use cannabis flower was $6.62 per gram in calendar year 2025, down from $7.25 in 2024 (an 8.6% decline). On a monthly basis, December 2025 alone averaged $6.30/gram — the lowest full-month price OCP has reported — with the first half of 2026 (Jan–Jun) running at a $6.10 year-to-date average. The lower bound is set by wholesale cultivator margins and the $223/lb flower excise tax effective Jan 1, 2026 (down from the prior $335/lb). <strong>How Maine compares nationally</strong>: the cleanest direct national comparable is Headset's June 2026 retail-POS tracker (12-market panel), which reports $8.94 per gram for single-gram packages and $3.62 per gram equivalized across all package sizes. The previously-cited $8.92/gram national average traces to Cannabis Benchmarks 2025 via Cannabis Promotions (an aggregator); Headset's $8.94 is the same data point with a one-step-fresher primary trail. Those national figures use different package-size methods and are not like-for-like comparisons with Maine’s statewide average. The cheapest state in the cannabispromotions 2025 table is Michigan at $3.80/gram; the most expensive is Illinois at $15.80/gram. Premium indoor-grown flower typically retails 30–50% above the average, putting top-shelf eighths at $30–$45 before tax.` },
+  { question: "Has Maine's cannabis market kept growing, or is it plateauing?", answer: `OCP reported about 1% growth in adult-use sales in calendar 2025. It recorded $246.4 million in sales and about 4.84 million transactions. The average adult-use cannabis price per gram was $6.62, down from $7.24 in 2024. These are statewide totals and averages, not evidence of an individual operator’s costs or margins.` },
+  { question: "How much tax revenue does Maine collect from cannabis?", answer: `The <a href="https://www.legislature.maine.gov/doc/12333#page=17">2025 medical annual report</a> records estimated medical sales-tax deposits into the General Fund of $14.28 million in FY2025, down from $15.06 million in FY2024. It does not explain the decline. The adult-use receipts table uses calendar years and a different measure. <a href="https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">Maine Revenue Services</a> lists a 14% adult-use retail sales tax beginning January 1, 2026; medical retail sales are generally taxed at 5.5%, or 8% for prepared food containing medical cannabis.` },
+  { question: "What average price per gram does Maine report?", answer: `OCP reported $6.62 per gram for adult-use cannabis in calendar 2025, down from $7.24 in 2024. This is the statewide annual report measure, not a figure for single-gram flower packages. Compare only price series with the same reporting period and package-size method.` },
   { question: "Where is Maine cannabis revenue concentrated geographically?", answer: `A large share of Maine’s recorded adult-use retail sales is in York and Cumberland counties. The county table uses modeled shares, not customer-residence data. The Maine Office of Cannabis Policy found that counties closer to the New Hampshire border tended to record higher sales per adult resident; that association does not tell us what share came from New Hampshire customers.` },
   { question: "How many municipalities in Maine have opted in to adult-use cannabis retail?", answer: `The OCP's downloadable live licensee-search roster identifies active adult-use Store entries in ${liveOcp.auMunicipalities} municipalities as of ${liveOcp.auAsOf}. That is a roster-based storefront footprint, not a statewide opt-in count: a municipality may authorize adult-use retail without an active Store entry, and licensing records can use mailing or host-municipality data differently. The MDG Municipal Authorization Tracker distinguishes OCP-recorded retail authorization from no recorded authorization; absence of a record is not an opt-out. Check current local rules with the town clerk.` },
   { question: "What do the first-half 2026 sales figures show?", answer: `The available January–June 2026 figures show $119.95 million in adult-use retail sales and 2.44 million transactions. That is a first-half snapshot, not a full-year total. The 2025 annual report's active store count and the July 2026 roster count use different definitions and do not show whether the number of operators grew or shrank.` },
   { question: "How does the Maine cannabis market compare to the US as a whole?", answer: `Maine's $246.4 million adult-use market is a small fraction of the US total — Statista (2026, cited via Flowhub) projects the US cannabis market at $47 billion in 2026 and $55.4 billion by 2030 at a 3.36% CAGR. Maine's 2024 actual (and 2025 actual as reported by OCP) represents roughly 0.5% of total US legal cannabis spend — comparable to its 0.4% share of US population, meaning Maine is a per-capita-consistent market, not an over- or under-performer. On a per-resident basis, Maine's $176/capita adult-use spend (CY2025) sits close to the national median estimated by BDSA per-state breakdowns. The US market itself is bifurcating: mature states (Colorado, California, Oregon) are showing flat or declining revenue per the December 2025 Whitney Economics downward revision ($29.1–29.6B 2025 forecast vs $30.1B 2024 actual), while newer legal states (New York, New Mexico, Missouri) are still in ramp. Maine's 2025 plateau mirrors the mature-state pattern, which is the right read of the data — the national story is "growth by geography, plateau by maturity."` },
   { question: "How many Americans use cannabis, and what does that say about demand in Maine?", answer: `SAMHSA’s 2024 National Survey on Drug Use and Health estimated that 15.4% of U.S. residents age 12 and older used cannabis in the prior month. That survey measures people; Maine’s adult-use retail data count transactions, including repeat purchases. Neither figure establishes what proportion of Maine’s sales came from visitors or from any particular state.` },
-  { question: "What was the federal cannabis scheduling picture in July 2026?", answer: `As of July 9, 2026, federal cannabis regulation is in a three-tier transitional state: (1) <strong>FDA-approved marijuana products</strong> (e.g., Marinol) and <strong>state-licensed medical cannabis</strong> — including Maine's Medical Use of Cannabis Program — are <strong>Schedule III</strong> as of April 22, 2026, per DEA final rule (91 FR doc 2026-08176); (2) <strong>adult-use (recreational) cannabis</strong> in all 24 legal states — including Maine's Adult Use Cannabis Program — remains <strong>Schedule I</strong> at the federal level under 21 U.S.C. §812 and 21 CFR §1308.11; (3) the <strong>broader Schedule I → III rescheduling NPRM</strong> that would reclassify all marijuana (including adult-use) is pending a DEA Administrative Law Judge hearing that ran June 29 – July 15, 2026. The Schedule III status for state medical programs is a meaningful change: cannabis businesses can now take ordinary business deductions (the 280E barrier that drove ~$15B in excess federal tax since 2018 per Whitney Economics), at least for medical revenue. Adult-use revenue remains 280E-blocked. For Maine operators, the practical implications are: medical-side operators gain a federal tax deduction; adult-use operators wait on the ALJ outcome; and 280E remains the single largest non-tax expense for adult-use operators nationally.` }
+  { question: "What was the federal cannabis scheduling picture in July 2026?", answer: `The <a href="https://www.federalregister.gov/d/2026-08176">April 28, 2026 federal rule</a> moved in-scope FDA-approved and qualifying state-medical marijuana products to Schedule III. It was not a blanket rescheduling of adult-use marijuana. State authorization and federal registration are distinct, and the rule does not establish that every medical operator or transaction qualifies for a tax deduction.` }
 ];
 
 const faqPageJsonLd = JSON.stringify({
@@ -528,11 +521,12 @@ Source page: https://mainedispensaryguide.com/market-stats`;
   <div class="article-header">
     <h1>Maine Cannabis Market Stats</h1>
     <p class="subtitle">Multi-year data on sales, establishments, county concentration, products, and tax revenue — for journalists, operators, researchers, and municipal officials.</p>
+    <p class="last-updated">Updated <time datetime={article.modifiedDate}>December 14, 2026</time></p>
     <p class="last-updated">Annual sales: calendar year 2025 · Preliminary 2026 sales: January–June · Latest license export reviewed here: October 31, 2026.</p>
   </div>
 
   <p class="answer-capsule">
-    <strong>Maine's adult-use cannabis market generated $246.4 million in retail sales across 4.84 million individual transactions in 2025 — a 1.0% YoY increase and the smallest year-over-year gain since the program launched in October 2020.</strong> The OCP 2025 Annual Report counted {siteStats.activeAdultUseRetailStores} active adult-use retail stores statewide at year-end. The dated live OCP licensee-search roster separately identifies {liveOcp.auRetailStores} active Store entries in {liveOcp.auMunicipalities} municipalities as of {liveOcp.auAsOf}. Average flower price stabilized at $6.62/gram (down 8.6% YoY from $7.25). York and Cumberland counties accounted for 59% of adult-use sales in <a href={nhSources.ocpCounties}>OCP’s 2024 comparison</a>. Maine flower retails ~26% below the $8.94 single-gram national average (Headset June 2026; <a href="#national-context">see national context below</a>). The first half of 2026 (Jan–Jun) posted $119.95M across 2.44M transactions at a $6.10/gram year-to-date average. These figures are preliminary and do not cover the full year.
+    <strong>Maine's adult-use cannabis market generated $246.4 million in retail sales across 4.84 million individual transactions in 2025 — a 1.0% YoY increase and the smallest year-over-year gain since the program launched in October 2020.</strong> The OCP 2025 Annual Report counted {siteStats.activeAdultUseRetailStores} active adult-use retail stores statewide at year-end. The dated live OCP licensee-search roster separately identifies {liveOcp.auRetailStores} active Store entries in {liveOcp.auMunicipalities} municipalities as of {liveOcp.auAsOf}. OCP reported an average adult-use cannabis price of $6.62 per gram, down from $7.24 in 2024. York and Cumberland counties accounted for 59% of adult-use sales in <a href={nhSources.ocpCounties}>OCP’s 2024 comparison</a>. The first half of 2026 (Jan–Jun) posted $119.95M across 2.44M transactions at a $6.10/gram year-to-date average. These figures are preliminary and do not cover the full year.
   </p>
 
   <nav class="toc">
@@ -570,7 +564,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
         <p class="sub">+4.7% YoY</p>
       </div>
       <div class="headline-card">
-        <p class="label">Avg Flower Price</p>
+        <p class="label">Avg Price per Gram</p>
         <p class="num">$6.62/g</p>
         <p class="sub">−8.6% YoY</p>
       </div>
@@ -587,7 +581,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       <div class="headline-card">
         <p class="label">Medical Dispensaries</p>
         <p class="num">90</p>
-        <p class="sub">+28.5% YoY (MMCP 2025)</p>
+        <p class="sub">+28.6% YoY (MMCP 2025)</p>
       </div>
       <div class="headline-card">
         <p class="label">Medical Dispensary Retail</p>
@@ -595,22 +589,22 @@ Source page: https://mainedispensaryguide.com/market-stats`;
         <p class="sub">+34.7% YoY</p>
       </div>
       <div class="headline-card">
-        <p class="label">Medical Patient Certifications</p>
+        <p class="label">Printed Medical Certifications</p>
         <p class="num">112,547</p>
-        <p class="sub">+1.8% YoY (2025)</p>
+        <p class="sub">+1.8% YoY; includes reprints</p>
       </div>
       <div class="headline-card">
         <p class="label">Active Medical Providers</p>
         <p class="num">808</p>
-        <p class="sub">+8.3% YoY</p>
+        <p class="sub">+4.0% YoY</p>
       </div>
       <div class="headline-card">
         <p class="label">Registered Caregivers</p>
         <p class="num">1,539</p>
-        <p class="sub">−8.2% YoY (exodus)</p>
+        <p class="sub">−8.2% YoY</p>
       </div>
       <div class="headline-card">
-        <p class="label">AUCP Tax Revenue (calendar 2025)</p>
+        <p class="label">Total Adult-Use State Revenue (CY2025)</p>
         <p class="num">$43.72M</p>
         <p class="sub">+7.3% YoY</p>
       </div>
@@ -656,7 +650,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
           <th class="num-col">Retail Sales ($M)</th>
           <th class="num-col">YoY Change</th>
           <th class="num-col">Transactions</th>
-          <th class="num-col">Avg Flower Price</th>
+          <th class="num-col">Avg Price per Gram</th>
           <th>Notes</th>
         </tr>
       </thead>
@@ -691,7 +685,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       <li><strong>The launch ramp (2021) added $77.6M</strong> in year-one sales — a 19x jump off the $4.35M partial-year 2020 base. This is the period when supply, consumer awareness, and store count were all ramping together.</li>
       <li><strong>Growth years (2022–2024) added $161.9M</strong> in cumulative incremental sales — roughly $54M of growth per year, driven by new store openings and price normalization.</li>
       <li><strong>The plateau (2025) added only $2.5M</strong> over 2024. But: average price fell $0.63/gram (8.6%), implying that the <em>physical units sold</em> grew faster than dollar revenue. Per the Marijuana Herald December 2025 readout, unit volume in December 2025 alone was 388,831 transactions — consistent with steady volume growth on a price-deflated basis.</li>
-      <li><strong>H1 2026 numbers</strong> ($119.95M, 2.44M transactions, $6.10/g YTD) are <em>consistent with</em> an annualized total of $244–248M for full-year 2026 — i.e., another plateau year. There is no evidence in the H1 data of a Q2 acceleration that would project back to a 2026 total above $250M.</li>
+      <li><strong>H1 2026:</strong> $119.95M, 2.44M transactions and $6.10 per gram are preliminary January–June figures. Compare with the same months in the <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP retail sales series</a>, not a full prior year.</li>
     </ul>
   </section>
 
@@ -723,14 +717,14 @@ Source page: https://mainedispensaryguide.com/market-stats`;
     </table>
 
     <p class="stat-source">
-      Source: OCP Adult Use Cannabis Program 2024 + 2025 Annual Reports (28-B M.R.S. §113). Note the difference between <em>active</em> (currently licensed) and <em>operating</em> (currently open and selling) — Maine's licensed-but-not-yet-operating gap is usually 5–15% of the active total. The cross-program contrast is sharp: adult-use retailer counts are flat, while medical dispensary counts (<a href="#medical-program">see below</a>) grew 28.5% in 2025.
+      Source: <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=8">OCP 2025 Adult Use Annual Report, Figures 3–5</a>. Active retail licenses rose from 169 to 180 in this comparison. Active licensing does not prove an outlet is open and selling.
     </p>
   </section>
 
   <section id="medical-program">
     <h2>Medical Program, 2021 – 2025</h2>
 
-    <p>The Maine Medical Use of Cannabis Program (MMCP) is the older of the two regulated cannabis markets and behaves counter-cyclically to adult-use. As adult-use plateaued in 2025, medical patient certifications, medical providers, and registered dispensaries all grew — while the caregiver population continued its multi-year decline.</p>
+    <p>The Maine Medical Use of Cannabis Program (MMCP) is the older of the two regulated cannabis markets and is reported separately from adult-use. As adult-use plateaued in 2025, medical patient certifications, medical providers, and registered dispensaries all grew — while the caregiver population continued its multi-year decline.</p>
 
     <table class="year-table" aria-label="Maine medical cannabis program metrics 2021 to 2025">
       <caption>Table 3 — MMCP key indicators, 2021–2025. Source: OCP MMCP Annual Reports to the Legislature (22 M.R.S. §2430-N).</caption>
@@ -766,14 +760,14 @@ Source page: https://mainedispensaryguide.com/market-stats`;
 
     <h3>What the medical numbers show</h3>
     <ul>
-      <li><strong>Dispensaries grew fastest.</strong> Registered medical dispensaries grew from 35 (2022) → 60 (2023) → 70 (2024) → 90 (2025), a 28.5% YoY expansion in 2025 alone — and 46 → 62 retail locations, +34.7% YoY. The 2025 expansion was fueled by caregivers who transitioned to formal dispensary status after the January 2021 dispensary-cap expiration and the PL 2023 c. 365 framework.</li>
-      <li><strong>Patient volume is steady, not surging.</strong> Certifications grew 1.8% YoY in 2025 — slower than 2024 (+1.4%) but still positive. Compare this to the mature, flat-to-declining patient-count patterns in mature markets like Colorado or Oregon.</li>
-      <li><strong>The caregiver population is shrinking.</strong> 1,539 active caregivers at year-end 2025 vs 1,677 in 2024 (−8.2%) — the seventh consecutive year of decline since the 2021 peak of 3,257. The caregiver exodus reflects PL 2023 c. 365 + PL 2023 c. 679 framework tightening, plus caregiver-to-dispensary transitions.</li>
-      <li><strong>Provider count continues to climb.</strong> 808 active certifying providers in 2025 vs 777 in 2024 — a 3.9% increase, smaller than prior years. Providers remain concentrated: the top 10 (out of 808) issued 83,636 of 112,547 certifications (74.3% of all printed certifications statewide in 2025).</li>
+      <li><strong>More dispensary registrations.</strong> OCP reported 35 registrations in 2022, 60 in 2023, 70 in 2024 and 90 in 2025. The report separately lists 62 dispensary retail locations in 2025.</li>
+      <li><strong>Certifications, not unique patients.</strong> Printed certifications rose from 110,484 in 2024 to 112,547 in 2025, up 1.8%. The totals include reprints.</li>
+      <li><strong>Fewer registered caregivers.</strong> OCP counted 3,032 in 2021, 1,677 in 2024 and 1,539 at year-end 2025. The 2025 count was down 8.2% from 2024.</li>
+      <li><strong>Provider count continues to climb.</strong> 808 active certifying providers in 2025 vs 777 in 2024 — a 4.0% increase, smaller than prior years. Providers remain concentrated: the top 10 (out of 808) issued 83,636 of 112,547 certifications (74.3% of all printed certifications statewide in 2025).</li>
     </ul>
 
     <Callout title="Caregiver context" type="note">
-      286 registered caregivers reported operating a caregiver retail store in 2025 (MMCP 2025 Annual Report §4.2). Combined with the 62 registered medical-dispensary retail locations, Maine now has <strong>348 storefront-style medical retail points of sale</strong> — vs 180 adult-use retail stores. This makes the regulated medical side structurally larger than the adult-use side by storefront count, even though adult-use gross revenue ($246.4M) clearly exceeds the medical side's retail share.
+      OCP’s medical annual report separately counts 286 caregivers who reported operating a retail store and 62 dispensary retail locations. These measures are not an audit of distinct open storefronts and cannot be directly compared with active adult-use Store licenses.
     </Callout>
   </section>
 
@@ -827,7 +821,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
 
   <section class="border-brief" aria-labelledby="new-hampshire-outlook">
     <h2 id="new-hampshire-outlook" tabindex="-1">New Hampshire cannabis legislation: what it could mean for Maine</h2>
-    <p class="last-updated">Legislative outlook updated <time datetime={article.modifiedDate}>December 11, 2026</time>. The sales tables above keep their original reporting periods.</p>
+    <p class="last-updated">Legislative outlook updated <time datetime="2026-12-11">December 11, 2026</time>. The sales tables above keep their original reporting periods.</p>
     <p><strong>New Hampshire hasn’t opened an adult-use retail market.</strong> Its House passed <a href={nhSources.docket}>HB 186</a> in January 2026, but the Senate tabled it in March. The official docket shows it died at the December 2 adjournment. New Hampshire’s <a href={nhSources.medical}>therapeutic program</a> and <a href={nhSources.possession}>separate personal-possession rules</a> are not an adult-use licensing system.</p>
     <p><strong>What’s new:</strong> The <a href={nhSources.requests}>General Court’s 2027 drafting list</a> includes Jared Sullivan’s request on legalization, regulation and funding (LSR 2027-1230) and a separate request on legalization and regulated sales linked to education funding (LSR 2027-0669). These are requests to draft legislation, not enacted law. The list gives the subjects, not final rules, store locations or opening dates.</p>
     <p><strong>What Maine could see:</strong> If New Hampshire eventually licenses stores, and some open near the border, they could draw some trips that now end at Maine stores. A possession-only change would not put new stores on the map. Maine’s <a href={nhSources.ocpBorder}>county sales comparison</a> explains why the border is worth watching, but it cannot tell us how many customers would switch or how much revenue would move.</p>
@@ -837,7 +831,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
   <section id="tax-revenue">
     <h2>Tax Revenue Trajectory, 2020 – 2025</h2>
 
-    <p>Maine raises cannabis tax revenue from two streams: (1) <strong>AUCP fees and excise</strong> collected by the Office of Cannabis Policy, deposited via the State Controller to the General Fund with retention for OCP regulatory operations; and (2) the <strong>5.5% general state sales tax</strong> on medical cannabis (8% on edible cannabis products as prepared food), collected by Maine Revenue Services and deposited in the General Fund. Both streams are reported annually; the figures below combine both.</p>
+    <p>The table compares two separate measures: adult-use program receipts by calendar year and estimated medical cannabis sales-tax deposits into the General Fund by fiscal year. These are not a combined total or a measure of retail sales. See <a href="https://www.legislature.maine.gov/doc/12333#page=17">OCP’s medical annual report, §6</a> for the medical figures.</p>
 
     <table class="year-table" aria-label="Maine cannabis tax revenue 2020 to 2025">
       <caption>Table 5 — Maine cannabis tax revenue, CY2020–CY2025 (AUCP) and FY2024–FY2025 (medical sales tax to GF).</caption>
@@ -868,29 +862,29 @@ Source page: https://mainedispensaryguide.com/market-stats`;
     </table>
 
     <p class="stat-source">
-      Sources: AUCP revenue 2020–2025 ($1.55M / $13.47M / $28.75M / $35.18M / $40.73M / $43.72M) — mainecannabis.org reporting OCP annual reports. Note this is total AUCP receipts (excise + license + registration fees), not the narrower General-Fund-only portion. Medical sales tax ($15.06M FY2024; $14.28M FY2025) — OCP MMCP 2025 Annual Report §6, sourced from Maine Revenue Services (MRS).
+      Sources: AUCP revenue 2020–2025 ($1.55M / $13.47M / $28.75M / $35.18M / $40.73M / $43.72M) — mainecannabis.org reporting OCP annual reports. The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=17">2025 adult-use annual report, Figure 14</a> includes retail sales tax, excise tax, fees and fines in its $43.72M statewide total; that is not the General Fund share. Earlier values are the historical series attributed above. Medical sales tax ($15.06M FY2024; $14.28M FY2025) — OCP MMCP 2025 Annual Report §6, sourced from Maine Revenue Services (MRS).
     </p>
 
     <h3>Reading the numbers</h3>
     <ul>
       <li><strong>AUCP growth has decelerated.</strong> YoY AUCP revenue growth ran 770% (2020→21), 113% (2022), 22% (2023), 16% (2024), and 7% (2025). This mirrors the underlying sales plateau — fixed-fee revenue (license, registration) grows with operator count, while excise-pools-volume grows with sales.</li>
-      <li><strong>Medical sales tax to GF declined.</strong> $15.06M (FY2024) → $14.28M (FY2025), a 5.2% YoY decline. Counter-intuitive given patient-certification growth, but consistent with caregiver-channel sales still going tax-exempt on the caregiver-to-patient transfer.</li>
+      <li><strong>Medical sales-tax deposits declined.</strong> <a href="https://www.legislature.maine.gov/doc/12333#page=17">OCP reported</a> estimated deposits of $15,056,795 in FY2024 and $14,276,222 in FY2025, down 5.2%. The report does not identify a cause. These are tax deposits, not sales volume, and printed certifications are not unique patient counts.</li>
       <li><strong>January 1, 2026 reset.</strong> The biennial budget (P.L. 2025, ch. 388) restructured these effective Jan 1, 2026 — see the next section for the line-by-line changes.</li>
     </ul>
   </section>
 
   <section id="product-mix">
-    <h2>Product Mix (December 2025 Snapshot)</h2>
+    <h2>Product Mix (Calendar 2025)</h2>
 
-    <p>OCP reports adult-use sales split into three product categories. December 2025 — a representative month — provides the cleanest per-category breakdown in the public data.</p>
+    <p>OCP reports four product categories for the calendar year. Usable cannabis was the largest by sales dollars.</p>
 
-    <table class="year-table" aria-label="Maine adult-use cannabis product mix December 2025">
-      <caption>Table 6 — Adult-use sales by product category, December 2025. Source: OCP data release (Jan 2026); Marijuana Herald reporting.</caption>
+    <table class="year-table" aria-label="Maine adult-use cannabis product mix calendar 2025">
+      <caption>Table 6 — Adult-use sales by product category, calendar 2025. Source: OCP annual report, Figure 10.</caption>
       <thead>
         <tr>
           <th>Category</th>
-          <th class="num-col">% of December Sales</th>
-          <th class="num-col">December 2025 Sales ($M)</th>
+          <th class="num-col">% of annual sales</th>
+          <th class="num-col">2025 Sales ($M)</th>
           <th>Trend Notes</th>
         </tr>
       </thead>
@@ -898,29 +892,29 @@ Source page: https://mainedispensaryguide.com/market-stats`;
         {productMix.map(r => (
           <tr>
             <td>{r.category}</td>
-            <td class="num-col">{r.sharePct.toFixed(1)}%</td>
-            <td class="num-col">{r.dec2025Sales.toFixed(2)}</td>
+            <td class="num-col">{r.sharePct.toFixed(2)}%</td>
+            <td class="num-col">{r.annualSales.toFixed(2)}</td>
             <td>{r.notes}</td>
           </tr>
         ))}
         <tr>
-          <td><strong>Total (Dec 2025)</strong></td>
+          <td><strong>Total (CY2025)</strong></td>
           <td class="num-col">100.0%</td>
-          <td class="num-col"><strong>20.05</strong></td>
-          <td>388,831 transactions; $6.30/g avg flower price</td>
+          <td class="num-col"><strong>246.42</strong></td>
+          <td>Statewide gross sales</td>
         </tr>
       </tbody>
     </table>
 
     <p class="stat-source">
-      Sources: OCP data release reported by Marijuana Herald on January 13, 2026. The "infused products" category aggregates edibles, beverages, topicals, and other infused SKUs as reported by OCP. National context: flower + pre-rolls were the only dollar-share-gaining major categories nationally in 2025 (BDSA, 2026 State of the Cannabis Industry); beverages grew +15% YoY in Q1 2025 nationally (BDSA), and the share-of-edibles-and-beverages share of total Maine spend is consistent with the BDSA national mix.
+      Source: <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=11">OCP 2025 Adult Use Annual Report, Figure 10</a>. Shares use the sum of the four reported categories; rounded shares may not add to 100%.
     </p>
   </section>
 
   <section id="tax-reset">
     <h2>January 1, 2026 Tax Reset</h2>
 
-    <p>The biennial budget passed by the 131st Legislature and signed by Governor Mills (P.L. 2025, ch. 388) restructured Maine cannabis taxes effective January 1, 2026. The directional change: lower cultivation excise (30–43% reductions) financed by a higher retail sales tax (10.0% → 14.0%). Medical patients continue to pay only the 5.5% state sales tax on harvested cannabis, unchanged.</p>
+    <p>Effective January 1, 2026, Maine lowered the <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">adult-use cultivation excise rates in §4923</a> and raised the <a href="https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">adult-use retail sales tax</a> from 10% to 14%. These are separate taxes with different payers and tax bases.</p>
 
     <table class="year-table" aria-label="Maine cannabis tax regime changes effective January 1 2026">
       <caption>Table 7 — Maine cannabis tax rates before and after the Jan 1, 2026 reset. Source: Maine Morning Star (Dec 31, 2025); Maine Revenue Services; P.L. 2025, ch. 388.</caption>
@@ -946,39 +940,37 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       </tbody>
     </table>
 
-    <p class="stat-source">
-      Source: Maine Morning Star (December 31, 2025) reporting the biennial budget; Maine Department of Administrative and Financial Services fiscal note; cross-checked against the Federation of Tax Administrators State Taxation and Sales of Recreational Marijuana tracker. The fiscal-note estimate: $15.4M in additional two-year sales-tax revenue (~$5.2M annualized), partially offset by $10.2M in lost two-year excise revenue (~$5.1M annualized). Net biennial revenue impact: ~$5.2M positive to the General Fund.
-    </p>
+    <p class="stat-source">Sources: <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">36 M.R.S. §4923</a> for cultivation excise, and <a href="https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">Maine Revenue Services</a> for retail sales-tax rates.</p>
 
     <h3>What this means in practice</h3>
     <ul>
-      <li><strong>For consumers:</strong> A gram that retailed at $6.62 in December 2025 retails at roughly $6.86 in 2026 (4.0 pp × pretax price / 1.10) — a 3.6% effective shelf-price increase, unless operators absorb the sales-tax difference to keep shelf prices flat.</li>
+      <li><strong>For consumers:</strong> On an unchanged $10 pre-tax price, the total rises from $11.00 to $11.40. That is a 3.6% increase in the tax-inclusive total in this example, not a measured market-wide price change.</li>
       <li><strong>For cultivators:</strong> Excise tax per pound on flower drops from $335 to $223 — a 33.4% reduction. For a cultivator moving 100 lb/month, that is $11,200/month in saved excise (annualized ~$134,400).</li>
-      <li><strong>For processors:</strong> Trim excise drops 33.0%; mature plants 34.3%; immature plants 33.3%; seeds 42.9%. Across a typical product mix, the per-pound effective rate drops roughly a third — meaningful relief for vertically integrated operators who carry the excise on their own wholesale-to-retail handoff.</li>
-      <li><strong>For medical patients:</strong> No change. Patients continue to pay only the 5.5% state sales tax on harvested cannabis, with the 8% rate on edible cannabis products (classified as prepared food), unchanged. The MMCP 2025 Annual Report (§6) attributes the 5.2% YoY decline in medical sales tax revenue to a reweighting of sales channels toward caregiver-to-patient transfers (which are tax-exempt), not to a sales decline.</li>
+      <li><strong>For processors:</strong> The grower’s excise is distinct from a processor’s wholesale price. <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">Section 4923</a> sets different units for flower, trim, plants and seeds. The rate change does not show how much suppliers passed through.</li>
+      <li><strong>For medical patients:</strong> The adult-use rate change does not apply to medical sales. <a href="https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/IB60%20FINAL%20Sales%20of%20Medical%20Cannabis_2025_12_22_0.pdf">MRS Bulletin 60, §§2–3</a> explains that retail sales to patients by caregivers or dispensaries are generally taxable. The general rate is 5.5%; prepared food containing medical cannabis is taxed at 8%. A retail purchase is distinct from a qualifying sale for resale or a transfer that is not a sale.</li>
     </ul>
   </section>
 
   <section id="trends">
     <h2>2026 Trends &amp; Outlook</h2>
 
-    <h3>1. The plateau is the new normal</h3>
-    <p>Maine's adult-use market is no longer in a growth-at-all-costs phase. Total 2026 sales are projected at $244–248M (H1 2026 actual + OCP reporting cadence) — within 1% of 2025. The pricing story tells the real story: average flower price has fallen from $11.85/gram (2021) to $6.62/gram (2025) and now to $6.10/gram YTD in 2026 — a 48.5% five-year decline on the most-purchased SKU. Operators have absorbed both price compression AND the Jan 1, 2026 sales-tax uplift. The survivor is the operator with a tight cost structure and a loyal patient/consumer base; the loser is anyone who grew on the assumption of continued double-digit top-line growth.</p>
+    <h3>1. Growth slowed in 2025; 2026 data here are partial</h3>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/resources/annual-reports">OCP annual report</a> puts 2025 growth at about 1%. The first-half 2026 figures shown here are not a projection or evidence that retailers absorbed the change in sales tax.</p>
 
     <h3>2. Compare like-for-like retail license snapshots</h3>
     <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_31_Oct_2026.csv">OCP October 31, 2026 export (CSV)</a> contains 185 distinct license numbers with status Active and type Store. Multiple rows may belong to the same license. This is a count of licenses, not storefronts, operators, openings, or closures. It should not be compared directly with the separately defined July storefront figure.</p>
 
     <h3>3. The Jan 1, 2026 tax restructure cuts two ways</h3>
-    <p>The 14.0% retail sales tax (up from 10.0%) is a ~3.6% effective shelf-price uplift — modest, but on top of continued wholesale flower-price compression it tightens retail margins further. The 33.4% cultivation excise cut (flower $335 → $223/lb) returns some margin to growers and vertically integrated retailers. Net effect: a slight rebalancing from retail margin to wholesale margin, with Maine's smallest standalone dispensaries (those most exposed to retail-margin compression) the most at risk. For per-store modeling, the <a href="/roi-calculator">ROI calculator</a> accepts the new tax rates; the <a href="/maine-cannabis-tax-calculator">tax calculator</a> shows effective-rate math at any gross-revenue level.</p>
+    <p>The 14% retail sales tax and the $223-per-pound flower excise apply to different transactions. The statutory changes alone do not establish realized shelf prices or margins. See the <a href="/guides/maine-cannabis-2026-operator-cost-update">operator cost guide</a> for an illustrative comparison.</p>
 
     <h3>4. April 2026: testing-reform relief</h3>
     <p>P.L. 2025, ch. 764 (emergency effective April 19, 2026) eliminates mandatory contaminant testing for adult-use edible products manufactured from concentrate that has already passed the required contaminant panel. Edibles still require THC-potency, cannabinoid-content, and homogeneity testing. This is a meaningful manufacturing-friction reduction for processors in the edibles-and-beverages category — a segment BDSA projects at +14.6% CAGR nationally through 2031.</p>
 
     <h3>5. The medical program is the structural counterweight</h3>
-    <p>While adult-use plateaued, medical dispensaries grew 28.5% YoY in 2025 (70 → 90), medical retail locations grew 34.7% YoY (46 → 62), and medical employees grew 21.4% YoY (4,358 → 5,291). Patient certifications remain the soft metric (+1.8% YoY in 2025 vs +1.4% in 2024). The discrepancy — fast store-front growth on slow patient-certification growth — suggests the medical-channel expansion is being driven by caregiver-to-dispensary transitions and new-product-format adoption among existing patients, not by a surge of new patients. The OCP itself recommends (in the MMCP 2025 Annual Report §7.2) the Legislature establish mandatory contaminant testing and inventory tracking in the medical program "to ensure patient health and safety," a recommendation that has been carried over in successive sessions and remains OCP's top legislative ask.</p>
+    <p>The <a href="https://www.legislature.maine.gov/doc/12333#page=12">medical annual report</a> shows 90 dispensary registrations in 2025 versus 70 in 2024. It also reports 5,291 registered employees in 2025 versus 4,358 in 2024. Those series are separate from printed certifications and do not explain what drove changes in registrations.</p>
 
-    <h3>6. Outlook: dollars flat, transactions slightly up, active operator count slightly down</h3>
-    <p>The 2026 picture is consistent with the 2025 plateau: total dollars essentially flat ($244–248M annualized), total transactions up modestly (+3–5% YoY), and active operator count down (~10–15 stores closed or license-lapsed net of new openings through year-end). The state's bid to consolidate the caregiver gray market into the regulated dispensary channel (via continued dispensary-cap expiration effects and caregiver-to-dispensary transitions) is the structural offset: it keeps supply-chain-side activity elevated while AU-side dollar revenue stays flat. <strong>For operators, planning on continued growth at this point is planning on a different market than the one the data describes.</strong></p>
+    <h3>6. What to watch in the next full-year report</h3>
+    <p>Compare full-year sales and transaction counts with the same measures from the prior year. Check openings and closures separately: active license records cannot establish how many storefronts opened or closed.</p>
   </section>
 
   <section id="national-context">
@@ -1091,7 +1083,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
     </table>
 
     <p class="stat-source">
-      Pricing data caveats: The Headset June 2026 figures ($8.94/g single-gram, $3.62/g equivalized) are the cleanest direct national comparison and come from a 12-market retail-POS panel (not all 24 adult-use states). The previously-cited $8.92/g national average (in earlier versions of this page) traces to Cannabis Benchmarks 2025 via Cannabis Promotions (an aggregator); Headset's $8.94 is the same data point with a one-step-fresher primary trail. State-specific prices: Michigan at $3.80/g (cheapest) and Illinois at $15.80/g (most expensive) per Cannabis Promotions 2025. The Maine OCP-weighted $6.62/g sits 26% below the $8.94 single-gram national average and 83% above the $3.62 equivalized average — the gap reflects Maine's heavier weighting toward bulk-gram sales (where wholesale-to-retail margins are tighter than on eighths or ounces). Headset's June 2026 eighth spread runs $11.55 (Oregon) to $31.11 (Ohio) — a 2.7x cross-state range.
+      Pricing data caveats: Headset’s June 2026 measures use different package sizes and a 12-market panel. OCP’s Maine figure is the statewide average price per gram for calendar 2025. These are not like-for-like measures and do not establish a Maine price discount or premium.
     </p>
 
     {/* §8.1 visual: Maine vs national pricing bar (after Table 9) */}
@@ -1142,44 +1134,8 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       ) : null;
     })()}
 
-    <h3>Federal regulatory status — three-tier transitional</h3>
-    <table class="year-table" aria-label="Federal cannabis regulatory status as of July 2026">
-      <caption>Table 11 — Federal cannabis regulatory status, July 9, 2026. Sources: DEA marijuana rescheduling page; Federal Register (91 FR 22777, 91 FR doc 2026-08176); 2018 Farm Bill §10113; 2026 Appropriations Act §781.</caption>
-      <thead>
-        <tr>
-          <th>Item</th>
-          <th>Current Status</th>
-          <th>Source</th>
-        </tr>
-      </thead>
-      <tbody>
-        {federalStatus.map(r => (
-          <tr>
-            <td>{r.item}</td>
-            <td>{r.status}</td>
-            <td>{r.source}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-
-    {/* §8.1 visual: federal regulatory status tier-list (after Table 11) */}
-    {(() => {
-      const chart = chartById('federal-regulatory-tier-list');
-      return chart && chart.kind === 'tier_list' ? (
-        <div class="mdg-chart-section">
-          <ChartTierList chart={chart} />
-        </div>
-      ) : null;
-    })()}
-
-    <p class="stat-source">
-      Sources: DEA marijuana rescheduling page (dea.gov/marijuana-rescheduling-regulatory-actions); Federal Register notice of hearing (91 FR 22777, April 28, 2026); Federal Register final rule placing state-licensed medical marijuana in Schedule III (91 FR doc 2026-08176, effective April 22, 2026); 2018 Farm Bill §10113 (7 U.S.C. §1639o); 2026 Appropriations Act §781 (changing the federal hemp definition to a total-THC standard with 0.4 mg/container cap effective November 12, 2026, contested by H.R. 7024 / H.R. 7010 / Senate delay bills). The DEA ALJ hearing on the broader Schedule I → III rescheduling NPRM concluded Jul 15, 2026; post-hearing briefs due Aug 17, 2026; ALJ has no deadline; DEA Administrator final rule has no deadline. Adult-use cannabis remains Schedule I at the federal level — 21 U.S.C. §812; 21 CFR §1308.11.
-    </p>
-
-    <Callout title="What federal status means for Maine operators" type="note">
-      The April 22, 2026 reclassification of state-licensed medical marijuana to Schedule III is a structural change for Maine's Medical Use of Cannabis Program operators: they can now take ordinary business deductions (Cost of Goods Sold, rent, payroll) on federal tax filings — the 280E barrier that forced cannabis operators into effective tax rates of up to 70% per Whitney Economics is lifted for medical revenue. Adult-use operators remain 280E-blocked. The DEA ALJ hearing concluded Jul 15, 2026; post-hearing briefs due Aug 17, 2026; outcome pending as of page publish date. Until then, the cleanest operator guidance is: <strong>separate the medical and adult-use P&amp;L lines</strong> so the eventual reclassification can be applied without retro-engineering the books.
-    </Callout>
+    <h3>Federal scheduling: what the April rule changed</h3>
+    <p>The <a href="https://www.federalregister.gov/d/2026-08176">April 28, 2026 final rule</a> moved covered FDA-approved and qualifying state-medical marijuana products to Schedule III. This was not blanket adult-use rescheduling, and a Maine credential does not establish federal registration or that a specific business qualifies for a deduction. See <a href="https://www.dea.gov/NPRM2026">DEA’s separate broader proceeding</a> for later developments.</p>
 
     <h3>Federal marijuana arrests — the post-legalization trend</h3>
     <table class="year-table" aria-label="U.S. federal marijuana arrests 2007 to 2023">
@@ -1220,9 +1176,9 @@ Source page: https://mainedispensaryguide.com/market-stats`;
 
     <h3>Where this leaves Maine in the national picture</h3>
     <ul>
-      <li><strong>Market position.</strong> Maine is a mature, plateau-state by national 2026 standards — adult-use growth has flattened at ~1% YoY while mature states (Colorado, California, Oregon) are now showing YoY declines. Maine's 2026 projected $244–248M is within 1% of 2025, consistent with the national "growth by geography, plateau by maturity" pattern documented by Whitney Economics (December 2025).</li>
+      <li><strong>Market position.</strong> Maine adult-use retail sales grew by about 1% from 2024 to 2025. This page keeps full calendar years separate from preliminary 2026 data.</li>
       <li><strong>Price position.</strong> OCP reported $6.62/g for Maine in 2025. Headset’s June 2026 national figures use different package-size methods, so they should not be treated as direct comparisons.</li>
-      <li><strong>Federal exposure.</strong> The federal schedule discussion above is a July 2026 snapshot. Check the <a href="https://www.dea.gov/NPRM2026">DEA marijuana rescheduling docket</a> for later orders and briefing updates.</li>
+      <li><strong>Federal exposure.</strong> The April federal rule and the broader proceeding are separate. Check the <a href="https://www.dea.gov/NPRM2026">DEA marijuana rescheduling docket</a> for later orders and briefing updates.</li>
       <li><strong>Operator economics.</strong> National cannabis-supported FTE jobs declined 3.4% YoY in 2025 (Vangst), the first YoY employment decline since legal markets began — a parallel signal to the 2025 revenue decline. The Maine license snapshots use different definitions and cannot confirm a similar state-level trend.</li>
       <li><strong>For consumer guides:</strong> if you're a shopper, the <a href="/guides/cannabis-terpenes-effects-maine">cannabis terpenes &amp; effects guide</a> covers what to look for; the <a href="/guides/cannabis-tinctures-sublingual-maine">tinctures guide</a> covers lower-risk entry formats; the <a href="/guides/cannabis-edible-dose-calculator-maine">edible dose calculator</a> helps with the most common 280E-irrelevant consumer math problem (over-consumption).</li>
       <li><strong>For operators:</strong> if you're modeling a new license, the <a href="/roi-calculator">ROI calculator</a> uses national and Maine benchmarks to project per-store economics; the <a href="/maine-cannabis-tax-calculator">tax calculator</a> handles the Jan 1, 2026 tax reset; the <a href="/guides/maine-cannabis-market">Maine market analysis guide</a> gives the operator-facing context; the <a href="/guides/maine-dispensary-license">license requirements guide</a> walks the application step-by-step.</li>
@@ -1250,9 +1206,9 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       { label: "National & Federal Context",             anchor: "national-context" },
     ]}
     sources={[
-      { title: "OCP Adult Use Cannabis Program 2025 Annual Report", url: "https://www.maine.gov/dafs/ocp/resources/annual-reports", sourceId: "ocp-au-annual-report-2025", note: "28-B M.R.S. §113 — primary source for Maine adult-use retail sales, store count, transactions, average price." },
+      { title: "OCP Adult Use Cannabis Program 2025 Annual Report", url: "https://www1.maine.gov/dafs/ocp/resources/annual-reports", sourceId: "ocp-au-annual-report-2025", note: "28-B M.R.S. §113 — primary source for Maine adult-use retail sales, store count, transactions, average price." },
       { title: "OCP Medical Use of Cannabis Program 2025 Annual Report", url: "https://legislature.maine.gov/doc/12333", note: "22 M.R.S. §2430-N — primary source for Maine medical patient, provider, caregiver data." },
-      { title: "Maine Revenue Services (MRS) Adult-Use Cannabis Taxable Sales", url: "https://www.maine.gov/revenue/" },
+      { title: "Maine Revenue Services (MRS) Adult-Use Cannabis Taxable Sales", url: "https://www1.maine.gov/revenue/" },
       { title: "SAMHSA NSDUH 2024 (HHS Pub PEP25-07-007)", url: "https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health", note: "U.S. cannabis demand baseline." },
       { title: "NCSL State Medical Cannabis Laws + Adult-Use Cannabis Laws", url: "https://www.ncsl.org/civil-and-criminal-justice/state-medical-cannabis-laws", note: "State-law tracker." },
       { title: "DEA Marijuana Rescheduling page", url: "https://www.dea.gov/drug-information/drug-scheduling", note: "Federal status of cannabis." },
@@ -1333,9 +1289,9 @@ Source page: https://mainedispensaryguide.com/market-stats`;
   <section id="methodology" class="methodology">
     <h3>Methodology &amp; Sources</h3>
     <p><strong>Source precedence.</strong> Where two sources disagree, we use: (1) the OCP annual reports (28-B M.R.S. §113 for adult-use; 22 M.R.S. §2430-N for medical) as the primary source for Maine-specific data; (2) Maine Revenue Services (MRS) monthly/quarterly cannabis-taxable-sales reports for monthly cadence; (3) the OCP live licensee-search CSV (refreshed monthly) for current-month operating footprint; (4) mainecannabis.org, Marijuana Herald, MJBizDaily, and MaineBiz for journalism date-stamps on data releases; (5) MDG's own Opt-In Tracker and licensee aggregates for municipal-level data not yet covered by OCP; (6) for national/federal context, the precedence is: SAMHSA NSDUH detailed tables, DEA marijuana rescheduling page, Federal Register (FR) notice citations, NCSL state-law trackers, NORML for arrest statistics, Headset and Cannabis Benchmarks for retail/wholesale pricing, Whitney Economics for federal-tax-impact and revenue forecasts, Vangst for jobs data, and Statista for market-size projections (citing the aggregator trail when the underlying page is paywalled).</p>
-    <p><strong>Aggregate spend definition.</strong> "Combined sales" on this page is defined as adult-use retail sales (OCP-reported) + medical retail sales (MRS-reportable to the General Fund; excludes caregiver-to-patient tax-exempt transfers). The two streams are reported on different fiscal bases: adult-use reports on calendar-year cadence (Jan 1 – Dec 31), while the medical sales tax figures are reported by Maine fiscal year (July 1 – June 30) per MRS reporting. Direct apples-to-apples monthly comparison is therefore only available on an annualized basis.</p>
+    <p><strong>Separate measures.</strong> OCP adult-use retail sales are calendar-year figures. Medical sales-tax deposits to the General Fund are Maine fiscal-year figures (July 1 through June 30), not medical retail sales dollars. Do not add the two or infer patient counts from printed certifications.</p>
     <p><strong>Active vs operating.</strong> "Active" retailer counts reflect the OCP Annual Report tally (Dec 31 snapshot). The "live OCP roster" figure is the current month's OCP licensee-search CSV deduped by store name + license number. The two figures are not directly comparable — the Annual Report is year-end, the live CSV is today.</p>
-    <p><strong>MRS vs OCP numbers.</strong> For some months and some categories, MRS-reported adult-use taxable sales diverge from OCP-reported adult-use retail sales by 1–3%. The difference reflects (a) timing of tax remittance vs dispatch, (b) the small but non-zero caregiver-channel that pays sales tax but not excise, and (c) returns/credits. Where the two diverge materially we note it; for primary citations we anchor on OCP.</p>
+    <p><strong>MRS vs. OCP.</strong> <a href="https://www1.maine.gov/revenue/taxes/tax-policy-office/sales-tax-reports">MRS taxable sales</a> come from tax filings; <a href={nhSources.sales}>OCP retail sales</a> come from the adult-use reporting system. Compare like periods and use one series consistently. Differences do not show a shift into the medical caregiver channel.</p>
     <p><strong>Refresh cadence.</strong> This page is refreshed when (a) a new OCP annual report is published (typically Q1 following the report year) and (b) when a substantial structural event shifts an underlying assumption. The big events to watch: an OCP 2026 Annual Report (expected Feb 2027), further biennial budget tax changes (next opportunity 2027 session), any OCP renewal cohort processing.</p>
     <p><strong>License.</strong> This page and all underlying data are released under CC BY 4.0. Cite as: <em>Nash, E. &amp; Finch, M. (2026). Maine cannabis market stats — multi-year data.</em> Maine Dispensary Guide. mainedispensaryguide.com/market-stats</p>
   </section>
