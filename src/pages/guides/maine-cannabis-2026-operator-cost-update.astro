@@ -1,28 +1,39 @@
 --- 
 import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", reviewer: { name: "Calvin Waters", jobTitle: "Licensing & Compliance Analyst", id: "calvin-waters" }, publishDate: "2026-06-07", modifiedDate: "2026-06-07", section: "Compliance & Legal" };
+const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", modifiedDate: "2026-12-14", reviewer: { name: "Calvin Waters", jobTitle: "Licensing & Compliance Analyst", id: "calvin-waters" }, publishDate: "2026-06-07", section: "Compliance & Legal" };
 const topics = ["finance", "compliance", "tax", "operations"];
 const titleText = "Maine Cannabis 2026 Operator Cost Update: Excise & Metrc";
 
 const faqItems = [
-  { question: "Did the Maine adult-use cannabis excise tax move to 10% of wholesale price on January 1, 2026?", answer: "No. The excise tax stayed weight-based (per pound, per mature plant, per immature plant or seedling, per seed). What P.L. 2025, ch. 388 (LD 210) did was reduce the per-weight rates by approximately one-third effective January 1, 2026. The new rates under 36 M.R.S. §4923 are: cannabis flower $223/lb (down from $335/lb), cannabis trim $63/lb (down from $94/lb), immature plants/seedlings $1.00 each (down from $1.50), mature plants $23 each (down from $35), and cannabis seeds $0.20 each (down from $0.30). A 10% wholesale-price excise was proposed in earlier bill text (SP 559, 131st Legislature) but the enacted version kept the per-weight structure. The separate 14% figure that took effect January 1, 2026 is the adult-use retail sales tax, not the excise tax." },
-  { question: "When does the new 2026 Maine cannabis excise tax take effect and what is the new rate?", answer: "The reduced per-weight excise tax rates under P.L. 2025, ch. 388, Pt. F, §3 took effect January 1, 2026. The amended 36 M.R.S. §4923 specifies: cannabis flower $223/lb, cannabis trim $63/lb, immature plants/seedlings $1.00 each, mature plants $23 each, and cannabis seeds $0.20 each. Each rate is a roughly one-third reduction from the prior 2019-2025 schedule. The tax is paid by the cultivation facility licensee on the sale or transfer of adult-use cannabis to other licensees. The Maine Revenue Services General Information Bulletin 115 (October 17, 2025) confirms the new rates." },
-  { question: "What does LD 1654 (P.L. 2025, ch. 504) actually do for cannabis operators?", answer: "LD 1654 (P.L. 2025, ch. 504), effective July 29, 2026, adds two new excise tax exemptions to 36 M.R.S. §4923. First, sales or transfers of adult-use cannabis between cultivation facilities are exempt from the excise tax (new §4923(7)). Second, transfers of adult-use cannabis from a products manufacturing facility back to the original cultivator are exempt if the cannabis is returned in the same form and weight within 30 days. The 30-day window is a product-return eligibility period for the exemption, not a payment grace period. The originally-introduced 120-day payment grace period was removed by committee amendment before enactment. The actual text of the law is the transfer exemption described in the Maine Legislature's enacted-law summary (legislature.maine.gov/doc/12549)." },
-  { question: "How much will the OCP Metrc contract price increase cost my cannabis business in 2026?", answer: "The OCP's new 5-year contract with Metrc took effect February 4, 2026. The price increases were negotiated with a delay to the May 1, 2026 effective date. The new prices are: monthly user fee $45 (up from $40, +12.5%); package tag $0.26 (up from $0.25, +4.0%); individual plant tag $0.46 (up from $0.45, +2.2%); 5-plant batch tag $2.30 (up from $2.25); 10-plant batch tag $4.60 (up from $4.50); 25-plant batch tag $11.50 (up from $11.25); 50-plant batch tag $23.00 (up from $22.50). For a mid-size cultivation facility running 5,000 plants per year on individual tags, the annual tag cost rises by $50; for a 50,000-plant operation, the rise is $500 per year. The monthly user fee change is the bigger number for most operators." },
-  { question: "What is the new 14% adult-use cannabis tax in Maine?", answer: "The 14% is the adult-use retail sales tax under 36 M.R.S. §1811(1)(D)(5), effective January 1, 2026, enacted via P.L. 2025, ch. 388, Pt. F. It is collected by the retailer at the point of sale to the consumer, not by the cultivator on wholesale transfers. The 14% is an increase from the 10% retail sales tax in effect 2020-2025. The 5.5% standard state sales tax does not apply to adult-use cannabis (it is replaced by the 14% adult-use rate); the 8% rate on edibles as food products continues to apply." },
-  { question: "Are there any Maine cannabis excise tax exemptions I should know about?", answer: "Yes, two important ones for the 2026 tax year. First, under amended 36 M.R.S. §4923(7) added by P.L. 2025, ch. 504 (LD 1654), sales or transfers of adult-use cannabis between cultivation facilities are exempt from the excise tax effective July 29, 2026. Second, transfers of adult-use cannabis from a products manufacturing facility back to the original cultivator are exempt if the cannabis is returned in the same form and weight within 30 days. Prior to LD 1654, inter-cultivator transfers were taxed at the standard per-weight rate. The 20% sales tax on hemp and hemp products containing THC imposed by P.L. 2025, ch. 388 (LD 210) is a separate retail-level tax collected at the register, not an excise exemption." },
-  { question: "Did the 2026 budget change the transfer to the Adult Use Cannabis Public Health and Safety and Municipal Opt-in Fund?", answer: "Yes. P.L. 2025, ch. 388 (LD 210) reduced the percentage transferred from the adult-use cannabis sales tax and excise tax to the Adult Use Cannabis Public Health and Safety and Municipal Opt-in Fund from 12% to 6% effective January 1, 2026. This reduces the share of cannabis tax revenue directed to municipal opt-in reimbursements and public health programming, with the corresponding increase in revenue retained for the General Fund. The municipal opt-in reimbursement program ($20,000 per opted-in municipality within three years of opt-in) continues but the funding source is now the smaller 6% allocation." },
-  { question: "Will the federal Schedule III reclassification affect Maine excise tax compliance?", answer: "No. The state excise tax is levied on the cultivation facility on the sale or transfer of adult-use cannabis, not on the federal scheduling of the product. The April 28, 2026 DOJ Final Order that moved state-licensed medical cannabis to Schedule III has no effect on the adult-use excise tax base, rate, or payment schedule. The state excise tax, the state retail sales tax, the municipal opt-in transfer, and the Metrc contract pricing are all state-level instruments, unchanged by the federal action. The Schedule III move affects federal income tax deductibility for the medical side of a dual-license operation, not the cultivation excise tax." }
+  {
+    "question": "Did Maine switch to a 10% wholesale excise tax in 2026?",
+    "answer": "No. The state lowered the existing rates, which are set by weight or unit. The 14% rate is the separate adult-use retail sales tax."
+  },
+  {
+    "question": "When did the Metrc fees change?",
+    "answer": "Tag price changes took effect May 1. The monthly fee rose from $40 to $45 December 3, according to OCP’s October notice. Confirm billed fees and tags against your invoices."
+  },
+  {
+    "question": "Is there a 30-day grace period for excise payments?",
+    "answer": "No. The 30 days in §4923(8) concern an eligible return of the same material in the same form and weight, not the due date. Section 4924 provides a separate monthly filing and payment rule."
+  },
+  {
+    "question": "What share goes to the Municipal Opt-in Fund?",
+    "answer": "Beginning January 1, 2026, Maine law directs 9% of the adult-use retail sales-tax receipts and 9% of adult-use excise receipts to the Adult Use Cannabis Public Health and Safety and Municipal Opt-in Fund. That is an allocation of tax receipts, not a tax rate or a payment promised to any town."
+  },
+  {
+    "question": "Did federal rescheduling change these Maine rates?",
+    "answer": "No. The April 28 federal rule covers certain medical marijuana products and does not change these Maine adult-use taxes or fees. It does not guarantee federal tax deductions for every medical operator."
+  }
 ];
 ---
 
 <Layout
   title={titleText}
-  description="36 M.R.S. §4923 excise cut (eff. Jan 1 2026: flower $223/lb, mature plant $23) + 14% adult-use retail sales tax, LD 1654 transfer exemptions (eff. July 29 2026), Metrc user-fee hike (May 1 2026: $40→$45/mo). Operator cheat sheet — verified 2026-07-11."
+  description="Maine adult-use retail and cultivation taxes, the transfer-exemption caveat, and separate May and December 2026 Metrc price changes."
   heroImage="/images/heroes/maine-cannabis-2026-cost-update-hero.jpg"
   article={article}
   topics={topics}
@@ -46,145 +57,50 @@ section.fact-box { background: linear-gradient(135deg, var(--color-background) 0
 details { margin-bottom: 0.75rem; padding: 0.5rem; background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); border-radius: 0.5rem; }
 summary { cursor: pointer; font-weight: 600; }
 summary:hover { color: var(--color-text); }
+.table-scroll { max-width:100%; overflow-x:auto; }
 </style>
 
 <article>
   <div class="article-header">
-    <h1>Maine Cannabis 2026 Operator Cost Update: Excise Tax Rates & Metrc Contract</h1>
-    <p class="subtitle">Three concurrent cost changes for Maine cannabis operators in 2026 — the 36 M.R.S. §4923 excise tax rate reductions, the LD 1654 transfer exemptions, the 14% retail sales tax increase, and the Metrc price increase — and how to model the cash flow impact</p>
-    <p class="last-updated">Published: June 7, 2026 — last updated June 7, 2026</p>
+    <h1>Maine Cannabis 2026 Operator Cost Update: Excise Tax Rates &amp; Metrc Contract</h1>
+    <p class="subtitle">The January tax change and the two different Metrc price dates.</p>
+    <p class="last-updated">Published June 7, 2026 · Updated <time datetime={article.modifiedDate}>December 14, 2026</time></p>
   </div>
-
-  <section>
-    <h2>Overview</h2>
-    <p>For Maine cannabis operators, 2026 is a year of overlapping cost changes that show up in the same monthly cash flow statement but come from different sources. The cultivation excise tax was reduced by approximately one-third across all per-weight rates effective January 1, 2026 under 36 M.R.S. §4923 as amended by P.L. 2025, ch. 388, Pt. F, §3. The OCP's new contract with Metrc took effect February 4, 2026, with price increases that landed May 1, 2026. LD 1654 (P.L. 2025, ch. 504) adds two new excise tax exemptions for inter-cultivator transfers and product returns within 30 days, effective July 29, 2026. Separately, the adult-use retail sales tax increased from 10% to 14% under the same 2026 budget bill. None of these changes are large in isolation, but together they shift the working capital profile of a typical cultivation facility and require updates to operator cash flow models, tax calendars, and compliance checklists.</p>
-    <p>This guide walks through each change, the underlying statutory authority, the dollar impact for a representative mid-size Maine cultivation facility, and the operational steps to update bookkeeping and Metrc workflows.</p>
+  <nav aria-label="On this page"><h2>On this page</h2><ul>
+    <li><a href="#rates">Excise and retail tax</a></li><li><a href="#transfers">Transfers and filing deadlines</a></li>
+    <li><a href="#metrc">Metrc tag and monthly prices</a></li><li><a href="#example">Worked example</a></li>
+  </ul></nav>
+  <section id="rates">
+    <h2>January 1: Lower cultivation excise, higher adult-use retail sales tax</h2>
+    <p>The two taxes apply to different transactions. Adult-use retail sales tax rose from 10% to 14%, according to <a href="https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">Maine Revenue Services</a>. Medical sales are separate: generally 5.5%, with an 8% rate for prepared food containing medical cannabis. The adult-use cultivation excise in <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">36 M.R.S. §4923</a> applies to covered licensee transactions and uses weight or units, not a percentage of the wholesale price.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Cultivation excise rates">
+    <table><caption>Adult-use cultivation excise, before and from January 1, 2026</caption>
+      <thead><tr><th scope="col">Category</th><th scope="col">Before</th><th scope="col">From Jan. 1</th></tr></thead>
+      <tbody><tr><th scope="row">Flower (per lb or fraction)</th><td>$335</td><td>$223</td></tr>
+      <tr><th scope="row">Trim (per lb or fraction)</th><td>$94</td><td>$63</td></tr>
+      <tr><th scope="row">Immature plant or seedling</th><td>$1.50</td><td>$1.00</td></tr>
+      <tr><th scope="row">Mature plant</th><td>$35</td><td>$23</td></tr>
+      <tr><th scope="row">Seed</th><td>$0.30</td><td>$0.20</td></tr></tbody></table></div>
+    <p>For municipal finance, <a href="https://legislature.maine.gov/statutes/36/title36sec1818-2.html">§1818</a> and <a href="https://legislature.maine.gov/statutes/36/title36sec4925-2.html">§4925</a> direct 9% of the respective adult-use sales-tax and excise receipts to the Adult Use Cannabis Public Health and Safety and Municipal Opt-in Fund from January 1, down from 12%. This is not a retailer’s tax rate or a payment to a particular town.</p>
   </section>
-
-  <section class="fact-box">
-    <h2>2026 Maine Cannabis Cost Calendar</h2>
-    <table aria-label="Maine cannabis 2026 cost calendar">
-      <thead>
-        <tr><th>Effective Date</th><th>Change</th><th>Source</th><th>Operator Action</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>January 1, 2026</td><td>Excise tax rates reduced ~33% on per-weight basis (flower $335→$223/lb, trim $94→$63/lb, mature plants $35→$23, etc.)</td><td>36 M.R.S. §4923 as amended by P.L. 2025, ch. 388, Pt. F, §3</td><td>Update tax calendar; recalculate per-pound cash outflow; revise cash flow forecast</td></tr>
-        <tr><td>January 1, 2026</td><td>Adult-use retail sales tax increased from 10% to 14% (collected by retailer at register)</td><td>36 M.R.S. §1811(1)(D)(5) as amended by P.L. 2025, ch. 388, Pt. F</td><td>Update POS configuration; recalculate consumer-facing tax line</td></tr>
-        <tr><td>January 1, 2026</td><td>Municipal opt-in transfer reduced from 12% to 6% of sales tax + excise</td><td>P.L. 2025, ch. 388 (LD 210)</td><td>Inform municipal partners of revised transfer amount</td></tr>
-        <tr><td>January 1, 2026</td><td>20% retail sales tax on THC hemp products takes effect</td><td>P.L. 2025, ch. 388 (LD 210)</td><td>Update POS configuration for hemp product sales</td></tr>
-        <tr><td>February 4, 2026</td><td>New OCP-Metrc 5-year contract takes effect</td><td>OCP-Metrc contract</td><td>Continue current Metrc user fees; contract effective</td></tr>
-        <tr><td>May 1, 2026</td><td>Metrc price increase: monthly user fee +$5 (to $45), all tag prices +$0.01</td><td>OCP-Metrc contract</td><td>Update Metrc budget; consider batch tag conversion to capture savings</td></tr>
-        <tr><td>July 29, 2026</td><td>LD 1654: excise tax exemption for inter-cultivator transfers and 30-day product-return exemption from products manufacturing back to cultivator</td><td>36 M.R.S. §4923(7) as added by P.L. 2025, ch. 504</td><td>Update inter-licensee transfer workflow; document product-return eligibility window</td></tr>
-      </tbody>
-    </table>
+  <section id="transfers"><h2>Transfers and filing deadlines</h2>
+    <p>The official compilation of <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">§4923(7)</a> prints two versions of the cultivation-transfer provision, labeled as conflicting. The version from Chapter 504 includes a nursery exception. Do not assume all nursery transfers are exempt; confirm the treatment of the transaction with Maine Revenue Services before invoicing or filing.</p>
+    <p><a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">Section 4923(8)</a> separately addresses adult-use cannabis sent to a manufacturing facility and returned to the original cultivation facility in the same form and weight within 30 days. This is an exemption condition, not extra time to pay. <a href="https://legislature.maine.gov/statutes/36/title36sec4924.html">Section 4924</a> requires a return and payment by the 15th of the following month for the prior month’s liability.</p>
   </section>
-
-  <section>
-    <h2>The Excise Tax Rate Reduction (Effective January 1, 2026)</h2>
-    <p>The cultivation excise tax in 36 M.R.S. §4923 stayed weight-based — it was not changed to a wholesale-price base. What P.L. 2025, ch. 388, Pt. F, §3 did was reduce each per-weight rate by approximately one-third effective January 1, 2026. The new rates (per Maine Revenue Services General Information Bulletin 115, October 17, 2025):</p>
-    <table aria-label="Maine cannabis excise tax rate changes effective January 1, 2026">
-      <thead>
-        <tr><th>Product Category</th><th>Prior Rate (2019-2025)</th><th>New Rate (Jan 1, 2026+)</th><th>% Change</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Cannabis flower</td><td>$335/lb</td><td>$223/lb</td><td>-33.4%</td></tr>
-        <tr><td>Cannabis trim</td><td>$94/lb</td><td>$63/lb</td><td>-33.0%</td></tr>
-        <tr><td>Immature plants/seedlings</td><td>$1.50 each</td><td>$1.00 each</td><td>-33.3%</td></tr>
-        <tr><td>Mature plants</td><td>$35 each</td><td>$23 each</td><td>-34.3%</td></tr>
-        <tr><td>Cannabis seeds</td><td>$0.30 each</td><td>$0.20 each</td><td>-33.3%</td></tr>
-      </tbody>
-    </table>
-    <p>For a cultivation facility producing and selling 1,000 lb of premium indoor flower per year, the annual excise tax falls from $335,000 to $223,000 — a $112,000 annual reduction. The tax is still paid by the cultivator on the wholesale transfer to retailers or manufacturers, but the per-weight base means the dollar value tracks production volume, not the wholesale price realization.</p>
-    <p>The payment cadence was not changed. Per 36 M.R.S. §4924, the cultivation excise tax remains a monthly liability (due on the 15th of the following month) for sales to other licensees, not a quarterly schedule. Cultivators should not change their monthly payment workflow for 2026.</p>
+  <section id="metrc"><h2>May 1 tags; December 3 monthly fee</h2>
+    <p>OCP’s <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/An%20Update%20from%20OCP%20on%20Upcoming%20Adult%20Use%20Inventory%20Tracking%20System%20Features%20and%20Price%20Changes.pdf">April 2 notice</a> gave May 1 as the start for tag price changes: package tags rose from $0.25 to $0.26, and individual plant tags from $0.45 to $0.46. The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/OCP%20October%20Update%20on%20New%20Adult%20Use%20Inventory%20Tracking%20Features%20and%20Pricing.pdf">October 22 notice</a> set a different date for the monthly fee: from $40 to $45 on December 3, alongside expanded lab-test batches. <a href="https://www.metrc.com/wp-content/uploads/2026/10/ME-IB-71-Monthly-Support-Fees-Update.pdf">Metrc Bulletin 71</a> confirms the December fee date.</p>
   </section>
-
-  <Callout title="The 14% is the retail sales tax, not the excise" type="info">
-    The 14% number that took effect January 1, 2026 is the adult-use retail sales tax under 36 M.R.S. §1811(1)(D)(5), collected by the dispensary at the point of consumer sale. The excise tax under 36 M.R.S. §4923 is a separate per-weight tax on cultivation-facility-to-other-licensee transfers. The same P.L. 2025, ch. 388 budget bill enacted both changes — a roughly one-third excise tax reduction (cultivator-facing) paired with a 10% to 14% retail sales tax increase (consumer-facing). The net effect for a typical operator is a small win on the wholesale side and a larger cost-of-goods bump on the consumer side.
-  </Callout>
-
-  <section>
-    <h2>LD 1654: Two New Excise Tax Exemptions (Effective July 29, 2026)</h2>
-    <p>LD 1654, signed January 11, 2026 as P.L. 2025, ch. 504, amends 36 M.R.S. §4923 to add two new exemptions. The first (new §4923(7)) exempts sales or transfers of adult-use cannabis between cultivation facilities from the excise tax entirely. The second exempts transfers of adult-use cannabis from a products manufacturing facility back to the original cultivator, but only if the cannabis is returned in the same form and weight within 30 days.</p>
-    <p>The 30-day window in the second exemption is an eligibility window for the product-return exemption, not a payment grace period. The originally-introduced bill (HP 1095, Rep. Boyer) did propose a 120-day payment grace period for cultivation excise tax, but that provision was removed by the "Ought To Pass As Amended" committee report before enactment. The Maine Legislature's enacted-law summary (legislature.maine.gov/doc/12549) confirms that the law as enacted contains only the two transfer exemptions.</p>
-    <p>Operational impact: starting July 29, 2026, a cultivation facility selling wholesale trim to another cultivator (or receiving it back from a manufacturer within 30 days) is exempt from the §4923 excise. The OCP's METRC tag data still drives the transfer manifest, but the excise line on the wholesale invoice is zero rather than the applicable per-weight rate. Operators should update their accounting workflows to recognize the §4923(7) exemption on inter-cultivator transfers and to track the 30-day return window for product coming back from a manufacturing facility.</p>
-  </section>
-
-  <Callout title="There is no 30-day payment grace period" type="warning">
-    The earlier-introduced version of LD 1654 proposed a 120-day payment grace period. The enacted version does not include it. The 30-day window in the enacted law is about product-return eligibility for the §4923 exemption — not about late-payment interest and penalties. Cultivation facilities that miss a monthly §4924 payment due date remain subject to standard MRS late-payment interest and penalties. Plan monthly cash for the excise, do not rely on a grace period.
-  </Callout>
-
-  <section>
-    <h2>The Metrc Price Increase (May 1, 2026)</h2>
-    <p>The OCP signed a new 5-year contract with Metrc, LLC for the state's adult-use cannabis inventory tracking system, effective February 4, 2026. The price increases were negotiated with a delay to give operators time to plan; they take effect on May 1, 2026. The new price list:</p>
-    <table aria-label="OCP Metrc price list 2026">
-      <thead>
-        <tr><th>Item</th><th>Prior Price (2019–2025)</th><th>New Price (May 1, 2026)</th><th>% Increase</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Monthly user fee</td><td>$40.00</td><td>$45.00</td><td>+12.5%</td></tr>
-        <tr><td>Package tag</td><td>$0.25</td><td>$0.26</td><td>+4.0%</td></tr>
-        <tr><td>Individual plant tag</td><td>$0.45</td><td>$0.46</td><td>+2.2%</td></tr>
-        <tr><td>5-plant batch tag</td><td>$2.25</td><td>$2.30</td><td>+2.2%</td></tr>
-        <tr><td>10-plant batch tag</td><td>$4.50</td><td>$4.60</td><td>+2.2%</td></tr>
-        <tr><td>25-plant batch tag</td><td>$11.25</td><td>$11.50</td><td>+2.2%</td></tr>
-        <tr><td>50-plant batch tag</td><td>$22.50</td><td>$23.00</td><td>+2.2%</td></tr>
-      </tbody>
-    </table>
-    <p>For a single-store retail licensee with one cultivation license, the annual user fee change is $60 (one user, $5/month × 12). The tag cost change depends on volume. A small cultivator producing 1,000 plants per year on individual tags sees a $10 annual increase; a mid-size cultivator producing 25,000 plants on 50-plant batch tags sees a $250 annual increase. Across the industry, the price increase is in the low single-digit millions — modest per operator, meaningful in aggregate, and a factor in why OCP and Metrc emphasize that over the prior 7-year contract the increase is 2.2-12.5% while cumulative inflation was 29%.</p>
-    <p>The new contract also adds functionality: Metrc is building a feature that helps licensees determine which mandatory lab tests are still required for a given package at any given stage. The OCP frames this as a compliance-burden reduction; licensees should expect to use it.</p>
-  </section>
-
-  <section>
-    <h2>Cash Flow Modeling for a Mid-Size Maine Cultivation Facility</h2>
-    <p>The three changes combine into a meaningful cost reduction for cultivation facilities. A representative mid-size Maine cultivation facility — 10,000 sq ft canopy, 4 harvests per year, 8,000 plants per year, $1.2M annual wholesale revenue, three Metrc users — sees the following 2026 cost changes:</p>
+  <section id="example"><h2>Worked example: Keep each cost on its own line</h2>
     <ul>
-      <li><strong>Excise tax reduction (cultivator win):</strong> Selling 1,000 lb of flower per year, the new $223/lb rate saves $112,000 annually vs. the prior $335/lb rate. Selling 200 lb of trim, the new $63/lb rate saves $6,200 annually vs. the prior $94/lb rate. Net annual savings on excise: roughly $118,000 for this scenario.</li>
-      <li><strong>Metrc user fees:</strong> 3 users × $5/month increase × 12 months = $180 annual increase.</li>
-      <li><strong>Metrc plant tags:</strong> 8,000 plants per year on 50-plant batch tags = 160 batch tags × $0.50 increase = $80 annual increase. Conversion to 50-plant batch tags from individual tags is already the default at this scale.</li>
-      <li><strong>Inter-cultivator transfer exemption (effective July 29, 2026):</strong> Any wholesale trim sold to another cultivator (e.g., for a co-manufacturing arrangement) is now exempt from the §4923 excise. For an operator with 100 lb/year of inter-cultivator trim transfers, that's an additional $6,300 annual savings on top of the per-weight rate reduction.</li>
-      <li><strong>Net 2026 cash flow impact (per this scenario):</strong> roughly +$117,000 annually from the excise tax reduction and the §4923(7) exemption, partially offset by the +$260 Metrc cost increase. The dominant number is the excise rate cut.</li>
+      <li>For one taxable transfer of exactly 100 lb of flower, the rate change alone moves excise from $33,500 to $22,300, a difference of $11,200. This assumes no exemption and does not predict an operator’s margin.</li>
+      <li>On an unchanged $10 pre-tax retail price, the customer’s total goes from $11.00 to $11.40. That is $0.40 more, not a four-percentage-point increase in the final bill.</li>
+      <li>One monthly fee at $45 instead of $40 adds $60 over a full 12-month period at the new price, not $60 for all of 2026. Estimate tag costs separately from quantities actually ordered.</li>
     </ul>
-    <p>For the consumer-facing 14% retail sales tax, the operator's cost-of-goods doesn't change — but the consumer's out-of-pocket does, and a portion of consumers will reduce purchase frequency or migrate to the medical caregiver program (which is not subject to the 14% retail tax). Operators should model the elasticity carefully; the consumer price tag increases 3.6 percentage points (from 10% to 14%, ignoring the 5.5% baseline that no longer applies), which is a meaningful margin pressure on the retail side.</p>
+    <p>The <a href="https://www.federalregister.gov/d/2026-08176">April 28, 2026 federal rule</a> covers qualifying medical marijuana products. It does not change these Maine adult-use costs or tell a business what it can deduct federally.</p>
   </section>
-
-  <Callout title="Reconcile cash flow against actual rate changes" type="info">
-    The excise tax is now lower per pound, but the Metrc monthly user fee is $5 higher. The net monthly cash flow for a mid-size operation is a $9,000-$10,000 reduction in the monthly excise outflow against a $5/user monthly Metrc increase. The cash flow gain is real, but the per-line-item accounting still matters for §263A uniform capitalization and COGS allocation under 280E. Your cannabis CPA should re-baseline both the COGS attribution and the excise accounting now that the rate has changed.
-  </Callout>
-
-  <section>
-    <h2>What Stays Unchanged</h2>
-    <p>Three things the 2026 cost changes do not affect:</p>
-    <ul>
-      <li><strong>The per-weight excise tax base.</strong> The tax is still calculated on pounds, mature plants, immature plants/seedlings, and seeds — not on wholesale price. The change was the rate, not the base.</li>
-      <li><strong>The monthly payment cadence under 36 M.R.S. §4924.</strong> Excise tax returns and payments remain monthly. There is no quarterly schedule and no payment grace period in the 2026 amendments.</li>
-      <li><strong>Local cannabis taxes.</strong> Maine has no local cannabis excise tax; municipalities receive their share through the 6% Adult Use Cannabis Public Health and Safety and Municipal Opt-in Fund transfer (reduced from 12% under the 2026 budget).</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Key Takeaways</h2>
-    <ul>
-      <li>The adult-use cannabis excise tax rates were reduced by approximately one-third across all per-weight categories under 36 M.R.S. §4923 as amended by P.L. 2025, ch. 388, Pt. F, §3, effective January 1, 2026.</li>
-      <li>The Metrc price increase took effect May 1, 2026: monthly user fee +$5 (to $45), package tag +$0.01, individual plant tag +$0.01, and proportionally for batch tags. The user-fee change is the bigger line item for most operators.</li>
-      <li>LD 1654 (P.L. 2025, ch. 504) adds two excise exemptions effective July 29, 2026: inter-cultivator transfers (§4923(7)) and 30-day product-return exemption from manufacturing back to cultivator. It does NOT add a payment grace period — that provision was removed by committee amendment before enactment.</li>
-      <li>The 14% number that took effect January 1, 2026 is the adult-use retail sales tax (consumer-facing), not the excise tax (cultivator-facing). Both changes are in the same P.L. 2025, ch. 388 budget bill, but they are different taxes with different payers and different bases.</li>
-      <li>For most mid-size Maine cultivation facilities, the net 2026 cash flow effect is meaningfully positive from the excise rate cut, partially offset by the higher Metrc costs and the consumer-side price pressure from the 14% retail tax.</li>
-      <li>Action items: update the internal excise tax calendar for the new rates, confirm the monthly §4924 payment workflow is unchanged, update POS configuration for the 14% retail sales tax, and re-baseline the cannabis CPA's COGS allocation now that the excise rates have shifted.</li>
-    </ul>
-  </section>
-
   <Faq items={faqItems} />
-
-  <div class="disclaimer">
-    This content is for informational purposes only and does not constitute legal, tax, or business advice. Confirm current excise tax rates, payment due dates, and Metrc fees with the Maine Office of Cannabis Policy and Maine Revenue Services before making operational decisions. Primary sources: 36 M.R.S. §4923 as amended by P.L. 2025, ch. 388, Pt. F, §3 (effective 1/1/2026); 36 M.R.S. §4923(7) as added by P.L. 2025, ch. 504 (effective 7/29/2026); Maine Revenue Services General Information Bulletin 115 (October 17, 2025); OCP-Metrc contract letter (January 29, 2026). The Maine Dispensary Guide is not a CPA firm.
-  </div>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p><AutoRelated currentPath="/guides/maine-cannabis-2026-operator-cost-update" currentTopics={['finance', 'compliance', 'tax', 'operations']} section="Compliance & Legal" limit={6} /></article>
+  <p class="disclaimer">For information only, not legal, tax or financial advice. Check current requirements with Maine Revenue Services or OCP and use your own invoices when budgeting.</p>
+  <p>See the <a href="/about/corrections">editorial corrections log</a> and <a href="/about/authors">publisher-managed bylines</a>.</p>
+  <AutoRelated currentPath="/guides/maine-cannabis-2026-operator-cost-update" currentTopics={topics} section="Compliance &amp; Legal" limit={6} />
+</article>
 </Layout>

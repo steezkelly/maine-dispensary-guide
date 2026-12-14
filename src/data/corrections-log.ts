@@ -3097,6 +3097,105 @@ export const CORRECTIONS: Correction[] = [
       { name: "Waterford dispensary guide", href: "/guides/waterford-dispensary-guide" },
     ],
   },
+  {
+    "date": "2026-12-14",
+    "slug": "market-stats-tax-and-license-tables",
+    "title": "Market Stats: medical retail tax and historical tables",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "Market Stats treated caregiver retail sales as tax-exempt, attributed a tax decline to those sales, and misstated earlier seed excise and several license or provider table labels and counts.",
+    "what_is_correct": "Caregiver retail sales are generally taxable; qualifying resale is separate. OCP reports a 5.2% decline in estimated medical sales-tax deposits without identifying a cause. The prior seed rate was $0.30; current rate is $0.20.",
+    "verified_via": [
+      {
+        "label": "Maine Revenue Services tax rates",
+        "url": "https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates"
+      },
+      {
+        "label": "OCP 2025 Medical Annual Report",
+        "url": "https://www.legislature.maine.gov/doc/12333#page=17"
+      },
+      {
+        "label": "36 M.R.S. §4923",
+        "url": "https://legislature.maine.gov/statutes/36/title36sec4923-2.html"
+      },
+      {
+        "label": "OCP 2025 Adult Use Annual Report",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=7"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Market Stats",
+        "href": "/market-stats"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "slug": "market-analysis-reporting-periods",
+    "title": "Market Analysis: reporting periods, patient counts and local rules",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The guide combined different sales years into one 2025 total, gave an unsupported count of active medical patients and misstated the default school setback.",
+    "what_is_correct": "2025 adult-use sales and medical certifications are separate measures. Printed certifications include reprints. The adult-use school setback is 1,000 feet by default, with a minimum of 500 feet where a municipality adopts a shorter distance.",
+    "verified_via": [
+      {
+        "label": "OCP 2025 Adult Use Annual Report",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf"
+      },
+      {
+        "label": "OCP printed patient certifications",
+        "url": "https://www.legislature.maine.gov/doc/12333#page=5"
+      },
+      {
+        "label": "28-B M.R.S. §402",
+        "url": "https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec402.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Market Analysis",
+        "href": "/guides/maine-cannabis-market"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "slug": "operator-cost-metrc-and-municipal-share",
+    "title": "Operator Cost Update: Metrc effective dates and fund share",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The guide dated the monthly fee increase to May and gave the fund transfer share as 6%. It also presented the cultivation transfer exemption without the conflicting statutory text.",
+    "what_is_correct": "Tag prices changed May 1; the monthly fee rose December 3. The fund receives 9% of each of the specified adult-use tax streams, down from 12%. The statutory compilation shows conflicting versions of §4923(7), including a nursery exception in one.",
+    "verified_via": [
+      {
+        "label": "OCP October 22 Metrc notice",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/OCP%20October%20Update%20on%20New%20Adult%20Use%20Inventory%20Tracking%20Features%20and%20Pricing.pdf"
+      },
+      {
+        "label": "OCP April 2 Metrc notice",
+        "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/An%20Update%20from%20OCP%20on%20Upcoming%20Adult%20Use%20Inventory%20Tracking%20System%20Features%20and%20Price%20Changes.pdf"
+      },
+      {
+        "label": "36 M.R.S. §1818",
+        "url": "https://legislature.maine.gov/statutes/36/title36sec1818-2.html"
+      },
+      {
+        "label": "36 M.R.S. §4925",
+        "url": "https://legislature.maine.gov/statutes/36/title36sec4925-2.html"
+      },
+      {
+        "label": "36 M.R.S. §4923",
+        "url": "https://legislature.maine.gov/statutes/36/title36sec4923-2.html"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Operator Cost Update",
+        "href": "/guides/maine-cannabis-2026-operator-cost-update"
+      }
+    ]
+  },
 ];
 
 // ---------------------------------------------------------------------------
