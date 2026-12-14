@@ -3,121 +3,90 @@ import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-05-13", section: "City Guides" };
-const topics = ["city", "market"];
----
-<CityGuide title="Limington, ME Dispensary Guide — Nearest Cannabis" description="Limington, ME cannabis guide. No dispensaries — nearest medical and recreational options for 2026." heroImage="/images/heroes/limington-dispensary-guide.jpg" article={article} topics={topics} >
+const article = {
+  author: "Eliot Nash",
+  authorId: "eliot-nash",
+  authorTitle: "Market & Real Estate Analyst",
+  publishDate: "2026-05-13",
+  modifiedDate: "2026-12-14",
+  section: "City Guides"
+};
 
+const topics = ["city", "market"];
+
+
+const toc = [{"id": "adult-use", "label": "Adult-use stores"}, {"id": "medical", "label": "Medical records"}, {"id": "town-rules", "label": "Town rules"}, {"id": "nearby", "label": "Nearby resources"}, {"id": "faq", "label": "Common questions"}];
+---
+
+<CityGuide title="Limington, ME Dispensary Guide" description="Check what Maine’s cannabis license records show for Limington, how medical and adult-use listings differ, and where to find local rules." heroImage="/images/heroes/limington-dispensary-guide.jpg" article={article} topics={topics}>
   <div class="article-header">
     <h1>Limington, ME Dispensary Guide</h1>
-    <p class="subtitle">Cannabis options near Limington in the Saco Lakes region</p>
+    <p class="subtitle">How to read the state’s cannabis records for Limington, York County.</p>
   </div>
 
-  <section class="fact-box">
-    <h2>Limington Cannabis Quick Facts</h2>
-    <table aria-label="Limington cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — statewide</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>0</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>NOT opted in</td></tr>
-        <tr><td><strong>Nearest Medical</strong></td><td><a href="/guides/founding-farmers-dispensary">Founding Farmers</a>, Limerick (~6 mi)</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>Sweet Dirt / Canuvo, Bridgton (~20 mi)</td></tr>
-        <tr><td><strong>Delivery Nearby</strong></td><td><a href="/guides/hidden-greens-dispensary">Hidden Greens</a>, Buxton (~10 mi, offers delivery)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~3,700 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>York County</td></tr>
-      </tbody>
-    </table>
+  <section id="adult-use" class="fact-box">
+    <h2>No active adult-use Store license in the November 30 records</h2>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">Maine Office of Cannabis Policy’s November 30, 2026 export</a> did not list an active Store license with Limington as the licensed city. That is a finding about a dated state record, not a conclusion about municipal rules or businesses that might serve the area. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license search</a> for changes after the export.</p>
   </section>
 
-  <section>
-    <h2>Overview</h2>
-    <p>Limington has <strong>no cannabis dispensaries</strong>. With roughly 3,700 residents near Sebago and Little Ossipee lakes, the town's nearest medical option is just 6 miles away in Limerick (Founding Farmers). For recreational purchases, residents typically drive ~20 miles to Bridgton where Sweet Dirt Cannabis and Canuvo operate. Hidden Greens in Buxton (~10 mi) offers delivery service to the area.</p>
-  </section>
-
-  <section>
-    <h2>Nearest Dispensaries to Limington</h2>
-
-    <h3>Medical Options</h3>
+  <nav class="town-contents" aria-label="On this page">
+    <p><strong>On this page</strong></p>
     <ul>
-      <li><strong>Founding Farmers</strong> — 16 Main Street, Limerick, ME (~6 mi). Phone: (207) 315-5259. Shortest drive for medical patients.</li>
-      <li><strong>Hidden Greens</strong> — 370 Narragansett Trail, Buxton, ME (~10 mi). Medical dispensary with delivery service.</li>
+      {toc.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
     </ul>
+  </nav>
 
-    <h3>Recreational (Adult-Use) Options</h3>
-    <ul>
-      <li><strong>Sweet Dirt Cannabis</strong> — Bridgton, ME (~20 mi). Adult-use recreational.</li>
-      <li><strong>Canuvo</strong> — Bridgton, ME (~20 mi). Curated recreational storefront.</li>
-    </ul>
+  <section id="medical">
+    <h2>What the medical records show</h2>
+    <p>Neither medical file shows an active Limington record in the field used to identify patient retail: the licensed city for a registered dispensary, or the retail town for a caregiver. This does not say whether a provider registered in another town serves the area.</p>
+    <p>Sources: OCP’s November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. Both are linked from the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrant search</a>.</p>
   </section>
 
-  <section>
-    <h2>The Delivery Advantage</h2>
-    <p>Hidden Greens in Buxton offers delivery, which serves Limington well — medical patients don't need to leave town to get their products. For recreational customers without a medical card, however, a trip to Bridgton is required.</p>
+  <section id="town-rules">
+    <h2>What the town rules say</h2>
+    <p>Start with <a href="https://limingtonmaine.gov/documents">Limington’s official documents and town contacts</a> for a site-specific question. The absence of an active state retail license does not establish whether the town has authorized a business type.</p>
   </section>
 
-  <section>
-    <h2>Limington Town Context for Operators</h2>
-    <p>Limington was originally part of the Ossipee Tract that Francis Small purchased from Chief Captain Sunday in 1668 — the same land transaction that gave Cornish, Parsonsfield, Newfield, Limerick, and Shapleigh to the Small-Shapleigh proprietors. The town was first organized as Ossipee Plantation, then incorporated on February 9, 1792, with the name Limington likely honoring the English town in Somersetshire, the home county of Ferdinando Gorges. Deacon Amos Chase arrived in 1773 as the first permanent settler, followed by Ezra Davis and Jonathan Boothby in 1774.</p>
-    <p>The Saco River forms Limington's northern and eastern boundary, and the Little Ossipee River separates it from Waterboro to the south. Both rivers historically powered sawmills, gristmills, and the granite industry — granite is abundant around the falls on the Little Ossipee. Nason's Falls drops 60 feet in a quarter mile, and the 1886 Gazetteer of Maine described the town as having numerous water powers and "several lofty eminences" including Veasie, Meserve, Moody, and Maloy mountains. The Limington Historic District on the National Register preserves the late-18th- and 19th-century village core.</p>
-    <p>For operators, Limington sits in a growth corridor. The 2020 Census recorded 3,713 residents — roughly quadruple the 1970 count of 1,066 — making it one of the fastest-growing small towns in York County. State Routes 11, 25, and 117 cross the town, with the Limington Rapids Rest Area (popular for wading and Saco River fishing) drawing seasonal visitors. Year-round daytime population is much smaller than the residential count; most local retail spending follows commuters out of town. The combination of a 6-mile proximity to Limerick's medical dispensary, a 10-mile proximity to Buxton's delivery-capable Hidden Greens, and a 20-mile gap to the nearest adult-use stores means a small storefront or delivery hub at the Limington-Hollis-Limerick triangle would be the strongest thesis in this corridor.</p>
+  <section id="nearby">
+    <h2>How to check nearby options</h2>
+    <p>For adult-use records in the area, see the <a href="/guides/parsonsfield-dispensary-guide">Parsonsfield guide</a>. To check medical options, use the <a href="/guides/limerick-dispensary-guide">Limerick guide</a> or the separate medical search above. A registration cannot confirm a provider’s delivery area. For patient handoff rules, see our <a href="/blog/maine-medical-patient-delivery-services-2026">Maine medical delivery guide</a>.</p>
+    <p>Not sure which program applies to you? Start with our <a href="/learn">Maine consumer guide</a>.</p>
   </section>
 
-  
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
+  <section id="faq" class="faq-section">
+    <h2>Common questions</h2>
+    <Faq questions={[
+  {
+    "q": "Are there dispensaries in Limington, Maine?",
+    "a": "The November 30 state exports show no active Store license, medical dispensary registration or caregiver retail-town entry for Limington. They do not establish who serves the area from another town."
+  },
+  {
+    "q": "Where can I check cannabis options near Limington?",
+    "a": "Start with the state search for the appropriate program. Confirm the address, opening hours and type of service before you travel."
+  },
+  {
+    "q": "Where can I check local rules in Limington?",
+    "a": "Use the town’s official resources linked above. An active license at one address is not authorization for a different location."
+  },
+  {
+    "q": "Do the records show who delivers to Limington?",
+    "a": "No. The dated state license and registration files do not establish a provider’s service area. Check current service directly and review the separate medical or adult-use rules."
+  }
+]} />
   </section>
 
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other York County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/alfred-dispensary-guide">Alfred</a></li>
-      <li><a href="/guides/arundel-dispensary-guide">Arundel</a></li>
-      <li><a href="/guides/berwick-dispensary-guide">Berwick</a></li>
-      <li><a href="/guides/biddeford-dispensary-guide">Biddeford</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/limington-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there dispensaries in Limington, Maine?", a: "No. Limington has no dispensaries. Founding Farmers in Limerick is the nearest at ~6 mi (medical). Hidden Greens in Buxton (~10 mi) offers delivery." },
-        { q: "Is recreational cannabis legal in Limington?", a: "Cannabis is legal statewide for adults 21+. Limington has not opted in to local retail. Purchase and possession remain legal." },
-        { q: "Where can I buy recreational cannabis near Limington?", a: "Sweet Dirt and Canuvo in Bridgton (~20 mi) are the nearest adult-use dispensary options." },
-        { q: "Does any dispensary deliver to Limington?", a: "Hidden Greens in Buxton (~10 mi) offers delivery services to the surrounding area." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Municipal opt-in statuses can change. Always verify details directly with the town office.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
+  <p class="disclaimer">This guide is informational. Confirm a provider’s current registration, address and service directly before visiting.</p>
+  <p><a href="/about/corrections#porter-parsonsfield-limington-license-records">Read what we corrected in this guide</a>.</p>
   <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <section id="hub-cross-links">
+    <h2>Related guides</h2>
+    <AutoRelated currentPath="/guides/limington-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
+  </section>
 </CityGuide>
 
+<style>
+  .town-contents { margin-bottom: 2.5rem; }
+  .town-contents p, .town-contents ul, .town-contents li { margin-block: 0; }
+  .town-contents a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  section[id] { scroll-margin-top: 6rem; }
+</style>

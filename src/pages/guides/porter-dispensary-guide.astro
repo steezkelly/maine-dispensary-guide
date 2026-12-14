@@ -3,120 +3,86 @@ import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-05-13", section: "City Guides" };
-const topics = ["city", "market"];
----
-<CityGuide title="Porter, ME Dispensary Guide — Nearest Cannabis Options 2026" description="Porter, Maine cannabis guide. No dispensaries — nearest medical and recreational options." heroImage="/images/heroes/porter-dispensary-guide.jpg" article={article} topics={topics} >
+const article = {
+  author: "Eliot Nash",
+  authorId: "eliot-nash",
+  authorTitle: "Market & Real Estate Analyst",
+  publishDate: "2026-05-13",
+  modifiedDate: "2026-12-14",
+  section: "City Guides"
+};
 
+const topics = ["city", "market"];
+
+
+const toc = [{"id": "adult-use", "label": "Adult-use stores"}, {"id": "medical", "label": "Medical records"}, {"id": "town-rules", "label": "Town rules"}, {"id": "nearby", "label": "Nearby resources"}, {"id": "faq", "label": "Common questions"}];
+---
+
+<CityGuide title="Porter, ME Dispensary Guide" description="Check what Maine’s cannabis license records show for Porter, how medical and adult-use listings differ, and where to find local rules." heroImage="/images/heroes/porter-dispensary-guide.jpg" article={article} topics={topics}>
   <div class="article-header">
     <h1>Porter, ME Dispensary Guide</h1>
-    <p class="subtitle">Cannabis options near Porter — nearest dispensaries by distance</p>
+    <p class="subtitle">How to read the state’s cannabis records for Porter, Oxford County.</p>
   </div>
 
-  <section class="fact-box">
-    <h2>Porter Cannabis Quick Facts</h2>
-    <table aria-label="Porter cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — statewide</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>0</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>NOT opted in</td></tr>
-        <tr><td><strong>Nearest Medical</strong></td><td><a href="/guides/above-all-greenery-dispensary">Above All Greenery</a>, Fryeburg (~13 mi, medical) or <a href="/guides/founding-farmers-dispensary">Founding Farmers</a>, Limerick (~16 mi)</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>Sweet Dirt, Bridgton (~14 mi) or The Hideaway, Oxford (~18 mi)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~1,600 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Oxford County</td></tr>
-      </tbody>
-    </table>
+  <section id="adult-use" class="fact-box">
+    <h2>No active adult-use Store license in the November 30 records</h2>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">Maine Office of Cannabis Policy’s November 30, 2026 export</a> did not list an active Store license with Porter as the licensed city. That is a finding about a dated state record, not a conclusion about municipal rules or businesses that might serve the area. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license search</a> for changes after the export. A separate conditional cultivation record is not a retail Store license.</p>
   </section>
 
-  <section>
-    <h2>Overview</h2>
-    <p>Porter has <strong>no cannabis dispensaries</strong>. Porter sits between two dispensary hubs: Bridgton to the east (14 mi) and Fryeburg to the north (13 mi), giving residents multiple options depending on which direction they're heading.</p>
-  </section>
-
-  <section>
-    <h2>Nearest Dispensaries to Porter</h2>
-
-    <h3>Medical</h3>
-    <p>Above All Greenery, Fryeburg (~13 mi, medical) or Founding Farmers, Limerick (~16 mi).</p>
-
-    <h3>Recreational</h3>
-    <p>Sweet Dirt, Bridgton (~14 mi) or The Hideaway, Oxford (~18 mi).</p>
-
-    <h3>Other Options</h3>
+  <nav class="town-contents" aria-label="On this page">
+    <p><strong>On this page</strong></p>
     <ul>
-      <li><strong>Fryeburg:</strong> The Glass Cook (medical + glassblowing studio), The Great Atlantic <a href="/guides/great-atlantic-puffin-company">Puffin</a> Company, Above All Greenery (medical)</li>
-      <li><strong>Bridgton:</strong> Sweet Dirt Cannabis, Canuvo, Maine Only Cannabis Shop (all recreational)</li>
-      <li><strong>Limerick:</strong> Founding Farmers (medical, 16 Main St)</li>
-      <li><strong>Portland:</strong> 15+ dispensaries for the widest selection, ~30-40 mi depending on route</li>
+      {toc.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
     </ul>
+  </nav>
+
+  <section id="medical">
+    <h2>What the medical records show</h2>
+    <p>Neither medical file shows an active Porter record in the field used to identify patient retail: the licensed city for a registered dispensary, or the retail town for a caregiver. This does not say whether a provider registered in another town serves the area.</p>
+    <p>Sources: OCP’s November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. Both are linked from the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrant search</a>.</p>
   </section>
 
-  <section>
-    <h2>Town Status</h2>
-    <p>Porter has not opted in to cannabis retail. NOT opted in. For dispensaries to open locally, town authorization would be required. Several Maine communities have shifted from opted-out to opted-in as the economic case became clearer. See our <a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a> for the current list.</p>
+  <section id="town-rules">
+    <h2>What the town rules say</h2>
+    <p>For local authorization, check with the <a href="https://portermaine.org/select-board">Porter Select Board</a>. A cultivation application and a retail store are separate categories; the eligibility of a particular address is a separate question.</p>
   </section>
 
-  <section>
-    <h2>Porter Town Context for Operators</h2>
-    <p>Porter sits on land that was once territory of Pequawket, the Abenaki village at what is now Fryeburg. It was purchased from the Massachusetts General Court in September 1795 by Dr. Aaron Porter of Biddeford and others, with terms of the grant offering 100 acres to each man who settled before January 1, 1784. First called Portersfield Plantation, it was incorporated as a town on February 20, 1807, named for its principal proprietor. The town is in southern Oxford County, roughly 50 miles southwest of Paris.</p>
-    <p>The town's 19th-century economy combined hillside pasturage for cattle with apple orchards — Porter became known regionally for its orchards. Numerous sawmills, a gristmill, a furniture factory, a bobbin factory, and a boot and shoe factory operated here, with the best water power on the Ossipee River at Kezar Falls, where part of the village lies in Parsonsfield. By 1870, the population was 1,104. The Old Porter Meeting House, built in 1828, still stands. Porter is part of Maine School Administrative District 55 along with Baldwin, Cornish, Hiram, and Parsonsfield.</p>
-    <p>For operators, Porter's growth has been slow but steady. The 2020 Census recorded 1,600 residents — up from 1,498 in 2010 and 1,438 in 2000, a six-decade trajectory of consistent small gains. The town is functionally a corridor community between Bridgton (14 miles east) and Fryeburg (13 miles north), with Kezar Falls as its commercial center. There are no chain retail businesses in town, no traffic signal, and no four-lane road. A small delivery operation serving Porter, Hiram, Parsonsfield, and Brownfield, with Kezar Falls as the staging point, would be the natural fit — the four towns combined add up to roughly 6,500 residents, and none of them has an adult-use dispensary. Median household income and daytime population in town are both modest, but the lack of local competition is the offsetting factor.</p>
+  <section id="nearby">
+    <h2>How to check nearby options</h2>
+    <p>For adult-use license records across the river, check the <a href="/guides/parsonsfield-dispensary-guide">Parsonsfield guide</a>. Patients can start with the <a href="/guides/limerick-dispensary-guide">separate medical records in Limerick</a>.</p>
+    <p>Not sure which program applies to you? Start with our <a href="/learn">Maine consumer guide</a>.</p>
   </section>
 
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
+  <section id="faq" class="faq-section">
+    <h2>Common questions</h2>
+    <Faq questions={[
+  {
+    "q": "Are there dispensaries in Porter, Maine?",
+    "a": "The November 30 state exports show no active Store license, medical dispensary registration or caregiver retail-town entry for Porter. They do not establish who serves the area from another town."
+  },
+  {
+    "q": "Where can I check cannabis options near Porter?",
+    "a": "Start with the state search for the appropriate program. Confirm the address, opening hours and type of service before you travel."
+  },
+  {
+    "q": "Where can I check local rules in Porter?",
+    "a": "Use the town’s official resources linked above. An active license at one address is not authorization for a different location."
+  }
+]} />
   </section>
 
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Oxford County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/bethel-dispensary-guide">Bethel</a></li>
-      <li><a href="/guides/brownfield-dispensary-guide">Brownfield</a></li>
-      <li><a href="/guides/denmark-dispensary-guide">Denmark</a></li>
-      <li><a href="/guides/fryeburg-dispensary-guide">Fryeburg</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/porter-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there dispensaries in Porter, Maine?", a: "No. Porter has no dispensaries. Above All Greenery, Fryeburg (~13 mi, medical) or Founding Farmers, Limerick (~16 mi). Recreational: Sweet Dirt, Bridgton (~14 mi) or The Hideaway, Oxford (~18 mi)." },
-        { q: "Where can I buy cannabis near Porter?", a: "Medical: Above All Greenery, Fryeburg (~13 mi, medical) or Founding Farmers, Limerick (~16 mi). Recreational: Sweet Dirt, Bridgton (~14 mi) or The Hideaway, Oxford (~18 mi)." },
-        { q: "Does Porter allow dispensaries?", a: "Porter has not opted in. Town authorization would be required." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Municipal opt-in statuses can change. Always verify details directly with the town office.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
+  <p class="disclaimer">This guide is informational. Confirm a provider’s current registration, address and service directly before visiting.</p>
+  <p><a href="/about/corrections#porter-parsonsfield-limington-license-records">Read what we corrected in this guide</a>.</p>
   <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <section id="hub-cross-links">
+    <h2>Related guides</h2>
+    <AutoRelated currentPath="/guides/porter-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
+  </section>
 </CityGuide>
 
+<style>
+  .town-contents { margin-bottom: 2.5rem; }
+  .town-contents p, .town-contents ul, .town-contents li { margin-block: 0; }
+  .town-contents a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  section[id] { scroll-margin-top: 6rem; }
+</style>
