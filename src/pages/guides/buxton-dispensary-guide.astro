@@ -1,168 +1,78 @@
 ---
 import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 
 const article = {
   author: 'Calvin Waters',
   authorId: 'calvin-waters',
-  reviewer: { name: 'Margaret Finch', jobTitle: 'Finance & Taxation Analyst', id: 'margaret-finch' },
   authorTitle: 'Licensing & Compliance Analyst',
   publishDate: '2026-05-13',
-  modifiedDate: "2026-07-29",
+  modifiedDate: "2026-12-14",
+  reviewer: { name: 'Margaret Finch', jobTitle: 'Finance & Taxation Analyst', id: 'margaret-finch' },
   section: 'City Guides'
 };
 
-const topics = ['city', 'market'];
-const faqPageJsonLd = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is there a medical cannabis store in Buxton?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Hidden Greens advertises a medical storefront at 370 Narragansett Trail, and OCP's June medical-establishment snapshot lists active dispensary registration DSP159 under Caberski Industries LLC / Hidden Greens with Buxton as the license city. The state snapshot does not publish a street address, so verify the live registration and operator location before purchase.\"}}, {\"@type\": \"Question\", \"name\": \"What are Hidden Greens' Buxton hours?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The operator's official Buxton page does not publish hours. Call (207) 298-9111 or check the current operator menu before traveling.\"}}, {\"@type\": \"Question\", \"name\": \"Is there an adult-use dispensary in Buxton?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No Buxton row appears in OCP's June 1, 2026 adult-use applicant and licensee file. Verify the current OCP search before relying on a directory listing.\"}}, {\"@type\": \"Question\", \"name\": \"Does Hidden Greens deliver from Buxton?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The company homepage advertises medical delivery, but the Buxton location page does not define the responsible registrant or service area. Confirm those details directly before ordering.\"}}]}";
+const topics = ["city", "market"];
+
+
+const faqs = [{"q": "Is there a medical cannabis store in Buxton?", "a": "The November 30 state file lists Hidden Greens as an active registered medical dispensary in Buxton (DSP159). The separate caregiver file lists The Corner Store (CGR28664) with Buxton as retail town.", "id": "buxton-medical-store"}, {"q": "What are Hidden Greens’ Buxton hours?", "a": "Check the operator before visiting. The OCP registration does not provide opening hours.", "id": "buxton-hidden-greens-hours"}, {"q": "Is there an adult-use dispensary in Buxton?", "a": "The November 30 state file lists no active adult-use Store with Buxton as the licensed city.", "id": "buxton-adult-use"}, {"q": "Does Hidden Greens deliver from Buxton?", "a": "The state record does not establish delivery availability or a service area. Confirm directly with the provider.", "id": "buxton-hidden-greens-delivery"}];
+const faqSchema = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+const toc = [{"id": "adult-use", "label": "Adult-use stores"}, {"id": "medical", "label": "Medical records"}, {"id": "town-rules", "label": "Town rules"}, {"id": "nearby", "label": "Nearby resources"}, {"id": "faq", "label": "Common questions"}];
 ---
 
-<CityGuide
-  title="Buxton, ME Medical Cannabis Guide"
-  description="Buxton, Maine medical cannabis guide: Hidden Greens operator details, current OCP registry context, town zoning rules, patient verification, and adult-use status."
+<CityGuide title="Buxton, ME Dispensary Guide" description="Check what Maine’s cannabis license records show for Buxton, how medical and adult-use listings differ, and where to find local rules." heroImage="/images/heroes/buxton-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="article-header">
+    <h1>Buxton, ME Dispensary Guide</h1>
+    <p class="subtitle">How to read the state’s cannabis records for Buxton, York County.</p>
+  </div>
 
-  heroImage="/images/heroes/buxton-dispensary-guide.jpg"
-  article={article}
-  topics={topics}
->
-  <style>
-    .fact-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
-    .fact-table th, .fact-table td { text-align: left; vertical-align: top; padding: 0.7rem; border-bottom: 1px solid var(--color-border); }
-    .source-note { font-size: 0.9rem; color: var(--color-text-light); }
-  </style>
-  <p class="answer-capsule">Buxton is a medical-only market — <strong>Hidden Greens</strong> advertises a medical storefront at 370 Narragansett Trail, and OCP's June 2026 snapshot lists an active Buxton dispensary registration. No adult-use dispensary appears in OCP's June 2026 adult-use file; verify the live registration before you travel.</p>
-
-  <style>
-    .answer-capsule {
-      margin: 1.5rem 0 2rem;
-      padding: 1.25rem 1.5rem;
-      border-left: 4px solid var(--color-primary);
-      border-radius: 0 0.75rem 0.75rem 0;
-      background: color-mix(in oklab, var(--color-soft-green) 8%, transparent);
-      line-height: 1.65;
-      font-size: 1.03rem;
-    }
-  </style>
-
-
-  <header class="article-header">
-    <h1>Buxton Medical Cannabis Guide</h1>
-    <p class="subtitle">Hidden Greens' advertised Buxton storefront, current state-registry context, and the town rules patients should understand</p>
-  </header>
-
-  <Callout title="Medical storefront, not verified adult-use retail" type="warning">
-    Hidden Greens describes its Buxton location as a medical cannabis dispensary. OCP's June 1, 2026 adult-use establishment file contains no Buxton application or license row. Do not treat this page, a menu, or the fact that adult possession is legal statewide as proof of an adult-use sale.
-  </Callout>
-
-  <section>
-    <h2>Buxton cannabis facts</h2>
-    <table class="fact-table" aria-label="Buxton cannabis facts">
-      <tbody>
-        <tr><th>Operator-advertised medical storefront</th><td>Hidden Greens, 370 Narragansett Trail</td></tr>
-        <tr><th>Published phone</th><td><a href="tel:+12072989111">(207) 298-9111</a></td></tr>
-        <tr><th>Published program</th><td>Medical cannabis</td></tr>
-        <tr><th>OCP medical dispensary record</th><td>DSP159 — Caberski Industries LLC / Hidden Greens, active, Buxton</td></tr>
-        <tr><th>Adult-use establishment rows in OCP June 2026 file</th><td>None found for Buxton</td></tr>
-        <tr><th>Town zoning category</th><td>Medical marijuana dispensaries are conditional uses in Business/Commercial and Light Commercial districts</td></tr>
-        <tr><th>Municipal registered-dispensary cap</th><td>Three under Buxton Zoning Ordinance §11.27.1</td></tr>
-      </tbody>
-    </table>
+  <section id="adult-use" class="fact-box">
+    <h2>No active adult-use Store license in the November 30 records</h2>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">Maine Office of Cannabis Policy’s November 30, 2026 export</a> did not list an active Store license with Buxton as the licensed city. That is a finding about a dated state record, not a conclusion about municipal rules or businesses that might serve the area. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license search</a> for changes after the export.</p>
   </section>
 
-  <section>
-    <h2>Hidden Greens — Buxton medical cannabis store</h2>
-    <p><strong>Address:</strong> 370 Narragansett Trail, Buxton, ME 04093<br />
-      <strong>Phone:</strong> <a href="tel:+12072989111">(207) 298-9111</a><br />
-      <strong>Official location page:</strong> <a href="https://hiddengreens.com/buxton/" target="_blank" rel="noopener noreferrer">hiddengreens.com/buxton</a><br />
-      <strong>Program advertised by operator:</strong> Medical</p>
-    <p>The official Buxton page lists flower, pre-rolls, edibles, concentrates, beverages, and other medical-cannabis products. It does not publish store hours. Call the number above or use the operator's current menu before making a trip; do not rely on hours copied from an older directory.</p>
-    <p>The company homepage also links a delivery menu, but it does not establish that the Buxton storefront itself performs every delivery or define a service area. Confirm the responsible registered caregiver or dispensary, patient requirements, destination, and current availability before ordering. Maine does not issue a general medical cannabis courier license.</p>
-  </section>
-
-  <section>
-    <h2>Important OCP registry context</h2>
-    <p>OCP's <a href="https://www.maine.gov/dafs/ocp/open-data/medical-use/registrant-search" target="_blank" rel="noopener noreferrer">Medical Use Applicant and Registrant Search</a> says its downloadable data was last updated July 8, 2026 and reflects a June 1, 2026 file date.</p>
-    <p>OCP's medical-establishment snapshot lists active medical dispensary registration <strong>DSP159</strong> under <strong>Caberski Industries LLC</strong>, DBA <strong>Hidden Greens</strong>, with Buxton as the license city. That state record connects Hidden Greens to an active Buxton medical dispensary registration.</p>
-    <p>The establishment snapshot does not publish a street address, so the operator's official page remains the primary source for the advertised 370 Narragansett Trail location. OCP's separate caregiver file also lists The Corner Store (CGR28664) with Buxton as retail town and Caberski Industries/Hidden Greens caregiver registration CGR26972 with South Berwick as retail town. Those are separate caregiver registrations; they do not negate the Buxton dispensary record DSP159.</p>
-    <Callout title="How to read the records" type="info">
-      The operator page supplies the advertised street address, while OCP's establishment file confirms an active Hidden Greens dispensary registration in Buxton. Because the state snapshot does not include a street address, verify DSP159 in OCP's live search and confirm the responsible registration before a transaction or delivery.
-    </Callout>
-  </section>
-
-  <section>
-    <h2>What Buxton's current ordinance says</h2>
-    <p>Buxton's June 14, 2025 zoning ordinance expressly regulates medical cannabis:</p>
+  <nav class="town-contents" aria-label="On this page">
+    <p><strong>On this page</strong></p>
     <ul>
-      <li><strong>Districts:</strong> Article 9 lists “Medical Marijuana Dispensaries” as conditional uses in the Business/Commercial and Light Commercial districts and as not permitted in the other listed districts.</li>
-      <li><strong>Cap:</strong> Section 11.27.1 limits registered dispensaries to three within the town.</li>
-      <li><strong>Buffer:</strong> Section 11.27.2 requires at least 500 feet, property line to property line, from schools, libraries, playgrounds, parks, houses of worship, and daycares.</li>
-      <li><strong>Size:</strong> The section limits the facility to 2,500 square feet.</li>
-      <li><strong>Hours:</strong> It allows operation from 8:00 a.m. to 9:00 p.m., Monday through Sunday. Those are the municipal outer limits, not proof of an operator's actual posted hours.</li>
-      <li><strong>Operations:</strong> The ordinance addresses indoor cultivation, alarms, exterior lighting, surveillance, and odor control for registered dispensaries and associated cultivation facilities.</li>
+      {toc.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
     </ul>
-    <p>Section 11.30 separately governs medical marijuana caregiver/home-occupation activity. It requires patient distribution in an enclosed building, prohibits drive-through or window service, and limits dispensing to 7:00 a.m.–8:00 p.m. for the caregiver/home-occupation category. Which section applies depends on the operator's actual registration and municipal approval.</p>
+  </nav>
+
+  <section id="medical">
+    <h2>What the medical records show</h2>
+    <p>The establishment file lists <strong>Hidden Greens</strong> (Caberski Industries LLC, DSP159) as an active medical dispensary licensed in Buxton. Its <a href="https://hiddengreens.com/buxton/">operator location page</a>, not the state file, lists 370 Narragansett Trail. Separately, the caregiver file lists <strong>The Corner Store</strong> (CGR28664) with Buxton as retail town. These are different registration categories; check current address and hours before visiting.</p>
+    <p>Sources: OCP’s November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. Both are linked from the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrant search</a>.</p>
   </section>
 
-  <section>
-    <h2>Adult-use status</h2>
-    <p>OCP's <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" target="_blank" rel="noopener noreferrer">adult-use establishment file</a>, updated on OCP's page July 8, 2026 with a June 1 file date, contains no Buxton applicant or licensee row. Buxton's cited zoning provisions address medical dispensaries and caregiver activity; they do not establish an approved adult-use cannabis store.</p>
-    <p>Adults may possess cannabis under Maine law, but an adult-use retail sale must come from an active adult-use cannabis store licensee. Verify current state data before relying on a nearby listing.</p>
+  <section id="town-rules">
+    <h2>What the town rules say</h2>
+    <p>Buxton’s <a href="https://www.buxton.me.us/documents">town documents</a> list separate zoning standards in Articles 9 and 11. Consult the current text and town staff for the proposed business type and location. Municipal limits are not an operator’s posted hours or proof that a new site qualifies.</p>
   </section>
 
-  <section>
-    <h2>Patient checklist before visiting</h2>
-    <ol>
-      <li>Confirm the store is open; the operator's Buxton page does not publish hours.</li>
-      <li>Ask which active medical-program registrant is responsible for the Buxton sale.</li>
-      <li>Verify that registrant through OCP's live licensing search or downloadable data.</li>
-      <li>Bring current government identification and the medical documentation required for your patient status.</li>
-      <li>If visiting from another state, review OCP's <a href="https://www.maine.gov/dafs/ocp/medical-use/visiting-patients" target="_blank" rel="noopener noreferrer">visiting-patient guidance</a> before traveling.</li>
-      <li>Confirm product availability, payment methods, return policy, and delivery responsibility directly with the operator.</li>
-    </ol>
+  <section id="nearby">
+    <h2>How to check nearby options</h2>
+    <p>Use the operator’s own page to confirm service and check current hours. A Buxton street address or registration does not establish a delivery area. For the rules that govern patient handoffs, see our <a href="/blog/maine-medical-patient-delivery-services-2026">Maine medical delivery guide</a>.</p>
+    <p>Not sure which program applies to you? Start with our <a href="/learn">Maine consumer guide</a>.</p>
   </section>
 
-  <section>
-    <h2>Primary sources</h2>
-    <ul>
-      <li><a href="https://hiddengreens.com/buxton/" target="_blank" rel="noopener noreferrer">Hidden Greens — official Buxton location page</a></li>
-      <li><a href="https://www.maine.gov/dafs/ocp/open-data/medical-use/registrant-search" target="_blank" rel="noopener noreferrer">OCP medical-use applicant and registrant search — establishment DSP159 and caregiver records</a></li>
-      <li><a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" target="_blank" rel="noopener noreferrer">OCP adult-use applicant and licensee search</a></li>
-      <li><a href="https://www.buxton.me.us/uploads/art9.2024.pdf" target="_blank" rel="noopener noreferrer">Town of Buxton Zoning Ordinance, Article 9 — district regulations</a></li>
-      <li><a href="https://www.buxton.me.us/uploads/art11.2025.pdf" target="_blank" rel="noopener noreferrer">Town of Buxton Zoning Ordinance, Article 11 — cannabis standards</a></li>
-      <li><a href="https://legislature.maine.gov/statutes/22/title22ch558-Csec0.html" target="_blank" rel="noopener noreferrer">Maine Medical Use of Cannabis Act</a></li>
-    </ul>
-    <p class="source-note">Operator, OCP, and municipal sources reviewed July 26, 2026. Registry files are snapshots; use OCP's live search for a current transaction.</p>
+  <section id="faq" class="faq-section">
+    <h2>Common questions</h2>
+    <script type="application/ld+json" set:html={faqSchema} is:inline></script>
+    {faqs.map(({q,a,id}) => <details data-faq data-faq-id={id}><summary>{q}</summary><p>{a}</p></details>)}
   </section>
 
-  <section>
-    <h2>Frequently asked questions</h2>
-    <script type="application/ld+json" set:html={faqPageJsonLd} is:inline></script>
-    <details data-faq data-faq-id="buxton-medical-store"><summary>Is there a medical cannabis store in Buxton?</summary><p>Yes. Hidden Greens advertises a medical storefront at 370 Narragansett Trail, and OCP's June medical-establishment snapshot lists active dispensary registration DSP159 under Caberski Industries LLC / Hidden Greens with Buxton as the license city. The state snapshot does not publish a street address, so verify the live registration and operator location before purchase.</p></details>
-    <details data-faq data-faq-id="buxton-hidden-greens-hours"><summary>What are Hidden Greens' Buxton hours?</summary><p>The operator's official Buxton page does not publish hours. Call (207) 298-9111 or check the current operator menu before traveling.</p></details>
-    <details data-faq data-faq-id="buxton-adult-use"><summary>Is there an adult-use dispensary in Buxton?</summary><p>No Buxton row appears in OCP's June 1, 2026 adult-use applicant and licensee file. Verify the current OCP search before relying on a directory listing.</p></details>
-    <details data-faq data-faq-id="buxton-hidden-greens-delivery"><summary>Does Hidden Greens deliver from Buxton?</summary><p>The company homepage advertises medical delivery, but the Buxton location page does not define the responsible registrant or service area. Confirm those details directly before ordering.</p></details>
-  </section>
-
+  <p class="disclaimer">This guide is informational. Confirm a provider’s current registration, address and service directly before visiting.</p>
+  <p><a href="/about/corrections#baldwin-buxton-hollis-license-records">Read what we corrected in this guide</a>.</p>
+  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
   <section id="hub-cross-links">
-    <h2>Related Maine guides</h2>
-    <ul>
-      <li><a href="/guides/hidden-greens-dispensary">Hidden Greens operator guide</a></li>
-      <li><a href="/blog/maine-medical-marijuana-patient-guide">Maine medical cannabis certification guide</a></li>
-      <li><a href="/blog/maine-medical-patient-delivery-services-2026">Medical cannabis delivery</a></li>
-      <li><a href="/guides/maine-cannabis-regulations">Maine cannabis laws</a></li>
-    </ul>
+    <h2>Related guides</h2>
+    <AutoRelated currentPath="/guides/buxton-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
   </section>
-
-  <section>
-    <AutoRelated currentPath="/guides/buxton-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> This directory guide does not establish licensure or patient eligibility. Verify current operator status, OCP registration, municipal approval, and patient requirements before purchase.</p>
-
-  <section class="content-verification">
-    <div class="verification-badge"><span class="verification-icon">◆</span><span class="verification-text"> Last reviewed <strong>2026-07-26</strong> against Hidden Greens' official Buxton page, OCP's June 2026 medical and adult-use files, and Buxton zoning Articles 9 and 11. Methodology and reviewer roles: <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>.</span></div>
-  </section>
-
-  <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a>.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> See the publisher-managed <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">editorial bylines and reviewer roles</a>.</p>
 </CityGuide>
+
+<style>
+  .town-contents { margin-bottom: 2.5rem; }
+  .town-contents p, .town-contents ul, .town-contents li { margin-block: 0; }
+  .town-contents a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  section[id] { scroll-margin-top: 6rem; }
+</style>

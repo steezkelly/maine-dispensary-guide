@@ -3,118 +3,79 @@ import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-05-13", section: "City Guides" };
-const topics = ["city", "market"];
----
-<CityGuide title="Baldwin, ME Dispensary Guide — Nearby Cannabis Options" description="Baldwin, Maine cannabis guide. Baldwin opted out of cannabis retail. Find the nearest medical and recreational options in Limerick, Bridgton, and Windham." heroImage="/images/heroes/baldwin-dispensary-guide.jpg" article={article} topics={topics} >
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-12-14", section: "City Guides" };
 
+const topics = ["city", "market"];
+
+
+const toc = [{"id": "adult-use", "label": "Adult-use stores"}, {"id": "medical", "label": "Medical records"}, {"id": "town-rules", "label": "Town rules"}, {"id": "nearby", "label": "Nearby resources"}, {"id": "faq", "label": "Common questions"}];
+---
+
+<CityGuide title="Baldwin, ME Dispensary Guide" description="Check what Maine’s cannabis license records show for Baldwin, how medical and adult-use listings differ, and where to find local rules." heroImage="/images/heroes/baldwin-dispensary-guide.jpg" article={article} topics={topics}>
   <div class="article-header">
     <h1>Baldwin, ME Dispensary Guide</h1>
-    <p class="subtitle">Cannabis options near Baldwin and the Sebago Lake area</p>
+    <p class="subtitle">How to read the state’s cannabis records for Baldwin, Cumberland County.</p>
   </div>
 
-  <section class="fact-box">
-    <h2>Baldwin Cannabis Quick Facts</h2>
-    <table aria-label="Baldwin cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — statewide</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>0</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>OPTED OUT — Local Law No. 1 of 2021 explicitly prohibits cannabis retail</td></tr>
-        <tr><td><strong>Nearest Medical</strong></td><td><a href="/guides/founding-farmers-dispensary">Founding Farmers</a>, Limerick (~15 mi)</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>Sweet Dirt, Bridgton (~17 mi)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~1,520 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Cumberland County</td></tr>
-      </tbody>
-    </table>
+  <section id="adult-use" class="fact-box">
+    <h2>No active adult-use Store license in the November 30 records</h2>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">Maine Office of Cannabis Policy’s November 30, 2026 export</a> did not list an active Store license with Baldwin as the licensed city. That is a finding about a dated state record, not a conclusion about municipal rules or businesses that might serve the area. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license search</a> for changes after the export.</p>
   </section>
 
-  <section>
-    <h2>Overview</h2>
-    <p>Baldwin has <strong>no cannabis dispensaries</strong> and is one of the few towns in this region that has explicitly <strong>opted out</strong> via Local Law No. 1 of 2021. The town formalized its prohibition of cannabis retail dispensaries and on-site consumption sites, meaning no dispensary can operate in Baldwin without a formal repeal of that ordinance.</p>
-    <p>For Baldwin residents, the nearest cannabis is in Limerick (Founding Farmers, medical, ~15 mi) and Bridgton (Sweet Dirt/Canuvo, recreational, ~17 mi). The Windham Green Mile corridor on Route 302 is also accessible (~18 mi) for adult-use purchases.</p>
-  </section>
-
-  <section>
-    <h2>Nearest Dispensaries to Baldwin</h2>
-
-    <h3>Medical</h3>
-    <p><strong>Founding Farmers</strong> — 16 Main Street, Limerick, ME (~15 mi). Medical-focused dispensary. Phone: (207) 315-5259.</p>
-
-    <h3>Recreational (Adult-Use)</h3>
-    <p><strong>Sweet Dirt Cannabis</strong> — 1 Beaver Creek Farm Rd, Bridgton, ME (~17 mi). Recreational dispensary with full product selection.</p>
-    <p><strong>Canuvo</strong> — 152 Portland Road, Bridgton, ME (~19 mi). Recreational storefront.</p>
-
-    <h3>Windham Green Mile (~18 mi east)</h3>
-    <p>Route 302 in Windham has Maine's Alternative Caring and JAR Cannabis Co. (both medical + recreational) — one of the densest cannabis corridors near Baldwin.</p>
-  </section>
-
-  <section>
-    <h2>Baldwin's Opt-Out Ordinance</h2>
-    <p>Baldwin passed Local Law No. 1 of 2021 to prohibit cannabis retail dispensaries and on-site consumption sites. This is a formal, documented ordinance — not a passive opt-out by inaction. To allow dispensaries in Baldwin, the town would need to repeal or amend this law through the same municipal process.</p>
-    <p>Several Maine towns that initially opted out have later reversed course as the economic case became clear. Baldwin's explicit prohibition may face similar reconsideration.</p>
-  </section>
-
-  <section>
-    <h2>Town History and Character</h2>
-    <p>Baldwin was first granted as Flintstown Plantation in 1774 to survivors of Captain John Flint's company from Concord, Massachusetts, who had served in the French and Indian Wars. The town was incorporated on June 23, 1802 as Baldwin, named for Colonel Loammi Baldwin, the Revolutionary War engineer for whom the Baldwin apple was also named. The town is the only one of the seven municipalities surrounding Sebago Lake that has no direct frontage on the lake, separated by Sebago to the south.</p>
-    <p>Historically an agricultural and mill town, Baldwin was once noted for its orchards and apple-drying operations in East Baldwin, plus lumber and grist mills along the Saco River corridor. The old Portland and Ogdensburg Railroad — locally known as the Mountain Division — once followed the Saco River valley through Baldwin, and the abandoned railbed is now being developed as a multi-town recreational trail.</p>
-    <p>For operators, Baldwin's character is quiet, rural-residential, and largely commuter. The 2020 Census counted 1,520 residents, with 80% driving alone for an average commute of 31.9 minutes, mostly toward Portland service-sector jobs. Median household income ($68,045) is well below the Cumberland County average ($95,677), which limits the depth of the local adult-use spending base but does not eliminate it. Daytime population in town is far below the residential count — most consumer spending follows commuters out of town.</p>
-  </section>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
+  <nav class="town-contents" aria-label="On this page">
+    <p><strong>On this page</strong></p>
     <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
+      {toc.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
     </ul>
+  </nav>
+
+  <section id="medical">
+    <h2>What the medical records show</h2>
+    <p>Neither medical export lists an active dispensary with Baldwin in its licensed-city field or an active caregiver with Baldwin in its retail-town field. We also checked the East Baldwin and West Baldwin locality names. The files do not say whether providers registered elsewhere serve Baldwin.</p>
+    <p>Sources: OCP’s November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. Both are linked from the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrant search</a>.</p>
   </section>
 
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Cumberland County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/bridgton-dispensary-guide">Bridgton</a></li>
-      <li><a href="/guides/brunswick-dispensary-guide">Brunswick</a></li>
-      <li><a href="/guides/casco-dispensary-guide">Casco</a></li>
-      <li><a href="/guides/freeport-dispensary-guide">Freeport</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
+  <section id="town-rules">
+    <h2>What the town rules say</h2>
+    <p>For a specific site, use the <a href="https://www.baldwinmaine.org/documents">Town of Baldwin, Maine’s documents and Code Enforcement links</a>. The previously cited “Local Law No. 1 of 2021” does not establish a rule in Baldwin, Maine. <a href="https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec402.html">Maine law</a> treats local authorization for the relevant activity separately from a state license.</p>
   </section>
 
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/baldwin-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
+  <section id="nearby">
+    <h2>How to check nearby options</h2>
+    <p>For an example of nearby adult-use Store records, see the <a href="/guides/bridgton-dispensary-guide">Bridgton guide</a>. For medical records and local rules in the next town, see the <a href="/guides/standish-dispensary-guide">Standish guide</a>. The options serve different programs.</p>
+    <p>Not sure which program applies to you? Start with our <a href="/learn">Maine consumer guide</a>.</p>
   </section>
 
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there any dispensaries in Baldwin, Maine?", a: "No. Baldwin has no dispensaries and explicitly opted out via Local Law No. 1 of 2021. Nearest: Limerick (~15 mi, medical) and Bridgton (~17 mi, recreational)." },
-        { q: "Is recreational cannabis legal in Baldwin?", a: "Statewide yes, but Baldwin prohibits local retail dispensaries under Local Law No. 1 of 2021. Possession and use remain legal." },
-        { q: "Where can I buy cannabis near Baldwin?", a: "Limerick has Founding Farmers (~15 mi, medical). Bridgton has Sweet Dirt/Canuvo (~17-19 mi, recreational). Windham's Green Mile is ~18 mi east." },
-      ]}
-    />
+  <section id="faq" class="faq-section">
+    <h2>Common questions</h2>
+    <Faq questions={[
+  {
+    "q": "Are there dispensaries in Baldwin, Maine?",
+    "a": "The November 30 state records show no active adult-use Store, medical dispensary or caregiver retail-town listing for Baldwin or the East and West Baldwin locality names."
+  },
+  {
+    "q": "Does Baldwin, Maine prohibit stores?",
+    "a": "The old out-of-state citation does not establish that. Consult Baldwin’s own Town Office for current local authorization."
+  },
+  {
+    "q": "Where can I verify nearby options?",
+    "a": "Use the appropriate state search and check the provider’s current address and program before visiting."
+  }
+]} />
   </section>
 
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Municipal regulations can change. Always verify details directly with the town office before making plans.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
+  <p class="disclaimer">This guide is informational. Confirm a provider’s current registration, address and service directly before visiting.</p>
+  <p><a href="/about/corrections#baldwin-buxton-hollis-license-records">Read what we corrected in this guide</a>.</p>
   <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <section id="hub-cross-links">
+    <h2>Related guides</h2>
+    <AutoRelated currentPath="/guides/baldwin-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
+  </section>
 </CityGuide>
 
+<style>
+  .town-contents { margin-bottom: 2.5rem; }
+  .town-contents p, .town-contents ul, .town-contents li { margin-block: 0; }
+  .town-contents a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  section[id] { scroll-margin-top: 6rem; }
+</style>

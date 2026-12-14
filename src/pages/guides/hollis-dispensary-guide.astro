@@ -7,147 +7,89 @@ const article = {
   author: "Eliot Nash", authorId: "eliot-nash",
   authorTitle: "Founder & Publisher",
   publishDate: "2026-05-14",
-  modifiedDate: "2026-05-14",
+  modifiedDate: "2026-12-14",
   section: "City Guides"
 };
 
 const topics = ["city", "market"];
 
+
+const toc = [{"id": "adult-use", "label": "Adult-use stores"}, {"id": "medical", "label": "Medical records"}, {"id": "town-rules", "label": "Town rules"}, {"id": "nearby", "label": "Nearby resources"}, {"id": "faq", "label": "Common questions"}];
 ---
 
-<CityGuide title="Hollis, ME Dispensary Guide — Medical Cannabis Options 2026" description="Hollis, Maine cannabis guide. No recreational dispensaries (not opted in). Medical dispensaries: Green Roots Company, Landrace Cannabis, Hollis Medication Station in Hollis Center." heroImage="/images/heroes/hollis-dispensary-guide.jpg" article={article} topics={topics} >
-<style>
-  .deals-box { background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--color-border); margin-top: 1rem; }
-  .deals-box h3 { margin-top: 0; color: var(--color-text); font-size: 1.1rem; }
-</style>
-
+<CityGuide title="Hollis, ME Dispensary Guide" description="Check what Maine’s cannabis license records show for Hollis, how medical and adult-use listings differ, and where to find local rules." heroImage="/images/heroes/hollis-dispensary-guide.jpg" article={article} topics={topics}>
   <div class="article-header">
     <h1>Hollis, ME Dispensary Guide</h1>
-    <p class="subtitle">Medical cannabis in Hollis, Maine — Three operations serve patients in Hollis Center</p>
+    <p class="subtitle">How to read the state’s cannabis records for Hollis, York County.</p>
   </div>
 
-  <section class="fact-box">
-    <h2>Hollis at a Glance</h2>
-    <table aria-label="Hollis cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>3 medical — Green Roots Company, Landrace Cannabis, Hollis Medication Station</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>NOT OPTED IN — No adult-use recreational dispensaries</td></tr>
-        <tr><td><strong>Type</strong></td><td>Medical only (MMMP patients with valid card)</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>Biddeford (~15 min) — Stoner & Co., Canuvo, Undertow, Landrace</td></tr>
-        <tr><td><strong>Population</strong></td><td>~4,800</td></tr>
-        <tr><td><strong>County</strong></td><td>York County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Hollis is a Saco River town in York County with approximately 4,800 residents. Despite its relatively modest population, Hollis has developed a surprisingly robust medical cannabis ecosystem, with three dispensary or caregiver operations serving registered MMMP patients. This is likely a reflection of local entrepreneurism and community acceptance at the medical level, even as the town has not opted in to recreational cannabis.</p>
-    <p>The concentration of medical cannabis operations in Hollis — including two on Hollis Road itself — suggests a locally organized patient community. Hollis residents who want recreational cannabis must travel approximately 15 minutes to Biddeford, where multiple adult-use dispensaries are available.</p>
-  </section>
-
-  <section>
-    <h2>Medical Cannabis Operations in Hollis</h2>
-
-    <h3>Green Roots Company (Medical)</h3>
-    <p><strong>Address:</strong> 64 Hollis Road, Hollis Center, ME 04042</p>
-    <p><strong>Hours:</strong> Mon–Wed 9am–7pm, Thu–Sat 9am–8pm, Sun 10am–7pm</p>
-    <p>Green Roots Company is a well-regarded medical cannabis dispensary in Hollis Center. They emphasize organic, locally grown cannabis products and offer deli-style consultations where patients can speak with knowledgeable staff about strains and products. Their weekly deals program is popular among returning patients:</p>
-    <div class="deals-box">
-      <h3>Green Roots Weekly Deals</h3>
-      <ul>
-        <li><strong>Sunday:</strong> 10% off glass pieces</li>
-        <li><strong>Monday:</strong> $160 ounces of flower</li>
-        <li><strong>Tuesday:</strong> 10% off edibles</li>
-        <li><strong>Wednesday:</strong> "Wicked Wheel Spin" — gamified discount spin</li>
-        <li><strong>Thursday:</strong> 10% off concentrates</li>
-        <li><strong>Friday:</strong> 10% off flower</li>
-        <li><strong>Saturday:</strong> Free 1/8 on $125 spend</li>
-      </ul>
-    </div>
-
-    <h3>Landrace Cannabis (Medical)</h3>
-    <p><strong>Address:</strong> 415 Hollis Road, Hollis Center, ME 04042</p>
-    <p>Landrace Cannabis operates a medical dispensary in Hollis Center, serving patients with a curated selection of cannabis products. Their focus on quality cultivation and product selection has built a loyal patient base in the region.</p>
-
-    <h3>Hollis Medication Station (Medical)</h3>
-    <p><strong>Address:</strong> 962 River Road, Hollis Center, ME 04042</p>
-    <p><strong>Phone:</strong> (207) 831-7727</p>
-    <p><strong>Website:</strong> <a href="https://www.hollismedicationstation.com">hollismedicationstation.com</a></p>
-    <p><strong>Hours:</strong> Mon 8am–4pm, Tue–Sat 8am–630pm, Sun 8am–11am</p>
-    <p>Hollis Medication Station is a medical cannabis operation serving patients in the Hollis area. Known for its friendly staff, good quality cannabis, and impressive variety of products, the operation fills an important role in the local medical cannabis ecosystem. Located on River Road in Hollis Center, it is open seven days a week.</p>
-  </section>
-
-  <section>
-    <h2>Accessing Recreational Cannabis Near Hollis</h2>
-    <p>Hollis has not opted in to recreational cannabis, meaning no adult-use stores can operate within town. Residents and visitors seeking recreational cannabis must travel to neighboring Biddeford (approximately 15 minutes), where the following dispensaries serve the adult-use market:</p>
+  <section id="adult-use" class="fact-box">
+    <h2>Two active adult-use Store licenses in the November 30 records</h2>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">Maine Office of Cannabis Policy’s November 30, 2026 export</a> lists two active Store licenses with Hollis Center as the licensed city. These are license records, not confirmation of opening hours or walk-in service. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license search</a> for changes after the export.</p>
     <ul>
-      <li><strong>Stoner & Co.</strong> — 419 Hill Street, Biddeford — recreational, known for unique cultivar breeding</li>
-      <li><strong>Canuvo</strong> — 4 Wellspring Rd, Biddeford — recreational, established medical operator</li>
-      <li><strong>Undertow Cannabis Co.</strong> — 30 Morin St, Biddeford — recreational</li>
-      <li><strong>Landrace Cannabis</strong> — 588 Elm Street, Biddeford — recreational, vertically integrated</li>
+      <li><strong>Landrace Cannabis Co.</strong> · 415 Hollis Road · AMS304.</li>
+      <li><strong>Maine Only LLC</strong> · 321 Hollis Road · AMS832.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>Town Status & Opt-In</h2>
-    <p>Hollis has <strong>not opted in</strong> to adult-use cannabis retail. This means recreational cannabis establishments cannot operate within Hollis town limits. Medical cannabis operations continue to serve registered MMMP patients under the Maine Medical Use of Cannabis Program.</p>
-    <p>For current opt-in status and any municipal changes, refer to our <a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a>.</p>
-  </section>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
+  <nav class="town-contents" aria-label="On this page">
+    <p><strong>On this page</strong></p>
     <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
+      {toc.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
     </ul>
+  </nav>
+
+  <section id="medical">
+    <h2>What the medical records show</h2>
+    <p>The caregiver file lists <strong>Green Roots Co</strong> (CGR26301) and <strong>Hollis Medication Station</strong> (CGR25241) with Hollis Center as retail town. The establishment file shows no active medical dispensary licensed in Hollis or Hollis Center. The Landrace record at 415 Hollis Road above is an adult-use Store license; do not use it as evidence of medical registration.</p>
+    <p>Sources: OCP’s November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. Both are linked from the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrant search</a>.</p>
   </section>
 
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other York County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/alfred-dispensary-guide">Alfred</a></li>
-      <li><a href="/guides/arundel-dispensary-guide">Arundel</a></li>
-      <li><a href="/guides/berwick-dispensary-guide">Berwick</a></li>
-      <li><a href="/guides/biddeford-dispensary-guide">Biddeford</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
+  <section id="town-rules">
+    <h2>What the town rules say</h2>
+    <p>Hollis publishes the <a href="https://www.hollismaine.org/1384/Cannabis-Information-Applications">Cannabis Business Ordinance, use chart and application forms</a> together. Check the current town requirements for the proposed site and business type; the two state Store licenses do not authorize a store at another address.</p>
   </section>
 
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/hollis-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
+  <section id="nearby">
+    <h2>How to check nearby options</h2>
+    <p>Check which program the license covers before visiting. For an adult-use purchase, <a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec504.html">Maine requires acceptable photo identification showing age 21 or older</a>. Medical patients visiting from outside Maine should check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>.</p>
+    <p>Not sure which program applies to you? Start with our <a href="/learn">Maine consumer guide</a>.</p>
   </section>
 
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there any cannabis dispensaries in Hollis, Maine?", a: "Hollis has no adult-use dispensaries (not opted in). Three medical operations serve MMMP patients: Green Roots Company (64 Hollis Road), Landrace Cannabis (415 Hollis Road), and Hollis Medication Station (962 River Road, Hollis Center, 207-831-7727)." },
-        { q: "Does Hollis allow recreational cannabis dispensaries?", a: "No. Hollis has NOT opted in to adult-use cannabis. No recreational stores can operate in town. Medical MMMP patients are served by three local operations." },
-        { q: "What is Green Roots Company known for?", a: "Green Roots Company (64 Hollis Road) is known for organic cannabis, deli-style consultations, and a rotating weekly deals program including Sunday glass deals, Wednesday 'Wicked Wheel Spin,' and Friday flower discounts." },
-        { q: "What are the hours for Hollis Medication Station?", a: "Hollis Medication Station at 962 River Road, Hollis Center is open Mon 8am-4pm, Tue-Sat 8am-630pm, Sun 8am-11am. Phone: 207-831-7727." }
-      ]}
-    />
+  <section id="faq" class="faq-section">
+    <h2>Common questions</h2>
+    <Faq questions={[
+  {
+    "q": "Are there adult-use dispensaries in Hollis?",
+    "a": "The November 30 export lists two active adult-use Store licenses with Hollis Center as licensed city. Check the operator for current status before visiting."
+  },
+  {
+    "q": "Is the Landrace license listed here medical?",
+    "a": "No. AMS304 at 415 Hollis Road is an adult-use Store license. The two caregiver registrations are separate medical records."
+  },
+  {
+    "q": "Where should I confirm local rules?",
+    "a": "Use Hollis’s official Cannabis Information and Applications page to find the ordinance and use chart."
+  },
+  {
+    "q": "Where can I confirm current hours?",
+    "a": "Check with the provider directly. State license and caregiver records do not verify business hours."
+  }
+]} />
   </section>
 
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit. Medical dispensaries require a valid Maine MMMP card.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
+  <p class="disclaimer">This guide is informational. Confirm a provider’s current registration, address and service directly before visiting.</p>
+  <p><a href="/about/corrections#baldwin-buxton-hollis-license-records">Read what we corrected in this guide</a>.</p>
   <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <section id="hub-cross-links">
+    <h2>Related guides</h2>
+    <AutoRelated currentPath="/guides/hollis-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
+  </section>
 </CityGuide>
+
+<style>
+  .town-contents { margin-bottom: 2.5rem; }
+  .town-contents p, .town-contents ul, .town-contents li { margin-block: 0; }
+  .town-contents a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  section[id] { scroll-margin-top: 6rem; }
+</style>
