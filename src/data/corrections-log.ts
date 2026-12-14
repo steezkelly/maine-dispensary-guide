@@ -65,6 +65,47 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-14",
+    "slug": "baldwin-buxton-hollis-license-records",
+    "title": "Baldwin, Buxton and Hollis: correct jurisdiction and separate license categories",
+    "severity": "material",
+    "category": "city-guide",
+    "what_was_wrong": "Baldwin’s guide cited an out-of-state local law. Hollis’s guide said there were no adult-use stores and counted the Landrace location as medical. Buxton’s guide used an older state snapshot.",
+    "what_is_correct": "The November 30 OCP exports show two active adult-use Store licenses in Hollis Center, including Landrace, and two separate caregiver retail-town records. Buxton has an active medical dispensary record and a separate caregiver retail-town record. The checked state files show no adult-use Store records for Baldwin or Buxton. Use the correct Maine municipality’s records for local authorization.",
+    "verified_via": [
+      {
+        "label": "State adult-use records",
+        "url": "https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search"
+      },
+      {
+        "label": "State medical records",
+        "url": "https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search"
+      },
+      {
+        "label": "Town of Baldwin, Maine",
+        "url": "https://www.baldwinmaine.org/documents"
+      },
+      {
+        "label": "Hollis cannabis information",
+        "url": "https://www.hollismaine.org/1384/Cannabis-Information-Applications"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Baldwin Dispensary Guide",
+        "href": "/guides/baldwin-dispensary-guide"
+      },
+      {
+        "name": "Buxton Dispensary Guide",
+        "href": "/guides/buxton-dispensary-guide"
+      },
+      {
+        "name": "Hollis Dispensary Guide",
+        "href": "/guides/hollis-dispensary-guide"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
     "slug": "porter-parsonsfield-limington-license-records",
     "title": "Porter, Parsonsfield and Limington: corrected retail license records",
     "severity": "material",
