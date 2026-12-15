@@ -1,124 +1,44 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-07-29", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-12-15", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [
+  {
+    "question": "Do the two Gram’s state records count as two stores?",
+    "answer": "No. AMS1315 is a Store; AMF1395 is a products manufacturing license. The distinct suite numbers also matter."
+  },
+  {
+    "question": "Does a state license record verify opening hours?",
+    "answer": "No. The November 30 export records license status, not opening hours or whether a location is serving customers."
+  }
+];
 ---
-<CityGuide title="Newport, ME Dispensary Guide — Gram's Five & Dime 2026" description="Newport, Maine dispensary guide. Gram's Five & Dime, Karma Cannabis, Brothers Cannabis — Penobscot County's central dispensary cluster 2026." heroImage="/images/heroes/newport-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header">
-    <h1>Newport, ME Dispensary Guide</h1>
-    <p class="subtitle">Gram's Five & Dime, Karma Cannabis & Brothers Cannabis on the Sebasticook</p>
+<CityGuide title="Newport, ME Dispensary Guide" description="Two active adult-use Store licenses in Newport: November 30 state records, medical listings and local rules." heroImage="/images/heroes/newport-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Newport, ME Dispensary Guide</h1>
+      <p class="subtitle">Two active adult-use Store licenses in Newport: November 30 state records, medical listings and local rules.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>Two active adult-use Store licenses</h2><p>Source: <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a>. For more recent status see the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current adult-use lookup</a>.</p><ul><li><strong>Gram’s Five and Dime Cannabis Co.</strong> · 36 Moosehead Trl, Suite 1 · AMS1315.</li><li><strong>Brothers Newport, LLC</strong> · 19 Moosehead Trl, Suite 2B · AMS1356.</li></ul><p>AMF1395 at 36 Moosehead Trl, Suite 15 is a products manufacturing license, not another Store. We also checked East Newport and North Newport in the state fields.</p></section>
+    <section id="medical"><h2>What the medical records show</h2><p>Marijuanaville (DSP225) is an active medical dispensary record under Newport. Three separate active caregiver registrations (CGR26382, CGR30761 and CGR32131) list Newport as the retail town. The medical establishment export does not provide a street address.</p><p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. Check the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a> for changes.</p></section>
+    <section id="town-rules"><h2>What the local rules say</h2><p>The <a href="https://newportme.org/vertical/sites/%7B0B8C3247-C1A9-4297-8B30-CE93B024C901%7D/uploads/FINAL_Cannabis_Ordinance_9_20_21_.pdf#page=3">Newport Cannabis Establishments Ordinance, §§VI–VIII</a> sets out permitted establishment types and separate town license and permit requirements. An active state Store record does not verify a local permit or operating hours.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><ul><li><a href="/guides/skowhegan-dispensary-guide">Skowhegan guide</a></li><li><a href="/guides/solon-dispensary-guide">Solon guide</a></li><li><a href="/guides/fairfield-dispensary-guide">Fairfield guide</a></li></ul>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/newport-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Newport Cannabis Quick Facts</h2>
-    <table aria-label="Newport cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — town permits adult-use retail</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>3 confirmed (Gram's Five & Dime, Karma Cannabis, Brothers Cannabis)</td></tr>
-        <tr><td><strong>Dominant Operator</strong></td><td>Gram's Five & Dime — rec + medical</td></tr>
-        <tr><td><strong>Population</strong></td><td>~3,200 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Penobscot County</td></tr>
-        <tr><td><strong>Position</strong></td><td>ME-7 / ME-11, between Bangor (~25 min NE) and Waterville (~30 min SW)</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Newport</h2>
-
-    <h3>Gram's Five & Dime</h3>
-    <p><strong>Address:</strong> 36 Moosehead Trail, Newport, ME 04953<br>
-    <strong>Phone:</strong> (207) 999-5000<br>
-    <strong>Hours:</strong> Daily 9am–9pm (confirm before visiting)<br>
-    <strong>Type:</strong> Recreational (21+) and Medical (MMMP) — separate rec and medical menus at the same location</p>
-    <p>Gram's Five & Dime is the anchor dispensary in Newport and one of the better-known combined rec-and-med operators in central Maine. The store carries a full adult-use menu of flower, vapes, concentrates, and edibles, and runs a medical program for MMMP cardholders from the same Moosehead Trail location. Its position just off I-95 on the Moosehead Trail (US-7 / ME-7) corridor catches both local customers and through-traffic heading from Bangor to Waterville. <a href="https://grams5.com/dispensaries/newport-me/" rel="noopener noreferrer">grams5.com</a></p>
-
-    <h3>Karma Cannabis</h3>
-    <p><strong>Address:</strong> 66 Main Street, Newport, ME 04953<br>
-    <strong>Phone:</strong> (207) 368-6118<br>
-    <strong>Hours:</strong> Daily ~8am–8pm (confirm before visiting)<br>
-    <strong>Type:</strong> Recreational (21+)</p>
-    <p>Karma Cannabis operates an adult-use storefront in downtown Newport, complementing Gram's with a smaller-format, curated menu. Confirm current hours and menu on the operator's listing before visiting.</p>
-
-    <h3>Brothers Cannabis</h3>
-    <p><strong>Address:</strong> 19 Moosehead Trail, Suite 2B, Newport, ME 04953<br>
-    <strong>Phone:</strong> (207) 852-0575<br>
-    <strong>Hours:</strong> Mon–Sat 10am–7pm, Sun 10am–4pm (confirm before visiting)<br>
-    <strong>Type:</strong> Recreational (21+)</p>
-    <p>Brothers Cannabis is a family-owned adult-use operator with multiple Maine locations (including Bangor, Brewer, Lincoln, and Bath). The Newport storefront on Moosehead Trail serves recreational customers 21 and older and runs first-time-customer, military, and student discounts. <a href="https://broscannabis.com/stores/brothers-cannabis-newport-rec" rel="noopener noreferrer">broscannabis.com</a></p>
-  </section>
-
-  <Callout title="Better-Served Than the Population Suggests" type="insight">
-    Newport has a population of just 3,200 but supports three dispensaries. That density is unusual for a town of this size and reflects Newport's location at the intersection of two major central-Maine corridors (ME-7 and ME-11) and its function as a service hub for the surrounding lake-region communities. The town is a natural middle stop between the Bangor and Waterville retail clusters, and its dispensary scene has matured accordingly.
-  </Callout>
-
-  <section>
-    <h2>Newport's Market Context</h2>
-    <p>Newport sits on the Sebasticook River and is anchored by Sebasticook Lake and Lake Sebasticook — two of central Maine's most popular warm-water fishing and boating destinations. The town's population of about 3,200 is small, but its role as a service hub for surrounding rural communities (Corinna, Detroit, Plymouth, Etna, St. Albans) is significant, and the addition of three dispensaries reflects both the steady local demand and the lake-region summer traffic.</p>
-    <p>For cannabis operators, Newport is a particularly interesting study because its dispensary density exceeds what the resident population would suggest. The town sits roughly halfway between Bangor (~25 min northeast) and Waterville (~30 min southwest) on the I-95 / US-2 corridor, and the ME-7 / ME-11 junction puts it within easy driving distance of multiple central-Maine rural communities. Three operators have validated the market; a fourth entry would need to either capture share from the existing three or expand the surrounding catchment.</p>
-    <p>The Sebasticook lake region also generates a notable summer-season bump — second-home owners, campers, and recreational visitors from across New England — that the existing operators have leaned into with seasonal menu features and extended hours.</p>
-  </section>
-
-  
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Penobscot County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/bangor-dispensary-guide">Bangor</a></li>
-      <li><a href="/guides/brewer-dispensary-guide">Brewer</a></li>
-      <li><a href="/guides/dexter-dispensary-guide">Dexter</a></li>
-      <li><a href="/guides/lincoln-dispensary-guide">Lincoln</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/newport-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there cannabis dispensaries in Newport, Maine?", a: "Yes. Newport has three dispensaries: Gram's Five & Dime (36 Moosehead Trail, rec + medical), Karma Cannabis (66 Main Street, adult-use), and Brothers Cannabis (19 Moosehead Trail, Suite 2B, adult-use). The town is one of the better-served small communities in central Maine." },
-        { q: "Does Newport Maine have recreational dispensaries?", a: "Yes. Gram's Five & Dime, Karma Cannabis, and Brothers Cannabis all serve 21+ recreational customers; Gram's Five & Dime also serves registered medical patients. Newport permits adult-use retail and the town's location on the ME-7 / ME-11 corridor makes it a natural stop for central-Maine shoppers." },
-        { q: "What is Newport Maine known for?", a: "Newport is a Penobscot County town of ~3,200 residents in central Maine, on the Sebasticook River. It is known for Sebasticook Lake, its role as a service hub for the surrounding rural communities, and its position between Bangor (~25 min NE) and Waterville (~30 min SW)." },
-        { q: "What is the closest dispensary to Newport Maine?", a: "Dispensaries in Newport include Gram's Five & Dime, Karma Cannabis, and Brothers Cannabis. For shoppers looking for a wider menu, Bangor is ~25 min NE and Waterville is ~30 min SW on the I-95 corridor." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary hours, product availability, and policies can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-29</strong> by <strong>Calvin Waters + Margaret Finch</strong> against current operator listings and the OCP licensee roster. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
