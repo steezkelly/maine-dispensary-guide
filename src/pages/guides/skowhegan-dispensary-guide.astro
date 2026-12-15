@@ -1,124 +1,44 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-07-29", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-12-15", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [
+  {
+    "question": "Does the state file confirm the medical storefronts named in the older guide?",
+    "answer": "No. The dated files match no active medical dispensary and one separate caregiver retail-town record. That does not establish walk-in operation."
+  },
+  {
+    "question": "Does a state license record verify opening hours?",
+    "answer": "No. The November 30 export records license status, not opening hours or whether a location is serving customers."
+  }
+];
 ---
-<CityGuide title="Skowhegan, ME Dispensary Guide — Nuggie's & Somerset County 2026" description="Skowhegan, Maine dispensary guide. Nuggie's Cannabis, ReMaine Humble Farms, Terp Valley Farms — Somerset County's medical cannabis market 2026." heroImage="/images/heroes/skowhegan-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header">
-    <h1>Skowhegan, ME Dispensary Guide</h1>
-    <p class="subtitle">Nuggie's Cannabis, ReMaine Humble Farms & central Somerset County's medical market</p>
+<CityGuide title="Skowhegan, ME Dispensary Guide" description="No active adult-use Store record in Skowhegan: November 30 state records, medical listings and local rules." heroImage="/images/heroes/skowhegan-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Skowhegan, ME Dispensary Guide</h1>
+      <p class="subtitle">No active adult-use Store record in Skowhegan: November 30 state records, medical listings and local rules.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>No active adult-use Store record in Skowhegan</h2><p>Source: <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a>. For more recent status see the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current adult-use lookup</a>.</p><p>The state export does not list an active Store under Skowhegan. That finding is separate from the town’s own ordinance.</p></section>
+    <section id="medical"><h2>What the medical records show</h2><p>No active medical dispensary lists Skowhegan as the licensed city. One separate active caregiver registration (CGR25354) lists Skowhegan as the retail town. That is not confirmation of a walk-in storefront or its hours.</p><p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. Check the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a> for changes.</p></section>
+    <section id="town-rules"><h2>What the local rules say</h2><p>The town’s <a href="https://www.skowhegan.org/DocumentCenter/View/3161/Ordinance-Prohibiting-Retail-Marijuana-Establishments-and-Retail-Marijuana-Social-Clubs#page=2">published retail marijuana ordinance</a> prohibits retail marijuana establishments, including stores, and expressly separates lawful activity under Maine’s medical program. This guide does not read the adult-use restriction as a medical retail approval or a blanket medical ban.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><ul><li><a href="/guides/newport-dispensary-guide">Newport guide</a></li><li><a href="/guides/solon-dispensary-guide">Solon guide</a></li><li><a href="/guides/fairfield-dispensary-guide">Fairfield guide</a></li></ul>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/skowhegan-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Skowhegan Cannabis Quick Facts</h2>
-    <table aria-label="Skowhegan cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Limited — see note</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>1 medical storefront (Nuggie's) + 1 delivery (Terp Valley Farms); ReMaine Humble Farms is in nearby Winslow</td></tr>
-        <tr><td><strong>Population</strong></td><td>~8,500 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Somerset County (county seat)</td></tr>
-        <tr><td><strong>Nearest Recreational Hub</strong></td><td>Waterville (~20 min east), Augusta (~45 min south)</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Skowhegan</h2>
-
-    <h3>Nuggie's Cannabis</h3>
-    <p><strong>Address:</strong> 3 Abk Dr, Skowhegan, ME 04976<br>
-    <strong>Phone:</strong> (207) 474-2774<br>
-    <strong>Hours:</strong> Mon–Wed, Sat–Sun 10am–6pm; Thu–Fri 8am–8pm (confirm before visiting)<br>
-    <strong>Type:</strong> Medical (MMMP)</p>
-    <p>Nuggie's Cannabis is a central Maine medical dispensary serving Somerset County's patients, established in Skowhegan since 2018. The store offers a full medical menu — flower, vapes, edibles, concentrates, and tinctures — and draws patients from Skowhegan, Madison, Norridgewock, and the surrounding rural towns. <a href="https://shopnuggies.com/" rel="noopener noreferrer">shopnuggies.com</a></p>
-
-    <h3>ReMaine Humble Farms — Winslow (near Skowhegan)</h3>
-    <p><strong>Address:</strong> 746 Augusta Rd, Winslow, ME 04901<br>
-    <strong>Phone:</strong> (207) 509-0123<br>
-    <strong>Hours:</strong> confirm before visiting<br>
-    <strong>Type:</strong> Medical (MMMP) with caregiver network</p>
-    <p>ReMaine Humble Farms is a medical dispensary and caregiver network rooted in central Maine. Its storefront is in <strong>Winslow</strong> — about a 20-minute drive from Skowhegan via ME-104 S / US-201 S — not in Skowhegan proper. The store carries an in-house cultivation line and partner-branded flower and concentrates, and functions as both a storefront and a caregiver-style supplier with deep local ties. <a href="https://www.remainehumblefarms.com/" rel="noopener noreferrer">remainehumblefarms.com</a></p>
-
-    <h3>Terp Valley Farms — Delivery</h3>
-    <p><strong>Service area:</strong> Cornville / Skowhegan and the broader central-Maine region<br>
-    <strong>Phone:</strong> (207) 708-1776<br>
-    <strong>Hours:</strong> Order online, scheduled delivery windows (accepting orders until ~7pm)<br>
-    <strong>Type:</strong> Medical delivery (MMMP)</p>
-    <p>Terp Valley Farms operates as a family-owned mobile medical dispensary based in the Cornville / Skowhegan area, serving patients across central Maine from Bangor to Augusta. Patients can order online and receive scheduled home delivery, which is particularly valuable in the rural towns surrounding Skowhegan where the closest storefront may be 30 minutes away. <a href="http://terpvalleyfarms.com" rel="noopener noreferrer">terpvalleyfarms.com</a></p>
-  </section>
-
-  <Callout title="Medical-First Market" type="insight">
-    Skowhegan is part of a band of central-Maine towns that have organized their cannabis access primarily around medical delivery and caregiver networks rather than adult-use storefronts. For a population of 8,500 plus a wide rural catchment, that model works: it sidesteps the high real-estate and licensing cost of a stand-alone adult-use storefront, while still serving MMMP patients with consistent product.
-  </Callout>
-
-  <section>
-    <h2>Skowhegan's Market Context</h2>
-    <p>Skowhegan sits in the middle of Somerset County — a sprawling, rural county of roughly 50,000 residents spread across dozens of small towns. The town is the county seat and commercial hub, anchored by the Skowhegan State Fair (Maine's oldest agricultural fair, run annually since 1818), the Skowhegan School of Painting and Sculpture, and a downtown that has gradually reinvested in riverfront infrastructure along the Kennebec.</p>
-    <p>For cannabis, Skowhegan's market is overwhelmingly medical. The town's two storefronts — Nuggie's and ReMaine Humble Farms — serve MMMP cardholders, and Terp Valley Farms' mobile delivery network extends the catchment into surrounding rural towns. Recreational shoppers typically travel east to Waterville (~20 minutes), which has a cluster of adult-use and medical dispensaries, or further south to Augusta (~45 minutes), the state capital and a major retail hub.</p>
-    <p>Operators evaluating central Maine should view Skowhegan as a medical-strong, recreational-weak node within the Waterville-Augusta corridor. The two-store medical base is stable, the delivery model is well-suited to the rural catchment, and any future conversion to adult-use would likely come through an existing operator expanding their license, rather than a new entrant.</p>
-  </section>
-
-  
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Downeast, Acadia and Aroostook cannabis guide cluster.</strong> This town guide is one of the 24 Maine Dispensary Guides that anchor the Downeast, Acadia and Aroostook regional hub. <a href="/guides/downeast-acadia-aroostook-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Downeast, Acadia and Aroostook regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Somerset County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/detroit-dispensary-guide">Detroit</a></li>
-      <li><a href="/guides/fairfield-dispensary-guide">Fairfield</a></li>
-      <li><a href="/guides/solon-dispensary-guide">Solon</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/skowhegan-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there cannabis dispensaries in Skowhegan, Maine?", a: "Yes. Skowhegan has a medical dispensary, Nuggie's Cannabis (3 Abk Dr), plus Terp Valley Farms medical delivery covering the broader region. ReMaine Humble Farms (746 Augusta Rd, Winslow) is a short drive away." },
-        { q: "Does Skowhegan allow recreational cannabis?", a: "Recreational retail in Skowhegan is limited. Nuggie's and ReMaine Humble Farms serve MMMP cardholders. For adult-use shopping, residents typically travel to Waterville (~20 min east) or Augusta (~45 min south)." },
-        { q: "What is Skowhegan Maine known for?", a: "Skowhegan is the Somerset County seat and home to ~8,500 residents. It is known for the annual Skowhegan State Fair (Maine's oldest agricultural fair), the Skowhegan Indian sculpture on the Kennebec River, and its role as the commercial and healthcare hub of central Somerset County." },
-        { q: "Where can Somerset County residents buy legal cannabis?", a: "Medical patients: Nuggie's Cannabis (Skowhegan), Terp Valley Farms delivery, and ReMaine Humble Farms (Winslow). Recreational shoppers typically travel to Waterville (~20 mi east) or Augusta (~45 mi south)." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary hours, product availability, and policies can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-29</strong> by <strong>Calvin Waters + Margaret Finch</strong> against current operator listings and the OCP licensee roster. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
