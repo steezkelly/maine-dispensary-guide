@@ -65,6 +65,59 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
 {
   date: "2026-12-15",
+  slug: "regulations-license-fees-approval-timelines",
+  title: "Corrected Maine adult-use fee, setback and approval guidance",
+  severity: "material",
+  category: "compliance",
+  what_was_wrong: "The regulations guide gave an unsupported processing range, inaccurate fee figures, a blanket 500-foot setback and outdated testing-rule status. The license guides blurred license fees and the sample collector exception to local authorization.",
+  what_is_correct: "The revised guides distinguish state and local approval deadlines and fee schedules, cite the applicable school setback and exceptions, and identify the adopted December testing rules. Maine law specifically exempts sample collectors from the local authorization step.",
+  verified_via: [
+    {
+      label: "Title 28-B §205",
+      url: "https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html"
+    },
+    {
+      label: "Title 28-B §207",
+      url: "https://legislature.maine.gov/statutes/28-B/title28-Bsec207.html"
+    },
+    {
+      label: "Title 28-B §301",
+      url: "https://legislature.maine.gov/statutes/28-B/title28-Bsec301.html"
+    },
+    {
+      label: "Title 28-B §402",
+      url: "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html"
+    },
+    {
+      label: "Title 28-B §403",
+      url: "https://legislature.maine.gov/statutes/28-B/title28-Bsec403.html"
+    },
+    {
+      label: "OCP application process",
+      url: "https://www1.maine.gov/dafs/ocp/adult-use/application-process"
+    },
+    {
+      label: "OCP adult-use rules",
+      url: "https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+    }
+  ],
+  published_in: [
+    {
+      name: "Cannabis Regulations in Maine",
+      href: "/guides/maine-cannabis-regulations"
+    },
+    {
+      name: "Maine Adult-Use Cannabis License Types and Fees",
+      href: "/guides/maine-cannabis-license-types"
+    },
+    {
+      name: "Maine Cannabis Conditional License: What It Allows and What Comes Next",
+      href: "/guides/maine-cannabis-conditional-license"
+    }
+  ]
+},
+{
+  date: "2026-12-15",
   slug: "testing-packaging-edibles-adopted-rule",
   title: "Updated testing, packaging and edibles guidance to adopted Maine rules",
   severity: "material",

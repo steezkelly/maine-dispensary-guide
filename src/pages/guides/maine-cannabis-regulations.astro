@@ -1,257 +1,43 @@
---- 
-import AutoRelated from '../../components/AutoRelated.astro';
+---
 import Layout from '../../layouts/Layout.astro';
-import Callout from '../../components/Callout.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 import Faq from '../../components/Faq.astro';
-
-const article = { author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", publishDate: "2026-01-10", modifiedDate: "2026-07-16", section: "Compliance & Legal" };
+const article = { modifiedDate: "2026-12-15", author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", publishDate: "2026-01-10", section: "Compliance & Legal" };
 const topics = ["compliance"];
-
-const regulationsFaqs = [
-  { question: "What agency regulates cannabis businesses in Maine?", answer: "The Maine Office of Cannabis Policy (OCP) within the Department of Administrative and Financial Services regulates all adult-use cannabis businesses. Medical cannabis is regulated separately under the same agency with additional rules." },
-  { question: "What are the most common OCP compliance violations for Maine dispensaries?", answer: "Common violations include: incomplete inventory records in Metrc, expired worker permits, failure to conduct required monthly physical inventories, inadequate security system documentation, and missing or incomplete training records. Regular self-audits help catch issues before OCP inspections." },
-  { question: "How often does OCP inspect Maine dispensaries?", answer: "OCP conducts risk-based inspections rather than fixed schedules. New licensees receive more frequent visits during their first year. Established operators with clean records may go 2-3 years between inspections. Inspections can be scheduled or unannounced." },
-  { question: "What is the OCP in Maine?", answer: "The Maine Office of Cannabis Policy (OCP) is the state agency that licenses and regulates cannabis businesses under 28-B M.R.S. §8001 et seq. It sits within the Department of Administrative and Financial Services. P.L. 2023, ch. 17 (LD 1615) recodified the OCP-Adult Use and OCP-Medical programs under a single director. OCP handles adult-use licensing, enforcement, and rulemaking; medical cannabis operates as a separate OCP branch." },
-  { question: "How do I contact the Maine OCP for a cannabis application?", answer: "Mail applications and correspondence to Maine Office of Cannabis Policy, 182 State House Station, Augusta, ME 04333-0182. Phone 207-624-7484. Email ocp@maine.gov. Online licensing portal and forms are at https://www.maine.gov/dafs/ocp/. Business hours are Monday-Friday, 8:00 a.m. to 5:00 p.m. Eastern, per OCP public contact information." },
-  { question: "How long does OCP application processing take in Maine?", answer: "OCP publishes a 60 to 120-day processing window for complete adult-use license applications under 28-B M.R.S. §202 and OCP Rule Chapter 2. Incomplete applications trigger deficiency notices that pause the clock. OCP's public license-search tool (maine.gov/dafs/ocp) lists pending and active license status in real time." },
-  { question: "How much does a Maine cannabis license cost through OCP?", answer: "OCP's published fee schedule sets the following first-year application + annual renewal costs: Adult-Use Cultivation Tier 1 $500 + $1,000; Tier 2 $1,000 + $2,500; Tier 3 $2,500 + $5,000; Tier 4 $5,000 + $10,000; Manufacturing $3,000 + $5,000; Retail (store) $250 + $2,500; Testing $1,000 + $2,000. Total first-year OCP outlay runs roughly $3,000 to $15,000 depending on tier, exclusive of municipal fees." }
-];
-const faqPageJsonLd = JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What agency regulates cannabis businesses in Maine?","acceptedAnswer":{"@type":"Answer","text":"The Maine Office of Cannabis Policy (OCP) within the Department of Administrative and Financial Services regulates all adult-use cannabis businesses. Medical cannabis is regulated separately under the same agency with additional rules."}},{"@type":"Question","name":"What are the most common OCP compliance violations for Maine dispensaries?","acceptedAnswer":{"@type":"Answer","text":"Common violations include: incomplete inventory records in Metrc, expired worker permits, failure to conduct required monthly physical inventories, inadequate security system documentation, and missing or incomplete training records. Regular self-audits help catch issues before OCP inspections."}},{"@type":"Question","name":"How often does OCP inspect Maine dispensaries?","acceptedAnswer":{"@type":"Answer","text":"OCP conducts risk-based inspections rather than fixed schedules. New licensees receive more frequent visits during their first year. Established operators with clean records may go 2-3 years between inspections. Inspections can be scheduled or unannounced."}},{"@type":"Question","name":"What is the OCP in Maine?","acceptedAnswer":{"@type":"Answer","text":"The Maine Office of Cannabis Policy (OCP) is the state agency that licenses and regulates cannabis businesses under 28-B M.R.S. §8001 et seq. It sits within the Department of Administrative and Financial Services. P.L. 2023, ch. 17 (LD 1615) recodified the OCP-Adult Use and OCP-Medical programs under a single director. OCP handles adult-use licensing, enforcement, and rulemaking; medical cannabis operates as a separate OCP branch."}},{"@type":"Question","name":"How do I contact the Maine OCP for a cannabis application?","acceptedAnswer":{"@type":"Answer","text":"Mail applications and correspondence to Maine Office of Cannabis Policy, 182 State House Station, Augusta, ME 04333-0182. Phone 207-624-7484. Email ocp@maine.gov. Online licensing portal and forms are at https://www.maine.gov/dafs/ocp/. Business hours are Monday-Friday, 8:00 a.m. to 5:00 p.m. Eastern, per OCP public contact information."}},{"@type":"Question","name":"How long does OCP application processing take in Maine?","acceptedAnswer":{"@type":"Answer","text":"OCP publishes a 60 to 120-day processing window for complete adult-use license applications under 28-B M.R.S. §202 and OCP Rule Chapter 2. Incomplete applications trigger deficiency notices that pause the clock. OCP's public license-search tool (maine.gov/dafs/ocp) lists pending and active license status in real time."}},{"@type":"Question","name":"How much does a Maine cannabis license cost through OCP?","acceptedAnswer":{"@type":"Answer","text":"OCP's published fee schedule sets the following first-year application + annual renewal costs: Adult-Use Cultivation Tier 1 $500 + $1,000; Tier 2 $1,000 + $2,500; Tier 3 $2,500 + $5,000; Tier 4 $5,000 + $10,000; Manufacturing $3,000 + $5,000; Retail (store) $250 + $2,500; Testing $1,000 + $2,000. Total first-year OCP outlay runs roughly $3,000 to $15,000 depending on tier, exclusive of municipal fees."}}]});
+const faqs = [{"question": "Does opting in authorize a specific store?", "answer": "No. Opt-in is the local decision to allow a license type. The establishment generally still needs parcel-specific local authorization and an active state license."}, {"question": "Are the 2026 adult-use testing rules still proposals?", "answer": "No. OCP lists the final Chapters 5 and 40 as effective December 7, 2026."}];
 
 ---
-
-<Layout
-  title="Maine Cannabis Regulations: Compliance & Licensing Guide"
-  description="Maine cannabis regulations and OCP compliance requirements. 28-B M.R.S. statutes, Maine OCP rule chapters, municipal opt-in obligations, license-class timeline. Reviewed 2026-07-11."
-  heroImage="/images/heroes/maine-cannabis-regulations.jpg"
-  article={article}
-  topics={topics}
->
-  <style>
-
-  article { max-width: 720px; margin: 0 auto; }
-  .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
-  section { margin-bottom: 2rem; }
-  section h2 { margin-top: 0; color: var(--color-text); font-family: var(--font-serif); }
-  section h3 { margin-top: 1.5rem; color: var(--color-text); font-family: var(--font-serif); }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-  th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-  th { background: var(--color-background); }
-  ul, ol { padding-left: 1.5rem; }
-  li { margin-bottom: 0.5rem; }
-  .disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; color: var(--color-disclaimer-text); }
-  .further-reading { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1.5rem; border-radius: 1rem; margin-top: 3rem; }
-  .further-reading h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); margin-bottom: 2rem; }
-  .fact-box h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box table { margin: 0; width: 100%; border-collapse: collapse; }
-  .fact-box td { padding: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 0.95rem; }
-
-</style>
-<article>
-    <div class="article-header">
+<Layout title="Cannabis Regulations in Maine" description="A starting point for Maine’s adult-use rules, local approvals, retail obligations, and the separate medical program." heroImage="/images/heroes/maine-cannabis-regulations.jpg" article={article} topics={topics}>
+  <article>
+    <header class="article-header">
       <h1>Cannabis Regulations in Maine</h1>
-      <p class="subtitle">What you need to know about Maine's cannabis laws</p>
-    </div>
-
-    <aside class="related-callout" aria-label="Editor's note" style="background: color-mix(in oklab, var(--color-soft-green) 8%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.5;">
-      <strong>Major 2026 law updates (effective July 29, 2026):</strong> The 132nd Legislature's Second Regular Session passed three sibling-session bills that change day-to-day Maine cannabis operations: <a href="/guides/maine-cannabis-caregiver-trade-show-sales" style="color: var(--color-text); text-decoration: underline;">LD 1840</a> (P.L. 2025, ch. 512) lets registered caregivers sell at trade shows; <a href="/guides/maine-cannabis-sun-grown-caregiver-150-plants" style="color: var(--color-text); text-decoration: underline;">LD 1897</a> (P.L. 2025, ch. 514) creates the 150-plant sun-grown caregiver track; and <a href="/guides/maine-cannabis-2026-operator-cost-update" style="color: var(--color-text); text-decoration: underline;">LD 1654</a> (P.L. 2025, ch. 504) adds a 30-day product-return excise tax exemption window (effective July 29, 2026). At the federal level, <a href="/guides/maine-cannabis-schedule-iii-dual-license-280e" style="color: var(--color-text); text-decoration: underline;">AG Order 6754-2026</a> moved state-licensed medical cannabis to Schedule III on April 28, 2026.
-    </aside>
-
-    <section class="fact-box">
-      <h2>Key Regulations</h2>
-      <table aria-label="Maine cannabis regulatory summary">
-        <tbody>
-          <tr><td><strong>Governing Body</strong></td><td>Maine Office of Cannabis Policy (OCP)</td></tr>
-          <tr><td><strong>Legal Basis</strong></td><td>M.R.S. Title 28-B</td></tr>
-          <tr><td><strong>School Buffer</strong></td><td>500 feet minimum</td></tr>
-          <tr><td><strong>Tracking System</strong></td><td>Metrc seed-to-sale required</td></tr>
-          <tr><td><strong>Local Approval</strong></td><td>Municipal opt-in required</td></tr>
-          <tr><td><strong>Age Restriction</strong></td><td>21+ for adult-use</td></tr>
-        </tbody>
-      </table>
+      <p>A starting point for Maine’s adult-use rules, local approvals, retail obligations, and the separate medical program.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="article-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#programs">Start by identifying the program</a></li><li><a href="#licensing">Three approvals to distinguish</a></li><li><a href="#retail">Retail obligations to check</a></li><li><a href="#enforcement">Where to confirm compliance and enforcement</a></li></ul></nav>
+    <section id="programs"><h2>Start by identifying the program</h2>
+      <p>The Maine Office of Cannabis Policy (OCP) administers both programs. Adult-use establishments are subject to <a href="https://legislature.maine.gov/statutes/28-b/title28-Bch1sec0.html">Title 28-B, chapter 1</a> and <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">OCP’s program rules</a>. Medical caregivers and dispensaries operate under a <a href="https://www1.maine.gov/dafs/ocp/medical-use">different program</a> and Title 22. Do not import adult-use testing, licensing or Metrc requirements into a medical checklist.</p><p>Readers checking age, possession, or where they can use cannabis should start with the <a href="/blog/is-weed-legal-in-maine">statewide consumer rules</a>. For patient eligibility or certification, use the <a href="/blog/maine-medical-marijuana-patient-guide">medical patient guide</a>.</p>
     </section>
-
-    <section>
-      <h2>The Regulatory Bodies</h2>
-      <p>Three agencies oversee Maine cannabis. The OCP handles licensing and compliance for all cannabis businesses. The MBB prevents money laundering in the industry. Local municipalities control whether retail happens within their borders.</p>
-      <p>The OCP is your primary contact. Everything from your initial application to your annual renewal goes through them. Their <a href="https://www.maine.gov/dafs/ocp/" target="_blank" rel="noopener noreferrer">website</a> has application forms, guidance documents, and rule updates.</p>
-      <p>For a curated directory of official OCP links, municipal contacts, and regulatory bodies, see our <a href="/resources/maine-cannabis-official-resources">Official Resources page →</a></p>
+    <section id="licensing"><h2>Three approvals to distinguish</h2>
+      <p>Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html">28-B M.R.S. §205</a> and <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html">28-B M.R.S. §402</a>, a municipality’s decision to allow a type of establishment is not approval of a particular applicant or parcel. For most adult-use establishment applications, OCP issues a conditional license first; local authorization and then active licensure follow. Sample collectors are exempt from local authorization under §205(4)(B). The Land Use Planning Commission process under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec403.html">28-B M.R.S. §403</a> applies in unorganized or deorganized areas.</p><p>The municipal school setback defaults to 1,000 feet from the property line of a preexisting public or private school under §402(2)(A). A municipality can adopt a shorter distance, but not below 500 feet under that provision. Verify the actual parcel and ordinance rather than using a blanket 500-foot rule.</p><p>See <a href="/guides/maine-cannabis-conditional-license">what the conditional license allows</a> and <a href="/guides/maine-cannabis-license-types">license types and fees</a>.</p>
     </section>
-
-    <section>
-      <h2>Maine-Specific Compliance Details</h2>
-      <p>Maine's cannabis market has unique characteristics that affect compliance. The state requires seed-to-sale tracking through Metrc for all products. This means every gram of cannabis must be accounted for from cultivation to sale.</p>
-      <p>Local ordinances vary significantly across Maine municipalities. Some towns have opted out of adult-use sales entirely. Others have added local licensing layers beyond state requirements. Always verify your municipality's current status before investing in a location.</p>
-      <p>Maine also requires dispensaries to pay attention to product origin. All cannabis sold must come from licensed Maine cultivators. Out-of-state products cannot enter the legal supply chain. This supports local businesses but limits your sourcing options.</p>
+    <section id="retail"><h2>Retail obligations to check</h2>
+      <ul><li><strong>Age:</strong> <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">28-B M.R.S. §504</a> requires an adult-use store buyer to be at least 21 and requires acceptable photo ID at the applicable point in the transaction.</li><li><strong>Records:</strong> Use <a href="https://www1.maine.gov/dafs/ocp/stakeholders/inventory-tracking">OCP’s inventory tracking reference</a> and Chapter 30 for adult-use inventory tracking and operational records.</li><li><strong>Packaging and advertising:</strong> Check <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec701.html">28-B M.R.S. §701</a>, <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec702.html">28-B M.R.S. §702</a>, and Chapter 30. The <a href="https://www1.maine.gov/dafs/ocp/adult-use/PLA-review">state’s optional review</a> does not replace compliance.</li><li><strong>Testing:</strong> Final Chapters 5 and 40 took effect December 7, 2026. They are not pending drafts. Start with the <a href="/guides/maine-cannabis-product-testing-guide">product-testing guide</a> for batch and final-form rules and see <a href="https://www1.maine.gov/dafs/ocp/resources/recalls">OCP’s recalls and advisories</a>.</li></ul>
     </section>
-
-    <Callout title="Compliance Protects Your Business" type="tip">
-      Every rule exists for a reason. Skipping compliance to save money usually backfires. OCP inspections happen. Violations carry penalties. A shut-down store costs more than a compliant one.
-    </Callout>
-
-    <section>
-      <h2>State License Requirements</h2>
-      <p>You need a state license before you open. The OCP issues Adult-Use Retail Licenses under <a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec201.html" target="_blank" rel="noopener noreferrer">M.R.S. Title 28-B, Section 201</a>. Maine issues several distinct license categories — cultivation, nursery, manufacturing, retail, testing, and sample collector — each with its own fees; see the <a href="/guides/maine-cannabis-license-types">Maine cannabis business licensing guide</a> for every license type and the full §207 fee schedule.</p>
-
-      <h3>The Application Process</h3>
-      <p>Submit your application to the OCP. Include your municipal approval letter. Pay the application fee. The OCP reviews everything. They may ask for more information. The process takes 60-120 days.</p>
-
-      <h3>What You Must Have</h3>
-      <ul>
-        <li>Completed OCP application form</li>
-        <li>Municipal authorization letter</li>
-        <li>Site that passes the 500ft school buffer</li>
-        <li>Metrc account set up</li>
-        <li>Security plan</li>
-        <li>Background checks for all owners</li>
-      </ul>
+    <section id="enforcement"><h2>Where to confirm compliance and enforcement</h2>
+      <p>Check <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/compliance-data">OCP’s published compliance data</a> for actual cases and look to <a href="https://legislature.maine.gov/statutes/28-b/title28-Bch1sec0.html">Title 28-B</a> and the program rules for the applicable remedy or procedure. A settlement is not a standard fine, and a prior inspection does not establish a future inspection schedule. Get current instructions through <a href="https://www1.maine.gov/dafs/ocp/about/contact">OCP’s contact page</a> or the <a href="/resources/maine-cannabis-official-resources">official resources guide</a>.</p>
     </section>
-
-    <section>
-      <h2>The Municipal Opt-In Requirement</h2>
-      <p>Maine gives towns the right to decide if cannabis retail happens locally. Some towns voted yes. Some voted no. Some never voted.</p>
-      <p>Check the OCP opt-in list. Your proposed location must be in an approved municipality. Without municipal approval, the OCP will not issue your license. This is separate from state requirements. You need both.</p>
-    </section>
-
-    <section>
-      <h2>Maine's Opt-In Municipalities (2026)</h2>
-      <p>As of 2026, about 30 of Maine's 500+ municipalities allow adult-use cannabis retail — roughly 6% of the state's municipalities. Major opt-in cities include Portland, Bangor, Lewiston, South Portland, and Auburn. Many smaller towns have opted out entirely or have moratoriums in place. See the <a href="/guides/maine-cannabis-opt-in-tracker">Opt-In Tracker</a> for the current list.</p>
-      <table aria-label="Maine opt-in municipalities 2026">
-        <thead>
-          <tr><th>Municipality</th><th>Annual License Fee</th><th>Active Dispensaries</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Portland</td><td>$5,000</td><td>12+</td></tr>
-          <tr><td>Bangor</td><td>$2,500</td><td>6</td></tr>
-          <tr><td>Lewiston</td><td>$2,000</td><td>4</td></tr>
-          <tr><td>South Portland</td><td>$2,500</td><td>3</td></tr>
-          <tr><td>Auburn</td><td>$1,500</td><td>2</td></tr>
-        </tbody>
-      </table>
-      <p>Check the OCP website for the current list. Municipal opt-in status can change. Some towns with moratoriums may opt in later.</p>
-    </section>
-
-    <section>
-      <h2>2026 Testing Rulemaking — Proposed, Not Yet Effective</h2>
-      <p>OCP is conducting routine technical rulemaking for <a href="https://www.maine.gov/dafs/ocp/adult-use/rules-statutes/rulemaking/proposed-rules" target="_blank" rel="noopener noreferrer">18-691 CMR Chapters 5 and 40</a>. The proposals would update edible-testing requirements, clarify which tests apply to products in final form, clarify potency retests, and standardize sample collection, handling, transport, and receipt procedures.</p>
-      <p>The public hearing is August 3, 2026 at 10:00 a.m.; comments are due August 14, 2026 at 5:00 p.m. These drafts are not binding guidance. Operators should continue using the current final rules and wait for OCP to publish adopted text and an effective date before implementing proposal-only provisions.</p>
-      <p>Consumers wondering whether the edibles on a dispensary shelf are legal can read our plain-language breakdown of <a href="/blog/are-edibles-legal-in-maine">whether edibles are legal in Maine</a>, including the 10mg-per-serving and 200mg-per-package THC limits and where edibles can and cannot be sold.</p>
-    </section>
-
-    <section>
-      <h2>Penalties and Enforcement Actions</h2>
-      <p>OCP penalties range from written warnings for minor violations to license revocation for serious offenses. Fines typically start at $1,000 for first offenses. Repeated violations escalate to $10,000 or more.</p>
-      <p>Selling to minors carries immediate license suspension. The case may also get referred to criminal authorities. OCP takes these violations seriously.</p>
-      <table aria-label="OCP penalty guidelines">
-        <thead>
-          <tr><th>Violation Type</th><th>Typical Penalty</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Missing Metrc entries</td><td>Written warning, fine</td></tr>
-          <tr><td>ID verification failure</td><td>$1,000-$2,500 fine</td></tr>
-          <tr><td>Operating outside opt-in area</td><td>License suspension</td></tr>
-          <tr><td>Sale to minor</td><td>Suspension, criminal referral</td></tr>
-          <tr><td>Unlicensed cultivation</td><td>$10,000+, license revocation</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Operational Rules</h2>
-      <p>Once licensed, you must follow OCP operational rules. These cover everything from security to inventory.</p>
-
-      <h3>Security Requirements</h3>
-      <p>Your store must have 24-hour video surveillance. Cameras cover all entrances, exits, and product areas. Footage must be retained for 90 days. Access to the surveillance system is restricted to authorized personnel only.</p>
-
-      <h3>Inventory Tracking</h3>
-      <p>Every product enters through Metrc. When you receive a shipment, you log it in Metrc. When you sell to a customer, that sale gets logged. Metrc and your POS must stay in sync. Discrepancies trigger OCP review.</p>
-
-      <h3>Age Verification</h3>
-      <p>Verify every customer's age before sale. Anyone under 21 cannot purchase adult-use cannabis. This is not optional. Your staff must check ID. The OCP expects written age verification procedures.</p>
-    </section>
-
-    <section>
-      <h2>Advertising Rules</h2>
-      <p>Maine restricts how you can market cannabis. You cannot advertise within 500 feet of schools or playgrounds. You cannot use marketing that appeals to minors. billboards must meet placement requirements.</p>
-      <p>Your website must include age-gating. Social media advertising faces limits. The OCP has specific rules about what constitutes compliant marketing. Read them before you launch any campaigns.</p>
-    </section>
-
-    <section>
-      <h2>Compliance Reporting</h2>
-      <p>You must submit monthly reports to the OCP. These cover sales, inventory, and customer counts. The OCP uses this data to track the legal market and combat illicit sales.</p>
-      <p>Annual license renewals happen every year. The renewal fee must be paid. Your municipal authorization must remain current. If your municipality opts out while you hold a license, you may lose your state license too.</p>
-    </section>
-
-    <section>
-      <h2>Penalties for Violations</h2>
-      <p>The OCP can penalize licensees for violations. Minor issues get written warnings. Serious violations get fines. Severe violations get license suspension or revocation.</p>
-      <p>Common violations include failing to maintain Metrc records, selling to minors, and operating outside municipal authorization. Know the rules. Train your staff on them. Compliance is everyone's job.</p>
-    </section>
-
-    <section>
-      <h2>Key Citations</h2>
-      <ul>
-        <li><a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec201.html" target="_blank" rel="noopener noreferrer">M.R.S. Title 28-B, Section 201</a> — License requirements</li>
-        <li><a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec301.html" target="_blank" rel="noopener noreferrer">Section 301</a> — Location and buffer requirements</li>
-        <li><a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec401.html" target="_blank" rel="noopener noreferrer">Section 401</a> — Security requirements</li>
-        <li><a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec504.html" target="_blank" rel="noopener noreferrer">Section 504</a> — Store operations</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Key Takeaways</h2>
-      <ul>
-        <li>The OCP governs all cannabis licensing and compliance</li>
-        <li>Municipal opt-in is required before state licensing</li>
-        <li>500ft school buffer applies to all locations</li>
-        <li>Metrc tracking is mandatory for all products</li>
-        <li>Monthly reporting to the OCP is required</li>
-        <li>Violations carry serious penalties</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Related Policy Developments</h2>
-      <p>Maine's regulatory landscape for controlled substances is evolving beyond cannabis. Psilocybin remains a Schedule X controlled substance under <a href="https://legislature.maine.gov/statutes/17-A/title17-Asec1102.html" target="_blank" rel="noopener noreferrer">17-A M.R.S. §1102</a>, and possession is a Class D crime. A 2025 decriminalization bill (LD 1034) passed both chambers but <strong>failed final enactment on June 10, 2025</strong> — it created no commission, program, or implementation timeline. Federal action in April 2026 (an executive order directing FDA review of psychedelics) did not change Maine law. See <a href="/blog/are-mushrooms-legal-in-maine">Are Mushrooms Legal in Maine?</a> for the current status.</p>
-      <p>For operators considering the medical cannabis pathway, Maine's <a href="/guides/maine-cannabis-caregiver-guide">Caregiver Program</a> is the largest in the US — 1,539 registered caregivers, $280M in annual revenue, and a direct pathway to dual-licensing with adult-use operations.</p>
-    </section>
-
-    <section class="disclaimer">
-      <p><em>This guide is for informational purposes only. It does not constitute legal advice. Cannabis regulations change. Consult the Maine OCP and qualified legal counsel for compliance questions.</em></p>
-    </section>
-  <section>
-    <h2>OCP Enforcement Patterns in Maine</h2>
-    <p>OCP enforcement activity has increased as the adult-use market matures. The agency focuses on systematic compliance issues rather than isolated minor violations, concentrating resources on operators who demonstrate pattern of non-compliance or who create public safety risks.</p>
-    <p>Common enforcement triggers include inventory variances exceeding 1% between physical counts and Metrc records, failure to maintain required documentation, operating with expired worker permits, and advertising violations. These issues typically result in notice of violation letters requesting corrective action plans rather than immediate license action. For what the credential actually is and who needs one, see the <a href="/guides/maine-cannabis-worker-permit">Maine cannabis worker permit (IIC) guide</a>.</p>
-    <p>License conditions have become more common as OCP addresses operators with compliance problems. Rather than suspending licenses, OCP often issues conditional licenses that require specific improvements within defined timelines. Operators who demonstrate good faith efforts to address issues generally maintain license standing.</p>
-    <p>Recent enforcement cases have involved concentrate potency labeling, pesticide contamination identification, and unauthorized operational expansions. Operators should monitor OCP communications for bulletins about enforcement trends that may affect their operations.</p>
-  </section>
-  <section>
-    <h2>Recent Maine Cannabis Violations and Lessons</h2>
-    <p>Reviewing OCP enforcement actions reveals patterns that help operators avoid similar issues. Violations related to inventory documentation have resulted in fines and required corrective actions. Understanding these cases provides insight into OCP compliance expectations.</p>
-    <p>Transfer documentation failures triggered enforcement action against operators who accepted product without proper manifests or who sent product to licensees without completing Metrc transfer documentation. These cases demonstrate the importance of verifying all transfer documentation before accepting or sending product.</p>
-    <p>Worker permit violations have resulted in enforcement action against operators who employed workers before permit issuance. The 90-day training window and requirement for workers to hold valid permits before handling product creates documentation requirements that operators must track carefully.</p>
-    <p>Advertising violations have generated enforcement particularly around age-gating failures on digital platforms and content that OCP determined appealed to minors. Operators using digital marketing should review all content against OCP advertising standards before publishing.</p>
-  </section>
-  <section>
-    <h2>Compliance Calendar for Maine Cannabis Operators</h2>
-    <p>Maine cannabis compliance requires ongoing attention to deadlines and renewal dates. Maintaining a compliance calendar prevents missed deadlines that could affect license status.</p>
-    <p>License renewals occur annually with specific renewal windows. OCP sends renewal notices but operators should track their own calendar independently. Renewal applications submitted after deadlines may result in license expiration and required cessation of operations until renewal processes complete.</p>
-    <p>Worker permit tracking requires ongoing attention as new hires cycle through the 90-day training window and existing workers need permit renewals on schedule. Maintain a spreadsheet or dedicated HR system tracking permit status, expiration dates, and training completion status for every employee.</p>
-    <p>Quarterly compliance reviews help identify issues before they become violations. Review Metrc records for discrepancies, verify all workers have valid permits, confirm all required signage is posted and compliant, and update operational documentation as regulations change.</p>
-  </section>
-  
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-29</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections#maine-ocp-testing-rule-watch-2026" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p><AutoRelated currentPath="/guides/maine-cannabis-regulations" currentTopics={['compliance']} section="Compliance & Legal" limit={6} /></article>
-
+    <section id="questions"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <section><h2>Related guides</h2><ul><li><a href="/guides/maine-cannabis-license-types">Maine Adult-Use Cannabis License Types and Fees</a></li><li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License: What It Allows and What Comes Next</a></li><li><a href="/guides/maine-dispensary-license">Maine dispensary licensing guide</a></li></ul></section>
+    <p>General information, not legal advice. See our <a href="/about/authors">editorial team</a> and <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/maine-cannabis-regulations" currentTopics={topics} section="Compliance & Legal" limit={6} />
+  </article>
+  <style>
+    article { max-width: 68ch; margin: 0 auto; line-height: 1.65; }
+    .article-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
+    .article-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .article-contents ul { margin: 0; padding-left: 1.25rem; }
+    .article-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { margin: 1.8rem 0; scroll-margin-top: 7rem; }
+  </style>
 </Layout>
-
-<Faq faqs={regulationsFaqs} />
