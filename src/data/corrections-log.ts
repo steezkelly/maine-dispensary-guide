@@ -63,6 +63,17 @@ export interface Correction {
 // ---------------------------------------------------------------------------
 
 export const CORRECTIONS: Correction[] = [
+  {
+    date: "2026-12-15",
+    slug: "school-setback-zoning-local-permit",
+    title: "Corrected school setback and separated local permits from state licensing",
+    severity: "critical",
+    category: "regulation",
+    what_was_wrong: "The school buffer guide treated 500 feet as the statewide default and used entrance-to-entrance measurement. The zoning guide assumed both measurement endpoints were property lines, and the permit guide gave unsupported statewide hearing timelines and suggested local silence could grant approval.",
+    what_is_correct: "Adult-use municipal local authorization defaults to 1,000 feet from a preexisting school’s property line; an applicable shorter local rule cannot go below 500 feet under §402(2)(A). Confirm the establishment-side measurement and any separate local rules. Conditional use permit procedures are local, and silence under §402 is not adult-use local authorization.",
+    verified_via: [{"label": "28-B M.R.S. §402", "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html"}, {"label": "28-B M.R.S. §403", "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec403.html"}, {"label": "28-B M.R.S. §205", "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html"}, {"label": "City of Sanford, Article XIII Conditional Uses", "url": "https://ecode360.com/36885958"}],
+    published_in: [{"name": "School buffers", "href": "/guides/maine-cannabis-school-buffer"}, {"name": "Zoning and local authorization", "href": "/guides/maine-cannabis-zoning-requirements"}, {"name": "Conditional use permits", "href": "/guides/maine-conditional-use-permit"}],
+  },
 {
   date: "2026-12-15",
   slug: "regulations-license-fees-approval-timelines",

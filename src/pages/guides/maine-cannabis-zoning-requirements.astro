@@ -1,211 +1,51 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Callout from '../../components/Callout.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = {
+const article = { modifiedDate: "2026-12-15",
   author: 'Eliot Nash',
   authorId: 'eliot-nash',
   reviewer: { name: 'Margaret Finch', jobTitle: 'Finance & Taxation Analyst', id: 'margaret-finch' },
   authorTitle: 'Market & Real Estate Analyst',
   publishDate: '2026-04-20',
-  modifiedDate: '2026-07-26',
   section: 'Business Essentials'
 };
-
 const topics = ['real-estate', 'compliance'];
+const faqs = [
+  {
+    "question": "Does municipal silence authorize my site?",
+    "answer": "No. Section 402(4) says silence does not satisfy local authorization. Subsection (5) provides for deemed denial after 90 days from submission, or 180 days with qualifying written notice before the first period expires."
+  },
+  {
+    "question": "Is a zoning opinion the same as a local or state license?",
+    "answer": "No. Use it to identify the required applications, then obtain all applicable approvals and the active state license."
+  }
+];
 ---
-
-<Layout
-  title="Maine Cannabis Zoning: 2026 Operator Requirements"
-  description="Current Maine adult-use cannabis siting guide: municipal opt-in, local authorization, school buffers, parcel control, zoning due diligence, and OCP licensing sequence."
-  heroImage="/images/heroes/maine-cannabis-real-estate.jpg"
-  article={article}
-  topics={topics}
-  continuationMode="pilot"
->
-  <style>
-    article { max-width: 760px; margin: 0 auto; }
-    .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-    .subtitle { font-size: 1.2rem; color: var(--color-text-light); }
-    section { margin-bottom: 2.25rem; }
-    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
-    th, td { padding: 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
-    li { margin-bottom: 0.55rem; }
-    .step { padding: 1.25rem; margin: 1rem 0; border-left: 4px solid var(--color-primary); background: color-mix(in oklab, var(--color-soft-green) 7%, transparent); }
-    .step h3 { margin-top: 0; }
-    .source-note { font-size: 0.9rem; color: var(--color-text-light); }
-  </style>
-
+<Layout title="Maine Cannabis Zoning and Local Authorization" description="Find out who decides whether a proposed adult-use site is allowed, what the parcel must show and which approvals come next." heroImage="/images/heroes/maine-cannabis-real-estate.jpg" article={article} topics={topics} continuationMode="pilot">
   <article>
     <header class="article-header">
       <h1>Maine Cannabis Zoning and Local Authorization</h1>
-      <p class="subtitle">Who decides what, when to control a parcel, and how to verify an adult-use site before committing capital</p>
+      <p>Find out who decides whether a proposed adult-use site is allowed, what the parcel must show and which approvals come next.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
     </header>
-
-    <Callout title="Zoning is local; the license is state-issued" type="warning">
-      OCP issues the conditional and active adult-use license. The municipality decides whether the establishment type is allowed locally and whether a proposed parcel satisfies local approvals, permits, and licenses. An OCP conditional license is not zoning approval, and a zoning opinion is not an active OCP license.
-    </Callout>
-
-    <section>
-      <h2>The controlling three-step sequence</h2>
-      <p>OCP's <a href="https://www.maine.gov/dafs/ocp/adult-use/application-process" target="_blank" rel="noopener noreferrer">adult-use application process</a> identifies three stages:</p>
-      <div class="step">
-        <h3>1. Conditional licensure from OCP</h3>
-        <p>OCP vets the applicant and, if requirements are satisfied, issues a nonrenewable conditional license. Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html" target="_blank" rel="noopener noreferrer">28-B M.R.S. §402(1)</a>, an applicant may not request local authorization—and the municipality may not accept the request as complete—before OCP issues that conditional license.</p>
-      </div>
-      <div class="step">
-        <h3>2. Local authorization and municipal approvals</h3>
-        <p>The municipal legislative body must have voted to allow the relevant establishment type. The applicant then must obtain every applicable local approval, permit, or license required for that type and parcel. The municipality sends its local-authorization form directly to OCP.</p>
-      </div>
-      <div class="step">
-        <h3>3. Active licensure from OCP</h3>
-        <p>After local authorization, the applicant returns to OCP with required supplemental materials, including the official facility plan and evidence of electrical and permitting compliance. The establishment may operate only after OCP issues the active license.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Municipal opt-in is establishment-type specific</h2>
-      <p>Section 402 requires the municipal legislative body to adopt or amend an ordinance, or approve a warrant article, allowing some or all adult-use establishment types. The vote must include the type the applicant proposes to operate.</p>
-      <p>Do not treat a town as universally “opted in” merely because it allows one category. A municipality may allow a cannabis store but not cultivation, or allow cultivation under conditions without allowing retail. Verify the current vote and the current ordinance for the exact proposed use.</p>
-    </section>
-
-    <section>
-      <h2>The state school buffer is 1,000 feet unless lawfully reduced</h2>
-      <p>Section 402(2)(A) prevents local authorization when the proposed establishment is within <strong>1,000 feet of the property line</strong> of a preexisting public or private school. The defined school category includes public and private schools, public preschool programs, and other educational facilities serving children from prekindergarten through grade 12.</p>
-      <p>A municipality may adopt a shorter buffer, but it may not be less than <strong>500 feet</strong>. If the local ordinance does not clearly adopt a reduced distance, do not assume 500 feet applies.</p>
-      <ul>
-        <li>Measure property line to property line, not door to door.</li>
-        <li>Use GIS for initial screening, not as final survey evidence.</li>
-        <li>Check whether a school was preexisting and whether all covered educational facilities are mapped.</li>
-        <li>When a parcel is close to the threshold, obtain a surveyor's measurement and a written municipal determination.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Parcel control is a statutory minimum</h2>
-      <p>Section 402(2)(B) requires the person seeking local authorization to demonstrate possession or entitlement to possession of the proposed licensed premises through ownership, lease, rental agreement, or another arrangement for possession.</p>
-      <p>For an unproven site, use contingencies that address at least:</p>
-      <ul>
-        <li>the exact adult-use establishment type;</li>
-        <li>municipal land-use and cannabis approvals;</li>
-        <li>OCP active licensure;</li>
-        <li>survey and title results;</li>
-        <li>building, fire, electrical, wastewater, and utility feasibility; and</li>
-        <li>a practical exit if approvals fail.</li>
-      </ul>
-      <p>This is legal-document territory. Work with Maine counsel rather than copying a generic cannabis lease clause.</p>
-    </section>
-
-    <section>
-      <h2>What the town must verify</h2>
-      <p>State law does not provide a single statewide use table. Each host municipality applies its own current code. Depending on the town and use, review may include:</p>
-      <table>
-        <thead><tr><th>Local layer</th><th>Questions to resolve</th></tr></thead>
-        <tbody>
-          <tr><td>Adult-use ordinance or warrant article</td><td>Is the exact establishment type allowed? Are licenses capped or competitively awarded?</td></tr>
-          <tr><td>Zoning use table</td><td>Is the use permitted, conditional, special-exception, or prohibited in the parcel's district?</td></tr>
-          <tr><td>Dimensional and buffer rules</td><td>Which property-line, residential, school, daycare, park, or other buffers apply, and how are they measured?</td></tr>
-          <tr><td>Site plan or conditional-use review</td><td>What evidence, notices, hearings, findings, and appeal periods apply?</td></tr>
-          <tr><td>Operating standards</td><td>Are hours, odor, noise, lighting, signage, security, traffic, loading, or parking regulated?</td></tr>
-          <tr><td>Building and infrastructure</td><td>Can the structure, electrical service, fire protection, water, septic, sewer, and ventilation support the proposed operation?</td></tr>
-          <tr><td>Local cannabis license</td><td>Does the municipality require a separate local establishment license or annual renewal for the premises?</td></tr>
-        </tbody>
-      </table>
-      <p>These are diligence categories, not universal requirements. Only the current local ordinance, official map, adopted amendments, and written decisions establish what applies to a specific parcel.</p>
-    </section>
-
-    <section>
-      <h2>Who owns each decision</h2>
-      <table>
-        <thead><tr><th>Decision</th><th>Primary owner</th></tr></thead>
-        <tbody>
-          <tr><td>Whether the municipality allows the establishment type</td><td>Municipal legislative body through ordinance, amendment, or warrant article</td></tr>
-          <tr><td>Official zoning interpretation and local application completeness</td><td>Municipal code-enforcement or planning authority, subject to local appeal procedures</td></tr>
-          <tr><td>Site-plan, conditional-use, or local licensing approval</td><td>Municipal board or official named in the local code</td></tr>
-          <tr><td>Conditional and active state license</td><td>Maine Office of Cannabis Policy</td></tr>
-          <tr><td>Parcel, title, survey, lease, and feasibility diligence</td><td>Applicant with counsel, surveyor, engineer, architect, and other qualified professionals</td></tr>
-          <tr><td>Unorganized or deorganized-area land-use approval</td><td>Maine Land Use Planning Commission, with the town, plantation, or county roles described in §403</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Do not rely on silence or informal assurances</h2>
-      <p>Municipal failure to act does not satisfy local authorization. Under §402(5), a request may be deemed denied after 90 days, or after 180 days when the municipality gives timely written notice that it cannot process the request within 90 days. The deemed denial may be appealed under Maine Rule of Civil Procedure 80B.</p>
-      <p>Before spending against a municipal timeline, identify:</p>
-      <ul>
-        <li>the date a complete request was submitted;</li>
-        <li>whether the town issued a written extension notice;</li>
-        <li>the board or official with authority to act;</li>
-        <li>the appeal body and deadline for each local decision; and</li>
-        <li>whether a permit remains exposed during an appeal period.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Parcel due-diligence sequence</h2>
-      <ol>
-        <li><strong>Verify the program.</strong> Determine whether the proposed use is adult use or medical; do not apply adult-use §402 automatically to a medical establishment.</li>
-        <li><strong>Verify the allowed type.</strong> Obtain the adopted municipal vote, ordinance, and amendments for the exact establishment type.</li>
-        <li><strong>Confirm conditional-license status.</strong> Align the local request with OCP's three-stage process.</li>
-        <li><strong>Pull authoritative parcel records.</strong> Obtain the tax map, zoning map, deed, easements, existing permits, and code history.</li>
-        <li><strong>Run buffer screening.</strong> Map school property lines and every locally regulated sensitive use; commission a survey when close.</li>
-        <li><strong>Request a written zoning determination.</strong> Ask the municipal authority to identify the use classification, review path, and known dimensional requirements.</li>
-        <li><strong>Test physical feasibility.</strong> Engage the appropriate design, fire, electrical, wastewater, traffic, and environmental professionals.</li>
-        <li><strong>Control the site conditionally.</strong> Do not let a lease or purchase deadline outrun the necessary approvals.</li>
-        <li><strong>Track approvals to finality.</strong> Record conditions, expirations, renewal obligations, and appeal periods.</li>
-        <li><strong>Return to OCP for active licensure.</strong> Local approval is a required stage, not the final license.</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>Medical establishments require a separate analysis</h2>
-      <p>Medical cannabis operates under Title 22, chapter 558-C and municipal home-rule authority rather than the adult-use opt-in sequence in §402. A town may regulate registered caregivers, caregiver retail stores, dispensaries, testing facilities, and manufacturing facilities under its medical-cannabis ordinance and land-use code.</p>
-      <p>Confirm the exact medical registration, local ordinance, and parcel rules instead of treating an adult-use opt-in list as a medical-zoning map.</p>
-    </section>
-
-    <section class="external-resources">
-      <h2>Primary sources</h2>
-      <ul>
-        <li><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html" target="_blank" rel="noopener noreferrer">28-B M.R.S. §402 — local authorization within municipalities</a></li>
-        <li><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec403.html" target="_blank" rel="noopener noreferrer">28-B M.R.S. §403 — unorganized and deorganized areas</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/adult-use/application-process" target="_blank" rel="noopener noreferrer">OCP adult-use application process</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/resources/municipal-resources" target="_blank" rel="noopener noreferrer">OCP municipal resources</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/open-data" target="_blank" rel="noopener noreferrer">OCP open data</a></li>
-        <li><a href="https://legislature.maine.gov/statutes/22/title22ch558-Csec0.html" target="_blank" rel="noopener noreferrer">Title 22, chapter 558-C — medical-use program</a></li>
-      </ul>
-      <p class="source-note">Sources reviewed July 26, 2026. Always retrieve the current municipal ordinance, map, amendments, and written approvals for the parcel itself.</p>
-    </section>
-
-    <section id="hub-cross-links">
-      <h2>Related guides</h2>
-      <ul>
-        <li><a href="/guides/maine-dispensary-license">Maine cannabis business licensing</a></li>
-        <li><a href="/guides/maine-cannabis-opt-in-tracker">Municipal adult-use opt-in tracker</a></li>
-        <li><a href="/guides/maine-cannabis-regulations">Maine cannabis regulations</a></li>
-        <li><a href="/guides/maine-cannabis-real-estate">Cannabis real-estate diligence</a></li>
-      </ul>
-    </section>
-
-    <h2>Maine cannabis zoning FAQ</h2>
-    <Faq
-      questions={[
-        { q: 'Is the statewide school buffer 500 feet?', a: 'No. Section 402 sets a 1,000-foot property-line buffer. A municipality may adopt a shorter distance, but not less than 500 feet.' },
-        { q: 'Can I seek local authorization before receiving an OCP conditional license?', a: 'No. Section 402 bars the request, and the municipality may not accept it as complete, until OCP issues the conditional license.' },
-        { q: 'Does an OCP conditional license mean my parcel is approved?', a: 'No. The municipality still must authorize the relevant establishment type and the applicant must obtain all applicable local approvals, permits, and licenses.' },
-        { q: 'If a town does not respond, is the application approved?', a: 'No. Municipal silence does not satisfy local authorization. The statute provides deemed-denial and appeal procedures after the applicable 90- or 180-day period.' },
-        { q: 'Does adult-use opt-in prove a medical cannabis use is allowed?', a: 'No. Medical establishments require a separate Title 22 and municipal-ordinance analysis.' }
-      ]}
-    />
-
-    <p class="disclaimer"><strong>Disclaimer:</strong> This guide is general information, not legal, land-use, engineering, or surveying advice. Verify the current state law and every applicable municipal requirement with the responsible authority and qualified professionals.</p>
-
-    <section class="content-verification">
-      <div class="verification-badge"><span class="verification-icon">◆</span><span class="verification-text"> Last reviewed <strong>2026-07-26</strong> against 28-B M.R.S. §§402–403, OCP's application-process page, and OCP municipal resources. Editorial methodology and reviewer bios are available at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>.</span></div>
-    </section>
-
-    <p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> Material corrections are documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a>.</p>
-    <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> See the publisher-managed <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">editorial bylines and reviewer roles</a>.</p>
+    <nav class="article-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#use">Check the use and district first</a></li><li><a href="#sequence">Separate the three stages</a></li><li><a href="#parcel">What to verify before committing to a parcel</a></li><li><a href="#jurisdiction">When the municipal path is not the right one</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
+    <section id="use"><h2>Check the use and district first</h2><p>Start with <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities">OCP’s adult-use opt-in list</a>, then verify the enacted ordinance or warrant article with the local authority. Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html">28-B M.R.S. §402</a>(1), the vote must cover the exact adult-use type. A town can allow cultivation without allowing stores, and a vote to allow stores does not approve every parcel.</p><p>Cross-check the address and parcel ID against the adopted zoning map and use table. Confirm overlay districts, school and other buffers, any caps, whether a <a href="/guides/maine-conditional-use-permit">local conditional-use permit guide</a> or site plan is needed, and whether there is a separate local cannabis license. <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec401.html">28-B M.R.S. §401</a> gives municipalities authority to regulate siting and operations.</p></section>
+    <section id="sequence"><h2>Separate the three stages</h2><ol><li><strong>Conditional state license.</strong> Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html">28-B M.R.S. §402</a>(1), the applicant must have the relevant state conditional license before requesting formal municipal local authorization. Informal planning and parcel diligence can happen earlier.</li><li><strong>Local authorization.</strong> Under §402(2)–(3), show possession or entitlement to possession of the proposed premises and meet the school setback. Obtain every applicable municipal approval for the proposed use and confirm who signs and submits OCP’s certification form.</li><li><strong>Active state license.</strong> Return to OCP for the active license; a local permit does not allow operation on its own. See <a href="https://www1.maine.gov/dafs/ocp/adult-use/application-process">OCP’s adult-use application process</a> and <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec205.html">28-B M.R.S. §205</a>. Sample collectors have a local-authorization exception; do not extend it to testing facilities.</li></ol></section>
+    <section id="parcel"><h2>What to verify before committing to a parcel</h2><ul><li>Get the official parcel map, title and easements; identify the premises that would actually be licensed.</li><li>Confirm the applicable school setback using the <a href="/guides/maine-cannabis-school-buffer">school buffer guide</a>. Ask which other buffers or measurement rules apply locally.</li><li>Get the use classification, approvals, decision-makers and application requirements in writing from the appropriate local offices.</li><li>Check utilities and building or fire feasibility with qualified professionals. Ask counsel about contingencies for site control and approvals if the site is not yet proven.</li></ul></section>
+    <section id="jurisdiction"><h2>When the municipal path is not the right one</h2><p>Unorganized and deorganized areas follow <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec403.html">28-B M.R.S. §403</a>: depending on the location, the town, plantation or county handles its required non-land-use approvals, with LUPC responsible for land-use approvals and certification to OCP.</p><p>For medical operations, start with <a href="https://www.legislature.maine.gov/legis/statutes/22/title22sec2429-D.html">22 M.R.S. §2429-D</a> and the current local medical rules. The adult-use opt-in list does not determine whether a caregiver retail store or registered dispensary is allowed.</p></section>
+    <section id="questions"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <section id="hub-cross-links"><h2>Related guides</h2><ul><li><a href="/guides/maine-dispensary-license">Maine cannabis business licensing</a></li><li><a href="/guides/maine-cannabis-opt-in-tracker">Municipal adult-use opt-in tracker</a></li><li><a href="/guides/maine-cannabis-regulations">Maine cannabis regulations</a></li><li><a href="/guides/maine-cannabis-real-estate">Cannabis real-estate diligence</a></li><li><a href="/guides/maine-cannabis-school-buffer">school buffer guide</a></li><li><a href="/guides/maine-conditional-use-permit">local conditional-use permit guide</a></li></ul></section>
+    <p>General information, not legal or surveying advice. See our <a href="/about/authors">editorial bylines</a> and <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/maine-cannabis-zoning-requirements" currentTopics={topics} section="Business Essentials" limit={6} />
   </article>
+  <style>
+    article { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .article-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
+    .article-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .article-contents ul { margin: 0; padding-left: 1.25rem; }
+    .article-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { margin: 1.8rem 0; scroll-margin-top: 7rem; }
+  </style>
 </Layout>
