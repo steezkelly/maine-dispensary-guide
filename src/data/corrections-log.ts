@@ -64,6 +64,25 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: '2026-12-14',
+    slug: 'consumer-concentrate-and-edible-safety',
+    title: 'Removed unsupported concentrate rankings, dosing advice and edible availability claims',
+    severity: 'critical',
+    category: 'cross-reference',
+    what_was_wrong: 'An earlier live rosin guide treated appearance, terpene ranges and solventless processing as proof of quality or purity and offered a fixed dab-size and wait time. The edible guide implied all licensed stores stock edibles.',
+    what_is_correct: 'Processing terms are not test results or safety promises. The guides explain the product record, batch checks and official notices without prescribing a dose or promising seller inventory.',
+    verified_via: [
+      { label: 'Maine labeling requirements, 28-B §701', url: 'https://www.legis.maine.gov/legis/statutes/28-B/title28-Bsec701.html' },
+      { label: 'CDC: Cannabis and public health FAQs', url: 'https://www.cdc.gov/cannabis/faq/' },
+      { label: 'Maine OCP: Cannabis Recalls & Advisories', url: 'https://www1.maine.gov/dafs/ocp/resources/recalls' }
+    ],
+    published_in: [
+      { name: 'Live rosin in Maine', href: '/blog/best-live-rosin-maine' },
+      { name: 'Maine edible label and safety guide', href: '/blog/best-maine-edibles-2026' }
+    ]
+  },
+
+  {
     "date": "2026-12-14",
     "slug": "baldwin-buxton-hollis-license-records",
     "title": "Baldwin, Buxton and Hollis: correct jurisdiction and separate license categories",

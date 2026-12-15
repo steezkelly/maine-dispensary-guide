@@ -5,7 +5,7 @@ import Faq from '../../components/Faq.astro';
 
 const article = {
   publishDate: '2026-06-05',
-  modifiedDate: '2026-07-21',
+  modifiedDate: '2026-12-14',
   section: 'Consumer Guide',
 };
 const topics = ['edibles', 'consumer-guide'];
@@ -49,15 +49,20 @@ const faqPageSchema = {
   continuationMode="pilot"
 >
   <style>
+  .guide-toc { margin: 1.25rem 0 2rem; padding: 1rem 1.15rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+  .guide-toc ul { display: grid; margin: .35rem 0 0; padding-left: 1.2rem; }
+  .guide-toc li { margin: 0; }
+  .guide-toc a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+  section[id] { scroll-margin-top: 7rem; }
+
+    .edible-checks dt { font-weight: 700; margin-top: .85rem; }
+    .edible-checks dd { margin: .2rem 0 .65rem; }
     article { max-width: 720px; margin: 0 auto; }
     .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
     .subtitle { font-size: 1.2rem; color: var(--color-text-light); }
     .byline { font-size: 0.9rem; color: var(--color-text-light); margin-top: 1rem; }
     section { margin-bottom: 2.5rem; }
     h2 { margin-top: 0; color: var(--color-primary); }
-    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-    th, td { padding: 0.8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
-    th { background: var(--color-background); }
     ul, ol { padding-left: 1.5rem; }
     li { margin-bottom: 0.65rem; }
     .sources, .disclaimer { padding: 1.25rem 1.5rem; border-radius: 0.75rem; }
@@ -71,36 +76,35 @@ const faqPageSchema = {
       <h1>Maine cannabis edibles: a buyer-safety guide</h1>
       <p class="subtitle">How to check the seller, read the label, understand testing, and avoid common edible risks.</p>
       <p class="byline">Published and editorially reviewed against the cited primary sources by <strong>Maine Dispensary Guide</strong>.</p>
+    <p class="byline">Published <time datetime="2026-06-05">June 5, 2026</time> · Updated <time datetime="2026-12-14">December 14, 2026</time></p>
     </header>
+    <nav class="guide-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#seller">Check the seller</a></li><li><a href="#read-label">Read the label</a></li><li><a href="#testing">Understand testing</a></li><li><a href="#effects">Delayed effects</a></li><li><a href="#storage">Storage and poisoning</a></li><li><a href="#questions">Frequently asked questions</a></li></ul></nav>
 
     <Callout title="This guide does not rank products" type="warning">
       Product menus and formulations change. This page does not endorse a brand, recommend an edible for sleep, pain, anxiety, or another condition, or promise an effect from a cannabinoid ratio. Compare the current package and seller instead.
     </Callout>
 
-    <section>
+    <section id="seller">
       <h2>Buy through Maine's regulated program</h2>
       <p>Adults 21 or older may buy adult-use cannabis edibles from a licensed Maine cannabis store. Use OCP's <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" target="_blank" rel="noopener noreferrer">adult-use licensee search</a> to check whether a seller is active. The medical-use program is separate and has different eligibility and product rules. For the full legality breakdown, THC caps, and what is still illegal, see <a href="/blog/are-edibles-legal-in-maine">Are Edibles Legal in Maine?</a></p>
       <p>A familiar package design, QR code, or online menu is not proof that a seller or product is part of Maine's regulated cannabis system. Do not buy an intoxicating product for a minor, and do not take cannabis across state lines.</p>
       <p>Use the <a href="/find-a-dispensary">Maine dispensary finder</a> as a starting point, then verify the current license with OCP.</p>
     </section>
 
-    <section>
+    <section id="read-label">
       <h2>Read the THC numbers before choosing a format</h2>
       <p><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec703.html" target="_blank" rel="noopener noreferrer">Title 28-B, §703(1)(F)</a> caps an adult-use edible at 10 mg THC per serving and 200 mg THC per package, subject to the statutory variance. A package can contain many servings, so the total package number is not the same as the amount in one serving.</p>
-      <table aria-label="Edible label checks">
-        <thead><tr><th scope="col">Check</th><th scope="col">Why it matters</th></tr></thead>
-        <tbody>
-          <tr><td>THC per serving</td><td>This is the labeled amount in one defined serving, not necessarily one whole package or piece.</td></tr>
-          <tr><td>Servings per package</td><td>Multiplying servings by THC per serving helps confirm the labeled package total.</td></tr>
-          <tr><td>Other cannabinoids</td><td>CBD, CBN, and other cannabinoid labels do not establish that the product treats a condition or will produce a promised effect.</td></tr>
-          <tr><td>Ingredients and allergens</td><td>Check the current package for dietary restrictions and allergens. Do not assume every product from a brand uses the same formulation.</td></tr>
-          <tr><td>Package and batch details</td><td>Avoid damaged or unsealed packaging. Ask the store how the package connects to its testing and tracking records.</td></tr>
-        </tbody>
-      </table>
+      <dl class="edible-checks">
+        <dt>THC per serving</dt><dd>This is the labeled amount in one defined serving, not necessarily one whole package or piece.</dd>
+        <dt>Servings per package</dt><dd>Multiplying servings by THC per serving helps confirm the labeled package total.</dd>
+        <dt>Other cannabinoids</dt><dd>CBD, CBN, and other cannabinoid labels do not establish that the product treats a condition or will produce a promised effect.</dd>
+        <dt>Ingredients and allergens</dt><dd>Check the current package for dietary restrictions and allergens. Do not assume every product from a brand uses the same formulation.</dd>
+        <dt>Package and batch details</dt><dd>Avoid damaged or unsealed packaging. Ask the store how the package connects to its testing and tracking records.</dd>
+      </dl>
       <p>If a piece is not clearly designed or labeled to be divided, do not assume cutting it creates equal portions. Maine requires homogeneity, but the package's serving instructions remain the safest reference.</p>
     </section>
 
-    <section>
+    <section id="testing">
       <h2>What Maine's testing rule means</h2>
       <p><strong>P.L. 2025, ch. 764, effective April 19, 2026</strong>, changed mandatory testing for adult-use edibles. Under <a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/OCP%20Guidance%20for%20Mandatory%20Testing%20of%20Adult%20Use%20Edibles%20April%202026.pdf" target="_blank" rel="noopener noreferrer">OCP's April 28, 2026 implementation guidance</a>:</p>
       <ul>
@@ -109,10 +113,10 @@ const faqPageSchema = {
         <li>the qualifying finished edible is <strong>not subject to additional mandatory contaminant testing</strong>; and</li>
         <li>the finished edible still requires <strong>THC-potency, cannabinoid-profile, and homogeneity testing</strong>.</li>
       </ul>
-      <p>Testing records for two products can therefore show different panels. Ask about the specific batch and input-testing history rather than assuming every finished edible received the same contaminant tests. The <a href="/guides/maine-cannabis-edibles-compliance">Maine edibles compliance guide</a> covers the operator-facing rule.</p>
+      <p>The <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">current adult-use testing rules</a> include Chapter 40, effective December 7, 2026. Testing records for two products can therefore show different panels. Ask about the specific batch and input-testing history rather than assuming every finished edible received the same contaminant tests. The <a href="/guides/maine-cannabis-edibles-compliance">Maine edibles compliance guide</a> covers the operator-facing rule.</p>
     </section>
 
-    <section>
+    <section id="effects">
       <h2>Delayed effects are the main consumer hazard</h2>
       <p>The <a href="https://www.cdc.gov/cannabis/health-effects/poisoning.html" target="_blank" rel="noopener noreferrer">CDC says edible intoxicating effects can take 30 minutes to 2 hours to appear</a> and can last longer than expected. <a href="https://www.maine.gov/dhhs/mecdc/healthy-living/substance-use-and-behavioral-health/substance-use/cannabis" target="_blank" rel="noopener noreferrer">Maine CDC</a> likewise warns that edibles take longer than inhaled cannabis and can make accidental overconsumption easier. The amount consumed, food, medications, alcohol, and individual response can all change the timing and intensity.</p>
       <p>A <a href="https://pubmed.ncbi.nlm.nih.gov/32585912/" target="_blank" rel="noopener noreferrer">systematic review of human oral-THC pharmacokinetics</a> also found high variability in absorption and delayed peak plasma concentrations compared with other routes. That evidence supports caution about timing; it does not supply an individualized dose or predict how a specific product will affect a person.</p>
@@ -120,14 +124,14 @@ const faqPageSchema = {
         <li>Follow the package serving information and avoid taking more simply because effects have not appeared quickly.</li>
         <li>Do not mix cannabis with alcohol or other intoxicants.</li>
         <li>Do not drive, operate machinery, or perform safety-sensitive work after using cannabis.</li>
-        <li>If you take prescription medicines, are pregnant or breastfeeding, or have a health condition, discuss cannabis with a qualified healthcare professional.</li>
+        <li><a href="https://www.fda.gov/consumers/consumer-updates/what-you-should-know-about-using-cannabis-including-cbd-when-pregnant-or-breastfeeding">FDA advises avoiding cannabis, THC and CBD during pregnancy or breastfeeding</a>. If you take medications or have a health condition, talk with a qualified clinician about risks and interactions.</li>
       </ul>
-      <p>FDA warns that CBD can interact with medications and can cause side effects. CBD is not a reliable “antidote” for too much THC, and a retail cannabis product should not be treated as an FDA-approved therapy.</p>
+      <p>CBD is not first aid for suspected THC poisoning. Call Poison Control rather than attempting to counteract symptoms with another product.</p>
     </section>
 
-    <section>
+    <section id="storage">
       <h2>Store edibles securely and know when to get help</h2>
-      <p>Keep edibles in their original child-resistant package, locked and out of sight and reach of children and pets. Do not place them in an ordinary candy or snack container.</p>
+      <p>Keep edibles in their original child-resistant package, locked and out of sight and reach of children and pets. Keep them separate from ordinary food, including when traveling or visiting another household. Do not place them in an ordinary candy or snack container.</p>
       <p>For a possible cannabis poisoning, call Poison Control at <a href="tel:18002221222">1-800-222-1222</a>. Call 911 for an emergency, including trouble breathing, collapse, or inability to wake. Children can become very sick after consuming THC and may require emergency care.</p>
       <p>A <a href="https://pubmed.ncbi.nlm.nih.gov/36594224/" target="_blank" rel="noopener noreferrer"><em>Pediatrics</em> analysis of U.S. poison-center data</a> documented 7,043 edible-cannabis exposures in children younger than six from 2017 through 2021; most occurred in residences. The study supports locked household storage and rapid poison-center consultation after a suspected exposure.</p>
     </section>
@@ -145,19 +149,12 @@ const faqPageSchema = {
       <p>Flavor, texture, and price are personal preferences. They do not establish safety, dose accuracy, or medical benefit.</p>
     </section>
 
-    <section>
-      <h2>Where to buy edibles in Maine</h2>
-      <p>Adult-use edibles are available at any licensed Maine cannabis store. Use the <a href="/find-a-dispensary">Maine dispensary finder</a> to locate a store near you, or browse the <a href="/blog/best-maine-dispensaries-2026">best Maine dispensaries guide</a> for a curated shortlist by region.</p>
-      <p>Operators with published edibles programs and verified official websites:</p>
-      <ul>
-        <li><strong>420 Mules (Bar Harbor):</strong> <a href="https://www.420mules.com/" data-cta-id="cta-referral-420-mules-edibles" data-action-id="referral-420-mules-edibles" data-action-family="cta_navigate" data-placement-id="blog_edibles_guide" data-referral-kind="dispensary" data-partner-id="420-mules" data-referral-surface="blog_edibles_guide">420mules.com</a> — adult-use and medical; curated menu with a strong edible program</li>
-        <li><strong>Great Atlantic Puffin Co. (Fryeburg / Bridgton):</strong> <a href="https://greatatlanticpuffincorec.com/" data-cta-id="cta-referral-great-atlantic-puffin-edibles" data-action-id="referral-great-atlantic-puffin-edibles" data-action-family="cta_navigate" data-placement-id="blog_edibles_guide" data-referral-kind="dispensary" data-partner-id="great-atlantic-puffin-company" data-referral-surface="blog_edibles_guide">greatatlanticpuffincorec.com</a> — adult-use; two locations</li>
-        <li><strong>Highbrow Cannabis (multiple locations):</strong> <a href="https://www.highbrowmaine.com/" data-cta-id="cta-referral-highbrow-edibles" data-action-id="referral-highbrow-edibles" data-action-family="cta_navigate" data-placement-id="blog_edibles_guide" data-referral-kind="dispensary" data-partner-id="highbrow-cannabis" data-referral-surface="blog_edibles_guide">highbrowmaine.com</a> — adult-use; statewide presence</li>
-      </ul>
-      <p>Verify the seller's active license with <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" target="_blank" rel="noopener noreferrer">OCP's licensee search</a> before purchasing. Product menus and formulations change; compare the current package and label.</p>
+    <section id="check-notices">
+      <h2>Check a batch after purchase</h2>
+      <p>Keep the original label. If you see a notice on <a href="https://www1.maine.gov/dafs/ocp/resources/recalls">OCP’s cannabis recalls and advisories page</a>, compare the exact product, producer and batch. A similar flavor or package is not enough to identify a match. Follow the notice for return or disposal, and use the poisoning guidance above for a suspected exposure.</p>
     </section>
 
-    <section class="faq-section">
+    <section class="faq-section" id="questions">
       <h2>Frequently asked questions</h2>
       <Faq faqs={faqItems} withoutSchema={true} />
     </section>

@@ -9,7 +9,7 @@ const article = {
   authorId: 'steve-kelly',
   authorTitle: 'Founder & Publisher',
   publishDate: '2026-08-06',
-  modifiedDate: '2026-08-06',
+  modifiedDate: '2026-12-14',
   section: 'Consumer Guides',
 };
 
@@ -47,6 +47,12 @@ const vapeFaqs = [
   continuationMode="pilot"
 >
 <style>
+  .guide-toc { margin: 1.25rem 0 2rem; padding: 1rem 1.15rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+  .guide-toc ul { display: grid; margin: .35rem 0 0; padding-left: 1.2rem; }
+  .guide-toc li { margin: 0; }
+  .guide-toc a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+  section[id] { scroll-margin-top: 7rem; }
+
   article { max-width: var(--reading-column, 720px); margin: 0 auto; }
   .article-header { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
   .subtitle { font-size: 1.15rem; color: var(--color-text-light); line-height: 1.6; }
@@ -68,6 +74,9 @@ const vapeFaqs = [
     <h1>Cannabis Vapes in Maine: How to Read a Label and Choose a Traceable Product</h1>
     <p class="subtitle">A consumer-first guide to the adult-use information on a vape package, what a batch number can help you check, and how to handle recalls and batteries without turning a label into a health promise.</p>
   </div>
+
+  <p class="review-note">By <a href="/about/authors#steve-kelly">Steve Kelly</a> · Published <time datetime="2026-08-06">August 6, 2026</time> · Updated <time datetime="2026-12-14">December 14, 2026</time></p>
+  <nav class="guide-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#label">Read the label</a></li><li><a href="#testing">Understand testing</a></li><li><a href="#recalls">Recalls and disposal</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
 
   <!-- GUIDE_BODY_START -->
   <section>
@@ -96,7 +105,7 @@ const vapeFaqs = [
     <p>For label-reading purposes, do not let hardware language displace the core questions. Who produced the product? What is its batch number? What ingredients and extraction information are listed? What route information and dates appear? And, if an official notice is issued, can the exact package be matched to the notice?</p>
   </section>
 
-  <section>
+  <section id="label">
     <h2>Reading a Maine Adult-Use Vape Label</h2>
     <p>Maine’s adult-use labeling statute, <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec701.html" target="_blank" rel="noopener noreferrer">28-B M.R.S. §701</a>, requires applicable information on cannabis and cannabis-product labels. The word “applicable” matters: package layout and product form differ, and not every field will appear in the same place. Still, a vape buyer should know the categories to locate.</p>
 
@@ -133,22 +142,22 @@ const vapeFaqs = [
     <p>For the same reason, do not treat a vague online menu, a cropped social image, or a broad claim about a brand as a replacement for the package in hand. The batch number and required adult-use label are the fields that connect a consumer question to an actual product record. Save a clear photo of those fields if you need to contact a retailer, but avoid sharing purchase details publicly unless that is necessary for a report or recall response.</p>
   </section>
 
-  <section>
+  <section id="testing">
     <h2>Testing: Useful Evidence, Not a Safety Guarantee</h2>
     <p>Maine’s adult-use mandatory-testing statute, <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec602.html" target="_blank" rel="noopener noreferrer">28-B M.R.S. §602</a>, says a licensee may not sell or distribute an adult-use cannabis product unless required testing shows that it does not exceed the maximum allowable contamination level for contaminants that are injurious to health and subject to required testing. The statute identifies residual solvents, poisons and toxins, harmful chemicals, dangerous yeasts, molds and mildew, harmful microbes, pesticides, fungicides, insecticides, and potency, homogeneity, and cannabinoid profiles among the mandatory-testing scope.</p>
-    <p>That framework gives consumers meaningful information: adult-use products are subject to a regulated testing system, and the law requires recordkeeping about testing. It is not a blank check. Testing speaks to the required analytes, standards, and product circumstances under the applicable rules. It does not tell a reader that a product is appropriate for their body, eliminate all possible health concerns, or establish that every risk associated with inhalation has been measured in a single report.</p>
+    <p>That framework gives consumers meaningful information: adult-use products are subject to a regulated testing system, and the law requires recordkeeping about testing. It is not a blank check. Testing speaks to the required analytes, standards, and product circumstances under the applicable rules. <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">OCP’s current testing rules</a> include Chapter 40, effective December 7, 2026. The required analyses depend on the product: a report for one ingredient or batch is not evidence that another item received the same tests. It does not tell a reader that a product is appropriate for their body, eliminate all possible health concerns, or establish that every risk associated with inhalation has been measured in a single report.</p>
     <p>If you want to understand laboratory documentation, MDG’s <a href="/guides/cannabis-coa-maine-how-to-read">Maine COA guide</a> explains the difference between a certificate of analysis and a package label. Use the two records together: the label identifies the package and batch; a laboratory document, where available and properly matched, describes the analyses and results for that specific record. Neither should be turned into medical or effect advice.</p>
   </section>
 
-  <section>
+  <section id="recalls">
     <h2>Vape Safety, Recalls, and Disposal in Maine</h2>
     <p>Recall information is where keeping a package becomes most important. Maine OCP’s <a href="https://www.maine.gov/dafs/ocp/news-events/news/maine-office-cannabis-policy-expands-recall-adult-use-vape-cartridges-produced" target="_blank" rel="noopener noreferrer">2025 expanded recall of Yani adult-use vape cartridges produced by NorCO Outdoor Cannabis</a> is a clear example. OCP described an original recall and additional affected strains, listed exact batch numbers and sale windows, and told consumers to check the label on their vape products for the batch number. The notice said OCP expanded the recall after testing found unsafe levels of chlorfenapyr in the affected cartridges.</p>
-    <p>The lesson is not that every vape is subject to that recall. It is that official recall response works at the batch level. If you see a current notice, first open the original OCP page. Then compare its exact product type, brand or producer information, batch number, and other details to the package you have. Follow the notice’s return or disposal direction. If the notice names symptoms or emergency instructions, use the official notice rather than a general article as the source for what to do next.</p>
+    <p>The lesson is not that every vape is subject to that recall. It is that official recall response works at the batch level. If you see a current notice, first open the original OCP page. Use <a href="https://www1.maine.gov/dafs/ocp/resources/recalls">OCP’s recalls and advisories list</a>, then compare the product type, producer, and batch with your package. Stop using a matching product and follow the notice’s return or disposal directions. If the notice names symptoms or emergency instructions, use the official notice rather than a general article as the source for what to do next.</p>
     <p>OCP’s current adult-use compliance rule also gives the agency recall authority when it finds circumstances that pose a public-health and safety risk. The rule lists examples that can include an unauthorized pesticide, a failed mandatory test, contamination or unfitness, improper packaging or labeling, or production outside a cannabis establishment. Those are regulatory categories, not a list of conclusions a consumer should try to make from a photograph or a label alone.</p>
     <Callout title="Historic public-health context" type="info">
-      CDC’s 2019 EVALI investigation found vitamin E acetate in all 29 samples in a small case-associated set and said the evidence was not sufficient to rule out other toxicants. That history explains why unknown ingredients and informal-source products demand caution. It does not establish a health conclusion about every current Maine adult-use product.
+      <a href="https://www.cdc.gov/mmwr/volumes/68/wr/mm6845e2.htm">CDC’s 2019 EVALI report</a> found vitamin E acetate in lung-fluid samples from 29 patients in a small outbreak investigation. CDC could not rule out other causes. The report is historical and does not establish the cause of symptoms in an individual today. <a href="https://www.cdc.gov/cannabis/faq/">CDC notes that vaping cannabis has been linked to lung injury</a>. Seek medical care for respiratory symptoms after vaping and call 911 for a breathing emergency.
     </Callout>
-    <p>Battery disposal is a separate part of vape safety. The U.S. Environmental Protection Agency says lithium-ion batteries and devices containing them should not go in household garbage or curbside recycling bins because damaged or crushed batteries can create a fire hazard. EPA directs consumers to separate battery or electronics recycling, retailer takeback, or household-hazardous-waste collection options. It also advises protecting terminals and separating batteries as appropriate for collection.</p>
+    <p>Battery disposal is a separate part of vape safety. The U.S. Environmental Protection Agency says lithium-ion batteries and devices containing them should not go in household garbage or curbside recycling bins because damaged or crushed batteries can create a fire hazard. EPA directs consumers to separate battery or electronics recycling, retailer takeback, or household-hazardous-waste collection options. For an intact vape with a built-in battery, ask whether a site accepts the whole device and whether it accepts devices with residual cannabis oil.</p>
     <p>In Maine, the <a href="https://www.maine.gov/dep/waste/recycle/battery.html" target="_blank" rel="noopener noreferrer">Department of Environmental Protection’s battery-recycling guidance</a> points residents to Call2Recycle sites at many municipal transfer stations, recycling centers, and some hardware stores for rechargeable batteries. The practical rule is simple: do not put a battery-containing disposable device in the trash or curbside bin, and do not take it apart to make it fit a bin. Check the device’s markings and the collection site’s acceptance rules first, because not every location accepts every electronic device.</p>
   </section>
 
@@ -174,14 +183,14 @@ const vapeFaqs = [
   </section>
   <!-- GUIDE_BODY_END -->
 
-  <section class="faq-section">
+  <section class="faq-section" id="questions">
     <h2>Frequently Asked Questions</h2>
     <Faq faqs={vapeFaqs} />
   </section>
 
   <section class="source-note">
     <h2>Sources and method</h2>
-    <p>Last reviewed: 2026-08-06. This guide is a publisher’s plain-language reading of current adult-use sources, including <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec701.html" target="_blank" rel="noopener noreferrer">28-B M.R.S. §701</a>, <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec602.html" target="_blank" rel="noopener noreferrer">§602</a>, <a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">OCP Chapter 30</a>, OCP’s <a href="https://www.maine.gov/dafs/ocp/news-events/news/maine-office-cannabis-policy-expands-recall-adult-use-vape-cartridges-produced" target="_blank" rel="noopener noreferrer">2025 vape recall notice</a>, CDC’s <a href="https://www.cdc.gov/mmwr/volumes/68/wr/mm6845e2.htm" target="_blank" rel="noopener noreferrer">2019 EVALI report</a>, the <a href="https://www.epa.gov/recycle/used-lithium-ion-batteries" target="_blank" rel="noopener noreferrer">EPA lithium-ion battery guide</a>, and <a href="https://www.maine.gov/dep/waste/recycle/battery.html" target="_blank" rel="noopener noreferrer">Maine DEP battery guidance</a>. Requirements and public notices can change; follow the linked primary source for the current rule or recall.</p>
+    <p>Last reviewed: December 14, 2026. This guide is a publisher’s plain-language reading of current adult-use sources, including <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec701.html" target="_blank" rel="noopener noreferrer">28-B M.R.S. §701</a>, <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec602.html" target="_blank" rel="noopener noreferrer">§602</a>, <a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf" target="_blank" rel="noopener noreferrer">OCP Chapter 30</a>, OCP’s <a href="https://www.maine.gov/dafs/ocp/news-events/news/maine-office-cannabis-policy-expands-recall-adult-use-vape-cartridges-produced" target="_blank" rel="noopener noreferrer">2025 vape recall notice</a>, CDC’s <a href="https://www.cdc.gov/mmwr/volumes/68/wr/mm6845e2.htm" target="_blank" rel="noopener noreferrer">2019 EVALI report</a>, the <a href="https://www.epa.gov/recycle/used-lithium-ion-batteries" target="_blank" rel="noopener noreferrer">EPA lithium-ion battery guide</a>, and <a href="https://www.maine.gov/dep/waste/recycle/battery.html" target="_blank" rel="noopener noreferrer">Maine DEP battery guidance</a>. Requirements and public notices can change; follow the linked primary source for the current rule or recall.</p>
   </section>
 
   <section class="review-note">
