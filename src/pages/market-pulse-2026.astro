@@ -9,7 +9,7 @@ const article = {
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-07-07",
-  modifiedDate: "2026-08-11",
+  modifiedDate: "2026-12-14",
   section: "Market Research"
 };
 
@@ -39,7 +39,7 @@ const yearEntries = Object.entries(townsByYear).sort();
 
 const townsByFee = [...towns].filter(t => t.license_fee_usd).sort((a, b) => (b.license_fee_usd || 0) - (a.license_fee_usd || 0));
 const totalOperating = towns.reduce((s, t) => s + (t.dispensaries_operating || 0), 0);
-const totalFeeRevenue = towns.reduce((s, t) => s + (t.license_fee_usd || 0), 0);
+const totalListedFees = towns.reduce((s, t) => s + (t.license_fee_usd || 0), 0);
 
 // Counties
 const townsByCounty: Record<string, number> = {};
@@ -51,7 +51,7 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
 
 <Layout 
   title="Maine Cannabis Market Pulse 2026 — Original Research" 
-  description="The first annual Maine Cannabis Market Pulse — original data synthesis on municipal opt-ins, search demand, license fees, and operator economics. Free to cite under CC BY 4.0."
+  description="An August 2026 snapshot of Maine adult-use retail authorization and license records, with guidance on how to verify current local status."
   heroImage="/images/heroes/ocp-license-map.jpg"
   article={article}
   isHub={true}
@@ -75,7 +75,9 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
   .bar-chart { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 1.25rem; margin: 1rem 0; }
   .bar-row { display: grid; grid-template-columns: 140px 1fr 60px; align-items: center; gap: 0.75rem; margin: 0.4rem 0; font-size: 0.875rem; }
   .bar { background: var(--color-primary); height: 1.25rem; border-radius: 0.125rem; }
-  .citation { font-family: monospace; background: var(--color-surface); padding: 0.5rem 0.75rem; border-radius: 0.25rem; font-size: 0.875rem; }
+  .toc ul { columns: 2; }
+  @media (max-width: 620px) { .toc ul { columns: 1; } .stat-grid { grid-template-columns: 1fr; } .bar-row { grid-template-columns: minmax(0, 1fr) minmax(36px, 1fr) 52px; } }
+  .citation { overflow-wrap: anywhere; font-family: monospace; background: var(--color-surface); padding: 0.5rem 0.75rem; border-radius: 0.25rem; font-size: 0.875rem; }
   .methodology { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem 1.25rem; border-radius: 0.5rem; margin: 1.5rem 0; }
   .methodology h3 { margin-top: 0; }
   ul { padding-left: 1.5rem; }
@@ -86,8 +88,9 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
 
 <div class="article-header">
   <h1>Maine Cannabis Market Pulse 2026</h1>
-  <p class="lead">The first annual original-research synthesis on Maine's cannabis market — municipal opt-ins, search demand, license fees, and operator economics, in one place.</p>
+  <p class="lead">A preserved August 2026 snapshot of local retail authorization, license records and selected municipal fees. It is not a live store directory.</p>
   <p class="byline">By Eliot Nash &amp; Margaret Finch · Published July 7, 2026 · Maine Dispensary Guide · Cite as: Nash &amp; Finch, 2026</p>
+  <p>Updated <time datetime={article.modifiedDate}>December 14, 2026</time>. Historical source dates are unchanged.</p>
 </div>
 
 <Callout title="Free to Cite" type="passion">
@@ -96,7 +99,7 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
 
 <nav class="toc" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 1.25rem; margin: 1.5rem 0;">
   <h2 style="margin-top: 0; font-size: 1.125rem;">On This Page</h2>
-  <ul style="columns: 2; column-gap: 2rem;">
+  <ul>
     <li><a href="#headline">Headline Numbers</a></li>
     <li><a href="#opt-in-timeline">Opt-In Timeline</a></li>
     <li><a href="#license-fees">License Fees</a></li>
@@ -109,16 +112,16 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
 <section id="headline">
   <h2>Headline Numbers</h2>
   <div class="stat-grid">
-    <div class="stat-card"><div class="num">{meta.town_count}</div><div class="label">OCP-authorized incorporated municipalities statewide</div></div>
+    <div class="stat-card"><div class="num">{meta.town_count}</div><div class="label">Municipalities with retail authorization recorded in OCP’s July snapshot</div></div>
     <div class="stat-card"><div class="num">{totalOperating}</div><div class="label">Active adult-use Store licenses linked to authorized municipalities</div></div>
-    <div class="stat-card"><div class="num">${totalFeeRevenue.toLocaleString()}</div><div class="label">Sum of known municipal fee values in the 21-row detail subset (not revenue)</div></div>
+    <div class="stat-card"><div class="num">${totalListedFees.toLocaleString()}</div><div class="label">Sum of known municipal fee values in the 21-row detail subset (not revenue)</div></div>
     <div class="stat-card"><div class="num">{meta.counties_covered}</div><div class="label">Maine counties represented in the statewide authorization model</div></div>
     <div class="stat-card"><div class="num">{totalQueries.toLocaleString()}</div><div class="label">Unique queries in the multi-snapshot GSC aggregate</div></div>
     <div class="stat-card"><div class="num">{totalImpressions.toLocaleString()}</div><div class="label">Aggregate search impressions observed on MDG</div></div>
   </div>
 
   <h3>What this means in one paragraph</h3>
-  <p>Maine's adult-use cannabis market is a <strong>patchwork of {meta.town_count} OCP-authorized incorporated municipalities</strong> spanning all {meta.counties_covered} counties, with {totalOperating} active adult-use Store licenses linked to those municipalities in the roster retrieved 2026-08-11. Municipal fee details are independently retained for 21 rows only: within that detail subset, the average listed fee is <strong>${Math.round(totalFeeRevenue / towns.filter(t => t.license_fee_usd).length).toLocaleString()}</strong>, ranging from $750 to $5,000. The reviewed GSC aggregate shows recurring search demand for Maine cannabis information, but does not publish individual query text or infer a single reporting-period trend.</p>
+  <p>Maine's adult-use cannabis market is a <strong>patchwork of {meta.town_count} incorporated municipalities with adult-use retail authorization recorded in OCP’s historical model</strong> spanning all {meta.counties_covered} counties, with {totalOperating} active adult-use Store licenses linked to those municipalities in the roster retrieved 2026-08-11. Municipal fee details are independently retained for 21 rows only: within that detail subset, the average listed fee is <strong>${Math.round(totalListedFees / towns.filter(t => t.license_fee_usd).length).toLocaleString()}</strong>, ranging from $750 to $5,000. The reviewed GSC aggregate shows recurring search demand for Maine cannabis information, but does not publish individual query text or infer a single reporting-period trend.</p>
 </section>
 
 <section id="opt-in-timeline">
@@ -155,13 +158,13 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
   <h3>Key fee-related statistics</h3>
   <ul>
     <li><strong>Median known fee:</strong> ${townsByFee.map(t => t.license_fee_usd!).sort((a, b) => a - b)[Math.floor(townsByFee.length / 2)].toLocaleString()}</li>
-    <li><strong>Average known fee:</strong> ${Math.round(totalFeeRevenue / townsByFee.length).toLocaleString()}</li>
-    <li><strong>Sum of known fee values:</strong> ${totalFeeRevenue.toLocaleString()} across 21 reviewed rows (not municipal revenue collected)</li>
+    <li><strong>Average known fee:</strong> ${Math.round(totalListedFees / townsByFee.length).toLocaleString()}</li>
+    <li><strong>Sum of known fee values:</strong> ${totalListedFees.toLocaleString()} across 21 reviewed rows (not municipal revenue collected)</li>
     <li><strong>Highest known fee:</strong> Portland ($5,000) — also the most active Store licenses (27, OCP roster retrieved 2026-08-11)</li>
     <li><strong>Lowest known fee:</strong> Gardiner, Presque Isle, Winslow, and Wiscasset ($750 each)</li>
   </ul>
 
-  <p>For perspective: a $2,500 license fee in a market like Bangor (10 active adult-use store licenses) is a very different cost equation than a $1,000 fee in Sanford (4 licenses). The fee structure does not always match market saturation.</p>
+  <p>Check whether a municipal charge is for an application, renewal, or operating license. These retained entries do not all describe the same fee category or effective date. Use them for historical context, not to price a current permit.</p>
 </section>
 
 <section id="county-breakdown">
@@ -178,7 +181,7 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
     ))}
   </div>
 
-  <p>The full table on <a href="/for-journalists#opt-in-data">For Journalists</a> lists all {meta.town_count} authorized municipalities and their linked active Store counts.</p>
+  <p>The <a href="/guides/maine-cannabis-opt-in-tracker">Opt-In Tracker</a> explains the statewide method. The <a href="/for-journalists#opt-in-data">press reference</a> describes the August data snapshot. For current questions, use the state records and confirm the local ordinance.</p>
 </section>
 
 <section id="search-demand">
@@ -197,9 +200,9 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
 <section id="methodology">
   <div class="methodology">
     <h3>Methodology &amp; Data Sources</h3>
-    <p><strong>Authorization data:</strong> Complete statewide universe of {meta.town_count} incorporated municipalities where the OCP municipal model (refreshed 2026-07-09) records adult-use retail authorization. The canonical model covers 485 cities, towns, and plantations; it does not classify an OCP activity flag of N as an evidence-backed opt-out without primary local evidence.</p>
+    <p><strong>Authorization:</strong> The <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities">OCP municipal authorization records</a> used here were refreshed July 9, 2026. The snapshot identifies recorded retail authorization in 78 municipalities. No recorded authorization is not documentary proof of a ban; check the applicable ordinance or ask the town clerk.</p>
     <p><strong>License fees and opt-in years:</strong> Independently retained for 21 reviewed rows only. The other 57 authorized rows use null rather than an estimate. Fee values describe local schedules, not municipal revenue collected; confirm current amounts with the town clerk.</p>
-    <p><strong>Store counts:</strong> Distinct active adult-use Store license IDs in the OCP roster retrieved 2026-08-11 (the source URL filename says 2026-07-01; OCP's HTTP Last-Modified was 2026-08-10), grouped by canonical host municipality with documented place-name normalization. Pending, conditional, expired, and non-Store licenses are excluded; roster locations that conflict with the authorization model are excluded pending reconciliation.</p>
+    <p><strong>License IDs:</strong> The roster retrieved August 11 listed 189 active Store IDs; 184 matched the municipal model. Five were excluded: three lacked a corresponding authorization record in this model and two were outside its municipal scope. Neither total verifies a physical shop was open. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current OCP licensee search</a> for a newer roster, and compare only the same status and license type.</p>
     <p><strong>Search demand data:</strong> A reviewed multi-snapshot aggregate from MDG's Google Search Console exports, published {gscSummary.publishedAt}; it is not a single reporting window. It reports counts only; raw query text is retained in private operational storage and is not published. The figures describe impressions on MDG, not total Maine-cannabis search volume.</p>
     <p><strong>License:</strong> All data in this report is released under CC BY 4.0. Cite as: Nash, E. &amp; Finch, M. (2026). <em>Maine Cannabis Market Pulse 2026.</em> Maine Dispensary Guide. mainedispensaryguide.com/market-pulse-2026.</p>
     <p><strong>Caveats:</strong> This is observational data, not a controlled study. Numbers are point-in-time snapshots. Maine's regulatory environment changes frequently; verify current status with the OCP and individual town clerks before relying on any specific figure for a business decision.</p>
@@ -212,7 +215,7 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
 
   <p class="citation">Nash, E. &amp; Finch, M. (2026). <em>Maine Cannabis Market Pulse 2026.</em> Maine Dispensary Guide. mainedispensaryguide.com/market-pulse-2026</p>
 
-  <p class="citation">Maine Dispensary Guide's 2026 Market Pulse records {meta.town_count} OCP-authorized incorporated municipalities across all 16 counties, linked to {totalOperating} active adult-use Store licenses in the OCP roster retrieved August 11, 2026 (mainedispensaryguide.com, August 2026).</p>
+  <p class="citation">Maine Dispensary Guide's 2026 Market Pulse records {meta.town_count} incorporated municipalities with adult-use retail authorization recorded in OCP’s historical model across all 16 counties, linked to {totalOperating} active adult-use Store licenses in the OCP roster retrieved August 11, 2026 (mainedispensaryguide.com, August 2026).</p>
 
   <p class="citation">According to the 2026 Maine Cannabis Market Pulse, {meta.town_count} of Maine's 485 incorporated municipalities are recorded as authorized for adult-use retail. The full statewide table includes Store-license counts for every authorized municipality; municipal fee and opt-in-year details are independently populated for 21 rows and null elsewhere rather than estimated.</p>
 
@@ -220,7 +223,7 @@ const topCounties = Object.entries(townsByCounty).sort((a, b) => b[1] - a[1]).sl
 </section>
 
 <Callout title="Want the raw data?" type="info">
-  The full opt-in dataset is at <a href="/for-journalists">/for-journalists</a> with an embeddable widget and JSON API. For the GSC-derived query aggregations or the underlying spreadsheets, contact us at <a href="mailto:press@mainedispensaryguide.com">press@mainedispensaryguide.com</a>.
+  See the <a href="/for-journalists#opt-in-data">press reference</a> for the dated download and attribution information. For the GSC-derived query aggregations or the underlying spreadsheets, contact us at <a href="mailto:press@mainedispensaryguide.com">press@mainedispensaryguide.com</a>.
 </Callout>
 
 </Layout>
