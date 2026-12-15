@@ -1,129 +1,44 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-05-13", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-12-15", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [
+  {
+    "question": "Does Freeport’s retail restriction mean it has no cannabis facilities?",
+    "answer": "No. The zoning ordinance distinguishes stores from other facilities, and the state snapshot has an active cultivation record."
+  },
+  {
+    "question": "Does an active state license prove a storefront is open?",
+    "answer": "No. Check the license separately from current operation, hours and access."
+  }
+];
 ---
-<CityGuide title="Freeport, ME Dispensary Guide — Cannabis Options Near Outlets 2026" description="Freeport, Maine cannabis guide. Limited dispensaries — Freeport opted out of recreational. Find medical and recreational options near Freeport's outlet mall area." heroImage="/images/heroes/freeport-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header">
-    <h1>Freeport, ME Dispensary Guide</h1>
-    <p class="subtitle">Cannabis options for Freeport's outlet mall visitors and year-round residents</p>
+<CityGuide title="Freeport, ME Dispensary Guide" description="No active adult-use Store record in Freeport: November 30 state records and local rules, with medical records listed separately." heroImage="/images/heroes/freeport-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Freeport, ME Dispensary Guide</h1>
+      <p class="subtitle">No active adult-use Store record in Freeport: November 30 state records and local rules, with medical records listed separately.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>No active adult-use Store record in Freeport</h2><p>Maine’s <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a> records licenses, not operating status. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current adult-use lookup</a> for changes since the snapshot.</p><p>The export did not match an active Store under Freeport or South Freeport. It does show an active cultivation license (ACB1854) and a separate conditional manufacturing record (AMF1880) under Freeport. Neither is a Store license.</p></section>
+    <section id="medical"><h2>What the medical records show</h2><p>Neither Freeport nor South Freeport matched an active medical dispensary in the licensed-city field or an active caregiver in the retail-town field. The caregiver result does not speak to where someone lives or cultivates.</p><p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. For later changes see the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current medical lookup</a>.</p></section>
+    <section id="town-rules"><h2>What the local rules say</h2><p>The September 2026 <a href="https://www.freeportmaine.com/DocumentCenter/View/2901/21-Freeport-Zoning-Ordinance-9-1-26-PDF#page=203">Freeport Zoning Ordinance, §535(B)(5)</a> prohibits adult-use retail stores, medical caregiver retail stores and medical dispensary retail stores in all districts. That is not a blanket ban on cannabis facilities: the town’s <a href="https://www.freeportmaine.com/233/Licenses-Permits-Registrations">licensing page</a> identifies separate categories under Chapter 66.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><ul><li><a href="/guides/brunswick-dispensary-guide">Brunswick guide</a></li><li><a href="/guides/lisbon-dispensary-guide">Lisbon guide</a></li><li><a href="/guides/bath-dispensary-guide">Bath guide</a></li></ul>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/freeport-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Freeport Cannabis Quick Facts</h2>
-    <table aria-label="Freeport cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — statewide BUT Freeport opted out of local retail</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>1 medical (Be Well My Friend LLC at 174 S Freeport Rd)</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>OPTED OUT — recreational retail prohibited within town limits</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>Elevate Maine, Yarmouth (~10 mi) or Portland (~17 mi)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~9,000 (2020 Census); outlet mall draws millions of visitors</td></tr>
-        <tr><td><strong>County</strong></td><td>Cumberland County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Freeport is best known for its premium outlet mall, L.L. Bean flagship store, and historic downtown. The outlet mall draws millions of visitors annually. Despite this massive foot traffic, <strong>Freeport has opted out of recreational cannabis retail</strong>. There is one medical dispensary in town (Be Well My Friend LLC at 174 S Freeport Rd), meaning the vast majority of visitors cannot legally purchase cannabis within the town limits.</p>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Freeport</h2>
-
-    <h3>Be Well My Friend LLC — Medical</h3>
-    <p><strong>Address:</strong> 174 S Freeport Rd, Freeport, ME<br>
-    <strong>Phone:</strong> (855) 239-3556<br>
-    <strong>Type:</strong> Medical (Maine medical card required)</p>
-    <p>Be Well My Friend LLC serves Freeport's small medical cannabis patient community. As a medical-only operation, they don't serve the millions of recreational consumers passing through Freeport's outlet mall.</p>
-  </section>
-
-  <section>
-    <h2>Nearest Recreational Options</h2>
-    <ul>
-      <li><strong>Elevate Maine</strong> — 50 Downeast Drive, Yarmouth, ME. ~10 mi south of Freeport on Route 88. Medical and recreational options available. Phone: (207) 242-8062.</li>
-      <li><strong>Portland (~17 mi):</strong> 15+ dispensaries spanning all product types and price points — the most convenient option for Freeport visitors willing to drive a bit further.</li>
-    </ul>
-
-    <h3>Nearest Medical Options</h3>
-    <ul>
-      <li><strong>Silver Therapeutics</strong> — Portland (medical, rec, ~17 mi)</li>
-      <li><strong>Stone Coast Cannabis</strong> — Brunswick, 220 Bath Rd (~15 mi, medical)</li>
-      <li><strong>Northern Belle Holistic</strong> — Brunswick, 408 Bath Rd (~15 mi, medical)</li>
-    </ul>
-  </section>
-
-  <Callout title="The Freeport Gap" type="passion">
-    Freeport's outlet mall draws millions of visitors annually. Not a single one of them can legally buy recreational cannabis in town because Freeport opted out. This is revenue that flows to Yarmouth, Brunswick, and Portland instead. For a town that thrives on retail, the irony is notable — and the opportunity for Freeport if opt-in sentiment ever shifts.
-  </Callout>
-
-  <section>
-    <h2>Opt-Out Context</h2>
-    <p>Freeport opted out of recreational cannabis through town-level action. The decision reflects the town's conservative stance during the early days of Maine's adult-use market. As surrounding towns have seen dispensary tax revenue from nearby communities (Yarmouth, Brunswick), the economic argument for reconsideration grows — particularly given Freeport's retail-first identity. However, there is no current public timeline for Freeport to revisit the decision.</p>
-  </section>
-
-  
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Greater Portland and Sebago Lakes cannabis guide cluster.</strong> This town guide is one of the 18 Maine Dispensary Guides that anchor the Greater Portland and Sebago Lakes regional hub. <a href="/guides/greater-portland-sebago-lakes-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Greater Portland and Sebago Lakes regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Cumberland County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/baldwin-dispensary-guide">Baldwin</a></li>
-      <li><a href="/guides/bridgton-dispensary-guide">Bridgton</a></li>
-      <li><a href="/guides/brunswick-dispensary-guide">Brunswick</a></li>
-      <li><a href="/guides/casco-dispensary-guide">Casco</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/freeport-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there dispensaries in Freeport, Maine?", a: "Limited. Freeport opted out of recreational retail. Be Well My Friend LLC is a medical-only dispensary at 174 S Freeport Rd. Recreational options are in Yarmouth (~10 mi) and Portland (~17 mi)." },
-        { q: "Is recreational cannabis legal in Freeport?", a: "Cannabis is legal statewide for adults 21+, but Freeport has opted out of allowing recreational retail. Purchase and possession remain legal." },
-        { q: "Where can I buy recreational cannabis near Freeport?", a: "Elevate Maine in Yarmouth (50 Downeast Dr, ~10 mi) offers recreational options. Portland has 15+ dispensaries (~17 mi)." },
-        { q: "Will Freeport opt in?", a: "No current public timeline for Freeport to reconsider. As surrounding towns see dispensary tax revenue, the economic argument may eventually shift town sentiment." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Municipal opt-in statuses can change. Always verify details directly with the town office before making plans.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
