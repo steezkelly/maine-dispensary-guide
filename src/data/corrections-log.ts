@@ -65,6 +65,26 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-14',
+    slug: 'eliot-kittery-york-license-and-retail-corrections',
+    title: 'Corrected store and medical records in Eliot, Kittery and York',
+    severity: 'material',
+    category: 'city-guide',
+    what_was_wrong: 'Eliot’s roster omitted an active adult-use Store, Kittery used an estimated range and unsupported business assumptions, and York treated a pending medical record as a current retail option.',
+    what_is_correct: 'The November 30 file shows six active Store licenses in Eliot and three in Kittery. York’s DSP119 entry is Pending, not Active, and the town’s published ordinance prohibits the listed retail establishments while preserving lawful medical conduct.',
+    verified_via: [
+      { label: 'Maine OCP adult-use records', url: 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search' },
+      { label: 'Maine OCP medical-use records', url: 'https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search' },
+      { label: 'Town of York retail marijuana ordinance', url: 'https://www.yorkmaine.org/DocumentCenter/View/698/Ordinance-Prohibiting-Retail-Marijuana-Establishments-and-Retail-Marijuana-Social-Clubs-PDF#page=2' }
+    ],
+    published_in: [
+      { name: 'Eliot', href: '/guides/eliot-dispensary-guide' },
+      { name: 'Kittery', href: '/guides/kittery-dispensary-guide' },
+      { name: 'York', href: '/guides/york-dispensary-guide' }
+    ]
+  },
+
+  {
+    date: '2026-12-14',
     slug: 'alfred-lyman-lebanon-license-roster',
     title: 'Corrected license records in Alfred, Lyman and Lebanon',
     severity: 'material',
