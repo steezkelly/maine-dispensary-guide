@@ -64,6 +64,27 @@ export interface Correction {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: '2026-12-15',
+    slug: 'wells-ogunquit-kennebunk-local-rules',
+    title: 'Distinguished Wells zoning, Ogunquit medical references and Kennebunk testing',
+    severity: 'material',
+    category: 'city-guide',
+    what_was_wrong: 'The Wells guide treated the absence of an active adult-use Store as an enduring local prohibition. Ogunquit listed Tops Farm York as an active nearby option, and Kennebunk did not distinguish the testing record from retail.',
+    what_is_correct: 'Wells code addresses both categories under a combined site-plan cap. Tops Farm York was Pending, not Active, in the November 30 state file. Kennebunk prohibits adult-use stores but has a separate zoning provision for testing.',
+    verified_via: [
+      { label: 'Maine OCP adult-use records', url: 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search' },
+      { label: 'Maine OCP medical-use records', url: 'https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search' },
+      { label: 'Wells Code §145-58.2', url: 'https://ecode360.com/7612582' },
+      { label: 'Kennebunk Zoning Ordinance Article 10', url: 'https://www.kennebunkmaine.us/DocumentCenter/View/19243/ARTICLE-10-APPROVED-6102025#page=69' }
+    ],
+    published_in: [
+      { name: 'Wells', href: '/guides/wells-dispensary-guide' },
+      { name: 'Ogunquit', href: '/guides/ogunquit-dispensary-guide' },
+      { name: 'Kennebunk', href: '/guides/kennebunk-dispensary-guide' }
+    ]
+  },
+
+  {
     date: '2026-12-14',
     slug: 'eliot-kittery-york-license-and-retail-corrections',
     title: 'Corrected store and medical records in Eliot, Kittery and York',
