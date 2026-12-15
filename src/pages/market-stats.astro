@@ -165,16 +165,6 @@ const federalArrests = [
 ];
 
 // State-by-state context — where Maine sits in the New England + comparable legal markets
-const stateContext = [
-  { state: "Maine",        adultsUse: "Yes (Oct 2020)", taxRate: "14.0% retail + excise", estPrice: "$6.62/g (OCP 2025)", notes: "186K transactions per store per year" },
-  { state: "Massachusetts", adultsUse: "Yes (Nov 2018)", taxRate: "10.75% retail + excise", estPrice: "n/a", notes: "Mature, plateaued; adult-use 2024 ~$1.5B" },
-  { state: "Vermont",      adultsUse: "Yes (Oct 2022)", taxRate: "14% excise-based", estPrice: "n/a", notes: "Smaller market, integrated wholesale" },
-  { state: "Connecticut",  adultsUse: "Yes (Jan 2023)", taxRate: "10% retail + 3% gross receipts", estPrice: "n/a", notes: "Mature medical, growing adult-use" },
-  { state: "Colorado",     adultsUse: "Yes (Dec 2012)", taxRate: "15% retail + 15% excise", estPrice: "$5–$8/g typical", notes: "Mature market, declining wholesale" },
-  { state: "California",   adultsUse: "Yes (Jan 2018)", taxRate: "15% excise + cultivation tax", estPrice: "~$8–$10/g typical", notes: "Largest US market; tax structure under 2025 reform" },
-  { state: "Illinois",     adultsUse: "Yes (Jan 2020)", taxRate: "10% retail + 7% excise", estPrice: "$15.80/g (most expensive, per cannabispromotions 2025)", notes: "High-tax, low-supply state" },
-  { state: "Michigan",     adultsUse: "Yes (Dec 2019)", taxRate: "10% retail + 10% excise", estPrice: "$3.80/g (cheapest, per cannabispromotions 2025)", notes: "High-supply, low-price state" }
-];
 
 const nhSources = {
   docket: 'https://gc.nh.gov/bill_status/billinfo.aspx?id=175&inflect=2',
@@ -627,7 +617,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
   <section id="multi-year">
     <h2>Adult-Use Sales, 2020 – H1 2026 — A Five-Year Arc</h2>
 
-    <p>Adult-use (recreational) cannabis sales launched in Maine on October 9, 2020. The first five full calendar years of the program show three distinct phases: <strong>launch ramp</strong> (2021), <strong>double-digit growth</strong> (2022–2024), and <strong>maturation/plateau</strong> (2025). The 2026 half-year data continues the plateau.</p>
+    <p>Adult-use (recreational) cannabis sales launched in Maine on October 9, 2020. The first five full calendar years of the program show three distinct phases: <strong>launch ramp</strong> (2021), <strong>double-digit growth</strong> (2022–2024), and <strong>maturation/plateau</strong> (2025). The 2026 half-year figures are preliminary and are not a full-year trend.</p>
 
     <figure class="page-video">
       <video
@@ -639,7 +629,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
         preload="metadata"
         controls
       ></video>
-      <figcaption>Live 60-second summary of the 2025 OCP data — sales, transactions, stores, tax revenue, and the H1 2026 forecast. Muted by default; click the speaker icon to unmute.</figcaption>
+      <figcaption>Historical video summary. For corrected definitions and figures, use the tables and linked sources on this page.</figcaption>
     </figure>
 
     <table class="year-table" aria-label="Maine adult-use cannabis retail sales 2020 to first half 2026">
@@ -684,7 +674,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
     <ul>
       <li><strong>The launch ramp (2021) added $77.6M</strong> in year-one sales — a 19x jump off the $4.35M partial-year 2020 base. This is the period when supply, consumer awareness, and store count were all ramping together.</li>
       <li><strong>Growth years (2022–2024) added $161.9M</strong> in cumulative incremental sales — roughly $54M of growth per year, driven by new store openings and price normalization.</li>
-      <li><strong>The plateau (2025) added only $2.5M</strong> over 2024. But: average price fell $0.63/gram (8.6%), implying that the <em>physical units sold</em> grew faster than dollar revenue. Per the Marijuana Herald December 2025 readout, unit volume in December 2025 alone was 388,831 transactions — consistent with steady volume growth on a price-deflated basis.</li>
+      <li><strong>2025:</strong> Sales increased by about $2.5M from 2024. The annual average price dropped from $7.24 to $6.62 per gram. Transactions count sales events, not units of cannabis.</li>
       <li><strong>H1 2026:</strong> $119.95M, 2.44M transactions and $6.10 per gram are preliminary January–June figures. Compare with the same months in the <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP retail sales series</a>, not a full prior year.</li>
     </ul>
   </section>
@@ -692,7 +682,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
   <section id="establishments">
     <h2>Active Licensed Establishments by Type</h2>
 
-    <p>Adult-use cannabis licensing in Maine occurs at four tiers under 28-B M.R.S. §207. Total active adult-use establishment counts crossed 300 in 2023 and have been growing at low single-digit rates since.</p>
+    <p>The table groups licenses by <a href="https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec201.html">establishment type under Title 28-B §201</a>. The separate <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec301.html">cultivation tiers under §301</a> apply to cultivation facilities, not to stores, manufacturers or testing facilities.</p>
 
     <table class="year-table" aria-label="Maine adult-use cannabis licensed establishment counts by type">
       <caption>Table 2 — Active adult-use cannabis establishments, Dec 31, 2025. Source: OCP 2025 Annual Report.</caption>
@@ -1086,54 +1076,8 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       Pricing data caveats: Headset’s June 2026 measures use different package sizes and a 12-market panel. OCP’s Maine figure is the statewide average price per gram for calendar 2025. These are not like-for-like measures and do not establish a Maine price discount or premium.
     </p>
 
-    {/* §8.1 visual: Maine vs national pricing bar (after Table 9) */}
-    {(() => {
-      const chart = chartById('maine-vs-national-pricing');
-      return chart && chart.kind === 'bar' ? (
-        <div class="mdg-chart-section">
-          <ChartBar chart={chart} />
-        </div>
-      ) : null;
-    })()}
-
-    <h3>Where Maine sits among the 24 adult-use states</h3>
-    <table class="year-table" aria-label="Maine cannabis market context among the 24 adult-use legal states">
-      <caption>Table 10 — Maine vs comparable New England + national adult-use legal states. Sources: state OCP/regulator annual reports; NCSL state-taxation tracker; Headset June 2026.</caption>
-      <thead>
-        <tr>
-          <th>State</th>
-          <th>Adult-Use Launch</th>
-          <th>Tax Structure</th>
-          <th class="num-col">Avg Retail Price</th>
-          <th>Market Note</th>
-        </tr>
-      </thead>
-      <tbody>
-        {stateContext.map(r => (
-          <tr class={r.state === 'Maine' ? 'highlight' : ''}>
-            <td><strong>{r.state}</strong></td>
-            <td>{r.adultsUse}</td>
-            <td>{r.taxRate}</td>
-            <td class="num-col">{r.estPrice}</td>
-            <td>{r.notes}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-
-    {/* §8.1 visual: state-context tax-rates horizontal bar (after Table 10) */}
-    {(() => {
-      const chart = chartById('state-context-tax-rates');
-      // Note: this chart is kind === 'horizontal_bar' but renders through
-      // ChartBar (same horizontal geometry). The kind discriminator in the
-      // typed lookup keeps the union clean.
-      return chart && (chart.kind === 'horizontal_bar' || chart.kind === 'bar') ? (
-        <div class="mdg-chart-section">
-          <ChartBar chart={chart} />
-        </div>
-      ) : null;
-    })()}
-
+    <h3>How to compare state taxes</h3>
+    <p>Maine’s <a href="https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">14% adult-use retail sales tax</a> and <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">cultivation excise</a> use different bases. They are not a combined percentage. To compare states, check the retail rate, any additional local taxes, and who pays a separate excise. Compare the same transaction and date rather than ranking unlike rates.</p>
     <h3>Federal scheduling: what the April rule changed</h3>
     <p>The <a href="https://www.federalregister.gov/d/2026-08176">April 28, 2026 final rule</a> moved covered FDA-approved and qualifying state-medical marijuana products to Schedule III. This was not blanket adult-use rescheduling, and a Maine credential does not establish federal registration or that a specific business qualifies for a deduction. See <a href="https://www.dea.gov/NPRM2026">DEA’s separate broader proceeding</a> for later developments.</p>
 
@@ -1201,7 +1145,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       { label: "Medical Program 2021 – 2025",             anchor: "medical-program" },
       { label: "Regional & County Breakdown",            anchor: "regional" },
       { label: "Tax Revenue Trajectory",                 anchor: "tax-revenue" },
-      { label: "Product Mix Dec 2025",                   anchor: "product-mix" },
+      { label: "Product Mix CY2025",                   anchor: "product-mix" },
       { label: "January 2026 Tax Reset",                 anchor: "tax-reset" },
       { label: "National & Federal Context",             anchor: "national-context" },
     ]}
@@ -1213,7 +1157,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       { title: "NCSL State Medical Cannabis Laws + Adult-Use Cannabis Laws", url: "https://www.ncsl.org/civil-and-criminal-justice/state-medical-cannabis-laws", note: "State-law tracker." },
       { title: "DEA Marijuana Rescheduling page", url: "https://www.dea.gov/drug-information/drug-scheduling", note: "Federal status of cannabis." },
       { title: "Federal Register: 91 FR 22777 (DEA rescheduling NPRM)", url: "https://www.federalregister.gov/documents/2026/05/29/" },
-      { title: "Federal Register: 91 FR doc 2026-08176 (DEA marijuana Schedule III final rule, Apr 22 2026)", url: "https://www.federalregister.gov/" },
+      { title: "Federal Register: 91 FR 22714 (final rule, April 28, 2026)", url: "https://www.federalregister.gov/d/2026-08176" },
       { title: "Whitney Economics federal-tax-impact brief (April 9, 2026)", url: "https://www.cannabisbusinesstimes.com/" },
       { title: "Vangst 2025 Jobs Report", url: "https://www.vangst.com/" },
       { title: "Headset June 2026 retail POS data (12-market panel)", url: "https://headset.io/" },

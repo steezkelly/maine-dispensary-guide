@@ -3196,6 +3196,60 @@ export const CORRECTIONS: Correction[] = [
       }
     ]
   },
+  {
+    "date": "2026-12-14",
+    "slug": "dispensary-costs-metrc-and-budget-assumptions",
+    "title": "Startup Costs: vendor fees and budgeting assumptions",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The guide described $300–$500 as a Metrc monthly subscription, said the fee was bundled with state licensing, and gave unsupported statewide revenue, budget and break-even estimates.",
+    "what_is_correct": "Metrc lists the monthly support fee at $45 effective December 3, 2026. Tags, point-of-sale software and integration are separate. Use state and current local fees plus site-specific quotes instead of statewide projections.",
+    "verified_via": [
+      {
+        "label": "Metrc Bulletin 71",
+        "url": "https://www.metrc.com/wp-content/uploads/2026/10/ME-IB-71-Monthly-Support-Fees-Update.pdf"
+      },
+      {
+        "label": "Maine OCP fees",
+        "url": "https://www1.maine.gov/dafs/ocp/resources/faq"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Startup Costs",
+        "href": "/guides/maine-dispensary-costs"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "slug": "market-stats-licensing-and-cross-state-charts",
+    "title": "Market Stats: license types and tax comparisons",
+    "severity": "material",
+    "category": "operator-data",
+    "what_was_wrong": "The overview treated establishment types as cultivation tiers. Charts drew price conclusions from different measures and ranked unlike state tax rates.",
+    "what_is_correct": "Maine lists establishment types and cultivation tiers separately. Maine's adult-use retail sales tax and cultivation excise apply to different transactions and cannot be described as a combined 14% rate. The page no longer ranks unlike tax rates or infers a retail price discount.",
+    "verified_via": [
+      {
+        "label": "28-B M.R.S. §201",
+        "url": "https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec201.html"
+      },
+      {
+        "label": "28-B M.R.S. §301",
+        "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec301.html"
+      },
+      {
+        "label": "Maine Revenue Services rates",
+        "url": "https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Market Stats",
+        "href": "/market-stats"
+      }
+    ]
+  },
 ];
 
 // ---------------------------------------------------------------------------
