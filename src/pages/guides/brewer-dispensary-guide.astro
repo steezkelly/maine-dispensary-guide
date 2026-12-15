@@ -1,149 +1,51 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
 const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-06-05",
-  modifiedDate: "2026-06-05",
+  modifiedDate: "2026-12-15",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
-
+const faqs = [
+  {
+    "question": "Does Brewer’s state snapshot show a medical dispensary license?",
+    "answer": "No active Dispensary record in the medical establishment export lists Brewer as licensed city. This does not count caregivers by residence or grow location."
+  },
+  {
+    "question": "Does an active license confirm a location is open?",
+    "answer": "No. The November 30 snapshot records license status, not opening hours or walk-in access."
+  }
+];
 ---
-
-<CityGuide title="Brewer, ME Dispensary Guide — Bangor Metro Cannabis"
-  description="Brewer, Maine cannabis dispensary guide. Brothers Cannabis and the Bangor metro market."
-  heroImage="/images/heroes/brewer-dispensary-guide.jpg"
-  article={article}
-  topics={topics}
->
-  
-  <article>
-    <div class="article-header">
+<CityGuide title="Brewer, ME Dispensary Guide" description="Three active adult-use Store licenses in Brewer: November 30 state records, separate medical listings and local rules." heroImage="/images/heroes/brewer-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
       <h1>Brewer, ME Dispensary Guide</h1>
-      <p class="subtitle">Brothers Cannabis and the Bangor metro retail market — the Penobscot County adult-use corridor</p>
-    </div>
-
-    <section class="fact-box">
-      <h2>Brewer Cannabis Quick Facts</h2>
-      <table aria-label="Brewer cannabis market overview">
-        <thead><tr><th>Fact</th><th>Details</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-          <tr><td><strong>Recreational Legal</strong></td><td>Yes — Brewer permits adult-use retail</td></tr>
-          <tr><td><strong>Active Adult-Use Stores</strong></td><td>1+ (Brothers Cannabis)</td></tr>
-          <tr><td><strong>Bangor Metro (across river)</strong></td><td>6+ adult-use stores within 10 minutes</td></tr>
-          <tr><td><strong>Population</strong></td><td>~9,600 year-round (2020 Census)</td></tr>
-          <tr><td><strong>County</strong></td><td>Penobscot County</td></tr>
-          <tr><td><strong>Cross-River Bridge</strong></td><td>~5 min to downtown Bangor via the Joshua Chamberlain Bridge</td></tr>
-        </tbody>
-      </table>
+      <p class="subtitle">Three active adult-use Store licenses in Brewer: November 30 state records, separate medical listings and local rules.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>Three active adult-use Store licenses</h2><p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a> lists these distinct active Store licenses. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current adult-use lookup</a> for changes since the snapshot.</p><ul><li><strong>Brothers</strong> · 484b Wilson St · AMS1133.</li><li><strong>Lighthouse Holdings 1, LLC</strong> · 685 Wilson St · AMS1657.</li><li><strong>Mystique Retail LLC</strong> · 221 Dirigo Dr · AMS1687.</li></ul><p>These addresses are in Brewer. They are not Bangor licenses, even when both cities have records under the same brand.</p></section>
+    <section id="medical"><h2>What the medical records show</h2><p>No active medical dispensary matched Brewer in the licensed-city field, and no active caregiver matched Brewer in the retail-town field. That does not establish that no one serves medical patients in the area.</p><p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a> for later changes.</p></section>
+    <section id="town-rules"><h2>What the local rules say</h2><p><a href="https://www.brewermaine.gov/DocumentCenter/View/466/Article-4---Performance-Standards-PDF#page=43">Brewer Land Use Code §438-B</a> sets adult-use marijuana standards and points to the city’s Chapter 20, Article 8-B licensing requirements. The municipal rules are separate from the state Store records above.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><ul><li><a href="/guides/bangor-dispensary-guide">Bangor guide</a></li><li><a href="/guides/orono-dispensary-guide">Orono guide</a></li></ul>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
     </section>
-
-    <section>
-      <h2>Dispensaries in Brewer, Maine</h2>
-
-      <h3>Brothers Cannabis — Brewer</h3>
-      <p>
-        <strong>Address:</strong> 547 Wilson Street, Brewer, ME 04412<br>
-        <strong>Hours:</strong> Mon-Sat 10am-8pm, Sun 11am-6pm<br>
-        <strong>Type:</strong> Recreational (21+) and Medical (MMMP)
-      </p>
-      <p>Brothers Cannabis operates an adult-use and medical dispensary in Brewer, on the east side of the Penobscot River across from Bangor. The store serves Penobscot County residents who prefer the Brewer side, plus Eastern Maine Drive traffic heading north on I-395. The location is strategically placed for easy highway access, with a large parking lot that handles both retail and delivery vehicles.</p>
-
-      <h3>Bangor Metro (Across the River)</h3>
-      <p>Brewer is functionally part of the Bangor retail market. The Joshua Chamberlain Bridge connects the two cities in under 5 minutes, and most consumers shop both sides. Within 10 minutes of Brewer you can reach 6+ adult-use stores in Bangor proper, plus caregiver storefronts in Veazie, Hampden, and Hermon. The combined Bangor-Brewer corridor has more adult-use retail density than any Maine city outside Portland.</p>
-    </section>
-
-    <Callout title="Bangor-Brewer = One Cannabis Market" type="info">
-      For practical purposes, Brewer and Bangor are a single cannabis retail market. They share the same Penobscot River, the same interstate exits, the same regional employer base, and the same consumer demographics. Anyone researching Brewer should also look at Bangor (6+ stores), Veazie, and Hampden. And vice versa — anyone in Bangor is 5 minutes from Brewer's retail options.
-    </Callout>
-
-    <section>
-      <h2>Brewer's Market Context</h2>
-      <p>Brewer sits on the east bank of the Penobscot River, immediately opposite Bangor. Together the cities form Maine's third-largest metropolitan area with a combined population of about 65,000. Brewer itself has about 9,600 residents and functions partly as a Bangor suburb and partly as an independent small city. The local economy is anchored by Eastern Maine Medical Center (now part of Northern Light Health), the Versant Power headquarters, and the small-business corridor along Route 1A (Wilson Street/State Street).</p>
-
-      <h3>Why Brewer Is on the Map</h3>
-      <p>Brewer is a strategically important cannabis market for two reasons. First, the combined Bangor-Brewer market is one of Maine's most underserved relative to population — 6+ adult-use stores serving 65,000 people across two cities, with Bangor alone (32,000 population) having 4+ stores. The retail density is high but consumer demand (driven by a younger-than-average population thanks to UMaine proximity) absorbs it. Second, Brewer provides the eastern gateway to the Bangor metro for shoppers coming from Hancock County, Washington County, and the Down East region. Brothers Cannabis's Wilson Street location is well-positioned for that drive-in traffic.</p>
-
-      <h3>Local Regulations</h3>
-      <p>Brewer permits adult-use cannabis retail with standard OCP requirements plus a $1,000-2,500 annual local fee. The city has not imposed additional restrictions beyond OCP minimums. The local licensing process typically takes 3-4 months from application to approval — faster than Portland (6-9 months) and competitive with Bangor and Augusta. For prospective operators, Brewer is a friendly market compared to the more restrictive southern Maine cities.</p>
-
-      <h3>Operating Context</h3>
-      <p>Commercial real estate in Brewer is significantly more affordable than Bangor's downtown core. Wilson Street (Route 1A) retail space runs $10-18/sq ft annually, which is roughly half what you'd pay for comparable space in downtown Bangor. The Brewer side also has more parking, less foot-traffic dependence, and easier highway access. For operators prioritizing accessibility over walkability, Brewer offers better economics than its cross-river neighbor.</p>
-    </section>
-
-    <section>
-      <AutoRelated currentPath="/guides/brewer-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </section>
-
-    <section>
-      <h2>Frequently Asked Questions</h2>
-      <Faq faqs={[
-        {
-          question: "Are there cannabis dispensaries in Brewer, Maine?",
-          answer: "Yes. Brothers Cannabis operates at 547 Wilson Street. Brewer is also a 5-minute drive from 6+ adult-use stores in Bangor across the Penobscot River."
-        },
-        {
-          question: "Can I buy recreational cannabis in Brewer?",
-          answer: "Yes. Brewer permits adult-use retail. Brothers Cannabis is licensed for both recreational (21+) and medical sales. Bring a valid government photo ID."
-        },
-        {
-          question: "Is Brewer's cannabis market separate from Bangor?",
-          answer: "No — they're functionally one market. The Joshua Chamberlain Bridge connects downtown Bangor to Brewer in under 5 minutes, and most consumers shop both sides. Brewer's market is best understood as the eastern Bangor metro corridor."
-        },
-        {
-          question: "What cannabis products are available in Brewer?",
-          answer: "Brothers Cannabis carries a full menu: flower, vapes, concentrates, edibles, topicals, and accessories. Pricing is consistent with mid-Maine averages ($35-55 per eighth of flower)."
-        },
-        {
-          question: "How far is Brewer from Bangor's main dispensary cluster?",
-          answer: "About 5 minutes via the Joshua Chamberlain Bridge (Route 15/State Street). Most of the Bangor cluster (State Street, Bangor Mall area) is within a 10-minute drive of Brewer."
-        }
-      ]} />
-    </section>
-  
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Penobscot County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/bangor-dispensary-guide">Bangor</a></li>
-      <li><a href="/guides/dexter-dispensary-guide">Dexter</a></li>
-      <li><a href="/guides/lincoln-dispensary-guide">Lincoln</a></li>
-      <li><a href="/guides/medway-dispensary-guide">Medway</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-</article>
-
-
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/brewer-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
+  </div>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
