@@ -1,140 +1,50 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = {
+const article = { modifiedDate: "2026-12-15",
   author: "Eliot Nash", authorId: "eliot-nash",
   authorTitle: "Founder & Publisher",
   publishDate: "2026-05-14",
-  modifiedDate: "2026-05-14",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
-
+const faqs = [
+  {
+    "question": "Does Waterboro’s retail ordinance ban medical cannabis?",
+    "answer": "Section 3.01 separates the retail marijuana prohibition from rules for medical growing or distribution. That carveout is not proof of a particular approved medical retail site."
+  },
+  {
+    "question": "Where are the current state records?",
+    "answer": "Use OCP’s adult-use license search or its separate medical registrant search. The absence of a record in our dated snapshot is not proof that a registration has never existed."
+  }
+];
 ---
-
-<CityGuide title="Waterboro, ME Dispensary Guide — Medical Cannabis 2026" description="Waterboro, Maine cannabis guide. Joey Nugz (largest medical menu in Maine) and The Garden serve medical patients. No recreational dispensaries — not opted in." heroImage="/images/heroes/waterboro-dispensary-guide.jpg" article={article} topics={topics} >
-<style>
-  .deals-box { background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--color-border); margin-top: 1rem; }
-  .deals-box h3 { margin-top: 0; color: var(--color-text); font-size: 1.1rem; }
-</style>
-
-  <div class="article-header">
-    <h1>Waterboro, ME Dispensary Guide</h1>
-    <p class="subtitle">Medical cannabis in Waterboro, Maine — Joey Nugz and The Garden serve York County patients</p>
-  </div>
-
-  <section class="fact-box">
-    <h2>Waterboro at a Glance</h2>
-    <table aria-label="Waterboro cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>2 — Joey Nugz, The Garden (both medical only)</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>NOT OPTED IN — Medical only, no adult-use recreational</td></tr>
-        <tr><td><strong>Type</strong></td><td>Medical only (MMMP patients with valid card)</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>Biddeford or Sanford (~15-20 min)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~7,800</td></tr>
-        <tr><td><strong>County</strong></td><td>York County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Waterboro is one of the larger towns in York County, with approximately 7,800 residents. Despite its relatively substantial population, Waterboro has not opted in to adult-use cannabis retail — a decision that limits local recreational options while leaving the medical market to develop organically under the Maine Medical Use of Cannabis Program.</p>
-    <p>Two medical cannabis operations have established themselves in Waterboro: Joey Nugz and The Garden. This is a notably higher number of medical operations than in comparable-sized towns, suggesting either strong patient demand or favorable local conditions for medical cannabis businesses.</p>
-  </section>
-
-  <section>
-    <h2>Medical Cannabis Operations in Waterboro</h2>
-
-    <h3>Joey Nugz (Medical)</h3>
-    <p><strong>Phone:</strong> (207) 432-8863</p>
-    <p><strong>Website:</strong> <a href="https://www.joeynugz207.com">joeynugz207.com</a></p>
-    <p><strong>Hours:</strong> Appointment-based — 24-hour notice preferred, same-day available upon availability. Call to schedule.</p>
-    <p>Joey Nugz is a medical cannabis dispensary in Waterboro that has built its brand around having what they describe as "the largest menu of medical marijuana in Maine." Their motto — "Come for the weed, stay for the vibe" — suggests a dispensary experience that emphasizes both product selection and customer atmosphere. They are an owner-operated, cash-only establishment.</p>
-    <p>The breadth of their menu differentiates them in a market where many dispensaries offer more limited selections. For patients with specific needs or those seeking variety, Joey Nugz's extensive menu can be a significant draw.</p>
-    <div class="deals-box">
-      <h3>Joey Nugz Weekly Deals</h3>
-      <ul>
-        <li><strong>Indoor Flower:</strong> $100–$150/oz</li>
-        <li><strong>Outdoor Flower:</strong> $50/oz</li>
-        <li><strong>All Dabz:</strong> $15–$20</li>
-        <li><strong>Full 1g Carts:</strong> $20</li>
-        <li><strong>Monday–Wednesday:</strong> Specials on indoor/outdoor flower</li>
-      </ul>
-    </div>
-
-    <h3>The Garden (Medical — MMMP Caregiver)</h3>
-    <p>The Garden operates as an MMMP caregiver, providing premium marijuana products to registered medical cannabis patients. The caregiver model means a more personalized approach to patient care, often with smaller-batch, hand-crafted products compared to larger dispensary operations. <strong>Contact information not publicly confirmed</strong> — verify via <a href="https://weedmaps.com/deliveries/in/united-states/maine/waterboro">Weedmaps</a> or the <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">Maine OCP licensee search</a>.</p>
-    <p><strong>Payment Note:</strong> Cash only.</p>
-  </section>
-
-  <section>
-    <h2>Nearest Recreational Dispensaries to Waterboro</h2>
-    <p>Adult-use cannabis consumers in Waterboro must travel approximately 15–20 minutes to reach the nearest recreational dispensaries, which are in Biddeford and Sanford. The concentration of recreational options in Biddeford (four dispensaries) makes it the primary adult-use destination for the greater Waterboro area.</p>
-  </section>
-
-  <section>
-    <h2>Town Status & Opt-In</h2>
-    <p>Waterboro has <strong>not opted in</strong> to adult-use cannabis retail. No recreational cannabis establishments can operate within Waterboro town limits. Medical cannabis continues to operate under the MMMP framework.</p>
-    <p>For current opt-in status and any municipal changes, refer to our <a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a>.</p>
-  </section>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other York County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/alfred-dispensary-guide">Alfred</a></li>
-      <li><a href="/guides/arundel-dispensary-guide">Arundel</a></li>
-      <li><a href="/guides/berwick-dispensary-guide">Berwick</a></li>
-      <li><a href="/guides/biddeford-dispensary-guide">Biddeford</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/waterboro-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there any cannabis dispensaries in Waterboro, Maine?", a: "Waterboro has two medical cannabis operations: Joey Nugz (207-432-8863, appointment-based, largest menu in Maine) and The Garden (MMMP caregiver, cash only). Both are medical-only. Waterboro has not opted in to adult-use recreational cannabis." },
-        { q: "Does Waterboro allow recreational cannabis dispensaries?", a: "No. Waterboro has NOT opted in to adult-use cannabis. No recreational stores can operate in town. Medical MMMP patients are served by Joey Nugz and The Garden." },
-        { q: "What are the hours for Joey Nugz?", a: "Joey Nugz is appointment-based — 24-hour notice preferred, same-day available upon availability. Call 207-432-8863 to schedule. Cash only. Deals: $50-$150/oz flower, $20 full-gram carts." },
-        { q: "What is Waterboro Maine known for?", a: "Waterboro is a York County town of ~7,800 residents, one of the larger towns in the region. Not opted in to recreational but has two active medical cannabis operations." }
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit. Medical dispensaries require a valid Maine MMMP card.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+<CityGuide title="Waterboro, ME Dispensary Guide" description="No matching active adult-use Store, medical dispensary or caregiver retail-town record appeared in the November 30 state files checked." heroImage="/images/heroes/waterboro-dispensary-guide.jpg" article={article} topics={topics}>
+  <article>
+    <header class="article-header">
+      <h1>Waterboro, ME Dispensary Guide</h1>
+      <p class="subtitle">No matching active adult-use Store, medical dispensary or caregiver retail-town record appeared in the November 30 state files checked.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>No active adult-use Store match</h2><p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a> did not contain an active Store record in Waterboro or the East, North, South or West Waterboro variants checked. Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current adult-use license search</a> for later updates. An absent license record is not by itself a statement about zoning; this page checks the ordinance separately.</p></section>
+    <section id="medical"><h2>What the medical records show</h2><p>The November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a> showed no matching active medical dispensary or caregiver retail-town record under the same place names. That does not establish that there are no caregivers who live or cultivate in the area. We could not verify the former listings as retail locations under those fields, so we do not publish their hours, deals or phone numbers. For current medical status, use the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrant search</a>.</p></section>
+    <section id="town-rules"><h2>What the local ordinance says</h2><p>Waterboro’s <a href="https://cms6.revize.com/revize/waterborome/document_center/ordinances/Zoning_Ordinance.pdf#page=25">Zoning Ordinance, §3.01 (PDF page 25)</a> uses the older term “retail marijuana” and prohibits retail marijuana establishments, including stores, as principal or accessory uses. It separates that prohibition from rules governing medical growing or distribution. That distinction is not a blanket approval to run a medical storefront; confirm the specific use under the town’s current rules.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><ul><li><a href="/guides/sanford-dispensary-guide">Sanford guide</a></li><li><a href="/guides/alfred-dispensary-guide">Alfred guide</a></li><li><a href="/guides/hollis-dispensary-guide">Hollis guide</a></li><li><a href="/guides/berwick-dispensary-guide">Berwick guide</a></li></ul>
+      <p>Check the program, license status and location before relying on a listing. Maine adult-use sales require an acceptable photo ID and age 21 or older under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">28-B M.R.S. §504</a>. Out-of-state medical patients should check <a href="/guides/maine-out-of-state-patient-reciprocity">Maine’s separate visiting-patient rules</a>. <a href="https://www1.maine.gov/dafs/ocp/resources/faq">OCP advises against taking cannabis across state lines</a>.</p>
+      <p>Start with our <a href="/learn">consumer guide</a> or <a href="/find-a-dispensary">directory</a>.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See our <a href="/about/authors">editorial bylines</a> and <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/waterboro-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
+  </article>
+  <style>
+    article { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
