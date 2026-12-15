@@ -65,6 +65,55 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
 {
   date: "2026-12-15",
+  slug: "testing-packaging-edibles-adopted-rule",
+  title: "Updated testing, packaging and edibles guidance to adopted Maine rules",
+  severity: "material",
+  category: "compliance",
+  what_was_wrong: "The testing and edibles guides presented adopted testing rules as proposals or pointed to a superseded Chapter 40. The testing infographic mixed up several contaminant categories. The packaging guide overstated package rules and blurred concentrate weight and THC content.",
+  what_is_correct: "Final Chapters 5 and 40 took effect December 7. Qualifying finished edibles may skip repeat contaminant testing, but still require THC potency, cannabinoid profile and homogeneity testing. Adult-use package and label rules are set by statute and Chapter 30, with separate medical rules.",
+  verified_via: [
+    {
+      label: "Final Chapter 40",
+      url: "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2040%20Final%20Effective%2012.07.26.pdf"
+    },
+    {
+      label: "OCP adult-use rules",
+      url: "https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+    },
+    {
+      label: "Title 28-B §605",
+      url: "https://legislature.maine.gov/statutes/28-b/title28-Bsec605.html"
+    },
+    {
+      label: "Title 28-B §701",
+      url: "https://legislature.maine.gov/statutes/28-b/title28-Bsec701.html"
+    },
+    {
+      label: "Chapter 30",
+      url: "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf"
+    },
+    {
+      label: "Title 22 §2429-A",
+      url: "https://mainelegislature.org/statutes/22/title22sec2429-A.html"
+    }
+  ],
+  published_in: [
+    {
+      name: "Cannabis Lab Testing in Maine",
+      href: "/guides/maine-cannabis-product-testing-guide"
+    },
+    {
+      name: "Maine Cannabis Packaging and Labeling",
+      href: "/guides/maine-dispensary-packaging"
+    },
+    {
+      name: "Maine Edibles Laws: THC Limits, Packaging and Testing",
+      href: "/guides/maine-cannabis-edibles-compliance"
+    }
+  ]
+},
+{
+  date: "2026-12-15",
   slug: "kennebunkport-biddeford-saco-retail-rules",
   title: "Separated retail licenses and local rules in Kennebunkport, Biddeford and Saco",
   severity: "material",
