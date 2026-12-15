@@ -1,129 +1,50 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-05-13", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-12-15", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [
+  {
+    "question": "Does an active license mean the store is open today?",
+    "answer": "No. The November 30 file lists state license status. It does not establish current hours or whether a storefront is operating."
+  },
+  {
+    "question": "Are caregiver records the same as dispensary licenses?",
+    "answer": "No. The state publishes separate lists. Rockland matched two active caregiver retail-town records and no active medical dispensary in this snapshot."
+  }
+];
 ---
-<CityGuide title="Rockland, ME Dispensaries — Highbrow, Scrimshaw and Botany" description="Rockland, Maine dispensary guide. 3 dispensaries: Highbrow (rec), Scrimshaw Cannabis (med), and Botany (rec+med) on Main Street for 2026." heroImage="/images/heroes/rockland-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header"><h1>Rockland, ME Dispensary Guide</h1><p class="subtitle">Three dispensaries on Main Street — Rockland's thriving Midcoast cannabis market</p></div>
-
-  <section class="fact-box"><h2>Rockland Cannabis Quick Facts</h2>
-    <table aria-label="Rockland cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — town permits</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>3 confirmed active</td></tr>
-        <tr><td><strong>Known Dispensaries</strong></td><td>Highbrow (rec, 696 Main), Scrimshaw Cannabis (med, 500 Main), Botany (rec 403 Main)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~7,100 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Knox County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section><h2>Overview</h2>
-    <p>Rockland is the commercial heart of Midcoast Maine's Knox County and supports three active dispensaries — making it one of the most densely served small towns in the region for cannabis access. All three cluster along or near Main Street, creating a walkable corridor that serves Rockland's ~7,100 year-round residents plus the arts-community and harbor tourism traffic.</p>
-  </section>
-
-  <section><h2>Highbrow — Recreational</h2>
-    <p><strong>Address:</strong> 696 Main Street, Rockland, ME<br><strong>Type:</strong> Recreational (21+)</p>
-    <p>Highbrow is a statewide operator with multiple Maine locations (Rockland, Bath, Augusta, Portland, Manchester). Their classification system (Uplifted, Balanced, Relaxed) simplifies the shopping experience for first-time buyers. They partner with Maine craft growers including Hazy Hill, Rugged Roots, and Paul's Boutique for flower, plus house-made concentrates and edibles.</p>
-
-    <h3>Scrimshaw Cannabis — Medical</h3>
-    <p><strong>Address:</strong> 500 Main Street, Rockland, ME<br><strong>Phone:</strong> (207) 466-9408<br><strong>Hours:</strong> Daily 11am-6pm<br><strong>Type:</strong> Medical</p>
-    <p>Scrimshaw Cannabis serves Knox County's medical patient community from its Main Street storefront. They carry flower, concentrates, edibles, and medical-grade products.</p>
-
-    <h3>Botany — Recreational + Medical</h3>
-    <p><strong>Address:</strong> 403 Main Street, Rockland, ME (rec); 161 High Street, Belfast, ME (med)<br><strong>Type:</strong> Recreational in Rockland, Medical in Belfast</p>
-    <p>Botany is a Midcoast-focused operator with recreational storefront on Main Street, Rockland and medical operation in Belfast (161 High St). Their five-category feeling system (Up, Relaxed, Focused, Social, Balanced) helps customers choose by intended effect rather than strain name.</p>
-  </section>
-
-  <section><AutoRelated currentPath="/guides/rockland-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-  </section>
-
-
-  <section>
-    <h2>Why Rockland</h2>
-    <p>Rockland is the commercial hub of Midcoast Maine's Knox County — a ~7,100-resident harbor town that anchors retail, healthcare, professional services, and arts tourism for a county of roughly 40,000 people. The working waterfront (lobster, sardine-industry heritage that traces back to the nineteenth century) sits alongside one of the densest concentrations of galleries and museums north of Portland: the Farnsworth Art Museum, the Center for Maine Contemporary Art (CMCA), and the Camden Opera House a few miles north draw enough weekend arts traffic that Highbrow and Scrimshaw both report Friday-through-Sunday traffic from out-of-state visitors.</p>
-    <p>The customer base is a blend the rest of Knox County cannot replicate. Census ACS data puts Rockland's median household income modestly above the state average and the population skews older than Portland — a mix of year-round working households, retiree second-home owners from Boston / New York / Connecticut, and seasonal visitors anchoring on the harbor cruise boats and the Windjammer festival. Median age in Rockland is higher than the state median, and roughly one in five Rockland housing units is classified as "seasonal" by the Census Bureau — a useful proxy for the second-home share that drives weekend store traffic.</p>
-    <p>Geographically, Rockland sits on US-1 between Brunswick (45 minutes south) and Belfast (35 minutes north). That corridor carries the bulk of Midcoast tourism, and most Camden-bound traffic passes straight through Rockland. For a cannabis customer driving up the coast, Rockland is the last stop with three dispensaries on the same Main Street before Penobscot Bay narrows toward Belfast — a geography that channels Camden's spillover demand south and Belfast's spillover demand east.</p>
-  </section>
-
-  <section>
-    <h2>Rockland's Market Context</h2>
-    <p>Three dispensaries in a ~7,100-resident town is unusually dense for Maine. The ratio works out to roughly one dispensary per 2,400 residents — about double the Portland ratio (Portland has ~14 adult-use dispensaries across ~68,000 residents, or about 1 per 4,800 people). Augusta sits around 1 per 3,700, Bangor around 1 per 4,200. Rockland's density is a function of three things stacked on top of each other: Knox County's regional service-economy role, the pedestrian-friendly Main Street corridor where all three stores sit within roughly six blocks of each other, and Rockland's opt-in vote, which allowed adult-use retail well before many neighboring towns.</p>
-    <p>Customer composition tracks the demographic pattern above: local year-round residents anchor the weekday trade (the single largest share), weekend second-home owners and arts-tourism visitors drive Friday-through-Sunday traffic, and Camden's spillover demand (Camden has zero dispensaries within town limits, see <a href="/guides/camden-dispensary-guide">Camden dispensary guide</a>) flows south roughly five-to-seven miles to Main Street. Coastal visitors mixing harbor walks with dispensary stops are a smaller but consistent share — Rockland does not get the volume of pure tourist traffic that Bar Harbor does, but it gets a steadier mix of customers who came for the town itself and treat dispensary visits as part of the trip.</p>
-    <p>What makes Rockland's market distinct is the walkable retail cluster itself. This is the only Maine town where a customer can comparison-shop three dispensaries on foot inside a single afternoon. Each operator differentiates: Highbrow for the widest selection and statewide brand consistency, Scrimshaw for focused medical patient service, Botany for an effect-based product classification system (Up / Relaxed / Focused / Social / Balanced) that appeals to first-time buyers who do not want to think in strain names. The competition is real but it does not collapse prices — Maine's adult-use tax structure and licensing caps keep pricing statewide, so the differentiator is service and selection rather than price.</p>
-  </section>
-
-  <section>
-    <h2>Visiting Rockland Dispensaries</h2>
-    <p>All three Rockland dispensaries cluster on Main Street between roughly 400 and 700 Main — walkable from any downtown parking. Metered street parking is available on Main; public lots sit within two blocks (the most-used are behind the Farnsworth and the parking area near the harbor). Because the cluster is tight, plan to park once and walk, especially on summer Saturdays when harbor-event traffic tightens curbside spots.</p>
-    <p><strong>Payment.</strong> Maine dispensary norm is cash or debit-card processed through Hypur or Vermont Patient Products Compliance (VTPC). All three Rockland stores run on-site ATMs; expect a small ATM fee (commonly $2–$3). Credit cards are not accepted at any Maine adult-use dispensary by state regulation.</p>
-    <p><strong>What to bring.</strong> A valid state photo ID (Maine or any U.S. state) for adult-use purchases. Medical patients should bring a Maine medical card (or a valid card from a reciprocity state — Maine currently accepts cards from all neighboring states; check the OCP reciprocity list before driving in if you are out of state). Cash is faster than debit.</p>
-    <p><strong>Hours pattern.</strong> Scrimshaw Cannabis closes 6 pm daily — the earliest of the three. Botany closes 7 pm most nights. Highbrow runs the latest hours, sometimes to 8 pm on weeknights. None of the three close for the winter — Rockland's year-round demand keeps the stores open across all four seasons.</p>
-    <p><strong>Accessibility.</strong> All three storefronts are single-floor Main Street retail and ADA-accessible. Highbrow and Botany both offer curbside pickup for online orders; Scrimshaw serves medical patients inside the store. None of the three currently run home delivery — Rockland-area customers seeking delivery should treat it as a Portland-or-Augusta option, not a Midcoast one.</p>
-  </section>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Knox County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/camden-dispensary-guide">Camden</a></li>
-      <li><a href="/guides/thomaston-dispensary-guide">Thomaston</a></li>
-      <li><a href="/guides/warren-dispensary-guide">Warren</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading"><h2>Related Guides</h2>
-      <ul>
-        <li><a href="/guides/camden-dispensary-guide">Camden Dispensary Guide</a></li>
-        <li><a href="/guides/belfast-dispensary-guide">Belfast Dispensary Guide</a></li>
-        <li><a href="/guides/damariscotta-dispensary-guide">Damariscotta Dispensary Guide</a></li>
-        <li><a href="/guides/augusta-dispensary-guide">Augusta Dispensary Guide</a></li>
-        <li><a href="/guides/highbrow-cannabis">Highbrow Cannabis</a> — 7 Maine storefronts, 2 medical + 5 adult-use</li>
-        <li><a href="/guides/botany-cannabis">Botany Cannabis</a> — Rockland rec + Belfast medical</li>
-        <li><a href="/guides/somerville-dispensary-guide">Somerville Dispensary Guide</a></li>
-        <li><a href="/guides/thomaston-dispensary-guide">Thomaston Dispensary Guide</a></li>
-    </ul>
-    </div>
-  </section>
-
-  <section class="faq-section"><h2>Frequently Asked Questions</h2>
-    <Faq questions={[
-      { q: "Are there dispensaries in Rockland, Maine?", a: "Yes. Rockland has 3 active dispensaries: Highbrow (rec, 696 Main), Scrimshaw Cannabis (med, 500 Main), and Botany (rec, 403 Main)." },
-      { q: "Which is the best dispensary in Rockland?", a: "Rockland offers variety: Highbrow for the widest selection and statewide brand recognition, Scrimshaw for focused medical patient service, and Botany for their effect-based product classification system." },
-      { q: "Does Rockland accept out-of-state medical cards?", a: "Maine allows reciprocity. Contact Scrimshaw Cannabis and Botany directly about current reciprocity policies." },
-    ]} />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Always verify details directly with the dispensary.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+<CityGuide title="Rockland, ME Dispensary Guide" description="Four active adult-use Store licenses in Rockland, separate medical caregiver records, and the city’s licensing rules." heroImage="/images/heroes/rockland-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Rockland, ME Dispensary Guide</h1>
+      <p class="subtitle">Four active adult-use Store licenses in Rockland, separate medical caregiver records, and the city’s licensing rules.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>Four active adult-use Store licenses</h2>
+      <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a> shows 4 distinct active Store licenses with Rockland as the licensed city. A license is not proof that a location is open. For changes since the snapshot, see the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">state’s current adult-use lookup</a>.</p>
+      <ul><li><strong>Botany, Inc.</strong> · 409 Main St · AMS311.</li><li><strong>Highbrow Industries, LLC</strong> · 696 Main Street · AMS166.</li><li><strong>Foliage</strong> · 140 Park St · AMS1631.</li><li><strong>Belvidere Farmacy LLC</strong> · 185 Pleasant St, Recreational Building · AMS794.</li></ul>
+    </section>
+    <section id="medical"><h2>What the medical records show</h2>
+      <p>No active medical dispensary matched Rockland in the licensed-city field. Two active caregiver registrations (CGR25167 and CGR32581) list Rockland as retail town; they are a different category and do not establish two open storefronts.</p>
+      <p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a> for changes.</p>
+    </section>
+    <section id="town-rules"><h2>What the local ordinance says</h2><p><a href="https://www.rocklandmaine.gov/DocumentCenter/View/631/Chapter-11---Licenses-Permits-and-Franchises#page=18">Rockland Code §11-222</a> licenses cannabis businesses and defines an adult-use store separately from a registered dispensary or caregiver retail store. The state list does not by itself verify current local approval or operating hours.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><ul><li><a href="/guides/camden-dispensary-guide">Camden guide</a></li><li><a href="/guides/thomaston-dispensary-guide">Thomaston guide</a></li><li><a href="/guides/warren-dispensary-guide">Warren guide</a></li></ul>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/rockland-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
+  </div>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
