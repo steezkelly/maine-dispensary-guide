@@ -1,147 +1,51 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
 const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-06-05",
-  modifiedDate: "2026-06-05",
+  modifiedDate: "2026-12-15",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
-
+const faqs = [
+  {
+    "question": "Does Highbrow’s Bath adult-use listing give its medical address?",
+    "answer": "No. The OCP exports list separate adult-use and medical records. The medical export used here does not provide a street address."
+  },
+  {
+    "question": "Does an active state license mean a storefront is open?",
+    "answer": "No. It confirms the license status in the November 30 snapshot, not operation or hours."
+  }
+];
 ---
-
-<CityGuide title="Bath, ME Dispensary Guide — Midcoast Cannabis Market 2026"
-  description="Bath, Maine cannabis dispensary guide. Brothers Cannabis and the Midcoast retail market."
-  heroImage="/images/heroes/bath-dispensary-guide.jpg"
-  article={article}
-  topics={topics}
->
-  
-  <article>
-    <div class="article-header">
+<CityGuide title="Bath, ME Dispensary Guide" description="Two active adult-use Store licenses in Bath in Maine’s November 30 records, with separate medical records and local rules." heroImage="/images/heroes/bath-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
       <h1>Bath, ME Dispensary Guide</h1>
-      <p class="subtitle">Brothers Cannabis, the midcoast retail market, and how Bath connects to the Brunswick-Bath-Topsham triangle</p>
-    </div>
-
-    <section class="fact-box">
-      <h2>Bath Cannabis Quick Facts</h2>
-      <table aria-label="Bath cannabis market overview">
-        <thead><tr><th>Fact</th><th>Details</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-          <tr><td><strong>Recreational Legal</strong></td><td>Yes — Bath permits adult-use retail</td></tr>
-          <tr><td><strong>Active Adult-Use Stores</strong></td><td>1+ (Brothers Cannabis)</td></tr>
-          <tr><td><strong>Nearby Caregiver Access</strong></td><td>Topsham, Bowdoinham, Dresden, West Bath</td></tr>
-          <tr><td><strong>Population</strong></td><td>~8,300 year-round (2020 Census)</td></tr>
-          <tr><td><strong>County</strong></td><td>Sagadahoc County</td></tr>
-          <tr><td><strong>Nearest Major Hub</strong></td><td>Brunswick (8 mi N) — 2 adult-use stores</td></tr>
-          <tr><td><strong>Tourism</strong></td><td>Moderate — Bath Iron Works, Maine Maritime Museum, summer coast traffic</td></tr>
-        </tbody>
-      </table>
+      <p class="subtitle">Two active adult-use Store licenses in Bath in Maine’s November 30 records, with separate medical records and local rules.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>Two active adult-use Store licenses</h2><p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a> lists these distinct active Store licenses for Bath. Active status does not confirm that a location is open. Check the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current adult-use lookup</a> for changes.</p><ul><li><strong>Brothers Cannabis Bath</strong> · 115 Leeman Hwy · AMS1195.</li><li><strong>Highbrow Industries, LLC</strong> · 137 Leeman Highway · AMS165.</li></ul></section>
+    <section id="medical"><h2>What the medical records show</h2><p>The medical establishment export lists one active dispensary under Bath: Highbrow Industries LLC, DSP154. Grove Cannabis Company, LLC (DSP264) is pending and excluded. CGR30046 is one separate active caregiver with Bath as the retail town. The medical export has no street-address field; don’t infer the medical location from an adult-use license.</p><p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. For newer records use the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a>.</p></section>
+    <section id="town-rules"><h2>What the local rules say</h2><p><a href="https://www.cityofbathmaine.gov/files/assets/bath/v/1/city-clerk/documents/city-ordinances/chapter-5-business_1.pdf#page=81">Bath’s Chapter 5, Article 15</a> requires local licensing and lists a cap of three active adult-use store licenses. A local cap is not a count of active state licenses. This page is for the City of Bath, not the separate Town of West Bath.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><ul><li><a href="/guides/wiscasset-dispensary-guide">Wiscasset guide</a></li><li><a href="/guides/damariscotta-dispensary-guide">Damariscotta guide</a></li><li><a href="/guides/rockland-dispensary-guide">Rockland guide</a></li></ul>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
     </section>
-
-    <section>
-      <h2>Dispensaries in Bath, Maine</h2>
-
-      <h3>Brothers Cannabis — Bath</h3>
-      <p>
-        <strong>Address:</strong> 1 Chandler Drive, Bath, ME 04530<br>
-        <strong>Hours:</strong> Mon-Sat 10am-8pm, Sun 11am-6pm<br>
-        <strong>Type:</strong> Recreational (21+) and Medical (MMMP)
-      </p>
-      <p>Brothers Cannabis operates an adult-use and medical dispensary in Bath serving Sagadahoc County and the midcoast corridor. The Bath location complements the chain's other Maine stores (Brewer, Portland, others) and provides local access for residents who previously had to drive to Brunswick or Topsham for retail purchases. The store carries flower, vapes, concentrates, and edibles, with a medical program serving registered Maine patients.</p>
-
-      <h3>Nearby Caregiver Access (within 15 miles)</h3>
-      <p>Bath sits in the middle of a dense midcoast caregiver network. Within easy driving distance: Topsham (2 caregiver storefronts), Bowdoinham (1), Dresden (1), and the broader Brunswick corridor (2 adult-use stores). The combined access means Bath residents can usually reach a cannabis retailer within a 15-minute drive without leaving Sagadahoc or adjacent counties.</p>
-    </section>
-
-    <Callout title="The Bath-Brunswick-Topsham Triangle" type="info">
-      Bath's cannabis market doesn't exist in isolation. The midcoast retail triangle of Bath-Brunswick-Topsham (all within 12 miles) functions as a single consumer market for many shoppers. Operators considering any of the three should research all three, and consumers in any of the three should know they have options in the others. The Sagadahoc County midcoast is the 4th-densest adult-use retail market in Maine after Portland, Bangor, and Augusta.
-    </Callout>
-
-    <section>
-      <h2>Bath's Market Context</h2>
-      <p>Bath is a small coastal city on the Kennebec River, best known as the home of Bath Iron Works (a General Dynamics subsidiary and one of Maine's largest employers). The city has a stable year-round population of about 8,300 with seasonal swelling from summer coast tourism. Median household income is moderate for Maine ($60-65K range), supported by the shipyard's skilled workforce. The population skews slightly older than Portland or Brunswick, with a meaningful 45+ demographic that influences product mix and <a href="/guides/maine-cannabis-staffing-licensing">budtender</a> training requirements.</p>
-
-      <h3>Why Bath Is on the Map</h3>
-      <p>Bath was an OCP applicant for cannabis licensing as a strategic play — the midcoast consumer base had been underserved, with most shoppers driving 30+ minutes to Brunswick or beyond. Brothers Cannabis's Bath location (one of several Brothers stores in Maine) closed a real gap. The store's mid-range pricing and full menu (flower, vapes, concentrates, edibles) make it a one-stop for most adult-use consumers in Sagadahoc County.</p>
-
-      <h3>Local Regulations</h3>
-      <p>Bath permits adult-use cannabis retail with standard OCP local-license requirements. The city has a $1,000-2,000 annual local fee range (lower than Portland's $5K, higher than many small towns). School buffer and <a href="/guides/maine-cannabis-zoning-requirements">zoning</a> are standard state minimums. The city council has not imposed additional restrictions beyond OCP requirements, which makes Bath a relatively friendly market for prospective operators compared to Portland or Scarborough.</p>
-
-      <h3>Operating Context for Dispensaries</h3>
-      <p>Commercial real estate in Bath is significantly more affordable than Portland — typical retail space runs $12-20/sq ft annually versus $35-45 in the Old Port. The smaller customer base (8,300 year-round) means a single store can capture meaningful market share without needing the differentiation intensity of a Portland or Bangor operation. Bath suits a stable, single-store operation more than a chain expansion play.</p>
-    </section>
-
-    <section>
-      <AutoRelated currentPath="/guides/bath-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </section>
-
-    <section>
-      <h2>Frequently Asked Questions</h2>
-      <Faq faqs={[
-        {
-          question: "Are there cannabis dispensaries in Bath, Maine?",
-          answer: "Yes. Brothers Cannabis operates an adult-use and medical dispensary at 1 Chandler Drive, Bath. There are also caregiver retail storefronts in nearby Topsham and Bowdoinham within a 15-minute drive."
-        },
-        {
-          question: "Can I buy recreational cannabis in Bath?",
-          answer: "Yes. Bath permits adult-use retail and Brothers Cannabis is licensed for both medical and recreational sales. You'll need a valid government photo ID showing you're 21 or older."
-        },
-        {
-          question: "What cannabis products are available in Bath?",
-          answer: "Brothers Cannabis carries a full menu including flower, vapes, concentrates, edibles, and topicals. Pricing is in line with midcoast Maine averages ($35-50 per eighth of flower, $25-40 for pre-rolls)."
-        },
-        {
-          question: "Is Bath close enough to Brunswick to be a single market?",
-          answer: "Yes. Bath and Brunswick are 8 miles apart on Route 1, and many consumers shop both cities. The Bath-Brunswick-Topsham triangle functions as one continuous midcoast retail market with about 4 adult-use stores total."
-        },
-        {
-          question: "What's the closest caregiver storefront to downtown Bath?",
-          answer: "Topsham (across the river, ~10 min) has 2 caregiver retail storefronts. Bowdoinham (15 min south) has 1. Dresden (20 min east on Route 27) has 1."
-        }
-      ]} />
-    </section>
-  
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Sagadahoc County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/woolwich-dispensary-guide">Woolwich</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-</article>
-
-
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/bath-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
+  </div>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
