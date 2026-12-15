@@ -1,183 +1,45 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import AutoRelated from '../../components/AutoRelated.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
-
-const article = {
+import AutoRelated from '../../components/AutoRelated.astro';
+const article = { modifiedDate: "2026-12-15",
   publishDate: '2026-01-17',
-  modifiedDate: '2026-07-21',
   section: 'Compliance & Legal',
 };
 const topics = ['licensing'];
-
-const staffingFaqs = [
+const faqs = [
   {
-    question: 'Does every employee at a Maine cannabis business need an IIC?',
-    answer: 'No. Chapter 20 uses a duties-based test. An IIC is required for people who handle, transport, deliver, or otherwise work with cannabis or cannabis products; access or enter data in inventory or point-of-sale systems; or serve as a principal or other person with controlling authority or a leading operational role. A contractor or visitor whose work does not involve handling cannabis may be exempt, subject to the visitor and access rules.',
+    "question": "Is the adult-use card a two-year credential?",
+    "answer": "Yes. Section 106 sets a two-year term from issue. OCP recommends filing renewal materials at least 30 days before expiry."
   },
   {
-    question: 'Do all IIC applicants need fingerprints and a criminal history check?',
-    answer: 'No. OCP states that principals of licensed cannabis establishments must submit to a fingerprint-based criminal history check every two years. Chapter 20 separately allows an employment IIC for an applicant age 21 or older who submits the required application information. A disqualifying drug offense bars a person from acting as a principal, but Chapter 20 says OCP may still issue that person an IIC.',
-  },
-  {
-    question: 'Does Maine require Responsible Vendor training within 90 days?',
-    answer: 'The current OCP Chapter 20 licensing rule and IIC instructions do not impose a universal Responsible Vendor course, a 90-day completion deadline, or a manager endorsement on every cannabis employee. Licensees still need role-specific procedures and any training required by the rules governing the work being performed, workplace law, and their approved plans.',
-  },
-  {
-    question: 'How long is a Maine adult-use IIC valid?',
-    answer: 'Chapter 20 provides that an IIC is valid for two years from its issue date. OCP advises submitting renewal materials at least 30 days before expiration; if renewal is not processed before expiration, the holder must submit a new application.',
-  },
+    "question": "Can a contractor skip the IIC just because they are not on payroll?",
+    "answer": "No. Classify the contractor by their actual duties and access. A limited repair visit is not the same as cannabis handling or access to inventory or point-of-sale systems."
+  }
 ];
-
-const faqPageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: staffingFaqs.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: { '@type': 'Answer', text: item.answer },
-  })),
-};
 ---
-
-<Layout
-  title="Maine Cannabis IIC & Staffing Requirements (2026)"
-  description="Maine cannabis staffing guide to Individual Identification Card scope, eligibility, applications, principal background checks, renewal, and training records."
-  heroImage="/images/heroes/maine-cannabis-staffing-licensing.jpg"
-  article={article}
-  topics={topics}
-  canonicalOverride="https://mainedispensaryguide.com/guides/maine-cannabis-regulations"
->
-  <style>
-    article { max-width: 720px; margin: 0 auto; }
-    .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-    .subtitle { font-size: 1.2rem; color: var(--color-text-light); }
-    section { margin-bottom: 2.5rem; }
-    h2 { margin-top: 0; color: var(--color-primary); }
-    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-    th, td { padding: 0.8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
-    th { background: var(--color-background); }
-    ul, ol { padding-left: 1.5rem; }
-    li { margin-bottom: 0.65rem; }
-    .sources, .disclaimer { padding: 1.25rem 1.5rem; border-radius: 0.75rem; }
-    .sources { background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); }
-    .disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); color: var(--color-disclaimer-text); font-size: 0.9rem; }
-    .review-note { font-size: 0.875rem; color: var(--color-text-light); border-top: 1px solid var(--color-border); padding-top: 1.25rem; }
-  </style>
-
+<Layout title="Maine Cannabis Staffing: Credential and Access Checklist" description="Use this employer checklist when assigning cannabis handling, system access, contractor work or medical-program duties." heroImage="/images/heroes/maine-cannabis-staffing-licensing.jpg" article={article} topics={topics} canonicalOverride="https://mainedispensaryguide.com/guides/maine-cannabis-regulations">
   <article>
     <header class="article-header">
-      <h1>Maine cannabis IIC and staffing requirements</h1>
-      <p class="subtitle">Who needs an Individual Identification Card, who needs fingerprints, and what employers should document.</p>
+      <h1>Maine Cannabis Staffing: Credential and Access Checklist</h1>
+      <p>Use this employer checklist when assigning cannabis handling, system access, contractor work or medical-program duties.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
     </header>
-
-    <Callout title="Use the duties test, not a job-title list" type="warning">
-      Maine's current term is <strong>Individual Identification Card (IIC)</strong>. Chapter 20 does not create an “AIC,” a universal worker permit, or a manager endorsement. Whether a person needs an IIC depends on duties, system access, and operational authority.
-    </Callout>
-
-    <section>
-      <h2>Who needs an IIC?</h2>
-      <p><a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2020%20Final.pdf" target="_blank" rel="noopener noreferrer">18-691 C.M.R. ch. 20, §1(1)</a> requires a valid IIC for a person working in or for a licensed adult-use establishment who:</p>
-      <ul>
-        <li>possesses, cultivates, manufactures, packages, tests, dispenses, transfers, serves, handles, transports, or delivers cannabis or cannabis products;</li>
-        <li>can access or enter data in the inventory tracking system or a cannabis establishment point-of-sale system; or</li>
-        <li>is a principal or another person with controlling authority or a leading operational role.</li>
-      </ul>
-      <p>Typical budtender, production, inventory, delivery, and operational leadership duties will usually meet one of those tests. A title alone does not decide the issue.</p>
-    </section>
-
-    <section>
-      <h2>Contractors, support staff, and visitors</h2>
-      <p>Chapter 20 says a contractor or visitor whose work will not involve handling cannabis or cannabis products does not need an IIC, subject to Chapter 30's visitor and access controls. The rule gives examples such as electricians, plumbers, engineers, alarm technicians, and attorneys.</p>
-      <p>Human resources, information technology, marketing, accounting, and finance duties do not by themselves make someone a “principal.” Those workers may still need an IIC if they handle cannabis, use the regulated tracking or point-of-sale systems, or hold controlling operational authority.</p>
-      <p>Before assigning a contractor or support worker, document the person's duties, cannabis access, system permissions, and supervision. Ask OCP or counsel when the role crosses categories.</p>
-    </section>
-
-    <section>
-      <h2>Eligibility and application process</h2>
-      <p>For an employment IIC, Chapter 20 requires the applicant to be at least 21, provide the information requested on OCP's application, and satisfy the issuance requirements. OCP's <a href="https://www.maine.gov/dafs/ocp/adult-use/application-process/iic-instructions" target="_blank" rel="noopener noreferrer">IIC instructions</a> identify a photograph and release-of-information form as required materials.</p>
-      <ol>
-        <li>Apply through the <a href="https://www.maine.gov/dafs/ocp/adult-use/applications-forms" target="_blank" rel="noopener noreferrer">OCP applications and forms page</a> or use the paper process.</li>
-        <li>Upload the photo, release form, and any outstanding materials.</li>
-        <li>Pay the $50 IIC fee. OCP says it will not process the application until payment is received.</li>
-        <li>Respond to any OCP request. OCP sends the decision by email and mails an approved card.</li>
-      </ol>
-      <p>OCP does not publish a guaranteed processing time on the instructions page, and the instructions do not say an applicant must wait for a facility license number before applying. Plan staffing around an issued, valid card rather than a guessed approval date.</p>
-    </section>
-
-    <section>
-      <h2>Fingerprinting and criminal history</h2>
-      <p>OCP's <a href="https://www.maine.gov/dafs/ocp/adult-use/application-process/criminal-history" target="_blank" rel="noopener noreferrer">criminal-history instructions</a> require <strong>principals</strong> to complete a fingerprint-based state and federal criminal history check every two years. The current fingerprinting and processing fee listed by OCP is $52, separate from the $50 IIC fee.</p>
-      <p>A disqualifying drug offense prevents a person from acting as a principal. Chapter 20 §1(2)(D), however, says OCP may still issue that person an IIC. The rule also allows OCP to deny an IIC for good cause in specified circumstances, including certain program penalties, recent revocation, and outstanding court-ordered payments or tax delinquencies.</p>
-      <p>Employers should not turn the principal-only fingerprint rule into a blanket criminal-history claim about every worker. Use the official form and get legal advice before making an employment decision based on criminal history.</p>
-    </section>
-
-    <section>
-      <h2>Card term, display, and employer records</h2>
-      <table aria-label="Maine adult-use IIC compliance checklist">
-        <thead><tr><th scope="col">Item</th><th scope="col">Current requirement</th></tr></thead>
-        <tbody>
-          <tr><td>Card term</td><td>Two years from issue under Chapter 20 §1(3)(C).</td></tr>
-          <tr><td>Display</td><td>A person performing IIC-required work must display a valid card.</td></tr>
-          <tr><td>Employer check</td><td>The licensee must verify that each person who requires an IIC has a valid card.</td></tr>
-          <tr><td>Roster</td><td>On request, the licensee must provide OCP a list of IIC numbers used by principals, contractors, employees, or support staff.</td></tr>
-          <tr><td>Renewal</td><td>OCP advises applying at least 30 days before expiration. An expired card cannot support IIC-required work.</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Training and documentation</h2>
-      <p>The reviewed OCP licensing rule and IIC instructions do not impose a universal “Responsible Vendor” course within 90 days, annual certification, manager endorsement, or three-year training-record rule for every cannabis employee.</p>
-      <p>That does not remove the licensee's duty to train people for their actual work. Build role-specific training from the rules and approved plans that apply to the role, including age verification, inventory tracking, security, sanitation, delivery, testing, workplace safety, and incident response where relevant. Keep enough dated documentation to show who was authorized and trained, but do not describe an internal policy as an OCP mandate.</p>
-      <p>For broader operational requirements, see the <a href="/guides/maine-cannabis-regulations">Maine cannabis regulations guide</a> and <a href="/guides/maine-metrc-compliance-guide">Maine Metrc compliance guide</a>.</p>
-    </section>
-
-    <section class="faq-section">
-      <h2>Frequently asked questions</h2>
-      <Faq faqs={staffingFaqs} withoutSchema={true} />
-    </section>
-
-    <section class="sources">
-      <h2>Official sources</h2>
-      <ul>
-        <li><a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2020%20Final.pdf" target="_blank" rel="noopener noreferrer">OCP Chapter 20: Licenses and Licensing, effective November 6, 2024</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/adult-use/application-process/iic-instructions" target="_blank" rel="noopener noreferrer">OCP Individual Identification Card application instructions</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/adult-use/application-process/criminal-history" target="_blank" rel="noopener noreferrer">OCP criminal history records check instructions</a></li>
-        <li><a href="https://www.maine.gov/dafs/ocp/adult-use/applications-forms" target="_blank" rel="noopener noreferrer">OCP applications and forms</a></li>
-      </ul>
-    </section>
-
-    <section class="disclaimer">
-      <p><strong>Compliance notice:</strong> This guide is general information, not legal or employment advice. Confirm current requirements with OCP and qualified counsel for a specific role or applicant.</p>
-    </section>
-
-    <p class="review-note">Editorially reviewed against the cited primary sources by <strong>Maine Dispensary Guide</strong> on <strong>2026-07-21</strong>. This is organizational editorial review, not legal, medical, tax, or other professional review. See the <a href="/about/corrections">editorial corrections log</a>.</p>
-
-    
-  <section class="related-buyer-intent">
-    <h2>Related Buyer-Intent Guides</h2>
-    <ul>
-      <li><a href="/guides/maine-cannabis-worker-permit">Maine Cannabis Worker Permit: Do You Need an IIC?</a></li>
-      <li><a href="/guides/maine-dispensary-license">Maine Dispensary License: 2026 Costs & Application Timeline</a></li>
-      <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License Guide</a></li>
-      <li><a href="/blog/maine-dispensary-business-for-sale">Maine Dispensary for Sale: How to Find, Buy, and Close</a></li>
-      <li><a href="/guides/maine-cannabis-business-transfer">Maine Cannabis Business Transfer of Ownership</a></li>
-      <li><a href="/guides/maine-cannabis-license-denied">Maine Cannabis License Denied: Appeal & Next Steps</a></li>
-      <li><a href="/blog/maine-dispensary-roi-what-to-expect-2026">Maine Dispensary ROI: What to Expect in 2026</a></li>
-      <li><a href="/guides/maine-cannabis-cultivation-guide">Maine Cannabis Cultivation Guide</a></li>
-      <li><a href="/guides/maine-cannabis-real-estate">Maine Cannabis Real Estate Guide</a></li>
-      <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes 2026: 280E & State Tax Guide</a></li>
-      <li><a href="/blog/maine-medical-marijuana-patient-guide">Maine Medical Marijuana Patient Guide</a></li>
-      <li><a href="/blog/maine-cannabis-delivery-business-guide-2026">Maine Cannabis Delivery Business Guide 2026</a></li>
-      <li><a href="/blog/cannabis-friendly-maine-travel">Cannabis-Friendly Maine Travel Guide</a></li>
-    </ul>
-  </section>
-
-<p>For the employee-side view — how a job seeker gets an IIC, the 21+ age requirement, background checks, and disqualifying offenses — see the <a href="/guides/how-to-work-at-a-maine-dispensary">How to Work at a Maine Dispensary guide</a>.</p>
-<AutoRelated currentPath="/guides/maine-cannabis-staffing-licensing" currentTopics={topics} section="Compliance & Legal" limit={6} />
+    <nav class="article-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#classify">Classify duties, not titles</a></li><li><a href="#checks">Apply the right check to the right person</a></li><li><a href="#access">Before enabling work or account access</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
+    <section id="classify"><h2>Classify duties, not titles</h2><p>Begin with <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">OCP’s adult-use rules (Chapters 20 and 30)</a> and <a href="https://www1.maine.gov/dafs/ocp/adult-use/application-process/iic-instructions">OCP’s IIC instructions</a>. An adult-use employee or contractor ordinarily needs an IIC if they handle cannabis or have authority to access or enter data in inventory or point-of-sale systems. Principals need one even if another worker handles the product. Confirm principal status from the legal definition, not a generic job title.</p><p>A repair visit with no cannabis handling is not the same as granting routine access to product or restricted software. Review Chapter 30’s access and visitor controls and check the job against each IIC trigger before assigning it.</p></section>
+    <section id="checks"><h2>Apply the right check to the right person</h2><p><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec106.html">28-B M.R.S. §106</a>(2) requires a state criminal history check every two years for principals. Subsection (3) exempts employees, contractors and support staff from the §204 check for ordinary IIC issuance. Use <a href="https://www1.maine.gov/dafs/ocp/adult-use/application-process/criminal-history">OCP’s criminal history instructions</a> for principals. If duties or controlling authority change, reassess the person’s classification instead of carrying the initial decision forward.</p><p>For medical work, use <a href="https://legislature.maine.gov/statutes/22/title22sec2425-A.html">22 M.R.S. §2425-A</a> and <a href="https://www1.maine.gov/dafs/ocp/medical-use/applications-forms">OCP’s medical application forms</a>. The assistant exemption in §2425-A(3) is not the principal rule for adult use or an exemption for medical officers or directors. For a registered caregiver’s assistants, separately check the age limits and family exception in <a href="https://legislature.maine.gov/statutes/22/title22sec2423-A.html">22 M.R.S. §2423-A</a>(2)(I) and (I-1).</p></section>
+    <section id="access"><h2>Before enabling work or account access</h2><ol><li>Record the program, site, duties and access needed for each role. Read the approval and visitor procedures for the specific area.</li><li>Check the actual card and expiry for covered roles, and follow Chapter 20’s display, verification and roster requirements. An application receipt does not substitute for a valid adult-use IIC.</li><li>Set access according to duties. Review permissions and remove them when an assignment ends; schedule an expiry check early enough for OCP’s renewal guidance.</li><li>Match training to the work and approved procedures. Review the rules on ID checks, inventory and safety where applicable; the <a href="/guides/maine-dispensary-hiring">dispensary hiring and onboarding guide</a> has a practical training checklist.</li></ol></section>
+    <section id="questions"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <section id="related-guides"><h2>Related guides</h2><ul><li><a href="/guides/maine-cannabis-worker-permit">worker card application guide</a></li><li><a href="/guides/maine-dispensary-hiring">dispensary hiring and onboarding guide</a></li><li><a href="/guides/maine-metrc-compliance-guide">Inventory and Metrc guide</a></li><li><a href="/guides/maine-dispensary-license">Maine dispensary licensing</a></li><li><a href="/guides/how-to-work-at-a-maine-dispensary">How to work at a Maine dispensary</a></li></ul></section>
+    <p>General information, not legal or employment advice. See our <a href="/about/authors">editorial bylines</a> and <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/maine-cannabis-staffing-licensing" currentTopics={topics} section="Compliance & Legal" limit={6} />
   </article>
-
-  <script type="application/ld+json" set:html={JSON.stringify(faqPageSchema)}></script>
+  <style>
+    article { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .article-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
+    .article-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .article-contents ul { margin: 0; padding-left: 1.25rem; }
+    .article-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { margin: 1.8rem 0; scroll-margin-top: 7rem; }
+  </style>
 </Layout>
