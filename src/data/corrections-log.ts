@@ -65,6 +65,25 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-14',
+    slug: 'alfred-lyman-lebanon-license-roster',
+    title: 'Corrected license records in Alfred, Lyman and Lebanon',
+    severity: 'material',
+    category: 'city-guide',
+    what_was_wrong: 'The Alfred guide named High North as the current registered dispensary, Lyman presented an unverified medical storefront and address as confirmed, and Lebanon’s list did not match the state Store roster.',
+    what_is_correct: 'Alfred’s state file lists DSP202 as Marijuanaville. Lyman’s public medical record identifies one caregiver retail town, not a verified storefront. Lebanon’s fifth active Store record is The B (AMS1814), and caregiver records are separate.',
+    verified_via: [
+      { label: 'Maine OCP adult-use records', url: 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search' },
+      { label: 'Maine OCP medical-use records', url: 'https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search' }
+    ],
+    published_in: [
+      { name: 'Alfred', href: '/guides/alfred-dispensary-guide' },
+      { name: 'Lyman', href: '/guides/lyman-dispensary-guide' },
+      { name: 'Lebanon', href: '/guides/lebanon-dispensary-guide' }
+    ]
+  },
+
+  {
+    date: '2026-12-14',
     slug: 'dexter-dover-foxcroft-guilford-license-categories',
     title: 'Corrected license categories in Dexter, Dover-Foxcroft and Guilford',
     severity: 'critical',

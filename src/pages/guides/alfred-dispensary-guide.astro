@@ -7,7 +7,7 @@ const article = {
   author: "Eliot Nash", authorId: "eliot-nash",
   authorTitle: "Founder & Publisher",
   publishDate: "2026-05-14",
-  modifiedDate: "2026-05-14",
+  modifiedDate: "2026-12-14",
   section: "City Guides"
 };
 
@@ -15,64 +15,38 @@ const topics = ["city", "market"];
 
 ---
 
-<CityGuide title="Alfred, ME Dispensary Guide — High North Cannabis Medical 2026" description="Alfred, Maine cannabis guide. High North Cannabis is the only dispensary (medical-only). Alfred has not opted in to recreational cannabis." heroImage="/images/heroes/alfred-dispensary-guide.jpg" article={article} topics={topics} >
-
+<CityGuide title="Alfred, Maine Cannabis Guide: Licenses and Local Rules" description="Alfred has one active medical dispensary registration in Maine’s November 30 snapshot and no active adult-use Store license." heroImage="/images/heroes/alfred-dispensary-guide.jpg" article={article} topics={topics}>
+<style>
+  .town-contents { margin: 1.5rem 0; padding: .95rem 1.15rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+  .town-contents ul { margin: 0; padding-left: 1.3rem; }
+  .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+  section[id] { scroll-margin-top: 7rem; }
+</style>
   <div class="article-header">
-    <h1>Alfred, ME Dispensary Guide</h1>
-    <p class="subtitle">Medical cannabis in Alfred, Maine — County seat of York County</p>
+    <h1>Alfred, Maine Cannabis Dispensary Guide</h1>
+    <p class="subtitle">Alfred has one active medical dispensary registration in Maine’s November 30 snapshot and no active adult-use Store license.</p>
+    <p>Updated <time datetime="2026-12-14">December 14, 2026</time> · State records as of November 30, 2026.</p>
   </div>
-
-  <section class="fact-box">
-    <h2>Alfred at a Glance</h2>
-    <table aria-label="Alfred cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>1 — High North Cannabis (medical only)</td></tr>
-        <tr><td><strong>Opt-In Status</strong></td><td>NOT OPTED IN — Medical only, no adult-use recreational</td></tr>
-        <tr><td><strong>Type</strong></td><td>Medical only (MMMP patients with valid card)</td></tr>
-        <tr><td><strong>Nearest Recreational</strong></td><td>Biddeford (~15-20 min) — Stoner & Co., Canuvo, Undertow, Landrace</td></tr>
-        <tr><td><strong>Population</strong></td><td>~3,500</td></tr>
-        <tr><td><strong>County</strong></td><td>York County (County Seat)</td></tr>
-      </tbody>
-    </table>
+  <nav class="town-contents" aria-label="On this page">
+    <strong>On this page</strong>
+    <ul><li><a href="#adult-use">Adult-use licenses</a></li><li><a href="#medical">Medical registrations</a></li><li><a href="#local-rules">Local rules</a></li><li><a href="#questions">Common questions</a></li></ul>
+  </nav>
+  <section id="adult-use"><h2>Adult-use licenses</h2>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">OCP adult-use export</a> contains no active Store record with Alfred as the licensed city. This is not a townwide zoning determination, and it does not rule out a later change in the state file.</p>
   </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Alfred is the county seat of York County, Maine — a distinction that gives this small town of approximately 3,500 residents an administrative importance that far exceeds its population. The York County Courthouse and county government offices are located in Alfred, making it the civic center for a region of tens of thousands of people.</p>
-    <p>Despite its regional administrative importance, Alfred has not opted in to adult-use cannabis retail. The one cannabis operation in town, High North Cannabis, serves the medical cannabis needs of registered MMMP patients. Adult-use consumers must travel approximately 15–20 minutes to Biddeford for legal recreational purchases.</p>
+  <section id="medical"><h2>Medical registrations</h2>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical-use files</a> list one active registered dispensary in Alfred: K Berenyi LLC, doing business as Marijuanaville (DSP202). No active caregiver in the public file lists Alfred as its retail town. The dispensary record confirms a licensing category, not hours or current operation. It does not list High North Cannabis as the dispensary’s DBA.</p>
   </section>
-
-  <section>
-    <h2>Medical Cannabis in Alfred</h2>
-
-    <h3>High North Cannabis (Medical)</h3>
-    <p><strong>Location:</strong> Alfred, ME</p>
-    <p>High North Cannabis is a family-owned medical marijuana dispensary operating in Alfred. As the only cannabis business in town, it serves as the primary access point for medical cannabis patients in the Alfred area and surrounding York County communities.</p>
-    <p>The family-owned model typically means personalized patient care and a focus on consistent, quality products rather than the scale-oriented approach of larger operators.</p>
+  <section id="local-rules"><h2>Local rules and what to check</h2>
+    <p><a href="https://ecode360.com/7152777">Alfred’s code §160-133.1</a>, amended November 17, 2026, limits a registered medical dispensary to one site in the Commercial District with Route 4 frontage. That section concerns registered medical dispensaries, not adult-use stores or every medical caregiver arrangement. Check the local code for the proposed use before relying on a state license record.</p>
+    <p>See the <a href="/learn">consumer guide</a> for how Maine’s programs differ, the <a href="/blog/maine-medical-marijuana-patient-guide">patient guide</a> for medical credentials, and the <a href="/find-a-dispensary">statewide finder</a> for nearby options. Verify state records and visit details separately.</p>
   </section>
-
-  <section>
-    <h2>Nearest Recreational Dispensaries to Alfred</h2>
-    <p>Adult-use cannabis consumers in Alfred must travel approximately 15–20 minutes to Biddeford, where four recreational dispensaries operate:</p>
-    <ul>
-      <li><strong>Stoner & Co.</strong> — 419 Hill Street, Biddeford — unique cultivar breeding, family-owned</li>
-      <li><strong>Canuvo</strong> — 4 Wellspring Rd, Biddeford — established operator</li>
-      <li><strong>Undertow Cannabis Co.</strong> — 30 Morin St, Biddeford</li>
-      <li><strong>Landrace Cannabis</strong> — 588 Elm Street, Biddeford — vertically integrated</li>
-    </ul>
+  <section id="questions"><h2>Common questions</h2>
+    <Faq faqs={[{"question": "Is the Alfred record adult-use or medical?", "answer": "DSP202 is a medical dispensary record, not an adult-use Store license."}, {"question": "Does the state record confirm walk-in hours?", "answer": "No. Confirm the current location and hours with the operator before making a trip."}]} />
   </section>
-
-  <section>
-    <h2>Town Status & Opt-In</h2>
-    <p>Alfred has <strong>not opted in</strong> to adult-use cannabis retail. No recreational cannabis establishments can operate within Alfred town limits. Medical cannabis continues to operate under the MMMP framework.</p>
-    <p>For current opt-in status and any municipal changes, refer to our <a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a>.</p>
-  </section>
-
-
   <section id="hub-cross-links">
     <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
+    <p>For the Maine-specific rules and operator context behind these license records, start with these core and topic-specific references:</p>
     <ul>
     <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
     <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
@@ -93,34 +67,6 @@ const topics = ["city", "market"];
     </ul>
 <!-- see-also-nearby-peers -->
   </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/alfred-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there any cannabis dispensaries in Alfred, Maine?", a: "Alfred has one medical cannabis dispensary: High North Cannabis, a family-owned medical marijuana dispensary. Alfred has NOT opted in to recreational cannabis." },
-        { q: "Does Alfred allow recreational cannabis dispensaries?", a: "No. Alfred has NOT opted in to adult-use cannabis. No recreational stores can operate in town. Medical patients are served by High North Cannabis." },
-        { q: "What is High North Cannabis?", a: "High North Cannabis is a family-owned medical marijuana dispensary operating in Alfred as the only cannabis business in town, serving MMMP patients." },
-        { q: "What is Alfred Maine known for?", a: "Alfred is the county seat of York County, Maine — home to the York County Courthouse and county government. Small town of ~3,500 residents." }
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit. Medical dispensaries require a valid Maine MMMP card.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <p><strong>Editorial note:</strong> See the <a href="/about/corrections">corrections log</a> and <a href="/about/authors">publisher-managed bylines</a>.</p>
+  <AutoRelated currentPath="/guides/alfred-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
 </CityGuide>
