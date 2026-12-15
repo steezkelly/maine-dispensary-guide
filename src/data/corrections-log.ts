@@ -63,6 +63,51 @@ export interface Correction {
 // ---------------------------------------------------------------------------
 
 export const CORRECTIONS: Correction[] = [
+{
+  date: "2026-12-15",
+  slug: "kennebunkport-biddeford-saco-retail-rules",
+  title: "Separated retail licenses and local rules in Kennebunkport, Biddeford and Saco",
+  severity: "material",
+  category: "city-guide",
+  what_was_wrong: "Kennebunkport pointed readers to York without distinguishing its pending medical record. Biddeford gave a 500-foot school buffer and relied on speculative financial and demand forecasts. Saco implied adult-use retail was pending and that state-licensed cultivation needed no municipal approval.",
+  what_is_correct: "Kennebunkport’s published code has separate opt-in provisions. Biddeford’s published performance standards specify 1,000 feet from school lot lines. Saco prohibits recreational retail and has a specific co-location provision for adult-use manufacturing. The updated guides separate dated state Store, dispensary and caregiver records.",
+  verified_via: [
+    {
+      "label": "Maine OCP adult-use records",
+      "url": "https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search"
+    },
+    {
+      "label": "Maine OCP medical records",
+      "url": "https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search"
+    },
+    {
+      "label": "Kennebunkport Code Chapter 252",
+      "url": "https://ecode360.com/33973364"
+    },
+    {
+      "label": "Biddeford Land Development Regulations §77",
+      "url": "https://ecode360.com/15170616"
+    },
+    {
+      "label": "Saco Code Chapter 168",
+      "url": "https://ecode360.com/38421117"
+    }
+  ],
+  published_in: [
+    {
+      "name": "Kennebunkport",
+      "href": "/guides/kennebunkport-dispensary-guide"
+    },
+    {
+      "name": "Biddeford",
+      "href": "/guides/biddeford-dispensary-guide"
+    },
+    {
+      "name": "Saco",
+      "href": "/guides/saco-dispensary-guide"
+    }
+  ]
+},
   {
     date: '2026-12-15',
     slug: 'wells-ogunquit-kennebunk-local-rules',
