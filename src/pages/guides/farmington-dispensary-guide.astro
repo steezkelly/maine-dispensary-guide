@@ -1,129 +1,50 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-05-13", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-05-13", modifiedDate: "2026-12-15", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [
+  {
+    "question": "Is 104 Fairbanks Road a medical dispensary address?",
+    "answer": "The adult-use file lists that address on Store license AMS883. The medical establishment file lists a separate Blue Sky dispensary record; it does not establish that the medical dispensary operates at the adult-use address."
+  },
+  {
+    "question": "Does the active count include pending applications?",
+    "answer": "No. The two active adult-use licenses exclude Pending Conditional AMS1874."
+  }
+];
 ---
-<CityGuide title="Farmington, Maine Dispensary Guide — Blue Sky Maine 2026" description="Farmington, Maine dispensary guide. Blue Sky Maine medical and recreational stores, extraction lab, and MOFGA-certified organic flower in Franklin County for 2026." heroImage="/images/heroes/farmington-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header">
-    <h1>Farmington, ME Dispensary Guide</h1>
-    <p class="subtitle">Blue Sky Maine's medical and recreational dispensaries — central Maine's vertically integrated cannabis operator</p>
+<CityGuide title="Farmington, ME Dispensary Guide" description="Two active adult-use Store licenses and two active medical dispensary records in Maine’s November 30 snapshot. Caregiver registrations are separate." heroImage="/images/heroes/farmington-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Farmington, ME Dispensary Guide</h1>
+      <p class="subtitle">Two active adult-use Store licenses and two active medical dispensary records in Maine’s November 30 snapshot. Caregiver registrations are separate.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>Two active adult-use Store licenses in Farmington</h2>
+      <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a> shows two distinct active Store licenses with Farmington or West Farmington as the licensed city. A state license is not proof that a location is open. For updates, use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current state adult-use lookup</a>.</p>
+      <ul><li>Kender Farms, Inc., AMS883: 104 Fairbanks Road.</li><li>Canna Cabana (Cosmo Ventures LLC), AMS1802: 216 Wilton Road.</li></ul><p>Kender Farms’ AMS1874 is Pending Conditional, not an active Store. Cultivation and manufacturing licenses are not included in this total.</p>
+    </section>
+    <section id="medical"><h2>What the medical records show</h2>
+      <p>Two active medical dispensary records match Farmington: Fumar (DSP220) and Blue Sky (DSP235). Two active caregiver registrations list Farmington as their retail town: The Cosmo Group LLC (CGR29237) and Caniba Naturals LLC (CGR25304). Adult-use Store addresses are not evidence of the location of a medical counter.</p>
+      <p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a> for changes.</p>
+    </section>
+    <section id="town-rules"><h2>What the local ordinance says</h2><p><a href="https://farmington-maine.org/files/Ordinances%20and%20Policies/Adult_Use_and_Medical_Marijuana_Ordinanace_050922.pdf#page=5">Farmington’s Adult Use and Medical Marijuana Ordinance</a> distinguishes adult-use businesses from medical storefronts, including caregiver stores and medical dispensaries. It requires a valid applicable state credential; check the <a href="https://farmington-maine.org/ordinances">town ordinance index</a> for local requirements before relying on this guide for a particular site.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><p>For regional comparisons, see our <a href="/guides/skowhegan-dispensary-guide">Skowhegan guide</a> and <a href="/guides/waterville-dispensary-guide">Waterville guide</a>. Confirm the program and location before traveling, particularly when a business name appears in both state programs.</p>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/farmington-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Farmington Cannabis Quick Facts</h2>
-    <table aria-label="Farmington cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — town permits both</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>2 (both operated by Blue Sky Maine)</td></tr>
-        <tr><td><strong>Known Dispensary</strong></td><td>Blue Sky Medical (361 Wilton Rd), Blue Sky Rec (104 Fairbanks Rd)</td></tr>
-        <tr><td><strong>Vertical Integration</strong></td><td>Yes — cultivation, extraction, retail all in Farmington</td></tr>
-        <tr><td><strong>Population</strong></td><td>~7,700 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Franklin County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Farmington is the largest town in Franklin County and home to the University of Maine at Farmington. Despite a modest population of ~7,700, the town is served by Blue Sky Maine — one of Maine's most vertically integrated cannabis operators. Blue Sky runs two separate storefronts in Farmington: a medical dispensary at 361 Wilton Rd and a recreational storefront at 104 Fairbanks Rd. Their operation extends beyond retail to include cultivation, a C1D1 certified extraction facility, and proprietary product development — rare depth for a small-town market.</p>
-  </section>
-
-  <section>
-    <h2>Blue Sky Maine — Medical Store</h2>
-    <p><strong>Address:</strong> 361 Wilton Rd, Farmington, ME 04938<br>
-    <strong>Phone:</strong> (207) 778-0726<br>
-    <strong>Hours:</strong> Mon-Sat 9am-7pm, Sun 9am-6pm<br>
-    <strong>Type:</strong> Medical (Maine medical card required)</p>
-    <p>Blue Sky's medical storefront serves the central Maine patient community with flower, concentrates, cartridges, and distillate. Their C1D1 certified extraction facility processes live resin, shatter, batter, and diamonds — products typically found only in larger metro markets. They also offer cultivation services for Maine caregivers and accept out-of-state medical cards from over 30 states.</p>
-  </section>
-
-  <section>
-    <h2>Blue Sky Maine — Recreational Store</h2>
-    <p><strong>Address:</strong> 104 Fairbanks Rd, Farmington, ME 04938<br>
-    <strong>Phone:</strong> (207) 578-7328<br>
-    <strong>Hours:</strong> Mon-Thu 9am-7pm, Fri-Sat 9am-9pm, Sun 9am-6pm<br>
-    <strong>Type:</strong> Recreational (21+)</p>
-    <p>The recreational storefront carries Blue Sky's full product line, including MOFGA-certified organic flower grown in living soil on-site in Farmington. Their proprietary processing produces live resin, shatter, batter, diamonds, and cart cartridges. Late hours on Fridays and Saturdays (until 9pm) serve the university student population and weekend traffic.</p>
-  </section>
-
-  <Callout title="Vertical Integration" type="passion">
-    Blue Sky Maine's full-stack model is distinctive for central Maine. They grow their own flower (MOFGA organic certified), process it in their own extraction lab, and sell directly through their two Farmington storefronts. This eliminates middleman costs and ensures quality control from seed to sale — a competitive advantage in a market that is otherwise served by distributors and wholesalers.
-  </Callout>
-
-  <section>
-    <h2>Farmington's Market Position</h2>
-    <p>Farmington sits roughly equidistant from the Lakes Region (Bridgton, ~25 mi), Auburn-Lewiston (~35 mi), and Waterville (~25 mi). For residents in the intervening communities — Industry, New Sharon, New Vineyard, Jay, Wilton — Farmington is the most convenient dispensary option. Blue Sky's two storefronts mean both medical patients and recreational 21+ customers have dedicated experiences without sharing a single counter space.</p>
-    <p>The University of Maine at Farmington provides a consistent customer base, particularly for the recreational storefront. Blue Sky's MOFGA organic certification also appeals to the region's agricultural consumers who value sustainable growing practices.</p>
-  </section>
-
-  <section>
-    <AutoRelated currentPath="/guides/farmington-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-  </section>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Franklin County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/carrabassett-valley-dispensary-guide">Carrabassett Valley</a></li>
-      <li><a href="/guides/stratton-dispensary-guide">Stratton</a></li>
-      <li><a href="/guides/western-maine-lakes-dispensary-guide">Western Maine Lakes</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <h2>Related Guides</h2>
-      <ul>
-        <li><a href="/guides/auburn-dispensary-guide">Auburn Dispensary Guide</a></li>
-        <li><a href="/guides/waterville-dispensary-guide">Waterville Dispensary Guide</a></li>
-        <li><a href="/guides/bridgton-dispensary-guide">Bridgton Dispensary Guide</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there cannabis dispensaries in Farmington, Maine?", a: "Yes. Blue Sky Maine operates both a medical dispensary at 361 Wilton Rd and a recreational dispensary at 104 Fairbanks Rd in Farmington. They are vertically integrated with a C1D1 extraction facility and MOFGA-certified organic flower." },
-        { q: "What is Blue Sky Maine?", a: "Blue Sky Maine is a vertically integrated cannabis company based in Farmington. They cultivate, extract, and retail cannabis through two storefronts. Their product line includes MOFGA-certified organic flower, live resin, shatter, batter, diamonds, and cartridges." },
-        { q: "Does Farmington allow recreational cannabis?", a: "Yes. Farmington permits both medical and recreational cannabis. Blue Sky Maine's recreational storefront at 104 Fairbanks Rd serves the central Maine market." },
-        { q: "What makes Farmington a unique cannabis market?", a: "Farmington's Blue Sky Maine is vertically integrated — cultivation, extraction, and retail in one operation. MOFGA organic certified flower and proprietary extraction products are rare for a town of ~7,700 residents." },
-        { q: "What dispensaries are near Farmington?", a: "Waterville has Cannabis Haven and AstroTerf (~25 mi south). Lewiston–Auburn has multiple options (~35 mi southwest). Bridgton has Sweet Dirt and Canuvo (~25 mi southeast)." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary hours, product availability, and policies can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>

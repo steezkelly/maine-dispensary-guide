@@ -1,152 +1,50 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-07-29", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-12-15", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [
+  {
+    "question": "Is Blazin Trailz an adult-use store in the snapshot?",
+    "answer": "No. The state lists Blazin Trailz as an active medical caregiver registration with Lincoln as its retail town, not as an active Lincoln adult-use Store."
+  },
+  {
+    "question": "Is a store license proof the store is open?",
+    "answer": "No. The dated state record confirms license status at the snapshot date, not today’s hours or operating status."
+  }
+];
 ---
-<CityGuide
-  title="Lincoln, ME Dispensaries: 4 Stores, Rec & Medical (2026)"
-  description="Lincoln, ME dispensaries: addresses, hours, rec vs. medical status, and what each store stocks. Just Baked Maine, Blazin Trailz, Brothers Cannabis, Experience Cannabis — 2026 list." heroImage="/images/heroes/lincoln-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header">
-    <h1>Lincoln Maine Dispensaries: 4 Stores on West Broadway & River Road</h1>
-    <p class="subtitle">Cannabis dispensaries in Lincoln, Maine — Just Baked, Blazin' Trailz, Brothers Cannabis & Experience Cannabis</p>
+<CityGuide title="Lincoln, ME Dispensary Guide" description="Two active adult-use Store licenses, plus two separate medical caregiver retail-town records in Maine’s November 30 snapshot." heroImage="/images/heroes/lincoln-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Lincoln, ME Dispensary Guide</h1>
+      <p class="subtitle">Two active adult-use Store licenses, plus two separate medical caregiver retail-town records in Maine’s November 30 snapshot.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>Two active adult-use Store licenses in Lincoln</h2>
+      <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a> shows two distinct active Store licenses with Lincoln as the licensed city. A state license is not proof that a location is open. For updates, use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current state adult-use lookup</a>.</p>
+      <ul><li>Just Baked, AMS1162: 115 West Broadway, Unit 2B.</li><li>Brothers Lincoln LLC, AMS1691: 222 West Broadway, Unit 2.</li></ul><p>Just Baked also has a separate manufacturing license (AMF1161). That is not a second store.</p>
+    </section>
+    <section id="medical"><h2>What the medical records show</h2>
+      <p>No active medical dispensary record matches Lincoln in the license-city field. Two active caregiver registrations list Lincoln as their retail town: Experience Cannabis (CGR31848) and Blazin Trailz (CGR32252). Blazin Trailz is not listed as an active adult-use Store in this snapshot.</p>
+      <p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a> for changes.</p>
+    </section>
+    <section id="town-rules"><h2>What the local ordinance says</h2><p><a href="https://www.lincolnmaine.org/wp-content/uploads/2025/12/Code-Master-December-2025.pdf#page=176">Lincoln’s published town code</a> says a marijuana establishment cannot operate without a Maine state license and necessary town approvals. A local authorization is distinct from the state license listed above.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><p>Use the separate <a href="/guides/millinocket-dispensary-guide">Millinocket guide</a> for the Katahdin gateway or <a href="/guides/bangor-dispensary-guide">Bangor guide</a> for another Penobscot County comparison. Do not assume an adult-use license in one town applies to a medical business or a different town.</p>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/lincoln-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-  <p class="answer-capsule">Lincoln has four dispensaries — three adult-use (<strong>Just Baked</strong>, <strong>Blazin' Trailz</strong>, and <strong>Brothers Cannabis</strong>) and one medical-only (<strong>Experience Cannabis Co.</strong>). Adult-use customers must be 21+ with valid government-issued photo ID; medical patients need their MMMP credentials. Hours change — confirm with each store before you travel.</p>
-
   <style>
-    .answer-capsule {
-      margin: 1.5rem 0 2rem;
-      padding: 1.25rem 1.5rem;
-      border-left: 4px solid var(--color-primary);
-      border-radius: 0 0.75rem 0.75rem 0;
-      background: color-mix(in oklab, var(--color-soft-green) 8%, transparent);
-      line-height: 1.65;
-      font-size: 1.03rem;
-    }
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
   </style>
-
-
-  <section class="fact-box">
-    <h2>Lincoln Cannabis Quick Facts</h2>
-    <table aria-label="Lincoln cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — town permits adult-use retail</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>4 — 3 adult-use (Just Baked, Blazin' Trailz, Brothers Cannabis) + 1 medical-only (Experience Cannabis Co.)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~5,200 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Penobscot County</td></tr>
-        <tr><td><strong>Position</strong></td><td>I-95 / ME-6 corridor, ~50 mi N of Bangor, ~40 mi S of Millinocket</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Lincoln</h2>
-
-    <h3>Just Baked</h3>
-    <p><strong>Address:</strong> 115 West Broadway, Unit 2B, Lincoln, ME 04457<br>
-    <strong>Phone:</strong> (207) 403-9160<br>
-    <strong>Hours:</strong> Mon–Sat 10am–6pm, Sun 10am–4pm (confirm before visiting)<br>
-    <strong>Type:</strong> Recreational (21+)</p>
-    <p>Just Baked is a recognizable central-Maine brand that leans into baked-goods-style edibles alongside a full flower, vape, and concentrate menu. The West Broadway storefront serves adult-use customers 21 and older. <a href="https://www.justbakedmaine.com" rel="noopener noreferrer">justbakedmaine.com</a></p>
-
-    <h3>Blazin' Trailz</h3>
-    <p><strong>Address:</strong> 90 River Road, Lincoln, ME 04457<br>
-    <strong>Phone:</strong> (207) 403-9151<br>
-    <strong>Hours:</strong> Mon–Thu 9am–6pm, Fri–Sat 9am–8pm (confirm before visiting)<br>
-    <strong>Type:</strong> Recreational (21+)</p>
-    <p>Blazin' Trailz sits on River Road and is an easy stop for travelers passing through Lincoln on the I-95 / ME-6 corridor. The store carries a broad adult-use menu with a focus on flower and concentrates. <a href="http://www.blazintrailz.com" rel="noopener noreferrer">blazintrailz.com</a></p>
-
-    <h3>Brothers Cannabis</h3>
-    <p><strong>Address:</strong> 222 West Broadway, Unit 2, Lincoln, ME 04457<br>
-    <strong>Phone:</strong> (207) 403-9095<br>
-    <strong>Hours:</strong> Mon–Sat 10am–7pm, Sun 10am–4pm (confirm before visiting)<br>
-    <strong>Type:</strong> Recreational (21+)</p>
-    <p>Brothers Cannabis is a family-owned adult-use operator with multiple Maine locations (including Bangor, Brewer, and Bath). The Lincoln storefront on West Broadway serves recreational customers 21 and older and runs first-time-customer, military, and student discounts. <a href="https://broscannabis.com/stores/brothers-cannabis-lincoln-rec" rel="noopener noreferrer">broscannabis.com</a></p>
-
-    <h3>Experience Cannabis Co. (Medical Only)</h3>
-    <p><strong>Address:</strong> 100 River Road, Lincoln, ME 04457<br>
-    <strong>Phone:</strong> (207) 403-9089<br>
-    <strong>Hours:</strong> Mon–Thu 9am–7pm, Fri–Sat 9am–8pm, Sun 9am–6pm (confirm before visiting)<br>
-    <strong>Type:</strong> Medical (MMMP) only — not adult-use</p>
-    <p>Experience Cannabis Co. is a medical-only dispensary on River Road serving registered MMMP patients. It is not an adult-use store, so recreational customers should use Just Baked, Blazin' Trailz, or Brothers Cannabis instead. <a href="http://www.experiencecannabis.me" rel="noopener noreferrer">experiencecannabis.me</a></p>
-  </section>
-
-  <Callout title="Four-Store Corridor Stop" type="insight">
-    Lincoln is one of the most dispensary-dense small towns in Maine for its population. Four operators — Just Baked, Blazin' Trailz, Brothers Cannabis, and Experience Cannabis Co. — all serve a town of about 5,200. The I-95 / ME-6 location is the key: Lincoln is the natural fuel-and-stretch stop between Bangor and the Katahdin region, and the highway traffic has supported a deeper operator cluster than the resident population alone would justify.
-  </Callout>
-
-  <section>
-    <h2>Lincoln's Market Context</h2>
-    <p>Lincoln is a Penobscot County town of about 5,200 residents in the interior northern part of the state, on the Penobscot River and the I-95 / ME-6 corridor. The town grew up around the Lincoln Pulp & Paper mill and the surrounding Penobscot River timber industry, and it remains the service hub for the surrounding rural communities of Winn, Lee, Mattawamkeag, Springfield, and the broader Penobscot highlands. The Lincoln Lakes region — Mattanawcook Pond and the Cold Stream chain — is a popular summer and ice-fishing destination.</p>
-    <p>For cannabis, Lincoln is a mature four-store market that benefits from its I-95 / ME-6 position between Bangor and Millinocket. The operators have differentiated themselves on menu mix (Just Baked's edibles), River Road convenience for through-traffic (Blazin' Trailz and Experience Cannabis Co.), and multi-store brand reach (Brothers Cannabis). Three of the four serve adult-use customers 21+; Experience Cannabis Co. is medical-only. For shoppers driving north from Bangor or south from Millinocket, Lincoln is a natural stretch break and a place to find a broader selection than the typical small-town market offers.</p>
-    <p>Operators evaluating the I-95 corridor north of Bangor should treat Lincoln as a key mid-corridor node, with Bangor to the south and Millinocket to the north forming the triangle of interior Penobscot dispensary activity. The four-store market is competitive, and any new entry would need to either add a service not currently offered or capture share from a complementary regional operator.</p>
-  </section>
-
-  <section class="further-reading">
-    <h2>Related Guides</h2>
-    <ul>
-      <li><a href="/guides/just-baked-maine-lincoln">Just Baked Maine — full operator guide</a></li>
-    </ul>
-  </section>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Penobscot County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/bangor-dispensary-guide">Bangor</a></li>
-      <li><a href="/guides/brewer-dispensary-guide">Brewer</a></li>
-      <li><a href="/guides/dexter-dispensary-guide">Dexter</a></li>
-      <li><a href="/guides/medway-dispensary-guide">Medway</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/lincoln-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there cannabis dispensaries in Lincoln, Maine?", a: "Yes. Lincoln has four dispensaries: Just Baked (115 West Broadway, Unit 2B), Blazin' Trailz (90 River Road), Brothers Cannabis (222 West Broadway, Unit 2), and Experience Cannabis Co. (100 River Road, medical only)." },
-        { q: "Does Lincoln Maine have recreational dispensaries?", a: "Yes. Just Baked, Blazin' Trailz, and Brothers Cannabis all serve 21+ adult-use customers. Experience Cannabis Co. is medical-only (MMMP patients). Lincoln permits adult-use retail and is a natural mid-corridor stop on the I-95 / ME-6 route." },
-        { q: "What is Lincoln Maine known for?", a: "Lincoln is a Penobscot County town of ~5,200 residents in northern Maine, on the Penobscot River and the I-95 / ME-6 corridor. It is known for the Lincoln Lakes region (Mattanawcook Pond, Cold Stream Ponds), its paper-mill heritage, and as a service hub for the surrounding rural northern Penobscot communities." },
-        { q: "What is the closest dispensary to Lincoln Maine?", a: "In town: Just Baked, Blazin' Trailz, Brothers Cannabis, and Experience Cannabis Co. (medical only). For shoppers looking for a wider menu, Bangor is ~50 mi south on I-95 and Millinocket is ~40 mi north." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary hours, product availability, and policies can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-29</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP licensee roster and current operator listings. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
 </CityGuide>
