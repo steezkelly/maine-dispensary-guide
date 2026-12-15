@@ -65,6 +65,26 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-14',
+    slug: 'dexter-dover-foxcroft-guilford-license-categories',
+    title: 'Corrected license categories in Dexter, Dover-Foxcroft and Guilford',
+    severity: 'critical',
+    category: 'city-guide',
+    what_was_wrong: 'Dexter called Puffers Place a medical dispensary and printed inconsistent hours. Dover-Foxcroft gave conflicting local retail authorization statements. Guilford attributed medical sales to an adult-use store without a matching public medical record.',
+    what_is_correct: 'Dexter has two active medical caregiver retail-town records. Dover-Foxcroft’s published ordinance sets narrow exceptions rather than general retail authorization. Guilford has one active adult-use Store license; the state files did not establish a corresponding medical registration.',
+    verified_via: [
+      { label: 'Maine OCP adult-use records', url: 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search' },
+      { label: 'Maine OCP medical-use records', url: 'https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search' },
+      { label: 'Dover-Foxcroft land-use ordinance §8.13', url: 'https://www.dover-foxcroft.org/DocumentCenter/View/186/Land-Use-Ordinance-Amended-61124-PDF#page=108' }
+    ],
+    published_in: [
+      { name: 'Dexter', href: '/guides/dexter-dispensary-guide' },
+      { name: 'Dover-Foxcroft', href: '/guides/dover-foxcroft-dispensary-guide' },
+      { name: 'Guilford', href: '/guides/guilford-dispensary-guide' }
+    ]
+  },
+
+  {
+    date: '2026-12-14',
     slug: 'consumer-concentrate-and-edible-safety',
     title: 'Removed unsupported concentrate rankings, dosing advice and edible availability claims',
     severity: 'critical',
