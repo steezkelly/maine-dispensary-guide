@@ -5,11 +5,11 @@ import Layout from '../../layouts/Layout.astro';
 
 const article = {
   publishDate: '2026-08-06',
-  modifiedDate: '2026-08-06',
+  modifiedDate: '2026-12-15',
   section: 'Lifestyle & Travel',
 };
 const topics = ['travel', 'tourism', 'consumer law', 'lodging'];
-const reviewedDate = '2026-08-06';
+const reviewedDate = '2026-12-15';
 
 const stays = [
   {
@@ -17,8 +17,8 @@ const stays = [
     place: 'Harrison · Maine Lake Region',
     type: '21+ campground, cabins, and glamping',
     source: 'https://camplaughinggrass.com/',
-    policy: 'The property describes itself as a cannabis-friendly, 21+ campground and says entry is reservation-only.',
-    note: 'Read the property rules, then confirm the currently permitted area and any event-specific conditions before booking.',
+    policy: 'The property describes itself as a cannabis-friendly, 21+ campground with no day visitors. Its website displayed a notice that it was temporarily unable to accept new reservations when checked December 15, 2026.',
+    note: 'Check whether booking has reopened and verify permitted areas. Do not assume an earlier listing means reservations are available.',
   },
   {
     name: 'The Lodge at Puffers Place',
@@ -33,7 +33,7 @@ const stays = [
     place: 'Lincoln · Penobscot County',
     type: 'Adults-only solar camping cabins',
     source: 'https://www.schlafmanshollow.com/',
-    policy: 'The property states that it is adults only and outdoor 420 cannabis-friendly.',
+    policy: 'The property describes outdoor cannabis use as permitted and says lodging is adults-only, with a possible exception when booking every cabin.',
     note: 'Confirm the outdoor setting, registered-guest rule, and current property policy in writing before booking.',
   },
 ];
@@ -44,8 +44,8 @@ const faqs = [
     answer: 'No. Maine law requires explicit owner permission on private property that is not generally accessible by the public. A platform tag, a smoking policy, or a private address is not a substitute for the property owner’s current written policy.',
   },
   {
-    question: 'Why are there only three stays in this first release?',
-    answer: 'MDG includes a stay only when the property itself publishes a current, clear statement about cannabis. That keeps this first release selective rather than turning search snippets or marketplace labels into claims about a property’s rules.',
+    question: 'Why list only three stays?',
+    answer: 'MDG includes a stay only when the property itself publishes a current, clear statement about cannabis. That keeps this directory selective rather than turning search snippets or marketplace labels into claims about a property’s rules.',
   },
   {
     question: 'Can a visitor consume cannabis in a car, beach, or public campground?',
@@ -65,8 +65,8 @@ const schema = {
 ---
 
 <Layout
-  title="Maine Cannabis-Friendly Stays: Verified Lodging & Campgrounds"
-  description="Verified Maine campground and lodging policies for cannabis-friendly stays. Confirm each property’s current written permission before booking."
+  title="Maine Cannabis-Friendly Stays: Lodging and Campground Policies"
+  description="Direct Maine campground and lodging policies for cannabis-friendly stays. Confirm each property’s current written permission before booking."
   heroImage="/images/heroes/maine-cannabis-friendly-stays.jpg"
   article={article}
   topics={topics}
@@ -87,19 +87,35 @@ const schema = {
     .eyebrow { margin: 0; color: var(--color-primary); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
     .stay-meta { color: var(--color-text-light); margin: 0 0 1rem; }
     .policy { margin: 1rem 0; padding: 1rem; border-radius: 0.75rem; background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); }
-    .stay-link { display: inline-block; color: var(--color-primary); font-weight: 700; }
+    .stay-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-primary); font-weight: 700; }
     .checklist { padding-left: 1.25rem; }
     .checklist li { margin: 0.65rem 0; }
+
+    .guide-toc { margin: 1.5rem 0; padding: .75rem 1rem; border: 1px solid var(--color-border); border-radius: .6rem; }
+    .guide-toc ul { margin: .3rem 0 0; padding-left: 1.25rem; }
+    .guide-toc li { margin: 0; }
+    .guide-toc a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section[id], h2[id] { scroll-margin-top: 6rem; }
   </style>
 
   <article>
     <header class="article-header">
       <p class="eyebrow">Maine travel directory</p>
       <h1>Maine Cannabis-Friendly Stays</h1>
-      <p class="subtitle">A selective first-release directory of lodging and camping properties that publish a current cannabis-permission statement.</p>
+      <p class="subtitle">Three properties with published cannabis policies. Check who can book, where consumption is permitted, and whether reservations are open.</p>
       <p class="byline">By Maine Dispensary Guide Editorial Team. Direct property sources and the cited statute were reviewed on {reviewedDate}.</p>
-      <p class="last-updated">Published and last reviewed 2026-08-06</p>
+      <p class="last-updated">Published <time datetime="2026-08-06">August 6, 2026</time> · Updated <time datetime={reviewedDate}>December 15, 2026</time></p>
     </header>
+  <nav class="guide-toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ul>
+      <li><a href="#directory-answer">Maine law in brief</a></li>
+      <li><a href="#stays-title">Property policies and booking status</a></li>
+      <li><a href="#booking-title">Questions to ask before booking</a></li>
+      <li><a href="#method-title">How listings are checked</a></li>
+    </ul>
+  </nav>
+
 
     <section class="answer-capsule" aria-labelledby="directory-answer">
       <h2 id="directory-answer">Start with the property’s own policy</h2>
@@ -107,7 +123,7 @@ const schema = {
     </section>
 
     <section aria-labelledby="stays-title">
-      <p class="eyebrow">Verified first release</p>
+      <p class="eyebrow">Property-published policies</p>
       <h2 id="stays-title">Three Maine stays with direct policy statements</h2>
       <p>Inclusion is editorial, not paid placement. MDG does not rank these properties, publish availability or pricing, or infer permission from a third-party marketplace label.</p>
       <div class="directory-grid">
@@ -118,7 +134,7 @@ const schema = {
             <p class="stay-meta">{stay.place}</p>
             <p class="policy"><strong>What the property publishes:</strong> {stay.policy}</p>
             <p><strong>Before you book:</strong> {stay.note}</p>
-            <a class="stay-link" href={stay.source} rel="noopener noreferrer">Read the property’s source <span aria-hidden="true">→</span></a>
+            <a class="stay-link" href={stay.source} rel="noopener noreferrer">Read the policy from {stay.name} <span aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
@@ -137,9 +153,10 @@ const schema = {
         <li>Is cannabis possession permitted during this stay?</li>
         <li>Which form is permitted: smoking, vaping, or non-smoked products only?</li>
         <li>What exact outdoor or private location is permitted?</li>
-        <li>Are there quiet-hour, fire-safety, event, cleaning-fee, lease, or neighbor restrictions?</li>
-        <li>Can the host or property manager confirm the current policy in writing?</li>
+        <li>Does the permission cover my exact room or campsite, or is it limited to a particular guest-only area? What smoke, fire-safety, or cleaning rules apply?</li>
+        <li>Can the owner or authorized manager confirm the current policy in writing? Save that reply with the booking terms. If the policy is unclear, do not assume permission.</li>
       </ol>
+      <p>Delivery is a separate question. <a href="https://www1.maine.gov/dafs/ocp/resources/faq">Maine’s Office of Cannabis Policy</a> explains that a limited delivery service needs written consent from an authorized hotel or business employee to deliver there. That consent is not permission for a guest to consume on the premises.</p>
     </section>
 
     <section class="method-note" aria-labelledby="method-title">
