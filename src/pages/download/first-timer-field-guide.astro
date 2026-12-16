@@ -4,13 +4,13 @@ import PineTree from '../../components/ui/PineTree.astro';
 import LeadMailtoForm from '../../components/LeadMailtoForm.astro';
 
 const pageTitle = "Maine First-Timer's Field Guide (Free PDF)";
-const pageDescription = "Free 9-page field guide for first-time Maine cannabis buyers — what to bring, day-of flow, how to choose a product, payment, and what to avoid.";
+const pageDescription = "Start with the current Maine Consumer Guide. This page also preserves the original first-visit PDF as an archive with corrections.";
 const pdfUrl = "/downloads/maine-first-timer-field-guide.pdf";
 const leadTo = "leads@mainedispensaryguide.com";
 const leadSubject = "Field Guide request: {email}";
 const leadBody = "Hi — please send me the Maine First-Timer's Field Guide PDF.\n\nMy email: {email}\nSource page: /download/first-timer-field-guide";
 
-const article = { publishDate: "2026-07-05", modifiedDate: "2026-07-13" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", publishDate: "2026-07-05", modifiedDate: "2026-12-16" };
 
 // success state is handled client-side (static build can't read query params)
 ---
@@ -18,6 +18,7 @@ const article = { publishDate: "2026-07-05", modifiedDate: "2026-07-13" };
 <Layout
   title={pageTitle}
   description={pageDescription}
+  article={article}
   noindex={false}
 >
   <style>
@@ -363,28 +364,22 @@ const article = { publishDate: "2026-07-05", modifiedDate: "2026-07-13" };
 
   <div class="landing-page">
     <section class="hero">
-      <span class="hero-badge">Free PDF · 9 pages · Maine-specific</span>
+      <span class="hero-badge">Current web guide and archived PDF</span>
       <h1>Maine First-Timer's Field Guide</h1>
-      <p class="subtitle">Your first dispensary visit, explained. What to bring, day-of flow, how to choose a product, payment and taxes, and the eight first-time mistakes to avoid.</p>
+      <p class="subtitle">Start with the current online guide for your first visit. The original July PDF is available for reference, not as current advice.</p>
       <div class="hero-meta">
         <span><strong>By</strong> Eliot Nash</span>
         <span><strong>Reviewed by</strong> Calvin Waters</span>
-        <span><strong>Updated</strong> 2026-07-05</span>
+        <span><strong>Landing page updated</strong> <time datetime="2026-12-16">December 16, 2026</time></span>
       </div>
     </section>
 
-    <div class="preview-card">
-      <h3>What's inside:</h3>
-      <ul class="preview-list">
-        <li>15-minute pre-visit prep (store selection, format, budget, hours)</li>
-        <li>Day-of flow at the dispensary (reception, ID check, budtender consult, register)</li>
-        <li>Product selection — inhaled vs edible vs tincture for first-timers</li>
-        <li>The eight first-time mistakes that ruin good experiences</li>
-        <li>Maine rules cheat sheet (possession, public consumption, taxes, reciprocity)</li>
-        <li>After-visit tracking template (so you know what works for you)</li>
-        <li>Eight FAQs on payment, ID, consumption, and out-of-state cards</li>
-        <li>Full Maine primary-source citations on every page</li>
-      </ul>
+    <div class="preview-card" id="archive-notice">
+      <h2>Read the current guide first</h2>
+      <p><a href="/learn">Read the Maine Consumer Guide online</a>. It is free and does not require an email address.</p>
+      <p><strong>Correction to the original PDF:</strong> Maine’s general sales tax is not added on top of the 14% adult-use cannabis retail sales tax. The PDF also gives an incomplete medical tax summary: prepared food containing medical cannabis is subject to 8%. See <a href="https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">current Maine Revenue Services rates</a> and <a href="https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/bulletins">Bulletins 60 and 61</a>.</p>
+      <p>The PDF’s product recommendations and timing estimates are not current safety guidance. See <a href="https://www11.maine.gov/dafs/ocp/safestorage">OCP’s safety and storage resources</a> and the online guide instead.</p>
+      <p><a href={pdfUrl}>Open the original July PDF (archive)</a>.</p>
     </div>
 
     <div class="success-card" id="form-success" style="display: none;">
@@ -392,15 +387,15 @@ const article = { publishDate: "2026-07-05", modifiedDate: "2026-07-13" };
         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
         <polyline points="22 4 12 14.01 9 11.01"/>
       </svg>
-      <h3>Check your inbox — your Field Guide is on its way.</h3>
-      <p>If it doesn't arrive in a few minutes, check spam or use the direct download below.</p>
+      <h3>Archive request next steps</h3>
+      <p>If your mail app opened, send the draft there to finish your request. There is no need to wait for an email: you can use the free web guide or open the archived PDF directly.</p>
       <div class="direct-download">
-        <a href={pdfUrl} target="_blank" rel="noopener">Download the PDF directly</a>
+        <a href={pdfUrl} target="_blank" rel="noopener">Open the archived PDF</a>
       </div>
     </div>
 
     <section class="capture-section" id="capture-section">
-        <h2>Send me the free PDF</h2>
+        <h2>Request the archived PDF by email</h2>
         <LeadMailtoForm
           formId="first-timer-lead-form"
           leadTo={leadTo}
@@ -429,28 +424,28 @@ const article = { publishDate: "2026-07-05", modifiedDate: "2026-07-13" };
 
           <!-- analytics:cta-injected id=cta-inline-download--first-timer-field-guide-01 -->
 <button type="submit" class="cta-button" data-cta-id="cta-inline-download--first-timer-field-guide-01">
-            Send me the free PDF
+            Request the archived PDF by email
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </button>
         </LeadMailtoForm>
         <div class="trust-row">
-          <span>🔒 No spam — your email only goes to the Maine Dispensary Guide editor</span>
-          <span>📄 Unsubscribe any time</span>
+          <span>The form may open an email draft if online submission fails.</span>
+          <span>No email is needed for the online guide.</span>
         </div>
 
         <div class="or-download">
-          <a href={pdfUrl} target="_blank" rel="noopener">Or download directly without signing up</a>
+          <a href={pdfUrl} target="_blank" rel="noopener">Open the archived PDF without emailing</a>
         </div>
       </section>
 
     <section class="social-proof">
-      <p class="proof-text">Written by the Maine Dispensary Guide editorial team. Every claim is anchored to a primary source — Maine Revised Statutes Title 28-B, Maine OCP guidance, and peer-reviewed research.</p>
+      <p class="proof-text">The original PDF is preserved unchanged; use our online sources for current guidance.</p>
     </section>
 
     <div class="disclosure">
-      <strong>Disclosure.</strong> This guide is informational and does not constitute medical, legal, or purchasing advice. Cannabis has not been evaluated by the FDA. Consult a licensed healthcare provider before using cannabis, especially if you are pregnant, nursing, taking medications, or have a medical condition. Do not drive or operate machinery under the influence of cannabis. Public consumption is illegal in Maine. Acadia National Park and all federal land prohibit cannabis regardless of state law. Keep all cannabis products in child-resistant packaging, locked, and out of reach of children and pets. Maine imposes a 14% adult-use state sales tax (effective 2026); medical cannabis is taxed at the 5.5% state sales tax. For the editorial corrections log, see <a href="/about/corrections" style="text-decoration:underline">mainedispensaryguide.com/about/corrections</a>.
+      <strong>Disclosure.</strong> Informational only, not medical or legal advice. See the <a href="/about/corrections">editorial corrections log</a>.
     </div>
 
     <footer class="landing-footer">
