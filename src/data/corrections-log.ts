@@ -65,6 +65,55 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-16",
+    "slug": "psychedelic-research-funding-and-mushroom-law",
+    "title": "Corrected mushroom product guidance and psychedelic research funding scope",
+    "severity": "critical",
+    "category": "regulation",
+    "what_was_wrong": "Earlier mushroom copy could imply that a non-psilocybin gummy was generally permissible, and the ibogaine headline and description attributed the federal $50 million directive to ibogaine specifically. Research, product review and legal access were not consistently distinguished.",
+    "what_is_correct": "The four articles separate Maine scheduled-drug law, LD 1034’s failed enactment, FDA food guidance, the scope of the broader federal funding directive and product-specific investigational milestones.",
+    "verified_via": [
+      {
+        "label": "Maine Schedule X statute",
+        "url": "https://legislature.maine.gov/legis/statutes/17-A/title17-Asec1102.html"
+      },
+      {
+        "label": "LD 1034 disposition",
+        "url": "https://legislature.maine.gov/legis/bills/display_ps.asp?LD=1034&snum=132"
+      },
+      {
+        "label": "FDA Amanita food guidance",
+        "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-alerts-industry-and-consumers-about-use-amanita-muscaria-or-its-constituents-food"
+      },
+      {
+        "label": "Executive Order 14401",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/04/accelerating-medical-treatments-for-serious-mental-illness/"
+      },
+      {
+        "label": "FDA October ibogaine notice",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-seeks-public-input-support-ibogaine-research"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Are Mushrooms Legal in Maine? Psilocybin, Amanita and Labels",
+        "href": "/blog/are-mushrooms-legal-in-maine"
+      },
+      {
+        "name": "Is Psilocybin Legal in Maine? LD 1034 and Current Law",
+        "href": "/blog/maine-psilocybin-2026-guide"
+      },
+      {
+        "name": "The Federal Psychedelic Research Order: What It Means for Maine",
+        "href": "/blog/trump-psychedelic-executive-order-maine-psilocybin-2026"
+      },
+      {
+        "name": "Ibogaine Research After the 2026 Federal Executive Order",
+        "href": "/blog/ibogaine-federal-executive-order-maine-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
     "slug": "maine-inventory-metrc-and-pos-records",
     "title": "Corrected adult-use inventory, Metrc and checkout guidance",
     "severity": "critical",
