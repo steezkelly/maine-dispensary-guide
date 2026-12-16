@@ -1,183 +1,34 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
-
+import AutoRelated from '../../components/AutoRelated.astro';
 const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-07-04",
-  modifiedDate: "2026-07-04",
+  modifiedDate: "2026-12-16",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
-
-const faqPageJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Where is Above All Greenery in Maine?", "acceptedAnswer": { "@type": "Answer", "text": "Above All Greenery North (Fryeburg) is at 48 Fair Street, Unit 4, Fryeburg, ME 04037. The original Above All Greenery dispensary is in West Newfield, ME. Both are operated by the same company. Phone and hours vary by location — call ahead to confirm." }},
-    { "@type": "Question", "name": "Is Above All Greenery a medical or adult-use dispensary?", "acceptedAnswer": { "@type": "Answer", "text": "Above All Greenery is registered as a Maine medical cannabis dispensary. Customers must have a valid Maine MMMP card. Confirm directly with the operator whether adult-use (21+) customers can transact on-site at any location." }},
-    { "@type": "Question", "name": "Does Above All Greenery grow its own cannabis?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Per the operator's website, all Above All Greenery cannabis products are grown in-house, ensuring they are pesticide-free, natural, and rigorously tested by state-accredited labs. The company built a large indoor cultivation operation in 2020." }},
-    { "@type": "Question", "name": "What products does Above All Greenery carry?", "acceptedAnswer": { "@type": "Answer", "text": "Above All Greenery carries medical-grade cannabis flower, pre-rolls, and other in-house-grown products. Confirm current inventory with the operator — the menu rotates with each cultivation cycle." }},
-    { "@type": "Question", "name": "How do I verify Above All Greenery's current hours and pricing?", "acceptedAnswer": { "@type": "Answer", "text": "Call the operator or check aboveallgreenery.net for the current schedule. Hours listed publicly as of mid-2026 for the Fryeburg location: Mon closed, Tue-Fri 10am-6pm, Sat 10am-5pm, Sun 9am-5pm. Verify before visiting." }}
-  ]
-});
-const cannabisDispensaryJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "CannabisDispensary",
-  "name": "Above All Greenery",
-  "url": "https://mainedispensaryguide.com/guides/above-all-greenery-dispensary",
-  "description": "Above All Greenery — Maine cannabis dispensary. Serves Fryeburg, Western Maine.",
-  "medicalSpecialty": "Cannabis",
-  "availableService": {
-    "@type": "MedicalProcedure",
-    "name": "Cannabis retail and medical dispensary services"
-  },
-  "areaServed": [
-    {
-      "@type": "Place",
-      "name": "Fryeburg, Western Maine"
-    }
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "48 Fair St, Unit 4, Fryeburg, ME 04037",
-    "addressRegion": "ME",
-    "addressCountry": "US"
-  }
-});
-
-void faqPageJsonLd; // emitted by Faq.astro component (not referenced in template)
+const faqs = [{"question": "Are both addresses registered medical dispensaries?", "answer": "The operator lists two medical locations. We did not confirm a registered dispensary under the Above All Greenery name or current state credentials for the two addresses."}];
 ---
-
-<Layout title="Above All Greenery — Fryeburg Maine Medical Dispensary (2026)" description="Above All Greenery North is a Maine medical cannabis dispensary at 48 Fair St, Unit 4, Fryeburg, ME 04037. In-house cultivation, pesticide-free product, state-accredited lab testing. Part of a multi-location Maine medical operator." heroImage="/images/heroes/fryeburg-dispensary-guide.jpg" article={article} topics={topics} >
-<style>
-  article { max-width: 720px; margin: 0 auto; }
-  .article-header { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.125rem; color: var(--color-text-light); }
-  section { margin-bottom: 2.5rem; }
-  section h2, section h3 { margin-top: 1.5rem; }
-  section h2:first-child { margin-top: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-  th, td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-  th { background: var(--color-background); }
-  ul, ol { padding-left: 1.5rem; }
-  li { margin-bottom: 0.4rem; }
-  .disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; color: var(--color-disclaimer-text); }
-  .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.75rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); }
-  .fact-box h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box table { margin: 0; }
-  .further-reading { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1.5rem; border-radius: 1rem; margin-top: 3rem; }
-  .further-reading h2 { margin-top: 0; font-size: 1.25rem; }
-  .verification { background: color-mix(in oklab, var(--color-primary) 4%, transparent); padding: 1rem 1.25rem; border-radius: 0.5rem; border-left: 3px solid var(--color-accent); font-size: 0.875rem; margin: 1.5rem 0; }
-  .verification strong { color: var(--color-text); }
-</style>
-
-<article>
-  <div class="article-header">
-    <h1>Above All Greenery — Maine Medical Cannabis Dispensary</h1>
-    <p class="subtitle">Fryeburg and West Newfield locations; in-house cultivation with pesticide-free flower and state-accredited lab testing</p>
+<Layout title="Above All Greenery: West Newfield and Fryeburg Records" description="Above All Greenery reports two western Maine locations. The public records do not establish a registered medical dispensary under that name." heroImage="/images/heroes/fryeburg-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="reading">
+    <header><h1>Above All Greenery: West Newfield and Fryeburg Records</h1><p>Above All Greenery reports two western Maine locations. The public records do not establish a registered medical dispensary under that name.</p><p>Updated <time datetime="2026-12-16">December 16, 2026</time>.</p></header>
+    <nav aria-label="On this page" class="contents"><strong>On this page</strong><ul><li><a href="#locations">Two operator-listed locations</a></li><li><a href="#records">What public records establish</a></li><li><a href="#verification">Before relying on a listing</a></li><li><a href="#faq">Common question</a></li></ul></nav>
+    <section id="locations"><h2>Two operator-listed locations</h2><p>The <a href="https://aboveallgreenery.net/" data-cta-id="cta-referral-above-all-greenery" data-action-id="referral-above-all-greenery" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="above-all-greenery" data-referral-surface="operator_profile">operator’s website</a> describes the business as medical and lists <a href="https://aboveallgreenery.net/aag-west-newfield/">505 Bond Spring Road, West Newfield</a> and <a href="https://aboveallgreenery.net/aagn-fryeburg/">48 Fair Street, Unit 4, Fryeburg</a>. Those are the operator’s addresses, not street addresses confirmed by the public medical files.</p></section>
+    <section id="records"><h2>What public records establish</h2><p>In <a href="https://webgen1files1.revize.com/townofnewfield_me/Document%20Center/Agenda%20%26%20Minutes/Planning%20Board%20Meetings/2021/Minutes/PB-Minutes-May-5-2021.pdf#page=1">May 2021 Newfield Planning Board minutes</a>, a representative described Above All Greenery as caregivers. A <a href="https://www.fryeburgmaine.org/AgendaCenter/ViewFile/Agenda/_03242026-96#page=1">March 2026 Fryeburg Planning Board agenda</a> lists review of an Above All Greenery LLC land-use application. An agenda is not a decision, and the older Newfield minutes do not establish the current state credential or walk-in access at either address.</p><p>A search for the business name in the dated <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use Store</a>, <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">registered dispensary</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver</a> records found no exact match under Above All Greenery. Caregiver registrations can appear under different names; we did not confirm a state registration number for either address.</p></section>
+    <section id="verification"><h2>Before relying on a listing</h2><p>Check the current <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license search</a> or <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrant search</a> before relying on the dated files. A credential doesn’t confirm hours, stock or walk-in access.</p><p>Visiting medical patients should check Maine’s <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">list of recognized jurisdictions</a> and bring their valid medical credential and photo ID from the same jurisdiction under <a href="https://web.legis.maine.gov/legis/statutes/22/title22sec2423-D.html">22 M.R.S. §2423-D</a>.</p><p>For other local records, see the <a href="/guides/fryeburg-dispensary-guide">Fryeburg guide</a>.</p></section>
+    <section id="faq"><h2>Common question</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/above-all-greenery-dispensary" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Above All Greenery at a Glance</h2>
-    <table aria-label="Above All Greenery dispensary overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Operator</strong></td><td>Above All Greenery (AAG)</td></tr>
-        <tr><td><strong>North Location (Fryeburg)</strong></td><td>48 Fair Street, Unit 4, Fryeburg, ME 04037</td></tr>
-        <tr><td><strong>Original Location</strong></td><td>West Newfield, ME</td></tr>
-        <tr><td><strong>License Type</strong></td><td>Medical cannabis dispensary (MMMP card required)</td></tr>
-        <tr><td><strong>Cultivation</strong></td><td>In-house indoor operation built 2020</td></tr>
-        <tr><td><strong>Product Standard</strong></td><td>Pesticide-free, lab-tested by state-accredited labs</td></tr>
-        <tr><td><strong>Hours (Fryeburg, as of mid-2026)</strong></td><td>Mon closed · Tue–Fri 10am–6pm · Sat 10am–5pm · Sun 9am–5pm (verify by phone)</td></tr>
-        <tr><td><strong>Primary Sources</strong></td><td>aboveallgreenery.net · Maine Dispensary Guide Fryeburg guide</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Above All Greenery is a Maine medical cannabis operator that built a large and sophisticated indoor cultivation operation in 2020 and now distributes through at least two storefront locations. The original dispensary is in West Newfield, ME. The Fryeburg location, marketed as Above All Greenery North, extends the same quality and care commitment to the western Maine corridor along Route 302.</p>
-    <p>All cannabis sold at Above All Greenery is grown in-house. The operator markets this as a quality differentiator: pesticide-free product, single-source supply chain, and state-accredited lab testing on every batch. For medical patients who prioritize clean, consistent, traceable medicine, this is the operator's primary value proposition.</p>
-  </section>
-
-  <section>
-    <h2>Fryeburg (Above All Greenery North)</h2>
-    <p><strong>Address:</strong> 48 Fair Street, Unit 4, Fryeburg, ME 04037<br>
-    <strong>Hours (verify before visiting):</strong> Monday closed · Tuesday–Friday 10am–6pm · Saturday 10am–5pm · Sunday 9am–5pm</p>
-    <p>The Fryeburg location serves the western Maine medical community, including Fryeburg proper, Conway / North Conway NH (just across the border), Brownfield, Denmark, Lovell, and Stow. NH residents with a valid Maine medical card (or a reciprocity state card) can purchase at the Fryeburg location. The dispensary is also a short drive from the White Mountain National Forest corridor.</p>
-  </section>
-
-  <section>
-    <h2>Product Standard</h2>
-    <p>Above All Greenery's product standard is built around three commitments:</p>
-    <ul>
-      <li><strong>In-house cultivation.</strong> Every product on the menu comes from the operator's own indoor grow. There is no white-labeling or third-party sourcing.</li>
-      <li><strong>Pesticide-free cultivation.</strong> The operator's site explicitly states products are "pesticide-free and natural." Maine requires pesticide testing on the regulatory panel; Above All Greenery's commitment is to keep that panel clean rather than just meet the threshold.</li>
-      <li><strong>State-accredited lab testing.</strong> All products are tested by OCP-certified Maine labs. The four OCP-licensed testing labs in Maine are CATLab (Eliot), MCR Labs (Gardiner), Nelson Analytical (Kennebunk), and Nova Analytic Labs (Windham).</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Service Area</h2>
-    <p>The Fryeburg location serves the western Maine and southern New Hampshire medical corridor:</p>
-    <ul>
-      <li><strong>Fryeburg</strong> (in town) — 5 min</li>
-      <li><strong>Conway / North Conway, NH</strong> — 20-25 min south</li>
-      <li><strong>Brownfield / Denmark</strong> — 10-15 min</li>
-      <li><strong>Lovell / Stow</strong> — 15-20 min</li>
-      <li><strong>Cornish / Hiram</strong> — 15-20 min</li>
-      <li><strong>Bridgton</strong> — 15-20 min east</li>
-    </ul>
-    <p>Patients closer to Portland, Biddeford, or the southern Maine corridor should check the operator's West Newfield location or other Maine medical dispensaries for a closer option.</p>
-  </section>
-
-  <section>
-    <h2>How to Verify Before You Go</h2>
-    <ul>
-      <li><strong>Official site:</strong> <a href="https://aboveallgreenery.net/" data-cta-id="cta-referral-above-all-greenery" data-action-id="referral-above-all-greenery" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="above-all-greenery" data-referral-surface="operator_profile">aboveallgreenery.net</a></li>
-      <li><strong>Fryeburg guide:</strong> <a href="/guides/fryeburg-dispensary-guide">Town-level overview of Fryeburg dispensaries</a></li>
-    </ul>
-    <p>Bring your Maine MMMP card and a valid government photo ID. Out-of-state medical patients from a reciprocity state should call ahead to confirm acceptance.</p>
-  </section>
-
-  <section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/above-all-greenery-dispensary" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Where is Above All Greenery in Maine?", a: "Above All Greenery North in Fryeburg at 48 Fair St, Unit 4. The original Above All Greenery is in West Newfield, ME. Both are operated by the same company." },
-        { q: "Is Above All Greenery a medical or adult-use dispensary?", a: "Medical cannabis dispensary. Maine MMMP card required for on-site purchases." },
-        { q: "Does Above All Greenery grow its own cannabis?", a: "Yes. All products are grown in-house in a large indoor cultivation facility built in 2020. Products are pesticide-free and tested by state-accredited labs." },
-        { q: "What products does Above All Greenery carry?", a: "Medical-grade cannabis flower, pre-rolls, and other in-house-grown products. Menu rotates with each cultivation cycle." },
-        { q: "How do I verify Above All Greenery's current hours and pricing?", a: "Call the operator or check aboveallgreenery.net. Hours listed publicly for the Fryeburg location: Mon closed, Tue-Fri 10am-6pm, Sat 10am-5pm, Sun 9am-5pm." }
-      ]}
-    />
-  </section>
-
-  <div class="verification">
-    <strong>Verification:</strong> Address, hours, and cultivation practices above are sourced from the operator's official site (aboveallgreenery.net, retrieved 2026-07-04) and cross-referenced against the Fryeburg dispensary guide. The "pesticide-free, in-house, lab-tested" framing is per the operator's own marketing. License-type framing (medical) reflects the public registration; confirm directly with the operator before visiting if you are an adult-use customer. Always call ahead to confirm current hours, pricing, and product availability.
-  </div>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p></article>
-
-<script type="application/ld+json" set:html={cannabisDispensaryJsonLd} is:inline></script>
+  <style>
+    .reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .contents { border: 1px solid var(--color-border); border-radius: .65rem; padding: .8rem 1rem; }
+    .contents ul { margin: 0; padding-left: 1.25rem; }
+    .contents a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </Layout>
