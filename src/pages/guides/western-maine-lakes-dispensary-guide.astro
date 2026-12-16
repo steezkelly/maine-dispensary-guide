@@ -1,211 +1,34 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
-
+import AutoRelated from '../../components/AutoRelated.astro';
 const article = {
   author: "Eliot Nash", authorId: "eliot-nash",
   authorTitle: "Founder & Publisher",
   publishDate: "2026-05-13",
-  modifiedDate: "2026-05-13",
+  modifiedDate: "2026-12-16",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
-
-const towns = [
-  {
-    name: "Bridgton",
-    county: "Cumberland",
-    adultUseStores: [
-      { name: "Canuvo", operator: "Wellrick Inc", address: "152 Portland Rd", website: "https://canuvo.org" },
-      { name: "Sweet Dirt Cannabis", operator: "Rugged Roots, LLC", address: "1 Beaver Creek Farm Rd", website: "https://ruggedrootsinc.com/" }
-    ],
-    operatorNote: "Bridgton is the strongest lakes-region retail cluster: multiple dispensaries on or near Portland Road/Route 302. New entrants should treat the town as a competitive convenience-retail market, not a blank-map opportunity."
-  },
-  {
-    name: "Casco",
-    county: "Cumberland",
-    adultUseStores: [
-      { name: "Blue Lobster Cannabis", operator: "Blue Lobster Farms LLC", address: "200 Roosevelt Trl", website: "https://bluelobstercannabis.com/" },
-      { name: "Landrace Cannabis Co.", operator: "Pine Tree Maine 2, LLC", address: "325 Roosevelt Trl", website: "https://www.landracecanna.com/" }
-    ],
-    operatorNote: "Casco has two active adult-use stores on Roosevelt Trail/Route 302, making it a real retail node for Sebago Lake traffic rather than an unserved rural town."
-  },
-  {
-    name: "Raymond",
-    county: "Cumberland",
-    adultUseStores: [],
-    operatorNote: "No active adult-use storefronts currently operate in Raymond. Raymond still matters for search demand because customers may compare nearby Casco, Windham, and Bridgton-area options. See our Raymond dispensary guide for the current state."
-  },
-  {
-    name: "Standish",
-    county: "Cumberland",
-    adultUseStores: [],
-    operatorNote: "Limited dispensary coverage today. Standish sits between Portland and Sebago Lake — a growing residential community with one dispensary (Lakewood Cannabis). See our Standish dispensary guide for details."
-  },
-  {
-    name: "Sebago",
-    county: "Cumberland",
-    adultUseStores: [],
-    operatorNote: "No dedicated dispensaries in Sebago town limits. Residents typically shop in Bridgton (15 min), Buxton (20 min), or Portland (30-40 min)."
-  },
-  {
-    name: "Harrison",
-    county: "Cumberland",
-    adultUseStores: [],
-    operatorNote: "No dispensaries in Harrison town limits. Harrison has NOT opted in to adult-use cannabis. Residents drive to Sweet Dirt in Bridgton (~5.4 miles, 10 min) or Sticky Bud Farms in Windham (~20 min). See our Harrison dispensary guide for full details."
-  },
-  {
-    name: "Naples",
-    county: "Cumberland",
-    adultUseStores: [],
-    operatorNote: "No dispensaries currently operate in Naples. Seasonal visitor demand is served by nearby Bridgton, Casco, and Windham operators. See our Naples dispensary guide for the current state."
-  },
-  {
-    name: "Windham",
-    county: "Cumberland",
-    adultUseStores: [
-      { name: "Maine's Alternative Caring", operator: "Route 302 location", address: "Roosevelt Trail (Route 302)", website: "" },
-      { name: "Sticky Bud Farms", operator: "815 Roosevelt Trail", address: "815 Roosevelt Trail #3", website: "" }
-    ],
-    operatorNote: "Windham is the nearest stronger commercial hub for the Sebago Lake corridor, with multiple dispensaries along Route 302 (the 'Green Mile')."
-  }
-];
-
-const totalStores = towns.reduce((sum, town) => sum + town.adultUseStores.length, 0);
-
+const faqs = [{"question": "Where does the state file show adult-use stores in this comparison?", "answer": "Bridgton has three active Store licenses, and Casco and Windham have two each. None appeared in the other five towns reviewed. These are license records, not confirmed opening hours."}, {"question": "Is the Standish listing adult-use?", "answer": "No active adult-use Store matched Standish in the dated export. DSP184 is a separate medical dispensary record."}];
 ---
+<CityGuide title="Western Maine Lakes Dispensary Guide" description="Compare adult-use Store licenses and separate medical records in eight towns around Sebago Lake and the Route 302 corridor." heroImage="/images/heroes/western-maine-lakes-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="reading">
+    <header><h1>Western Maine Lakes Dispensary Guide</h1><p>Compare adult-use Store licenses and separate medical records in eight towns around Sebago Lake and the Route 302 corridor.</p><p>Updated <time datetime="2026-12-16">December 16, 2026</time>.</p></header>
 
-<CityGuide
-  title="Western Maine Lakes Dispensary Guide — Sebago Region Cannabis 2026"
-  description="Adult-use cannabis dispensary availability in Bridgton, Casco, Raymond, Standish, Sebago, Naples, Windham, and nearby western Maine towns near Sebago Lake for 2026."
-  heroImage="/images/heroes/western-maine-lakes-dispensary-guide.jpg"
-  article={article}
-  topics={topics}
->
-<style>
-  article { max-width: 820px; margin: 0 auto; }
-  .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
-  .fact-box { background: linear-gradient(135deg, color-mix(in oklab, var(--color-soft-green) 8%, transparent) 0%, rgba(163, 177, 138, 0.06) 100%); padding: 2rem; border-radius: 1rem; border: 1px solid var(--color-border); }
-  .town-card { border: 1px solid var(--color-border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--color-surface, #fff); }
-  .town-card h3 { margin-top: 0; color: var(--color-text); }
-  .store-list { padding-left: 1.25rem; }
-  .store-list li { margin-bottom: 0.75rem; }
-  .status-empty { color: var(--color-text-light); font-style: italic; }
-  .source-note { font-size: 0.925rem; color: var(--color-text-light); }
-  th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-</style>
-
-  <div class="article-header">
-    <h1>Western Maine Lakes Dispensary Guide</h1>
-    <p class="subtitle">Adult-use dispensary availability in the Sebago Lakes region — Bridgton, Casco, Windham, and surrounding towns</p>
+    <nav aria-label="On this page" class="contents"><strong>On this page</strong><ul><li><a href="#records">Eight towns, three kinds of record</a></li><li><a href="#planning">How to use the comparison</a></li><li><a href="#next">Where to read next</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="records"><h2>Eight towns, three kinds of record</h2><p>Across the eight towns below, the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30 OCP file</a> contains seven distinct active adult-use Store licenses. The separate <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical dispensary</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver</a> files show three active registered dispensaries and nine active caregiver retail-town registrations. Repeated contacts on a license were counted once. These totals aren’t a count of open shops and do not cover all of western Maine.</p><ul><li><strong><a href="/guides/bridgton-dispensary-guide">Bridgton</a></strong>: 3 adult-use Store licenses: AMS590 at 510 Portland Road, AMS1587 at 1 Beaver Creek Farm Road and AMS1822 at 152 Portland Road. The last record is under Coastal Roots – Bridgton, LLC, rather than the operator named in the previous version. Two caregiver retail-town registrations.</li><li><strong><a href="/guides/casco-dispensary-guide">Casco</a></strong>: 2 adult-use Store licenses: AMS1484 at 200 Roosevelt Trail and AMS1489 at 325 Roosevelt Trail. No matching medical dispensary or caregiver retail-town record.</li><li><strong><a href="/guides/windham-dispensary-guide">Windham</a></strong>: 2 adult-use Store licenses: AMS801 at 11 Storm Drive, Unit 4, and AMS1229 at 8 Crimson Drive, Unit 3. Two separate registered medical dispensaries, DSP176 and DSP203, and five caregiver retail-town registrations.</li><li><strong><a href="/guides/raymond-dispensary-guide">Raymond</a></strong>: No matching adult-use Store or registered dispensary; two caregiver retail-town registrations.</li><li><strong><a href="/guides/standish-dispensary-guide">Standish</a></strong>: No matching adult-use Store; one separate medical dispensary registration, DSP184. No matching caregiver retail-town registration.</li><li><strong><a href="/guides/harrison-dispensary-guide">Harrison</a></strong>: No match across these three record categories.</li><li><strong><a href="/guides/naples-dispensary-guide">Naples</a></strong>: No match across these three record categories.</li><li><strong><a href="/guides/sebago-dispensary-guide">Sebago</a></strong>: No match across these three record categories.</li></ul></section>
+    <section id="planning"><h2>How to use the comparison</h2><p>Choose the program first. An adult-use Store record doesn’t verify medical access, and a caregiver retail-town record does not confirm an address or a walk-in storefront. Verify current status and hours before heading out. A town without a matching state record should not be assumed to prohibit the business. If you’re evaluating a site, check municipal authorization separately under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html">28-B M.R.S. §402</a>.</p><p>Files checked (labeled November 30, 2026): <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use establishments and contacts</a>, <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishments</a>, and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">medical caregivers</a>. Look up later changes in the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use</a> and <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical</a> OCP searches.</p></section>
+    <section id="next"><h2>Where to read next</h2><p>This is a town-by-town records comparison, not a ranking or travel-time estimate. For a broader orientation, see the <a href="/guides/greater-portland-sebago-lakes-cannabis-guide">Greater Portland and Sebago Lakes hub</a>; for patient eligibility and first visits, start with the <a href="/learn">Consumer Guide</a>.</p></section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See our <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/western-maine-lakes-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Quick Answer</h2>
-    <p>The western Maine lakes region (Sebago Lake corridor, Route 302) is served by <strong>{totalStores} confirmed dispensary operators</strong> across Bridgton, Casco, and Windham. Smaller towns including Naples, Sebago, Raymond, and Standish have limited or no dedicated dispensaries but are served by the corridor hubs.</p>
-  </section>
-
-  <section>
-    <h2>Town-by-Town Dispensary Availability</h2>
-    {towns.map((town) => (
-      <div class="town-card">
-        <h3>{town.name}, Maine</h3>
-        <p><strong>County:</strong> {town.county}</p>
-        {town.adultUseStores.length > 0 ? (
-          <ul class="store-list">
-            {town.adultUseStores.map((store) => (
-              <li>
-                <strong>{store.name}</strong> — {store.address}
-                <br />
-                <span>{store.operator}</span>
-                {store.website && (
-                  <>
-                    <br />
-                    <a href={store.website} target="_blank" rel="noopener noreferrer nofollow" data-cta-id={`cta-referral-${store.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} data-action-id={`referral-${store.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} data-action-family="cta_navigate" data-placement-id="directory_list" data-referral-kind="dispensary" data-partner-id={store.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')} data-referral-surface="directory_list">Website</a>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="status-empty">No dedicated dispensaries currently in town limits. Residents typically shop in Bridgton, Casco, or Windham (10-30 min). See our individual town guides for the current opt-in status.</p>
-        )}
-        <p>{town.operatorNote}</p>
-      </div>
-    ))}
-  </section>
-
-  <section>
-    <h2>Regional Context</h2>
-    <p>The Sebago Lakes region spans southern Cumberland and Oxford Counties, anchored by Sebago Lake and State Route 302. Bridgton and Casco are the primary retail nodes, both clustered along Route 302 with high visibility for tourism traffic. Windham anchors the eastern edge of the corridor closer to Portland's metro area.</p>
-    <p>For operators evaluating this region: the Route 302 corridor is where cannabis retail is most established. Smaller towns like Naples, Sebago, and Raymond have seasonal demand but lack dedicated dispensaries. A delivery-based operation from Bridgton or Casco could capture significant market share across these unserved communities.</p>
-  </section>
-
-  <section>
-    <AutoRelated currentPath="/guides/western-maine-lakes-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-  </section>
-
-  <section>
-    <h2>Verification Checklist Before Choosing a Town</h2>
-    <ul>
-      <li>Confirm the town has opted in to the adult-use license type you want to operate.</li>
-      <li>Read the current municipal ordinance for buffers, caps, public-hearing requirements, and local fees.</li>
-      <li>Verify the property is not disqualified by school, childcare, residential, or shoreland <a href="/guides/maine-cannabis-zoning-requirements">zoning</a> rules.</li>
-      <li>Check the current <a href="/guides/maine-dispensary-license">OCP license</a> list again; stores can open, close, move, or change status.</li>
-      <li>Compare nearby-store density against seasonal traffic instead of relying on resident population alone.</li>
-    </ul>
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is based on verified operator records and public OCP data. Town opt-in statuses and license availability can change. Verify current status with the <a href="/guides/maine-dispensary-license">Maine OCP</a> and municipalities before making business decisions.</p>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there cannabis dispensaries in the western Maine lakes region?", a: "Yes. Bridgton has 3+ dispensaries, Casco has 2, and Windham has multiple operators. Harrison has no dispensaries (not opted in). Smaller towns like Naples, Sebago, Raymond, and Standish currently have no or very limited dispensaries but are served by nearby Bridgton and Casco options." },
-        { q: "Where can I buy cannabis near Sebago Lake?", a: "The nearest dispensaries to Sebago Lake are in Bridgton (Sweet Dirt, Canuvo) and Casco (Blue Lobster Cannabis, Landrace Cannabis Co.). Naples and Sebago residents typically drive 10-20 minutes to reach these options." },
-      ]}
-    />
-  </section>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
-
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Greater Portland and Sebago Lakes cannabis guide cluster.</strong> This town guide is one of the 18 Maine Dispensary Guides that anchor the Greater Portland and Sebago Lakes regional hub. <a href="/guides/greater-portland-sebago-lakes-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Greater Portland and Sebago Lakes regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Franklin County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/carrabassett-valley-dispensary-guide">Carrabassett Valley</a></li>
-      <li><a href="/guides/farmington-dispensary-guide">Farmington</a></li>
-      <li><a href="/guides/stratton-dispensary-guide">Stratton</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-
+  <style>
+    .reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .contents { border: 1px solid var(--color-border); border-radius: .65rem; padding: .8rem 1rem; }
+    .contents ul { margin: 0; padding-left: 1.25rem; }
+    .contents a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
