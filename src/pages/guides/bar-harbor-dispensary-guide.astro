@@ -1,155 +1,42 @@
 ---
 import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-08-11", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-12-16", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [
+  {
+    "question": "Is there a licensed adult-use store in Bar Harbor?",
+    "answer": "No active Store matched Bar Harbor in the November 30, 2026 state export. The Southwest Harbor record at 11 Seal Cove Road is in a separate town."
+  },
+  {
+    "question": "Does a caregiver registration identify a storefront?",
+    "answer": "No. A caregiver registration is different from a medical dispensary registration, and a blank retail-town field does not establish walk-in access."
+  },
+  {
+    "question": "Can I bring marijuana into Acadia?",
+    "answer": "The National Park Service says possession and use are prohibited in Acadia National Park."
+  }
+];
 ---
-<CityGuide
-  title="Bar Harbor, ME Dispensaries (2026): Rec & Medical"
-  description="Bar Harbor dispensary options: 420 Mules (medical delivery), The Meristem rec 12 mi, Snare Creek Farms medical 16 mi. Near Acadia. Verified 2026-08-11." heroImage="/images/heroes/bar-harbor-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header">
-    <h1>Bar Harbor, ME Dispensary Guide</h1>
-    <p class="subtitle">The Meristem, 420 Mules & the Mount Desert Island cannabis market</p>
-  </div>
-
-  <p class="answer-capsule">Exact options near Bar Harbor, with license status checked against the OCP rosters: <strong>420 Mules</strong> — a registered medical caregiver serving MDI patients by delivery (no adult-use storefront license). <strong>The Meristem</strong> — Mount Desert Island's only licensed adult-use (21+) store, at 11 Seal Cove Rd in Southwest Harbor, about 12 mi / 20 min from Bar Harbor. <strong>Snare Creek Farms</strong> — a medical dispensary at 211 Bar Harbor Rd in Trenton, about 16 mi away on the drive from Ellsworth. All three sit within about 30 minutes of Acadia's Hulls Cove entrance. Bring government-issued photo ID for adult-use purchases; medical-only stores require an MMMP card. Confirm hours before visiting.</p>
-
-  <style>
-    .answer-capsule {
-      margin: 1.5rem 0 2rem;
-      padding: 1.25rem 1.5rem;
-      border-left: 4px solid var(--color-primary);
-      border-radius: 0 0.75rem 0.75rem 0;
-      background: color-mix(in oklab, var(--color-soft-green) 8%, transparent);
-      line-height: 1.65;
-      font-size: 1.03rem;
-    }
-  </style>
-
-  <section class="fact-box">
-    <h2>Bar Harbor Cannabis Quick Facts</h2>
-    <table aria-label="Bar Harbor cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Statewide yes — but Bar Harbor itself has NOT authorized adult-use retail: voters rejected citizen-initiated retail ordinances at town meeting in June 2022 and again in November 2022, and OCP records no retail authorization. The island's licensed rec store is The Meristem in Southwest Harbor</td></tr>
-        <tr><td><strong>Stores serving Bar Harbor</strong></td><td>420 Mules (medical caregiver, delivery); The Meristem (rec + medical, Southwest Harbor ~12 mi); Snare Creek Farms (medical, Trenton ~16 mi); The Happier Choice (medical caregiver, Trenton)</td></tr>
-        <tr><td><strong>Population</strong></td><td>5,089 (2020 Census); 5,352 est. 2025 — U.S. Census Bureau</td></tr>
-        <tr><td><strong>Acadia NP Visitors</strong></td><td>3.96 million recreation visits in 2024 — 7th most-visited NPS unit (National Park Service)</td></tr>
-        <tr><td><strong>County</strong></td><td>Hancock County</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Bar Harbor & Mount Desert Island</h2>
-
-    <h3>420 Mules — medical caregiver (delivery)</h3>
-    <p><strong>Phone:</strong> (207) 801-0839<br>
-    <strong>Registration:</strong> Maine medical caregiver — Michael J. Adelmann, dba 420 Mules (OCP caregiver roster, active through Jan 2027)<br>
-    <strong>Type:</strong> Medical (MMMP patients) — no adult-use store license in the OCP roster</p>
-    <p><a href="/guides/420-mules-bar-harbor">420 Mules</a> is a registered Maine medical cannabis caregiver serving the Bar Harbor / Mount Desert Island area. The operator's own site describes the business as delivery of medicinal cannabis to registered patients; the OCP adult-use roster shows no storefront retail license, so walk-in recreational shopping is not something to count on. Some directories list a 224 Main St address, but hours and walk-in status are unverified — call or text 207-801-0839 before making the trip.</p>
-    <p><strong>Visit:</strong> <a href="https://www.420mules.com/" data-cta-id="cta-referral-420-mules-bar-harbor" data-action-id="referral-420-mules-bar-harbor" data-action-family="cta_navigate" data-placement-id="city_guide" data-referral-kind="dispensary" data-partner-id="420-mules" data-referral-surface="city_guide">420mules.com</a></p>
-
-    <h3>The Meristem — Southwest Harbor (the island's licensed adult-use store)</h3>
-    <p><strong>Address:</strong> 11 Seal Cove Road, Southwest Harbor, ME 04679<br>
-    <strong>Phone:</strong> (207) 244-8789<br>
-    <strong>Hours:</strong> Tue–Sat 10am–6pm (closed Sun–Mon; confirm before visiting)<br>
-    <strong>Type:</strong> Recreational (21+) and Medical — cash only, ATM on site<br>
-    <strong>License:</strong> OCP adult-use store AMS600 (Meristem, LLC), active through Jun 2027</p>
-    <p>The Meristem is on Mount Desert Island but in the town of <strong>Southwest Harbor</strong>, about 12 miles and a 20-minute drive from downtown Bar Harbor. Per the OCP adult-use roster it is the only active licensed adult-use store in Hancock County, and per the operator it was the first recreational retail shop in the county. Check in with valid ID at the side window. The location suits the quieter western side of the island and the Bass Harbor Head Light area — and it is roughly 26 minutes from the Hulls Cove visitor center.</p>
-    <p><strong>Visit:</strong> <a href="https://themeristem.com/" data-cta-id="cta-referral-the-meristem-bar-harbor" data-action-id="referral-the-meristem-bar-harbor" data-action-family="cta_navigate" data-placement-id="city_guide" data-referral-kind="dispensary" data-partner-id="the-meristem" data-referral-surface="city_guide">themeristem.com</a></p>
-
-    <h3>Snare Creek Farms — Trenton (medical)</h3>
-    <p><strong>Address:</strong> 211 Bar Harbor Rd, Trenton, ME 04605 (directories add Suite 3)<br>
-    <strong>Phone:</strong> (207) 412-0209<br>
-    <strong>Hours:</strong> Mon–Sat 10am–6pm, Sun 10am–4pm (per snarecreekcannabis.com; confirm before visiting)<br>
-    <strong>Type:</strong> Medical (MMMP) — a valid medical ID is required<br>
-    <strong>License:</strong> Registered medical caregiver (OCP roster, active through Dec 2026); adult-use application AMS1850 is still Pending Conditional, so no recreational sales yet</p>
-    <p>Snare Creek Farms sits just over the mainland bridge from Mount Desert Island — about 16 miles and 27 minutes from downtown Bar Harbor — making it the first dispensary drivers encounter coming from the Ellsworth / US-1 corridor. Founded by an Air Force veteran and retired lobster-boat captain after 14 years as medical caregivers, it stocks indoor flower, concentrates, edibles, cartridges, and distillate from 17 vendors statewide. Its own site is explicit: this is a medical cannabis dispensary.</p>
-
-    <h3>The Happier Choice — Trenton (medical caregiver)</h3>
-    <p><strong>Type:</strong> Medical (MMMP) — registered caregiver retail in Trenton (OCP caregiver roster: Judson M. Strang, dba The Happier Choice, active through Jan 2027)<br>
-    <strong>Location:</strong> Bar Harbor Road, Trenton — local news reporting (May 2026) identifies it as a medicinal cannabis store on the Bar Harbor Road; directories list 169 Bar Harbor Rd</p>
-    <p>A second medical option on the Trenton corridor for patients heading to the island. Confirm hours and address directly before visiting.</p>
-  </section>
-
-  <Callout title="Acadia Tourism Funnel" type="passion">
-    Acadia National Park logged 3.96 million recreation visits in 2024 (NPS), with the vast majority funneling through Bar Harbor in the summer. For a cannabis operator, the strategic question is location along that funnel: a Trenton storefront captures cars crossing the bridge, a Main Street location captures foot traffic already in Bar Harbor, and a store out on ME-3 toward the park entrance captures the final-mile flow. Today the funnel is covered by licensed players: The Meristem holds the island's only active adult-use license, Snare Creek Farms and The Happier Choice hold the Trenton medical corridor, and 420 Mules serves island medical patients by delivery. The gap — an active adult-use license in Bar Harbor proper, where voters rejected retail ordinances twice in 2022 — is the open commercial question.
-  </Callout>
-
-  <section>
-    <h2>Bar Harbor's Market Context</h2>
-    <p>Bar Harbor's year-round population — 5,089 at the 2020 Census and an estimated 5,352 in 2025 — is dwarfed by the seasonal flow: Acadia is one of the ten most-visited national parks in the United States, and Bar Harbor is the gateway community for nearly all of that traffic. The town's compact downtown and walkable Main Street make it an unusually strong cannabis retail market during the May–October season.</p>
-    <p>For operators, Bar Harbor is a different market from Ellsworth about 22 miles west (roughly 40 minutes on US-3/US-1). Ellsworth functions as a year-round regional hub for Hancock County; Bar Harbor is a compressed, high-intensity seasonal market. The town has NOT authorized adult-use retail — voters rejected citizen-initiated retail ordinances in June 2022 and November 2022 — and the OCP roster (2026-07-01) shows no active adult-use store license in Bar Harbor itself. The island's licensed rec sales happen at The Meristem in Southwest Harbor, while the town's own cannabis presence is the medical side (420 Mules delivery). Across the bridge, Trenton's Snare Creek and The Happier Choice serve the mainland side of the same customer base with medical access, and together the locations form the Mount Desert Island / Acadia cannabis corridor.</p>
-    <p>Ellsworth's medical cluster gives patients a mainland fallback: Curaleaf Ellsworth (formerly Maine Organic Therapy, OCP registered dispensary DSP105) and Main Street Medical Caregivers, plus the River Rise adult-use store in nearby Bucksport (159 US Route 1, active per the OCP roster). For tourists, the practical question is whether to stop in Trenton (closer to the highway) or push on to The Meristem on the island (closer to where most visitors stay). Many visitors hit both, just as they hit multiple restaurants and shops on the same trip.</p>
-  </section>
-
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Downeast, Acadia and Aroostook cannabis guide cluster.</strong> This town guide is one of the 24 Maine Dispensary Guides that anchor the Downeast, Acadia and Aroostook regional hub. <a href="/guides/downeast-acadia-aroostook-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Downeast, Acadia and Aroostook regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Hancock County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/bucksport-dispensary-guide">Bucksport</a></li>
-      <li><a href="/guides/ellsworth-dispensary-guide">Ellsworth</a></li>
-      <li><a href="/guides/southwest-harbor-dispensary-guide">Southwest Harbor</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/bar-harbor-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there cannabis dispensaries in Bar Harbor, Maine?", a: "420 Mules is a registered medical caregiver serving Bar Harbor by delivery (no licensed storefront). For a licensed adult-use store, The Meristem in Southwest Harbor (11 Seal Cove Rd) is about 12 mi away. Medical-only options across the bridge in Trenton include Snare Creek Farms (211 Bar Harbor Rd) and The Happier Choice." },
-        { q: "What is the closest dispensary to Acadia National Park?", a: "The Meristem (11 Seal Cove Rd, Southwest Harbor) is the closest licensed adult-use store to Acadia — about 26 minutes from the Hulls Cove visitor center. Snare Creek Farms in Trenton is about 24 minutes away but is medical-only (MMMP card required). Note that cannabis remains illegal inside Acadia: it is federal land." },
-        { q: "Does Bar Harbor allow recreational cannabis?", a: "No — not locally. Maine legalized adult-use retail statewide, but Bar Harbor has not authorized it: voters rejected citizen-initiated retail ordinances at town meeting in June 2022 and again in November 2022, and the OCP records no retail authorization for the town. The nearest licensed recreational sales on Mount Desert Island are at The Meristem in Southwest Harbor; 420 Mules serves the town as a medical delivery caregiver." },
-        { q: "Is 420 Mules in Bar Harbor recreational or medical?", a: "Medical. 420 Mules is a registered Maine medical cannabis caregiver (OCP caregiver roster: Michael J. Adelmann, dba 420 Mules, active through January 2027) delivering to registered MMMP patients. It holds no adult-use retail license in the OCP roster, so recreational walk-in sales are not available." },
-        { q: "Do you need a medical card to buy cannabis near Bar Harbor?", a: "It depends on the store. The Meristem serves anyone 21+ with valid government-issued photo ID — no card needed. The medical-only stores (Snare Creek Farms and The Happier Choice in Trenton, and 420 Mules delivery) require a Maine medical cannabis card or a visiting-patient credential from a reciprocity state." },
-        { q: "Can you buy cannabis in Bar Harbor without a Maine ID?", a: "Yes. Any valid government-issued photo ID proving you are 21+ works — an out-of-state driver's license or passport is accepted for recreational purchases at The Meristem. Maine residency is not required to buy adult-use cannabis." },
-        { q: "Are Bar Harbor area dispensaries open year-round?", a: "Yes, the stores in this guide operate year-round, but hours shift with the tourism calendar and are worth confirming before a visit: The Meristem posts Tue–Sat 10am–6pm (closed Sun–Mon), Snare Creek Farms posts Mon–Sat 10am–6pm and Sun 10am–4pm, and 420 Mules delivery hours are set by appointment." },
-        { q: "Can you consume cannabis in Acadia National Park?", a: "No. Acadia is federal land managed by the National Park Service, and cannabis remains illegal under federal law regardless of Maine's state rules. Consumption is prohibited throughout the park; use is limited to private property where the owner permits it." },
-        { q: "What are the cannabis possession limits in Bar Harbor?", a: "Maine's statewide adult-use limits apply: up to 2.5 ounces of cannabis, or 2.5 ounces of a combination of cannabis and concentrate including no more than 10 grams of concentrate (28-B M.R.S. §1501(1)(B)). Public consumption is prohibited statewide." },
-        { q: "Is there cannabis delivery in Bar Harbor?", a: "For medical patients, yes — 420 Mules is a registered caregiver delivering to MMMP patients in the Bar Harbor / MDI area. Adult-use delivery availability changes; check directly with The Meristem or the OCP's current adult-use rules before relying on it." },
-        { q: "What is Bar Harbor, Maine known for?", a: "Bar Harbor is a coastal Hancock County town of 5,089 residents at the 2020 Census (5,352 est. 2025) on Mount Desert Island. It is the primary gateway community for Acadia National Park, which logged 3.96 million recreation visits in 2024 — Maine's most-visited tourism market." },
-        { q: "How far are Ellsworth dispensaries from Bar Harbor?", a: "Ellsworth is about 22 miles west of Bar Harbor on US-3/US-1 (roughly a 40-minute drive). It adds two medical options — Curaleaf Ellsworth (formerly Maine Organic Therapy) and Main Street Medical Caregivers — plus the River Rise adult-use store in nearby Bucksport, for broader selection than the island and Trenton stores." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary hours, product availability, and policies can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-08-11</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP adult-use licensee roster (2026-07-01), the OCP registered-caregiver roster (2026-06-01), each operator's own website, and U.S. Census Bureau / NPS figures. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+<CityGuide title="Bar Harbor, Maine Dispensary Guide" description="No active adult-use Store or registered medical dispensary matched Bar Harbor in the November 30 state exports. Nearby towns have separate records." heroImage="/images/heroes/bar-harbor-dispensary-guide.jpg" article={article} topics={topics}>
+<div class="reading">
+<header><h1>Bar Harbor, Maine Dispensary Guide</h1><p>No active adult-use Store or registered medical dispensary matched Bar Harbor in the November 30 state exports. Nearby towns have separate records.</p><p>Updated <time datetime="2026-12-16">December 16, 2026</time>.</p></header>
+<nav class="contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#bar-harbor-records">What the state lists in Bar Harbor</a></li><li><a href="#nearby">Southwest Harbor, Trenton and Ellsworth</a></li><li><a href="#acadia">Acadia and visitor rules</a></li><li><a href="#hub-cross-links">Read next</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+<section id="bar-harbor-records"><h2>What the state lists in Bar Harbor</h2><p>In the November 30, 2026 files, no active adult-use Store, active registered medical dispensary or active caregiver record with Bar Harbor as its retail town matched. The medical file does list 420 Mules as an active caregiver, but its retail-town field is blank. That is not evidence of a public storefront or current delivery coverage. See the <a href="/guides/420-mules-bar-harbor">420 Mules record profile</a>.</p><p>Sources: <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use licenses</a>, <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishments</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver registrations</a>. Check the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities">OCP opt-in tracker</a> separately from license records. Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec401.html">28-B M.R.S. §401</a>, local authorization and state licensure are separate questions. This roster check is not a finding about permitted uses in every Bar Harbor zoning district.</p></section>
+<section id="nearby"><h2>Southwest Harbor, Trenton and Ellsworth</h2><ul><li><strong>Southwest Harbor:</strong> Meristem, LLC was listed as an active adult-use Store at 11 Seal Cove Road (AMS600). The license does not verify current hours or medical sales.</li><li><strong>Trenton:</strong> Snare Creek Farms (CGR25170) and The Happier Choice (CGR25375) were active caregiver retail-town records, not registered dispensaries. Snare Creek’s separate adult-use Store application (AMS1850) was pending conditional, not an active Store license.</li><li><strong>Ellsworth:</strong> DSP105 was an active medical dispensary registration; Main Street Medical appeared separately as a caregiver registration (CGR27609). See the <a href="/guides/ellsworth-dispensary-guide">Ellsworth guide</a>.</li></ul><p>Check current status in the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use lookup</a> or <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical lookup</a> and confirm address and hours before relying on a listing.</p></section>
+<section id="acadia"><h2>Acadia and visitor rules</h2><p>The <a href="https://www.nps.gov/acad/planyourvisit/park-rules-and-regulations.htm">National Park Service’s Acadia rules</a> say marijuana possession and use are prohibited in the park. An out-of-state medical credential does not change park rules.</p><p>Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">Maine’s adult-use store rules</a>, bring acceptable photo ID showing you are 21 or older. For the medical program, check Maine’s <a href="/guides/maine-out-of-state-patient-reciprocity">visiting-patient rules</a>: visiting patients need a valid medical credential and matching-jurisdiction photo ID from a jurisdiction Maine recognizes.</p></section>
+<section id="hub-cross-links"><h2>Read next</h2><p>See the <a href="/guides/southwest-harbor-dispensary-guide">Southwest Harbor guide</a>, <a href="/guides/bucksport-dispensary-guide">Bucksport guide</a> and <a href="/guides/downeast-acadia-aroostook-cannabis-guide">Downeast and Aroostook regional guide</a>.</p></section>
+<section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+<p>Informational only. See our <a href="/about/corrections">corrections log</a>.</p>
+<AutoRelated currentPath="/guides/bar-harbor-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
+</div>
+<style>
+.reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+.contents { border: 1px solid var(--color-border); border-radius: .65rem; padding: .8rem 1rem; }
+.contents ul { margin: 0; padding-left: 1.25rem; }
+.contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+section { scroll-margin-top: 7rem; }
+</style>
 </CityGuide>
