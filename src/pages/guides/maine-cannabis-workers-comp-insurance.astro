@@ -1,246 +1,59 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
-import Callout from '../../components/Callout.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", publishDate: "2026-01-19", modifiedDate: "2026-06-07", section: "Operations & Technology" };
+const article = { publishDate: "2026-01-19", modifiedDate: "2026-12-16",  author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", section: "Operations & Technology" };
 const topics = ["finance"];
 export const title = "Workers Compensation & HR";
-
-const workersCompFaqs = [
-  { question: "Is workers compensation insurance required for Maine cannabis businesses?", answer: "Yes. Workers comp is mandatory for all Maine employers regardless of industry. Your cannabis dispensary must carry workers compensation coverage from the moment you hire your first employee. Operating without it is illegal and exposes you to significant liability." },
-  { question: "How does Section 280E affect cannabis business deductions for payroll?", answer: "IRC Section 280E prohibits cannabis businesses from deducting normal business expenses at the federal level. However, Maine allows state-level deductions for normal business expenses including payroll. This means your workers comp premiums and employee wages are deductible on Maine state taxes even though they may not be federally deductible." },
-  { question: "What happens if an employee gets injured at my Maine dispensary?", answer: "Without workers comp coverage, you pay all medical costs and lost wages from your own pocket. With proper coverage, your insurance handles these costs. Maine law requires employers to carry specific coverage limits. Failure to maintain coverage can result in fines and potential license review by OCP." }
+const faqs = [
+  {
+    "question": "Who files a First Report of Injury with the Board?",
+    "answer": "The employer generally reports an injury that caused a lost day of work within seven days of notice or knowledge. The employee should promptly tell the employer about the injury."
+  },
+  {
+    "question": "Does a 1099 decide if a worker is covered?",
+    "answer": "No. Maine workers’ compensation law looks at the facts of the working relationship under the statutory test."
+  }
 ];
-const faqPageJsonLd = JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is workers compensation insurance required for Maine cannabis businesses?","acceptedAnswer":{"@type":"Answer","text":"Yes. Workers comp is mandatory for all Maine employers regardless of industry. Your cannabis dispensary must carry workers compensation coverage from the moment you hire your first employee. Operating without it is illegal and exposes you to significant liability."}},{"@type":"Question","name":"How does Section 280E affect cannabis business deductions for payroll?","acceptedAnswer":{"@type":"Answer","text":"IRC Section 280E prohibits cannabis businesses from deducting normal business expenses at the federal level. However, Maine allows state-level deductions for normal business expenses including payroll. This means your workers comp premiums and employee wages are deductible on Maine state taxes even though they may not be federally deductible."}},{"@type":"Question","name":"What happens if an employee gets injured at my Maine dispensary?","acceptedAnswer":{"@type":"Answer","text":"Without workers comp coverage, you pay all medical costs and lost wages from your own pocket. With proper coverage, your insurance handles these costs. Maine law requires employers to carry specific coverage limits. Failure to maintain coverage can result in fines and potential license review by OCP."}}]});
-
 ---
-
-<Layout
-  title="Maine Cannabis Worker Comp"
-  description="Maine cannabis workers comp guide covering WC insurance requirements, employee authorization, and HR best practices for dispensary owners."
-  heroImage="/images/heroes/maine-cannabis-workers-comp-insurance.jpg"
-  article={article}
-  topics={topics}
->
-  <style>
-
-  article { max-width: 720px; margin: 0 auto; }
-  .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
-  section { margin-bottom: 2rem; }
-  section h2, section h3 { margin-top: 1.5rem; }
-  section h2:first-child { margin-top: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-  th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-  th { background: var(--color-background); }
-  ul { padding-left: 1.5rem; }
-  li { margin-bottom: 0.5rem; }
-  .disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; margin-top: 2rem; color: var(--color-disclaimer-text); }
-  .further-reading { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1.5rem; border-radius: 1rem; margin-top: 3rem; }
-  .further-reading h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); }
-  .fact-box h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box table { margin: 0; }
-
-</style>
-<article>
-    <div class="article-header">
-      <h1>Workers Compensation & HR</h1>
-      <p class="subtitle">Building your cannabis team the right way in Maine</p>
-    </div>
-
-    <section class="fact-box">
-      <h2>What Maine Law Requires</h2>
-      <table aria-label="Maine cannabis workers comp requirements">
-        <caption>Workers compensation and HR requirements for Maine cannabis businesses</caption>
-        <thead><tr><th scope="col">Requirement</th><th scope="col">Details</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Workers Comp</strong></td><td>Required for all Maine employers</td></tr>
-          <tr><td><strong>Employee Permits</strong></td><td>OCP-issued worker permits required</td></tr>
-          <tr><td><strong>Background Checks</strong></td><td>State and federal criminal checks</td></tr>
-          <tr><td><strong>Training</strong></td><td>Responsible Vendor training within 90 days</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Worker Classification: Employees vs Independent Contractors</h2>
-      <p>Maine law requires all employers to carry workers compensation for their employees. The first step is determining who counts as an employee versus an independent contractor.</p>
-      <p>In Maine, a worker is an employee if the business controls how and when they work. This applies to most dispensary staff. This includes budtenders, security, and managers.</p>
-      <p>The Maine Workers Compensation Board oversees these classifications. They can assess penalties if employers misclassify workers.</p>
-      <p>Independent contractors have more autonomy. They control their own schedule. They control their method of work. They typically provide their own equipment.</p>
-      <p>Many cannabis businesses incorrectly classify workers as contractors. They should carry workers comp coverage instead. Penalties for misclassification can be severe. These include back payments and fines. The Office of Cannabis Policy may also review your license.</p>
-      <p>If you are unsure about a worker classification, get help. Talk to a Maine-licensed insurance broker or employment attorney.</p>
-    </section>
-
-    <section>
-      <h2>What Workers Compensation Covers</h2>
-      <p>Your workers comp policy covers medical expenses. It also covers lost wages if an employee gets hurt on the job.</p>
-      <p>Budtenders lift heavy inventory. Security staff handle tense situations. These are real risks in a dispensary. Without coverage, you pay these costs out of pocket. One workplace injury can threaten your business.</p>
-      <p>Cannabis industry claims often involve back injuries. These come from inventory handling. Repetitive point-of-sale tasks also cause injuries. Stress-related incidents require medical attention too.</p>
-      <p>The policy covers emergency room visits. It covers specialist care. It covers physical therapy. It covers medications for the injury.</p>
-      <p>Wage replacement starts after a three-day waiting period. If an employee cannot work for more than seven days, they get disability benefits. These help replace lost wages.</p>
-    </section>
-
-    <Callout title="Shop Early" type="tip">
-      Cannabis businesses face higher workers comp rates than many industries. Start getting quotes 3-4 months before you plan to hire. Some insurers avoid cannabis entirely. Look for carriers that specifically serve the industry.
-    </Callout>
-
-    <section>
-      <h2>Maine-Specific Requirements</h2>
-      <p>Maine requires all employers to carry workers compensation insurance. Cannabis businesses are not exempt. This applies whether you have one employee or fifty.</p>
-      <p>The Maine Workers Compensation Board administers these requirements. They handle disputes. They also set the official rate guidelines that insurers must follow.</p>
-      <p>Key requirements for Maine cannabis employers:</p>
-      <ul>
-        <li>Cover all employees from day one of employment</li>
-        <li>Pay for all work-related medical expenses</li>
-        <li>Provide wage replacement during recovery</li>
-        <li>Include employers liability coverage</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Cost Factors and Rate Differences</h2>
-      <p>Cannabis businesses face higher workers comp rates than many industries. This is because Maine insurance guidelines put dispensary and cultivation staff in higher-risk categories.</p>
-      <p>Several factors determine your actual rate. Your payroll size is the primary driver. The nature of the work matters too.</p>
-      <p>Cultivation facilities see higher rates than retail dispensaries. This is due to the physical demands of growing. Security roles also fall into higher risk categories.</p>
-      <p>Location affects rates as well. Portland-area businesses often face different rates than operators in rural Maine.</p>
-      <p>Your claims history plays a big role. If your business has prior claims, expect higher renewals. Businesses with clean records can often get better rates.</p>
-      <table>
-        <thead>
-          <tr><th>Category</th><th>Estimated Cost</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Entry-Level Dispensary</td><td>$3,000-5,000/year</td></tr>
-          <tr><td>Mid-Size with Cultivation</td><td>$6,000-12,000/year</td></tr>
-          <tr><td>Large Facility or Retail Chain</td><td>$10,000-25,000 per year</td></tr>
-          <tr><td>HR Software</td><td>$500-2,000/year</td></tr>
-          <tr><td>Training Programs</td><td>$1,000-5,000</td></tr>
-          <tr><td>Background Checks</td><td>$50-100/employee</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Employee Permits (OCP)</h2>
-      <p>Every employee at a Maine cannabis business needs an OCP-issued worker permit. This is separate from your facility license. Applications go through Maine's licensing portal.</p>
-      <p>Permit processing takes 2-4 weeks. Do not let anyone work without a valid permit. This is a common compliance violation for new operators.</p>
-    </section>
-
-    <Callout title="Permit Timeline" type="warning">
-      Do not schedule an employee's first day until their permit application is submitted and acknowledged. Let them start work only after you have confirmation the permit is in process. Working without a valid permit is a license violation.
-    </Callout>
-
-    <section>
-      <h2>Filing a Workers Compensation Claim</h2>
-      <p>If an employee gets injured at work, act quickly. Maine law requires employers to report workplace injuries within seven days.</p>
-      <p>The claims process starts when an employee tells their supervisor about an injury. Once you know, complete an employers first report of injury form. Your insurance carrier will assign a claims adjuster. This person handles medical payments and wage replacement.</p>
-      <p>Maine uses a managed care organization network for workers comp medical benefits. Employees may need to see approved providers for treatment.</p>
-      <p>Keep records of all workplace incidents, even minor ones. These records help if a later claim comes up.</p>
-      <p>If a claim is disputed, the Maine Workers Compensation Board can help. They mediate disputes. Most claims resolve without formal hearings.</p>
-    </section>
-
-    <section>
-      <h2>Building Your HR Foundation</h2>
-      <p>Strong HR practices protect your business and your team. Here is what you need:</p>
-
-      <h3>Employee Handbook</h3>
-      <p>Your handbook sets expectations. It covers hours, pay, and time off. It also covers conduct and compliance procedures. Give every new hire a copy on their first day.</p>
-
-      <h3>Job Descriptions</h3>
-      <p>Write clear descriptions for every role. Budtender, security, and manager each have different duties. Each role also has different compliance responsibilities.</p>
-
-      <h3>Training Records</h3>
-      <p>Keep records of every training session. OCP audits look for documentation. Track completion dates. Track topics covered. Track signatures.</p>
-    </section>
-
-    <section>
-      <h2>Creating a Workplace People Want to Stay In</h2>
-      <p>Turnover in cannabis retail is high. Burnout is common. Retention starts with treating your team well from day one.</p>
-      <ul>
-        <li>Pay competitive wages for your market</li>
-        <li>Build predictable schedules</li>
-        <li>Train thoroughly so staff feel confident</li>
-        <li>Address problems early</li>
-        <li>Recognize good work publicly</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Key Takeaways</h2>
-      <ul>
-        <li>Workers comp insurance is mandatory for all Maine cannabis employers</li>
-        <li>Premiums range from $3,000 to $10,000 yearly</li>
-        <li>Every employee needs an OCP worker permit before starting work</li>
-        <li>Start permit applications 3-4 weeks before the hire date</li>
-        <li>Keep training records for OCP audits</li>
-        <li>Invest in retention to reduce turnover costs</li>
-      </ul>
-    </section>
-
-
-
-
-
-
-
-
-
-  <section class="further-reading">
-    <h2>External Resources</h2>
-    <ul>
-        <li><a href="https://www.maine.gov/sos/" target="_blank" rel="noopener noreferrer">Maine sos/</a></li>
-        <li><a href="https://www.maine.gov/dps/" target="_blank" rel="noopener noreferrer">Maine DPS/</a></li>
-    </ul>
-  </section>
-  <section class="disclaimer">
-      <p><em>This is for informational purposes only. Consult a licensed insurance broker and employment attorney for advice specific to your situation.</em></p>
-    </section>
-  <section>
-    <h2>Maine Workers Compensation Rates for Cannabis Operations</h2>
-    <p>Workers compensation rates for Maine cannabis businesses vary based on job classifications, claims history, and the specific activities employees perform. Dispensary retail operations typically fall in lower-risk classifications, while cultivation and extraction facilities involve higher-risk activities that command higher premiums.</p>
-    <p>The Maine Workers Compensation Act requires all employers to carry coverage, with limited exceptions for certain small business owners. Cannabis businesses cannot opt out of coverage even if employees sign waivers. The mandatory nature of this coverage means every dispensary, cultivation facility, and extraction operation in Maine must budget for workers comp as a fixed operating cost.</p>
-    <p>Rate factors specific to cannabis operations include the classification of budtenders and floor staff, which some insurers assign to retail clerk categories with moderate rates. Cultivation workers may fall into agricultural classifications with different rate structures. Extraction technicians often qualify for manufacturing classifications with higher rates reflecting the equipment and chemicals involved.</p>
-    <p>Discount opportunities exist for businesses with strong safety records and documented training programs. Completing workplace safety certifications and implementing formal accident prevention protocols can reduce premiums by 10-20%. Some insurers offer returns on experience modifications if you maintain claim-free periods. Your insurance broker should identify every available discount before quoting coverage.</p>
-  </section>
-  <section>
-    <h2>Finding Cannabis-Friendly Insurers in Maine</h2>
-    <p>Not all insurance carriers will write workers compensation policies for cannabis businesses. Maine's Schedule N classification for controlled substances creates complications that many mainstream insurers avoid. Finding carriers willing to cover cannabis requires targeting specialized brokers and understanding which companies have active appetite for cannabis risk.</p>
-    <p>Start by asking cannabis industry associations for carrier recommendations. The Maine Cannabis Industry Association maintains relationships with insurers who serve the market. Other operators can provide direct referrals to agents who have placed coverage for similar operations. These referrals save time because they identify brokers who already understand cannabis business models.</p>
-    <p>Commercial lines insurers with cannabis programs in Maine include some regional carriers and specialty田园 insurers. Ask potential brokers specifically whether they have placed cannabis workers compensation in Maine and request references from those placements. Brokers who have only marketed to other industries may lack the carrier relationships needed to place your coverage.</p>
-    <p>Policy cost comparisons should account for coverage differences, not just premium amounts. Some policies include workplace safety program discounts that others do not. Some carry additional coverage for employee training reimbursement or replacement cost benefits that reduce your exposure. A lower-premium policy with narrower coverage may cost more in the long run if a claim falls outside the policy terms.</p>
-  </section>
-  <section>
-    <h2>The Claims Process for Maine Cannabis Operations</h2>
-    <p>When an employee gets injured on the job, the claims process determines how quickly they receive benefits and how much your premiums increase. Understanding the process helps you support employees while protecting your business from unnecessary cost increases.</p>
-    <p>Report injuries immediately to your insurance carrier. Maine law requires employers to report workplace injuries within seven days of learning about the injury. Delayed reporting complicates claims handling and may trigger penalties. Your broker should provide clear reporting procedures and emergency contact numbers for claims notification.</p>
-    <p>Medical provider selection matters in Maine workers comp claims. Employees can choose their own medical provider for work injuries, but employers can direct them to a company-approved panel after the first visit. Documenting the initial treatment and following up on return-to-work status keeps claims from lingering open indefinitely.</p>
-    <p>Return-to-work programs reduce long-term claim costs significantly. An employee who sits idle after a minor injury often develops chronic pain issues that extend benefits. Assigning modified duty during recovery keeps the employee engaged and reduces the total claim payout. Document all return-to-work offers in writing to demonstrate good-faith efforts if disputes arise.</p>
-    <p>Claim dispute resolution in Maine goes through the Workers Compensation Board. If an employee challenges your carrier's benefit decisions, the case goes to administrative hearings. These proceedings follow specific timelines and procedural rules. Having an attorney experienced in workers comp matters before disputes arise saves significant stress and potential liability.</p>
-  </section>
-  <section>
-    <h2>Managing Premium Increases After Claims</h2>
-    <p>Workers compensation premiums increase after claims, but the impact depends on claim severity, your experience modification factor, and how aggressively you manage the claims process. Understanding these factors helps you mitigate increases and budget for eventual adjustments.</p>
-    <p>Experience modification factors adjust your base premium rate based on your claims history relative to industry averages. A factor above 1.0 means your claims history is worse than average and you pay higher rates. Factors below 1.0 reflect better-than-average performance and generate credits against your premium. Small claims handled quickly with minimal lost time have minimal effect on your modification factor.</p>
-    <p>Working with a return-to-work coordinator through your insurance carrier reduces claim costs by keeping employees productive during recovery. Many carriers provide this service at no additional charge. Using it consistently demonstrates commitment to minimizing claim impacts and supports future premium negotiations.</p>
-    <p>Safety program investments reduce future claims probability. Implementing formal safety training, posting safety procedures, and documenting employee completion of safety certifications creates a record that supports coverage negotiations. Insurers reward documented safety cultures with lower rates and better policy terms.</p>
-  </section>
-
-  <section class="further-reading">
+<Layout title="Maine Cannabis Workers’ Compensation and HR" description="What Maine cannabis workers can do after an injury, and what employers should verify before hiring." heroImage="/images/heroes/maine-cannabis-workers-comp-insurance.jpg" article={article} topics={topics}>
+  <article>
+    <header>
+      <h1>Maine Cannabis Workers’ Compensation and HR</h1>
+      <p>What Maine cannabis workers can do after an injury, and what employers should verify before hiring.</p>
+      <p class="review-date">Updated <time datetime="2026-12-16">December 16, 2026</time></p>
+    </header>
+    <nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#after-an-injury">If you’re hurt at work</a></li><li><a href="#cover-your-staff">What employers should have in place</a></li><li><a href="#classification">A job title or a 1099 does not decide coverage</a></li><li><a href="#separate-obligations">Keep hiring and insurance checks separate</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
+    <section id="after-an-injury"><h2>If you’re hurt at work</h2>
+<p>Get emergency care if needed and tell your employer or supervisor promptly. <a href="https://legislature.maine.gov/legis/statutes/39-A/title39-Asec301.html">39-A M.R.S. §301</a> generally requires notice within 60 days for injuries on or after January 1, 2020, subject to statutory exceptions. Give the time, place, cause and nature of the injury and keep a copy of what you reported.</p><p>Ask for a copy of the First Report of Injury and the insurer’s contact information. Under <a href="https://legislature.maine.gov/legis/statutes/39-A/title39-Asec303.html">39-A M.R.S. §303</a>, an injury that causes a lost day of work generally triggers a report to the Maine Workers’ Compensation Board within seven days of employer notice or knowledge. That filing is the employer’s responsibility, not a substitute for your notice.</p><p>See the <a href="https://www1.maine.gov/wcb/employees.html">Board’s injured employee guide</a> for next steps, including help if the claim is disputed. Do not wait until the notice deadline to ask what applies to your case.</p>
+</section>
+<section id="cover-your-staff"><h2>What employers should have in place</h2>
+<p>Most Maine employers must secure workers’ compensation, either through a policy or approved self-insurance. Read <a href="https://legislature.maine.gov/legis/statutes/39-A/title39-Asec401.html">39-A M.R.S. §401</a> for exceptions and <a href="https://legislature.maine.gov/legis/statutes/39-A/title39-Asec403.html">39-A M.R.S. §403</a> for securing coverage. Don’t assume that a retail shop or production facility qualifies for an agriculture exception based on the product it handles.</p><p>Before hiring, confirm the named employer, locations and job duties with the carrier. Keep policy and insurer contact information accessible, designate someone to handle injury reports, and review what to do if a worker misses work.</p>
+</section>
+<section id="classification"><h2>A job title or a 1099 does not decide coverage</h2>
+<p>The workers’ compensation definition of “employee” and the independent contractor test are in <a href="https://legislature.maine.gov/legis/statutes/39-A/title39-Asec102.html">39-A M.R.S. §102</a>. Use the statutory test and the actual working relationship, not just the agreement, pay method or shift title. Ask the Board or a qualified adviser before treating a regularly scheduled worker as an independent contractor.</p>
+</section>
+<section id="separate-obligations"><h2>Keep hiring and insurance checks separate</h2>
+<p>Workers’ compensation is not an OCP credential. Check <a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec106.html">28-B M.R.S. §106</a> for the adult-use identification card rules that apply to the role. For program-specific credentials and training, use the <a href="/guides/maine-cannabis-staffing-licensing">staffing and licensing guide</a>. For policy terms beyond work injuries, see the <a href="/guides/maine-cannabis-business-insurance">business insurance guide</a>.</p>
+</section>
+    <section id="questions"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p class="source-note">This guide is general information, not legal or insurance advice. See our <a href="/about/authors">editorial bylines</a> and <a href="/about/corrections#insurance-workers-comp-ownership-transfer">corrections note</a>.</p>
     <AutoRelated currentPath="/guides/maine-cannabis-workers-comp-insurance" currentTopics={['finance']} section="Operations & Technology" limit={6} />
-  </section>
-  
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p></article>
-
+  </article>
 </Layout>
-
-<Faq faqs={workersCompFaqs} />
+<style>
+  article { max-inline-size: 68ch; margin-inline: auto; font-size: 1.075rem; line-height: 1.65; overflow-wrap: anywhere; }
+  header, section, nav { margin-block-end: 2rem; }
+  section { scroll-margin-block-start: 6rem; }
+  h1 { line-height: 1.2; }
+  h2 { line-height: 1.3; }
+  ul { padding-inline-start: 1.35rem; }
+  li + li { margin-block-start: .4rem; }
+  article a { text-decoration: underline; text-underline-offset: .15em; }
+  nav { border: 1px solid var(--color-border); border-radius: .5rem; padding: 1rem; }
+  nav ul { margin: .25rem 0 0; }
+  nav li + li { margin-block-start: 0; }
+  nav a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .review-date, .source-note { font-size: .95rem; }
+</style>

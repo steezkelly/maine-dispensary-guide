@@ -63,6 +63,51 @@ export interface Correction {
 // ---------------------------------------------------------------------------
 
 export const CORRECTIONS: Correction[] = [
+  {
+    "date": "2026-12-16",
+    "slug": "insurance-workers-comp-ownership-transfer",
+    "title": "Corrected insurance, work injury and ownership-transfer guidance",
+    "severity": "critical",
+    "category": "compliance",
+    "what_was_wrong": "Three guides asserted blanket insurance mandates and cost estimates, oversimplified work-injury coverage and worker classification, and stated a 10% ownership transfer threshold, limited local reauthorization and an unsupported transfer price and timeline.",
+    "what_is_correct": "The insurance guides separate statutory, local and contract requirements, link the applicable Title 39-A provisions and state injury guidance, and drop unsourced premiums. The transfer guide describes the 5% prior-approval exception, separate principal changes and the local authorization process OCP actually publishes.",
+    "verified_via": [
+      {
+        "label": "24-A M.R.S. §1420-C",
+        "url": "https://legislature.maine.gov/legis/statutes/24-A/title24-Asec1420-C.html"
+      },
+      {
+        "label": "39-A M.R.S. §401",
+        "url": "https://legislature.maine.gov/legis/statutes/39-A/title39-Asec401.html"
+      },
+      {
+        "label": "Maine Workers’ Compensation Board",
+        "url": "https://www1.maine.gov/wcb/employees.html"
+      },
+      {
+        "label": "28-B M.R.S. §210",
+        "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec210.html"
+      },
+      {
+        "label": "OCP post-active license instructions",
+        "url": "https://www1.maine.gov/dafs/ocp/adult-use/application-process/active-change-instructions"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Workers’ Compensation and HR",
+        "href": "/guides/maine-cannabis-workers-comp-insurance"
+      },
+      {
+        "name": "Business Insurance",
+        "href": "/guides/maine-cannabis-business-insurance"
+      },
+      {
+        "name": "Ownership Transfers",
+        "href": "/guides/maine-cannabis-business-transfer"
+      }
+    ]
+  },
   {"date": "2026-12-16", "slug": "event-calendars-and-first-timer-archive", "title": "Corrected Maine cannabis event listings and first-visit PDF guidance", "severity": "material", "category": "cross-reference", "what_was_wrong": "The two event pages treated unverified schedules, ticket prices and access as confirmed. The first-visit PDF added general sales tax to the adult-use rate and gave an incomplete medical tax summary; its landing page promoted the PDF as current.", "what_is_correct": "The event guides link to dated official notices and distinguish adult-use specified-event permits from authorized medical conduct. The PDF remains an archive with the tax errors and stale product advice flagged on the download page; the current online guide is offered first.", "verified_via": [{"label": "Adult-use specified event law", "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec504-A.html"}, {"label": "OCP September medical guidance", "url": "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Recently%20Enacted%20Legislation%20Guidance%20for%20Municipalities%20September%202026.pdf#page=1"}, {"label": "NECANN Maine archive", "url": "https://necann.com/maine/"}, {"label": "Maine Revenue Services rates", "url": "https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates"}], "published_in": [{"name": "Visitor events guide", "href": "/learn/cannabis-events-2026"}, {"name": "Industry events guide", "href": "/guides/maine-cannabis-events-2026"}, {"name": "First-Timer’s Field Guide", "href": "/download/first-timer-field-guide"}]},
   {"date": "2026-12-16", "slug": "ocp-resources-training-license-map", "title": "Corrected Maine cannabis agency, training and license-data references", "severity": "material", "category": "cross-reference", "what_was_wrong": "The resources page mislabeled Maine CDC as the medical program link and included stale local claims. The training page blurred vendor education and state credentials. The license-data page presented unsupported regional estimates and market conclusions.", "what_is_correct": "The resource pages point to controlling program-specific sources. The license-data breakdown deduplicates Active Store IDs and labels the date filter and unassigned county; the 2025 annual report remains separate.", "verified_via": [{"label": "OCP medical certification", "url": "https://www1.maine.gov/dafs/ocp/medical-use/certification-process"}, {"label": "OCP employee card instructions", "url": "https://www11.maine.gov/dafs/ocp/adult-use/application-process/iic-instructions"}, {"label": "OCP adult-use export", "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"}, {"label": "OCP 2025 annual report", "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=7"}, {"label": "OCP opt-in list", "url": "https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities"}], "published_in": [{"name": "Official Resources", "href": "/resources/maine-cannabis-official-resources"}, {"name": "Education and Training", "href": "/resources/maine-cannabis-education"}, {"name": "License Data and Opt-In Tracker", "href": "/guides/maine-ocp-license-map"}]},
   {"date": "2026-12-16", "slug": "above-all-botany-lifted-records", "title": "Corrected Above All Greenery, Botany and Lifted cannabis credentials", "severity": "material", "category": "operator-data", "what_was_wrong": "The Above All Greenery and Lifted guides presented registered medical dispensary status as settled. The Botany guide presented a separate Belfast medical location as confirmed and did not identify Rockland’s address conflict.", "what_is_correct": "Above All Greenery’s operator and town sources are not proof of registered dispensary status. Lifted appears as Houlton caregiver CGR26292. Botany’s Rockland adult-use license AMS311 lists 409 Main Street, while the operator gives 403 Main Street; the Belfast medical listing was not confirmed.", "verified_via": [{"label": "OCP adult-use file", "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv"}, {"label": "OCP medical dispensary file", "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv"}, {"label": "OCP caregiver file", "url": "https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv"}, {"label": "Fryeburg Planning Board agenda", "url": "https://www.fryeburgmaine.org/AgendaCenter/ViewFile/Agenda/_03242026-96#page=1"}, {"label": "Botany operator site", "url": "https://botanymaine.com/"}], "published_in": [{"name": "Above All Greenery", "href": "/guides/above-all-greenery-dispensary"}, {"name": "Botany Cannabis", "href": "/guides/botany-cannabis"}, {"name": "Lifted Cannabis Maine", "href": "/guides/lifted-cannabis-maine"}]},
