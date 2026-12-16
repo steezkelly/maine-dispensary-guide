@@ -1,176 +1,56 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
 const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-07-04",
-  modifiedDate: "2026-07-04",
+  modifiedDate: "2026-12-15",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
-
+const faqs = [
+  {
+    "question": "Does the state snapshot show an adult-use shop in Caribou?",
+    "answer": "It shows no active adult-use Store license in Caribou. The two active Caribou records above are separate medical dispensary records."
+  },
+  {
+    "question": "Does a state record prove a shop is open?",
+    "answer": "No. The snapshot shows a license or registration category and status, not current opening hours or local permissions."
+  }
+];
 ---
-
-<CityGuide title="Caribou Maine Cannabis Dispensary Guide (2026)" description="Caribou, Maine has 2 medical cannabis dispensaries per The County reporting: Safe Alternatives and Richardson's Remedies (which also operates in Presque Isle). Adult-use retail is banned in Caribou — the closest adult-use dispensaries are in Presque Isle, 15-20 min south." heroImage="/images/heroes/presque-isle-dispensary-guide.jpg" article={article} topics={topics} >
-<style>
-  .verification { background: color-mix(in oklab, var(--color-primary) 4%, transparent); padding: 1rem 1.25rem; border-radius: 0.5rem; border-left: 3px solid var(--color-accent); font-size: 0.875rem; margin: 1.5rem 0; }
-  .verification strong { color: var(--color-text); }
-</style>
-
-  <div class="article-header">
-    <h1>Caribou Maine Cannabis Dispensary Guide (2026)</h1>
-    <p class="subtitle">Aroostook County's largest city — 2 medical cannabis dispensaries, with adult-use retail in neighboring Presque Isle</p>
+<CityGuide title="Caribou, ME Dispensary Guide" description="No active adult-use Store record, two active medical dispensary records and no caregiver retail-town matches in the dated state files." heroImage="/images/heroes/presque-isle-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Caribou, ME Dispensary Guide</h1>
+      <p class="subtitle">No active adult-use Store record, two active medical dispensary records and no caregiver retail-town matches in the dated state files.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>No active adult-use Store record in Caribou</h2>
+      <p><a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a>: No distinct active Store license shows Caribou as the licensed city. A state license is not proof of an open storefront. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current state adult-use lookup</a>.</p>
+    </section>
+    <section id="medical"><h2>What the medical records show</h2>
+      <p>Two active medical dispensary records match: Safe Alternatives (DSP104) and Richardsons Remedies (DSP239). No active caregiver registration names Caribou as its retail town. The two dispensary records are not records of caregiver retail stores.</p>
+      <p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a> for changes.</p>
+    </section>
+    <section id="town-rules"><h2>What the local ordinance says</h2><p>The <a href="https://www.cariboumaine.org/wp-content/uploads/2026/08/May-11-2026-Minutes.pdf">May 11, 2026 council minutes</a> record separate action on adult-use zoning and registered medical dispensary licensing. Read the <a href="https://www.cariboumaine.org/government/city-ordinances/">current city ordinance index</a> for both licensing and zoning. Do not read a single Chapter 13 text change, or the absence of an active state Store, as city permission for an adult-use shop.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><p>See the <a href="/guides/presque-isle-dispensary-guide">Presque Isle guide</a> for a separately documented adult-use Store license and local rules.</p>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/caribou-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Caribou at a Glance</h2>
-    <table aria-label="Caribou cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Population</strong></td><td>~7,400 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Aroostook County</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>2 medical dispensaries per The County reporting (Sept 2024)</td></tr>
-        <tr><td><strong>Adult-Use Retail</strong></td><td>NOT allowed — Caribou voted to ban retail marijuana shops within city limits</td></tr>
-        <tr><td><strong>Notable Operators</strong></td><td>Safe Alternatives (Presque Isle Rd), Richardson's Remedies (Bog Rd; also Presque Isle)</td></tr>
-        <tr><td><strong>Closest Adult-Use</strong></td><td>Presque Isle (~15-20 min south on US Route 1) — "Aroostook's cannabis capital" per The County</td></tr>
-        <tr><td><strong>Service Area</strong></td><td>Central Aroostook + the St. John Valley; medical only</td></tr>
-        <tr><td><strong>Primary Sources</strong></td><td>The County (thecounty.me, Sept 2024); Weedmaps; Leafbuyer</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Caribou is the largest city in Aroostook County, Maine — the northernmost county east of the Mississippi River. With a population of approximately 7,400, Caribou is the commercial hub of the central Aroostook region and serves as the access point for cannabis retail in the St. John Valley and northern Aroostook.</p>
-    <p>Per The County's September 2024 reporting on Aroostook's cannabis market, Caribou has two medical cannabis dispensaries — Safe Alternatives on the Presque Isle Road and Richardson's Remedies on the Bog Road (the latter also operates a second location in Presque Isle). Caribou voted to ban retail adult-use marijuana shops within city limits, so there are no adult-use storefronts in town. Adult-use customers travel 15-20 minutes south to Presque Isle, which has become Aroostook's cannabis retail hub.</p>
-    <p>Earlier public dispensary directories (Weedmaps, Leafbuyer) listed additional Caribou storefronts. Some of those listings reflect historical operators, incorrectly geocoded addresses (operators physically in Presque Isle but listed under Caribou ZIP code), or pre-ban adult-use storefronts that have since closed. The County's reporting is the most authoritative source on the current medical-vs-adult-use distinction and is used here.</p>
-  </section>
-
-  <section>
-    <h2>Why Caribou's Market Is Medical-Only</h2>
-    <p>Several factors explain Caribou's medical-only cannabis market:</p>
-    <ul>
-      <li><strong>Municipal vote.</strong> Per The County, Caribou voted to ban retail marijuana shops within city limits. This was a deliberate opt-out, not a regulatory gap.</li>
-      <li><strong>Border geography.</strong> Caribou sits on US Route 1, the main north-south corridor through Aroostook. New Brunswick residents can cross the border for non-cannabis commerce but cannot legally cross with cannabis purchases. The town's cross-border economy doesn't extend to cannabis.</li>
-      <li><strong>Adjacent adult-use cluster.</strong> Presque Isle, 15-20 min south, has approved recreational retail and has multiple adult-use dispensaries. Caribou adult-use customers have a short drive to a substantial recreational market, which reduces political pressure for Caribou to opt in.</li>
-      <li><strong>Medical operator presence.</strong> Safe Alternatives and Richardson's Remedies are established medical operators serving Aroostook's MMMP patient community. Adult-use licensing would introduce new competitors, which the medical operators may not support.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Dispensary Operators in Caribou</h2>
-    <p>Per The County's September 2024 reporting, the medical cannabis dispensary operators in Caribou include:</p>
-    <ul>
-      <li><strong>Safe Alternatives</strong> — on the Presque Isle Road. Medical cannabis operator serving Aroostook's MMMP patient community.</li>
-      <li><strong>Richardson's Remedies</strong> — on the Bog Road. Also operates a second storefront in Presque Isle (per The County's reporting on Presque Isle as the regional cannabis capital).</li>
-    </ul>
-    <p>Use the Weedmaps Aroostook County directory and the Leafbuyer Aroostook County listings to confirm current addresses, hours, and menus. Operators may have moved or rebranded since The County's September 2024 reporting — verify directly.</p>
-  </section>
-
-  <section>
-    <h2>Service Area</h2>
-    <p>Caribou's medical dispensaries serve a large geographic area across central and northern Aroostook County:</p>
-    <ul>
-      <li><strong>Caribou</strong> (in town) — 5 min</li>
-      <li><strong>Presque Isle</strong> — 15-20 min south on US Route 1</li>
-      <li><strong>Fort Fairfield</strong> — 15 min east (Fort Fairfield banned marijuana businesses altogether per The County)</li>
-      <li><strong>Limestone</strong> — 20 min northeast (Loring Air Force Base area)</li>
-      <li><strong>Washburn</strong> — 20 min southwest</li>
-      <li><strong>Mapleton / Ashland</strong> — 25-35 min south</li>
-      <li><strong>Van Buren</strong> — 30 min north</li>
-      <li><strong>Madawaska</strong> — 45 min north</li>
-      <li><strong>Fort Kent</strong> — 60 min north</li>
-      <li><strong>Houlton</strong> (county seat) — 60 min south (Houlton adjusted regulations to keep medical shops only per The County)</li>
-    </ul>
-    <p>For residents of the St. John Valley (Madawaska, Fort Kent, Frenchville, Van Buren), Caribou is the closest medical dispensary cluster. For adult-use shopping, Presque Isle dispensaries serve the same customer base plus Aroostook's broader adult-use population.</p>
-  </section>
-
-  <section>
-    <h2>Adult-Use vs Medical in Caribou</h2>
-    <p>Per The County's reporting, the Caribou market is medical-only at the municipal level. Adult-use customers in Caribou have several options:</p>
-    <ul>
-      <li><strong>Presque Isle (~15-20 min south):</strong> Per The County, Presque Isle "is one of few Aroostook municipalities to approve recreational pot sales" and has become "Aroostook's cannabis capital." Multiple adult-use dispensaries operate there.</li>
-      <li><strong>Houlton (~60 min south):</strong> Per The County, Houlton recently adjusted its regulations to keep medical shops only. Not a recreational option.</li>
-      <li><strong>Fort Fairfield:</strong> Per The County, banned marijuana businesses altogether.</li>
-      <li><strong>Cross-border (New Brunswick):</strong> Not a legal option. Possession and purchase across the international border remains federally illegal for non-Canadians, and Canadian dispensaries don't serve US customers.</li>
-    </ul>
-    <p>Confirm each dispensary's specific license framework, hours, and menu with the operator before visiting. Aroostook's cannabis market is shifting — the County's September 2024 reporting is the most authoritative snapshot, but municipal votes can change operator availability.</p>
-  </section>
-
-  <section>
-    <h2>How to Find a Dispensary in Caribou</h2>
-    <ul>
-      <li><strong>Weedmaps Caribou directory:</strong> <a href="https://weedmaps.com/dispensaries/in/united-states/maine/caribou">weedmaps.com/dispensaries/in/united-states/maine/caribou</a></li>
-      <li><strong>Leafbuyer Caribou listings:</strong> <a href="https://www.leafbuyer.com/listings/dispensaries/ME/Caribou">leafbuyer.com/listings/dispensaries/ME/Caribou</a></li>
-      <li><strong>The County reporting:</strong> <a href="https://thecounty.me/2024/09/30/agriculture/how-presque-isle-became-aroostooks-cannabis-capital/">thecounty.me (Sept 2024) — How Presque Isle became Aroostook's cannabis capital</a></li>
-      <li><strong>Where's Weed Caribou:</strong> <a href="https://wheresweed.com/maine/caribou">wheresweed.com/maine/caribou</a></li>
-      <li><strong>Presque Isle guide:</strong> <a href="/guides/presque-isle-dispensary-guide">Town-level overview of Presque Isle dispensaries (closest adult-use market)</a></li>
-    </ul>
-    <p>For state-wide context, see the <a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a> for which Aroostook County towns allow cannabis retail.</p>
-  </section>
-
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Downeast, Acadia and Aroostook cannabis guide cluster.</strong> This town guide is one of the 24 Maine Dispensary Guides that anchor the Downeast, Acadia and Aroostook regional hub. <a href="/guides/downeast-acadia-aroostook-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Downeast, Acadia and Aroostook regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Aroostook County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/houlton-dispensary-guide">Houlton</a></li>
-      <li><a href="/guides/presque-isle-dispensary-guide">Presque Isle</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/caribou-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "How many cannabis dispensaries are in Caribou, Maine?", a: "2 medical cannabis dispensaries per The County reporting (Sept 2024): Safe Alternatives and Richardson's Remedies. Adult-use retail is banned in Caribou. Some public directories list additional storefronts — verify by contacting operators directly." },
-        { q: "Can adults 21+ buy recreational cannabis in Caribou?", a: "No. Per The County, Caribou voted to ban retail marijuana shops within city limits. Adult-use customers travel 15-20 min south to Presque Isle." },
-        { q: "What dispensaries are in Caribou?", a: "2 medical dispensaries per The County: Safe Alternatives (Presque Isle Rd) and Richardson's Remedies (Bog Rd; also Presque Isle). Confirm addresses directly with operators." },
-        { q: "Where is the closest adult-use dispensary to Caribou?", a: "Presque Isle, 15-20 min south on US Route 1. Per The County, Presque Isle has become 'Aroostook's cannabis capital' with multiple adult-use dispensaries." },
-        { q: "What is the service area for Caribou medical dispensaries?", a: "Central Aroostook and the St. John Valley: Presque Isle, Fort Fairfield, Limestone, Washburn, Van Buren, Madawaska, Fort Kent." }
-      ]}
-    />
-  </section>
-
-  <div class="verification">
-    <strong>Verification:</strong> Operator names, address locations, and the medical-only opt-in status above are sourced from The County's September 2024 reporting on Aroostook's cannabis market ("How Presque Isle became Aroostook's cannabis capital"). Public dispensary directories (Weedmaps, Leafbuyer) historically listed additional Caribou storefronts, some of which may reflect historical operators, incorrectly geocoded addresses, or pre-ban adult-use storefronts that have since closed. The County is a credible local news source and is used here as the primary authority on the medical-vs-adult-use distinction. Always call ahead to confirm current hours, license framework, and menu before visiting. Adult-use status may change — verify current municipal policy with the City of Caribou.
-  </div>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, license categories, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections#caribou-dispensary-guide" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>

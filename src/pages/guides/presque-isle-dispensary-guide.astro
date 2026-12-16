@@ -1,122 +1,49 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-07-04", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-12-15", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [
+  {
+    "question": "Does the moratorium mean existing stores closed?",
+    "answer": "No. The city minutes distinguish the moratorium vote from a renewal for an existing business. Check present operating status separately."
+  },
+  {
+    "question": "Does a state record prove a shop is open?",
+    "answer": "No. The snapshot shows a license or registration category and status, not current opening hours or local permissions."
+  }
+];
 ---
-<CityGuide title="Presque Isle, ME Dispensary Guide — Full Bloom & Royal Leaf 2026" description="Presque Isle, Maine dispensary guide. Full Bloom Cannabis (445 Main St), Royal Leaf Apothecary (415 Main St, adult-use) — Aroostook County's cannabis market in 2026." heroImage="/images/heroes/presque-isle-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header">
-    <h1>Presque Isle, ME Dispensary Guide</h1>
-    <p class="subtitle">Full Bloom, Royal Leaf Apothecary & the Aroostook County cannabis market</p>
+<CityGuide title="Presque Isle, ME Dispensary Guide" description="One active adult-use Store license and separate medical records in the dated state files; the city voted on a moratorium for new businesses." heroImage="/images/heroes/presque-isle-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Presque Isle, ME Dispensary Guide</h1>
+      <p class="subtitle">One active adult-use Store license and separate medical records in the dated state files; the city voted on a moratorium for new businesses.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>One active adult-use Store license in Presque Isle</h2>
+      <p><a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a>: The active Store record is Royal Leaf Apothecary (AMS416), 415 Main Street, Presque Isle. A state license is not proof of an open storefront. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current state adult-use lookup</a>.</p>
+    </section>
+    <section id="medical"><h2>What the medical records show</h2>
+      <p>One active medical dispensary record matches Presque Isle: Marijuanaville (DSP259). Five active caregiver registrations identify Presque Isle as their retail town: Northern Maine Flower (CGR28459), Northern Euphoria (CGR27895), Cloud 9 Maine Retail LLC (CGR25434), JPCN Enterprises LLC (CGR28533), and one without a listed trade name (CGR27440). Do not infer a dispensary license or an address from a caregiver record.</p>
+      <p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a> for changes.</p>
+    </section>
+    <section id="town-rules"><h2>What the local ordinance says</h2><p>The <a href="https://www.presqueislemaine.gov/03-04-2026.pdf#page=1">March 4, 2026 city council minutes</a> record a vote to approve a moratorium of up to 12 months under Chapter 59A, the adult-use and medical marijuana business ordinance. The same meeting minutes separately record a medical business license renewal. The vote does not mean existing stores closed; confirm the current scope and status with the city before relying on it for a new site.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><p>See the <a href="/guides/caribou-dispensary-guide">Caribou guide</a> and <a href="/guides/houlton-dispensary-guide">Houlton guide</a> for separate municipal and state records.</p>
+      <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/presque-isle-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Presque Isle Cannabis Quick Facts</h2>
-    <table aria-label="Presque Isle cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — adult-use retail permits issued; new licenses paused (March 2026 moratorium)</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>2 (Full Bloom Cannabis, Royal Leaf Apothecary)</td></tr>
-        <tr><td><strong>Nearby Dispensary</strong></td><td>Richardson Remedies — Bog Road, Caribou (~10 mi S, medical-only)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~8,700 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Aroostook County (largest U.S. county east of the Mississippi)</td></tr>
-        <tr><td><strong>County Population</strong></td><td>~67,000 across 6,672 sq mi</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Presque Isle</h2>
-
-    <h3>Full Bloom Cannabis</h3>
-    <p><strong>Address:</strong> 445 Main St, Presque Isle, ME 04769 (per fullbloomcannabis.com)<br>
-    <strong>Phone:</strong> (207) 760-7586 (per fullbloomcannabis.com)<br>
-    <strong>Hours:</strong> Mon–Thu 8am–9pm, Fri–Sat 8am–10pm, Sun 9am–7pm (per fullbloomcannabis.com)<br>
-    <strong>Type:</strong> Adult-Use/Recreational — the operator's site labels both the Presque Isle and Grand Isle stores "Adult-Use/Recreational." Verify directly with the operator for medical-menu availability.</p>
-    <p>Full Bloom Cannabis anchors Presque Isle's Main Street dispensary scene. Per the operator's site, "From Aroostook County, all the way down to York County, Full Bloom Cannabis products can be found on Adult-Use and recreational dispensary shelves." The Presque Isle store is one of two operator locations; Full Bloom also operates a Grand Isle location and cultivates its own flower. The Presque Isle store's location in the city's retail core makes it a natural stop for residents of Presque Isle, Fort Fairfield, Mars Hill, and the surrounding Aroostook communities.</p>
-
-    <h3>Royal Leaf Apothecary</h3>
-    <p><strong>Address:</strong> 415 Main St, Presque Isle, ME 04769 (per royalleafpot.com)<br>
-    <strong>Phone:</strong> (207) 561-7667 (per royalleafpot.com and Yelp)<br>
-    <strong>Hours:</strong> Open 365 days, 7:00am–10:00pm (per royalleafpot.com)<br>
-    <strong>Type:</strong> <strong>Adult-Use only</strong> — the operator's site header states "Adult-Use Cannabis Dispensary." Royal Leaf's homepage links to an OCP advisory on medical-cannabis contamination rather than carrying medical product. Verify directly with the operator if you need a medical menu.</p>
-    <p>Royal Leaf Apothecary operates the second of Presque Isle's two Main Street dispensaries. The store is positioned as an adult-use dispensary with a small-batch product focus and a consultation-style sales floor. Together with Full Bloom, Royal Leaf gives the city two full-service options within a few blocks of one another.</p>
-
-    <h3>Richardson Remedies — Caribou (10 mi south)</h3>
-    <p><strong>Address:</strong> Bog Road (no house number publicly listed), Caribou, ME 04736 (per The County, Sept 2024)<br>
-    <strong>Type:</strong> Medical-only — Caribou voted to ban adult-use retail in September 2024 (per The County), so Richardson's Remedies is medical-only.</p>
-    <p>For Presque Isle patients living south of the city, Richardson Remedies in Caribou is a 10-minute drive down US-1. The dispensary is a long-standing Aroostook operator (also listed in Caribou alongside Safe Alternatives on the Presque Isle Road) and gives the southern end of the county an additional medical-cannabis option beyond Presque Isle's two stores.</p>
-  </section>
-
-  <Callout title="March 2026 Moratorium (verified: The County + WAGM-TV)" type="insight">
-    The Presque Isle City Council voted unanimously on March 4, 2026 to impose a temporary moratorium halting new adult-use and medical marijuana business applications while the city reviews its cannabis <a href="/guides/maine-cannabis-zoning-requirements">zoning</a>, density limits, and public-safety provisions. <a href="https://thecounty.me/2026/03/05/news/presque-isle-approves-moratorium-on-new-marijuana-businesses/" target="_blank" rel="noopener noreferrer">The County's Paula Brewer covered the vote</a> and <a href="https://www.wagmtv.com/2026/03/06/presque-isle-votes-halt-marijuana-business-growth/" target="_blank" rel="noopener noreferrer">WAGM-TV confirmed the unanimous decision</a>. Existing operators (Full Bloom and Royal Leaf, plus the medical-only Caribou store) are unaffected. New entrants to the Presque Isle market will need to wait for the council to lift or modify the pause.
-  </Callout>
-
-  <section>
-    <h2>Presque Isle's Market Context</h2>
-    <p>Presque Isle is the largest city in Aroostook County — and Aroostook is the largest county in the United States east of the Mississippi River, covering 6,672 square miles with only about 67,000 residents. That ratio of land to people defines the cannabis market: dispensaries here serve customers driving an hour or more from towns like Madawaska, Van Buren, or the St. John Valley.</p>
-    <p>The University of Maine at Presque Isle adds a small but reliable student base, and the Northern Maine Medical Center and the County healthcare network generate a steady stream of medical cardholders. Two storefront dispensaries on Main Street — one adult-use/recreational (Full Bloom) and one adult-use-only apothecary (Royal Leaf), plus Richardson Remedies ten miles south in Caribou (medical-only) — represent a more developed market than the population density would suggest. It's a function of Aroostook's vast catchment area, plus the fact that the council's March 2026 moratorium is a calibration move rather than a reversal of the existing retail framework.</p>
-    <p>Operators evaluating Aroostook should treat Presque Isle as the regional anchor, with Houlton (60 mi south on I-95, medical-only) and Calais (150 mi east on US-1) as secondary nodes. The March 2026 moratorium is a pause on new entrants — not a retreat from the existing two-store Presque Isle market.</p>
-  </section>
-
-  
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Downeast, Acadia and Aroostook cannabis guide cluster.</strong> This town guide is one of the 24 Maine Dispensary Guides that anchor the Downeast, Acadia and Aroostook regional hub. <a href="/guides/downeast-acadia-aroostook-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Downeast, Acadia and Aroostook regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Aroostook County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/caribou-dispensary-guide">Caribou</a></li>
-      <li><a href="/guides/houlton-dispensary-guide">Houlton</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/presque-isle-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there cannabis dispensaries in Presque Isle, Maine?", a: "Yes. Presque Isle has two dispensaries on Main Street: Full Bloom Cannabis (445 Main St, (207) 760-7586) and Royal Leaf Apothecary (415 Main St, (207) 561-7667). Richardson Remedies on the Bog Road in Caribou is medical-only and is a 10-minute drive south." },
-        { q: "What is the closest dispensary to Presque Isle?", a: "In town: Full Bloom Cannabis (445 Main St) and Royal Leaf Apothecary (415 Main St). Within 15 minutes in Caribou: Richardson Remedies on the Bog Road." },
-        { q: "Does Presque Isle allow recreational cannabis?", a: "Yes. The city permits adult-use retail, but on March 4, 2026 the council unanimously approved a temporary moratorium on new marijuana business licenses to review local regulations (per The County + WAGM-TV)." },
-        { q: "What is Presque Isle Maine known for?", a: "Presque Isle is the largest city in Aroostook County — the largest county east of the Mississippi, with ~67,000 residents across 6,672 sq mi. It is home to UMaine Presque Isle and serves as the commercial and healthcare hub of northern Aroostook." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary hours, product availability, and policies can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections#presque-isle-dispensary-guide" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
