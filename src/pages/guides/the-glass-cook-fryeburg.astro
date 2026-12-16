@@ -1,158 +1,35 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
-
+import AutoRelated from '../../components/AutoRelated.astro';
 const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-07-04",
-  modifiedDate: "2026-07-04",
+  modifiedDate: "2026-12-16",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
-
-const faqPageJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Where is The Glass Cook in Maine?", "acceptedAnswer": { "@type": "Answer", "text": "The Glass Cook is at 295 Bridgton Road, Fryeburg, ME 04037. Phone (207) 890-8871. The dispensary is a medical cannabis operator with an on-site glassblowing studio and a curated edible kitchen. Hours are 11am-7pm Tuesday-Saturday per public listings; closed Sunday-Monday (verify before visiting)." }},
-    { "@type": "Question", "name": "What makes The Glass Cook unique among Maine dispensaries?", "acceptedAnswer": { "@type": "Answer", "text": "The Glass Cook combines a licensed Maine medical cannabis dispensary with an on-site glassblowing studio and a cannabis kitchen called Cured, which produces artisanal edibles. Customers can shop medical cannabis, browse custom and stock glassware, and try handcrafted edibles in a single visit. Established 2018 per the operator's Yelp listing." }},
-    { "@type": "Question", "name": "Is The Glass Cook a medical or adult-use dispensary?", "acceptedAnswer": { "@type": "Answer", "text": "Medical cannabis dispensary. Customers need a valid Maine MMMP card. The on-site glassblowing and edible kitchen are available to walk-in retail customers regardless of MMMP status, but medical cannabis purchases require the card." }},
-    { "@type": "Question", "name": "What products does The Glass Cook carry?", "acceptedAnswer": { "@type": "Answer", "text": "Per the operator's site: 'Wide variety of CBD products. Customs orders available. If u need it I can make it. Medical cannabis on site.' Plus the on-site kitchen Cured produces artisanal edibles (gummies, chocolates, baked goods), and the glassblowing studio produces both stock and custom glassware." }},
-    { "@type": "Question", "name": "Can I commission custom glassware at The Glass Cook?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The on-site glassblowing studio accepts custom orders. Customers can work with the glassblower on design, size, and color. Confirm lead time and pricing directly with the operator." }}
-  ]
-});
+const faqs = [{"question": "Is The Glass Cook a registered medical dispensary?", "answer": "The records checked show a caregiver entry with inconsistent dates, not a matching registered dispensary entry. Check the current state medical search before relying on patient access."}];
 ---
-
-<Layout title="The Glass Cook — Fryeburg Maine Medical Dispensary & Glassblowing (2026)" description="The Glass Cook is a Maine medical cannabis dispensary at 295 Bridgton Rd, Fryeburg, ME 04037. Combines medical cannabis with an on-site glassblowing studio and the Cured cannabis kitchen. Phone (207) 890-8871. Established 2018." heroImage="/images/heroes/the-glass-cook-fryeburg.jpg" article={article} topics={topics} >
-<style>
-  article { max-width: 720px; margin: 0 auto; }
-  .article-header { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.125rem; color: var(--color-text-light); }
-  section { margin-bottom: 2.5rem; }
-  section h2, section h3 { margin-top: 1.5rem; }
-  section h2:first-child { margin-top: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-  th, td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-  th { background: var(--color-background); }
-  ul, ol { padding-left: 1.5rem; }
-  li { margin-bottom: 0.4rem; }
-  .disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; color: var(--color-disclaimer-text); }
-  .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.75rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); }
-  .fact-box h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box table { margin: 0; }
-  .further-reading { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1.5rem; border-radius: 1rem; margin-top: 3rem; }
-  .further-reading h2 { margin-top: 0; font-size: 1.25rem; }
-  .verification { background: color-mix(in oklab, var(--color-primary) 4%, transparent); padding: 1rem 1.25rem; border-radius: 0.5rem; border-left: 3px solid var(--color-accent); font-size: 0.875rem; margin: 1.5rem 0; }
-  .verification strong { color: var(--color-text); }
-</style>
-
-<article>
-  <div class="article-header">
-    <h1>The Glass Cook — Fryeburg Maine Medical Dispensary &amp; Glassblowing</h1>
-    <p class="subtitle">Maine medical cannabis dispensary with an on-site glassblowing studio and the Cured cannabis kitchen</p>
+<Layout title="The Glass Cook: Fryeburg Medical Cannabis Records" description="The operator lists a Fryeburg address. The state files distinguish a caregiver entry from a registered dispensary and leave a date unresolved." heroImage="/images/heroes/the-glass-cook-fryeburg.jpg" article={article} topics={topics}>
+  <div class="reading">
+    <header><h1>The Glass Cook: Fryeburg Medical Cannabis Records</h1><p>The operator lists a Fryeburg address. The state files distinguish a caregiver entry from a registered dispensary and leave a date unresolved.</p><p>Updated <time datetime="2026-12-16">December 16, 2026</time>.</p></header>
+    <p><small>Image: AI-generated illustration, not a photograph of the storefront.</small></p>
+    <nav aria-label="On this page" class="contents"><strong>On this page</strong><ul><li><a href="#records">What Maine’s records show</a></li><li><a href="#location">What the operator reports</a></li><li><a href="#verification">What patients should verify</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="records"><h2>What Maine’s records show</h2><p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export labeled November 30, 2026</a> lists The Glass Cook LLC, <strong>CGR26613</strong>, with Fryeburg in the retail-town field and the row marked ACTIVE. But the row gives an issuance date of <strong>January 5, 2027</strong>, after both the export label and the date of this update. That inconsistency means the row alone cannot confirm current registration status. We found no Glass Cook match in the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">registered dispensary export</a> or among active adult-use Store records in the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use export</a>.</p></section>
+    <section id="location"><h2>What the operator reports</h2><p>The <a href="https://theglasscook.com/pages/contact" data-cta-id="cta-referral-the-glass-cook" data-action-id="referral-the-glass-cook" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="the-glass-cook" data-referral-surface="operator_profile">operator’s contact page</a> lists <strong>295 Bridgton Road, Fryeburg</strong> and describes medical cannabis and glassblown items. That is an operator listing, not state verification of the address, hours or access. We did not independently verify an on-site production kitchen or walk-in glassblowing demonstrations.</p></section>
+    <section id="verification"><h2>What patients should verify</h2><p>Check the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current OCP medical search</a> and confirm current registration, patient access and hours before a visit. Visiting patients should check the <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">state’s recognized jurisdictions</a> and bring both their valid medical credential and photo ID from the same jurisdiction, as described in <a href="https://web.legis.maine.gov/legis/statutes/22/title22sec2423-D.html">22 M.R.S. §2423-D</a>. For the separate adult-use and medical listings in town, see the <a href="/guides/fryeburg-dispensary-guide">Fryeburg</a> guide.</p></section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See our <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/the-glass-cook-fryeburg" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-  <p class="image-source" style="font-size:0.75rem;color:var(--color-text-light);font-style:italic;margin-top:-1rem;margin-bottom:1.5rem;">Image: AI-generated illustration of a Maine small-town dispensary with adjacent craft studio, generated for this guide. Not a photograph of the actual storefront.</p>
-
-  <section class="fact-box">
-    <h2>The Glass Cook at a Glance</h2>
-    <table aria-label="The Glass Cook dispensary overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Operator</strong></td><td>The Glass Cook</td></tr>
-        <tr><td><strong>Address</strong></td><td>295 Bridgton Road, Fryeburg, ME 04037</td></tr>
-        <tr><td><strong>Phone</strong></td><td>(207) 890-8871</td></tr>
-        <tr><td><strong>Hours</strong></td><td>Tue–Sat 11am-7pm (verify by phone)</td></tr>
-        <tr><td><strong>License Type</strong></td><td>Medical cannabis dispensary (MMMP card required)</td></tr>
-        <tr><td><strong>Established</strong></td><td>2018 (store opened October 2018)</td></tr>
-        <tr><td><strong>On-Site Facilities</strong></td><td>Glassblowing studio, Cured cannabis kitchen (artisanal edibles)</td></tr>
-        <tr><td><strong>Service Area</strong></td><td>Fryeburg, Bridgton, Conway NH, Brownfield, Lovell, Cornish, Hiram</td></tr>
-        <tr><td><strong>Primary Sources</strong></td><td>theglasscook.com · Yelp · MapQuest</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>The Glass Cook is a Maine medical cannabis dispensary operating in Fryeburg since 2018. The operator is one of the most distinctive medical dispensaries in Maine, combining three businesses in one location: a licensed medical cannabis dispensary, an on-site glassblowing studio, and a cannabis kitchen called Cured that produces artisanal edibles.</p>
-    <p>For medical patients who want more than a transaction — who want to engage with the craft of cannabis culture and the Maine glassblowing tradition — The Glass Cook is a destination. The on-site glassblowing demonstration makes a stop there an experience, not just a dispensary visit.</p>
-  </section>
-
-  <section>
-    <h2>Three Businesses in One</h2>
-    <p><strong>1. Medical cannabis dispensary.</strong> The Glass Cook holds a Maine medical cannabis license. The dispensary carries a full medical menu: flower, pre-rolls, vapes, concentrates, edibles, and CBD products. Maine MMMP card required for cannabis purchases.</p>
-    <p><strong>2. On-site glassblowing studio.</strong> The Glass Cook has an active glassblowing studio. Customers can watch glass being made, browse stock pieces, and commission custom work. Per the operator's Yelp listing, "customs orders available. If u need it I can make it."</p>
-    <p><strong>3. Cured cannabis kitchen.</strong> The on-site kitchen Cured produces artisanal edibles — gummies, chocolates, baked goods — that are sold through the dispensary. The on-site production kitchen is unusual among Maine medical dispensaries and is part of what differentiates The Glass Cook.</p>
-  </section>
-
-  <section>
-    <h2>Location and Access</h2>
-    <p><strong>Address:</strong> 295 Bridgton Road, Fryeburg, ME 04037<br>
-    <strong>Phone:</strong> (207) 890-8871<br>
-    <strong>Hours (per public listings, verify):</strong> Tuesday-Saturday 11am-7pm, closed Sunday and Monday</p>
-    <p>Bridgton Road is the main east-west route from Fryeburg to Bridgton — Route 302. The storefront is between downtown Fryeburg and the neighboring town of Bridgton, with easy access from both. Parking is on-site. The glassblowing studio is visible from the parking area, which adds to the destination experience.</p>
-  </section>
-
-  <section>
-    <h2>Service Area</h2>
-    <p>The Glass Cook primarily serves the western Maine and southern New Hampshire medical corridor:</p>
-    <ul>
-      <li><strong>Fryeburg</strong> (in town) — 5 min</li>
-      <li><strong>Bridgton</strong> — 10-15 min east</li>
-      <li><strong>Conway / North Conway, NH</strong> — 20-25 min south (NH medical patients)</li>
-      <li><strong>Brownfield / Denmark</strong> — 10-15 min</li>
-      <li><strong>Lovell / Stow</strong> — 15-20 min</li>
-      <li><strong>Cornish / Hiram</strong> — 15-20 min</li>
-      <li><strong>Stow / Lovell</strong> — 15-20 min</li>
-    </ul>
-    <p>New Hampshire residents with a valid Maine MMMP card (or a reciprocity state card) can purchase medical cannabis at The Glass Cook. The operator's glassblowing studio draws visitors from a wider geographic area for both the cannabis and the glassware.</p>
-  </section>
-
-  <section>
-    <h2>How to Verify Before You Go</h2>
-    <ul>
-      <li><strong>Official site:</strong> <a href="https://theglasscook.com/" data-cta-id="cta-referral-the-glass-cook" data-action-id="referral-the-glass-cook" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="the-glass-cook" data-referral-surface="operator_profile">theglasscook.com</a></li>
-      <li><strong>Yelp listing:</strong> <a href="https://www.yelp.com/biz/the-glass-cook-fryeburg">yelp.com</a></li>
-      <li><strong>MapQuest:</strong> <a href="https://www.mapquest.com/us/maine/the-glass-cook-420868576">mapquest.com</a></li>
-      <li><strong>Fryeburg guide:</strong> <a href="/guides/fryeburg-dispensary-guide">Town-level overview of Fryeburg dispensaries</a></li>
-    </ul>
-    <p>Medical patients: bring your Maine MMMP card and a valid government photo ID. Glassware customers: walk-in retail is available regardless of MMMP status.</p>
-  </section>
-
-  <section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/the-glass-cook-fryeburg" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Where is The Glass Cook in Maine?", a: "295 Bridgton Road, Fryeburg, ME 04037. Phone (207) 890-8871. Tue-Sat 11am-7pm." },
-        { q: "What makes The Glass Cook unique?", a: "Combines medical cannabis, on-site glassblowing studio, and the Cured cannabis kitchen in one location. Established 2018." },
-        { q: "Is it medical or adult-use?", a: "Medical cannabis dispensary. Maine MMMP card required for cannabis purchases." },
-        { q: "What products does it carry?", a: "Full medical menu plus the on-site Cured kitchen produces artisanal edibles. Glassblowing studio produces stock and custom glassware." },
-        { q: "Can I commission custom glassware?", a: "Yes. On-site glassblowing studio accepts custom orders. Confirm lead time and pricing directly with the operator." }
-      ]}
-    />
-  </section>
-
-  <div class="verification">
-    <strong>Verification:</strong> Address, phone, hours, product positioning, and on-site facilities (glassblowing, Cured kitchen) above are sourced from the operator's official site (theglasscook.com, retrieved 2026-07-04) and cross-referenced against the Yelp listing and MapQuest. The "customs orders available" and "glassblowing done on site" framings are per the operator's own Yelp description. License-type framing (medical) is per the operator's site. Always call ahead to confirm current hours and product availability before visiting.
-  </div>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p></article>
+  <style>
+    .reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .contents { border: 1px solid var(--color-border); border-radius: .65rem; padding: .8rem 1rem; }
+    .contents ul { margin: 0; padding-left: 1.25rem; }
+    .contents a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </Layout>
