@@ -1,166 +1,53 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
 const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-07-04",
-  modifiedDate: "2026-07-04",
+  modifiedDate: "2026-12-15",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
-
-const faqPageJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Where is Just Baked Maine?", "acceptedAnswer": { "@type": "Answer", "text": "Just Baked Maine is at 115 West Broadway, Unit 2B, Lincoln, ME 04457. Phone (207) 403-9160. The dispensary is in downtown Lincoln, Penobscot County, on the I-95 / ME-6 corridor in interior Maine." }},
-    { "@type": "Question", "name": "Is Just Baked a medical or adult-use dispensary?", "acceptedAnswer": { "@type": "Answer", "text": "Just Baked is an adult-use / recreational cannabis shop, per the operator's own site. Customers must be 21 or older with valid ID. The operator is owned by Square One Natural Relief." }},
-    { "@type": "Question", "name": "What does Just Baked Maine specialize in?", "acceptedAnswer": { "@type": "Answer", "text": "Per the operator's site, Just Baked is the only full-service adult-use cannabis shop in the Lincoln area. The operator is family-owned and small, and the menu emphasizes a 'higher quality alternative to your standard gummies and cookies' — handcrafted, commercial-grade edibles, plus flower, pre-rolls, vapes, and CBD." }},
-    { "@type": "Question", "name": "What are Just Baked's hours?", "acceptedAnswer": { "@type": "Answer", "text": "Per the operator's site, Just Baked is open Monday through Saturday 10am-6pm and Sunday 10am-4pm. Confirm by phone before visiting." }},
-    { "@type": "Question", "name": "What is the service area for Just Baked?", "acceptedAnswer": { "@type": "Answer", "text": "Just Baked serves Lincoln, Lee, Winn, Mattawamkeag, and the I-95 / ME-6 corridor in interior Penobscot County. Bangor is about 50 miles south. Millinocket is about 40 miles north. The dispensary is the only full-service adult-use cannabis shop in the Lincoln area." }}
-  ]
-});
+const faqs = [
+  {
+    "question": "Is the manufacturing license a second store?",
+    "answer": "No. Just Baked’s active Store record is AMS1162. AMF1161 covers adult-use manufacturing at the same listed address."
+  }
+];
 ---
-
-<Layout title="Just Baked Maine — Lincoln Cannabis Dispensary (2026)" description="Just Baked Maine is a family-owned adult-use cannabis dispensary at 115 West Broadway, Unit 2B, Lincoln, ME 04457. Phone (207) 403-9160. The only full-service adult-use shop in the Lincoln area. Handcrafted edibles and full flower menu." heroImage="/images/heroes/just-baked-maine-lincoln.jpg" article={article} topics={topics} >
-<style>
-  article { max-width: 720px; margin: 0 auto; }
-  .article-header { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.125rem; color: var(--color-text-light); }
-  section { margin-bottom: 2.5rem; }
-  section h2, section h3 { margin-top: 1.5rem; }
-  section h2:first-child { margin-top: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-  th, td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-  th { background: var(--color-background); }
-  ul, ol { padding-left: 1.5rem; }
-  li { margin-bottom: 0.4rem; }
-  .disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; color: var(--color-disclaimer-text); }
-  .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.75rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); }
-  .fact-box h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box table { margin: 0; }
-  .further-reading { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1.5rem; border-radius: 1rem; margin-top: 3rem; }
-  .further-reading h2 { margin-top: 0; font-size: 1.25rem; }
-  .verification { background: color-mix(in oklab, var(--color-primary) 4%, transparent); padding: 1rem 1.25rem; border-radius: 0.5rem; border-left: 3px solid var(--color-accent); font-size: 0.875rem; margin: 1.5rem 0; }
-  .verification strong { color: var(--color-text); }
-</style>
-
-<article>
-  <div class="article-header">
-    <h1>Just Baked Maine — Lincoln Cannabis Dispensary</h1>
-    <p class="subtitle">Family-owned adult-use cannabis shop in downtown Lincoln, Maine — the only full-service dispensary in the interior Penobscot County I-95 corridor</p>
+<Layout title="Just Baked Maine: Lincoln License Profile" description="Just Baked’s Lincoln adult-use Store and separate manufacturing license, with dated state records and ways to verify current details." heroImage="/images/heroes/just-baked-maine-lincoln.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Just Baked Maine: Lincoln License Profile</h1>
+      <p class="subtitle">Just Baked’s Lincoln adult-use Store and separate manufacturing license, with dated state records and ways to verify current details.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Before visiting</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>Just Baked has an adult-use Store license</h2>
+      <p>Source: <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 state adult-use export</a>. The state export shows Square One, LLC, doing business as Just Baked, with active Store license AMS1162 at 115 West Broadway, Unit 2B. Active Products Manufacturing license AMF1161 is listed at the same address. It is not a second store. The same file lists a separate active Store license at 222 West Broadway, Unit 2, so Just Baked is not Lincoln’s only active adult-use Store record.</p>
+      <p>Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current state license search</a> to check for changes since the snapshot.</p>
+    </section>
+    <section id="medical"><h2>What the medical records show</h2>
+      <p>The Store and manufacturing records are adult-use. The medical establishment export shows no active registered dispensary in Lincoln and the separate caregiver file has two active retail-town registrations in Lincoln, neither under the Just Baked name. See the Lincoln guide for the town-wide breakdown.</p>
+      <p>Sources: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>; <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a>.</p>
+    </section>
+    <section id="town-rules"><h2>Before visiting</h2><p>The <a href="https://justbakedmaine.com/">operator’s website</a> also lists the West Broadway unit. Check the operator directly for hours before making a trip; this profile does not verify pricing, menus, refunds or promotions. The state license documents a program and address, not whether a location is open at a given time.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><ul><li><a href="/guides/lincoln-dispensary-guide">Lincoln guide</a></li><li><a href="/guides/millinocket-dispensary-guide">Millinocket guide</a></li><li><a href="/guides/medway-dispensary-guide">Medway guide</a></li></ul>
+      <p>Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">Maine’s adult-use sales rules</a>, shoppers need to be 21 or older and show acceptable photo ID. The <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a> apply to medical access.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/just-baked-maine-lincoln" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-  <p class="image-source" style="font-size:0.75rem;color:var(--color-text-light);font-style:italic;margin-top:-1rem;margin-bottom:1.5rem;">Image: AI-generated illustration of a Lincoln, Maine small-town dispensary, generated for this guide. Not a photograph of the actual storefront.</p>
-
-  <section class="fact-box">
-    <h2>Just Baked at a Glance</h2>
-    <table aria-label="Just Baked Maine dispensary overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Operator</strong></td><td>Just Baked Maine (owned by Square One Natural Relief)</td></tr>
-        <tr><td><strong>Address</strong></td><td>115 West Broadway, Unit 2B, Lincoln, ME 04457</td></tr>
-        <tr><td><strong>Phone</strong></td><td>(207) 403-9160</td></tr>
-        <tr><td><strong>Email</strong></td><td>support@squareonenaturalrelief.com</td></tr>
-        <tr><td><strong>Hours</strong></td><td>Mon–Sat 10am–6pm · Sun 10am–4pm (verify by phone)</td></tr>
-        <tr><td><strong>License Type</strong></td><td>Adult-use / recreational (21+)</td></tr>
-        <tr><td><strong>Products</strong></td><td>Flower, pre-rolls, handcrafted edibles, vapes, CBD</td></tr>
-        <tr><td><strong>Service Area</strong></td><td>Lincoln, Lee, Winn, Mattawamkeag, Penobscot County interior</td></tr>
-        <tr><td><strong>Primary Sources</strong></td><td>justbakedmaine.com · Facebook</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Just Baked Maine is a family-owned adult-use cannabis dispensary in downtown Lincoln, on the I-95 / ME-6 corridor in interior Penobscot County. Per the operator's own site, Just Baked is the only full-service adult-use cannabis shop in the Lincoln area — an important geographic distinction for residents and travelers in northern Maine who would otherwise have to drive to Bangor or Millinocket for legal cannabis.</p>
-    <p>The operator is Square One Natural Relief (the parent company's email domain). The dispensary markets itself as a small-but-mighty operator emphasizing handcrafted, commercial-grade edibles as a quality differentiator from mass-market competitors.</p>
-  </section>
-
-  <section>
-    <h2>Lincoln Location</h2>
-    <p><strong>Address:</strong> 115 West Broadway, Unit 2B, Lincoln, ME 04457<br>
-    <strong>Phone:</strong> (207) 403-9160<br>
-    <strong>Hours:</strong> Monday through Saturday 10am-6pm · Sunday 10am-4pm</p>
-    <p>Lincoln is a small Penobscot County town of approximately 5,200 residents in northern Maine. The town sits on the I-95 / ME-6 corridor — a key north-south route through northern Maine. West Broadway is the main commercial corridor in downtown Lincoln, with restaurants, retail, and other small businesses in the surrounding blocks.</p>
-    <p>Parking is available on-site and in nearby public lots. The dispensary is a short drive from I-95 exit 229 (Lincoln / East Millinocket).</p>
-  </section>
-
-  <section>
-    <h2>Product Specialization</h2>
-    <p>Per the operator's own site, Just Baked carries:</p>
-    <ul>
-      <li><strong>Flower</strong> — multiple cultivars, indoor and outdoor</li>
-      <li><strong>Pre-rolls</strong> — single joints and multi-packs</li>
-      <li><strong>Handcrafted edibles</strong> — the operator's signature category, marketed as "a higher quality alternative to your standard gummies and cookies"</li>
-      <li><strong>Vapes / Cartridges</strong> — 510-thread carts and disposables</li>
-      <li><strong>CBD products</strong> — broad-spectrum and isolate formats</li>
-    </ul>
-    <p>Confirm current menu, pricing, and product availability with the operator before visiting — the menu rotates with each cultivation cycle.</p>
-  </section>
-
-  <section>
-    <h2>Service Area</h2>
-    <p>Just Baked serves the I-95 / ME-6 corridor in interior Penobscot County:</p>
-    <ul>
-      <li><strong>Lincoln</strong> (in town) — 5 min</li>
-      <li><strong>Lee / Winn</strong> — 10-15 min</li>
-      <li><strong>Mattawamkeag</strong> — 15 min</li>
-      <li><strong>Howland / Enfield</strong> — 25-30 min south</li>
-      <li><strong>Millinocket</strong> — 40 min north</li>
-      <li><strong>Bangor</strong> — 50 min south</li>
-      <li><strong>Houlton</strong> — 90 min north</li>
-    </ul>
-    <p>Just Baked is the only full-service adult-use cannabis shop in the Lincoln area, making it a critical access point for residents of interior Penobscot County and travelers on the I-95 corridor. The next-closest adult-use options are in Bangor (50 min south) and Millinocket (40 min north) for any products Just Baked does not carry.</p>
-  </section>
-
-  <section>
-    <h2>How to Verify Before You Go</h2>
-    <ul>
-      <li><strong>Official site:</strong> <a href="https://www.justbakedmaine.com/" data-cta-id="cta-referral-just-baked-maine" data-action-id="referral-just-baked-maine" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="just-baked-maine" data-referral-surface="operator_profile">justbakedmaine.com</a></li>
-      <li><strong>Facebook:</strong> <a href="https://facebook.com/JustBakedMaine">facebook.com/JustBakedMaine</a></li>
-      <li><strong>Phone:</strong> (207) 403-9160</li>
-      <li><strong>Email:</strong> support@squareonenaturalrelief.com</li>
-      <li><strong>Lincoln guide:</strong> <a href="/guides/lincoln-dispensary-guide">Town-level overview of Lincoln dispensaries</a></li>
-    </ul>
-    <p>Bring a valid government-issued photo ID showing you are 21 or older.</p>
-  </section>
-
-  <section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/just-baked-maine-lincoln" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Where is Just Baked Maine?", a: "115 West Broadway, Unit 2B, Lincoln, ME 04457. Phone (207) 403-9160." },
-        { q: "Is Just Baked a medical or adult-use dispensary?", a: "Adult-use / recreational. 21+ with valid ID. Owned by Square One Natural Relief." },
-        { q: "What does Just Baked specialize in?", a: "The only full-service adult-use cannabis shop in the Lincoln area, with a focus on handcrafted, commercial-grade edibles." },
-        { q: "What are Just Baked's hours?", a: "Mon-Sat 10am-6pm, Sun 10am-4pm. Confirm by phone." },
-        { q: "What is the service area?", a: "Lincoln, Lee, Winn, Mattawamkeag, and the I-95 / ME-6 corridor in interior Penobscot County." }
-      ]}
-    />
-  </section>
-
-  <div class="verification">
-    <strong>Verification:</strong> Address, phone, hours, product positioning, and operator ownership above are sourced from the operator's official site (justbakedmaine.com, retrieved 2026-07-04) and the operator's Facebook page. The "only full-service adult-use cannabis shop in the Lincoln area" framing is per the operator's own marketing. The parent company email domain (squareonenaturalrelief.com) is from the operator's site. Always call ahead to confirm current hours, pricing, and product availability before visiting.
-  </div>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p></article>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </Layout>

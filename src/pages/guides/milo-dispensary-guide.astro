@@ -1,162 +1,53 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
 const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-07-04",
-  modifiedDate: "2026-07-04",
+  modifiedDate: "2026-12-15",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
-
+const faqs = [
+  {
+    "question": "Is the caregiver listing a third adult-use store?",
+    "answer": "No. The November 30 caregiver retail-town entry is a separate medical registration."
+  }
+];
 ---
-
-<CityGuide title="Milo Maine Cannabis Dispensary Guide — GreenLife (2026)" description="Milo, Maine has 1 cannabis dispensary: GreenLife Recreational Dispensary at 19 Park Street. Opened April 2023 by Bob Ade. Serves Piscataquis County's central Maine interior. Adult-use retail." heroImage="/images/heroes/milo-dispensary-guide.jpg" article={article} topics={topics} >
-<style>
-  .verification { background: color-mix(in oklab, var(--color-primary) 4%, transparent); padding: 1rem 1.25rem; border-radius: 0.5rem; border-left: 3px solid var(--color-accent); font-size: 0.875rem; margin: 1.5rem 0; }
-  .verification strong { color: var(--color-text); }
-</style>
-
-  <div class="article-header">
-    <h1>Milo Maine Cannabis Dispensary Guide</h1>
-    <p class="subtitle">Piscataquis County's southern cannabis market — GreenLife Recreational Dispensary on Park Street</p>
+<CityGuide title="Milo, ME Dispensary Guide" description="Two dated adult-use Store records in Milo, a separate medical caregiver record, and how to verify each." heroImage="/images/heroes/milo-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Milo, ME Dispensary Guide</h1>
+      <p class="subtitle">Two dated adult-use Store records in Milo, a separate medical caregiver record, and how to verify each.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>Two active adult-use Store licenses matched Milo</h2>
+      <p>Source: <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 state adult-use export</a>. Green Life, LLC (AMS764) is listed at 19 Park Street. Cheech &amp; Chong Retail (AMS1621) is listed at 31 Main Street. The state file lists no separate DBA for AMS764. These are license records, not operating confirmations.</p>
+      <p>Use the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current state license search</a> to check for changes since the snapshot.</p>
+    </section>
+    <section id="medical"><h2>What the medical records show</h2>
+      <p>No active registered dispensary matched Milo in the licensed-city field. One active caregiver registration matched Milo in the retail-town field: Triple Goddess Wellness LLC (CGR31432). It is separate from the two adult-use Store licenses.</p>
+      <p>Sources: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>; <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a>.</p>
+    </section>
+    <section id="town-rules"><h2>What the local records say</h2><p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec401.html">municipal cannabis statute</a> separates local authorization from state licensing. For a proposed site or a change in use in Milo, verify the town’s current ordinance and required approvals; the two state records here are not a local cap or permission to open at another address.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><ul><li><a href="/guides/lincoln-dispensary-guide">Lincoln guide</a></li><li><a href="/guides/millinocket-dispensary-guide">Millinocket guide</a></li></ul>
+      <p>Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">Maine’s adult-use sales rules</a>, shoppers need to be 21 or older and show acceptable photo ID. The <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a> apply to medical access.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/milo-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Milo at a Glance</h2>
-    <table aria-label="Milo cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>1 (GreenLife Recreational Dispensary)</td></tr>
-        <tr><td><strong>Notable Operator</strong></td><td>GreenLife (Bob Ade)</td></tr>
-        <tr><td><strong>Address</strong></td><td>19 Park Street, Milo, ME 04463</td></tr>
-        <tr><td><strong>Opened</strong></td><td>April 13, 2023 (per Piscataquis Observer coverage)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~2,300 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Piscataquis County</td></tr>
-        <tr><td><strong>Service Area</strong></td><td>Milo, Dover-Foxcroft, Sebec, Brownville, LaGrange, Howland, central Maine interior</td></tr>
-        <tr><td><strong>Primary Sources</strong></td><td>Piscataquis Observer · cannabis directories · Google reviews</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Overview</h2>
-    <p>Milo is a small Piscataquis County town of approximately 2,300 residents on the Sebec River, between Dover-Foxcroft (15 min north) and Howland/Bangor (40 min south). The town has one cannabis dispensary — GreenLife Recreational Dispensary, opened April 13, 2023, owned and operated by Bob Ade.</p>
-    <p>Milo is part of the broader Piscataquis County cannabis corridor. Per the <a href="/guides/dover-foxcroft-dispensary-guide">Dover-Foxcroft guide</a>, the Dover-Foxcroft dispensary count is currently "uncertain" as of mid-2026 after the primary-source spot-check retracted an earlier claim of "Dab Bar operating since 2020" (the dabbars.org source is now a parked GoDaddy placeholder). For the surrounding rural communities — Sebec, Atkinson, Brownville, LaGrange, and Howland — Milo's GreenLife is the closest confirmed adult-use option.</p>
-  </section>
-
-  <section>
-    <h2>GreenLife Recreational Dispensary</h2>
-    <p><strong>Address:</strong> 19 Park Street, Milo, ME 04463<br>
-    <strong>Phone:</strong> (207) 943-9005 (per Piscataquis Chamber of Commerce listing)<br>
-    <strong>Type:</strong> Adult-use / Recreational (21+ with valid ID)<br>
-    <strong>Rating:</strong> 4.9★ from 60+ Google reviews per public directory listings</p>
-    <p>GreenLife opened with a grand opening and ribbon cutting on April 13, 2023 per the Piscataquis Observer's coverage of the launch. The facility is owned and operated by Bob Ade, who was named the Piscataquis Chamber's 2022 Business of the Year recipient for his Pat's Pizza franchise locations in Dover-Foxcroft and Milo.</p>
-    <p>Bob Ade's GreenLife dispensary is part of a broader entrepreneurial footprint in the region — Ade runs the Pat's Pizza franchises in Dover-Foxcroft and Milo, and the GreenLife dispensary extends that local-business presence into the cannabis market. The combination gives Ade a recognizable community-business identity that other dispensaries in the area lack.</p>
-  </section>
-
-  <section>
-    <h2>The Piscataquis County Cannabis Corridor</h2>
-    <p>Milo is the southern anchor of Piscataquis County's small cannabis market. The county's two dispensary locations are:</p>
-    <ul>
-      <li><strong>Milo (this guide):</strong> GreenLife Recreational Dispensary — opened April 2023 per the Piscataquis Observer. Adult-use.</li>
-    </ul>
-    <p>For Piscataquis County residents, GreenLife Milo is the most reliably-verified adult-use storefront in the area; the Dover-Foxcroft status is currently "uncertain" per the spot-check on that guide. For the broader central Maine interior — Howland, Lagrange, Brownville, Sebec, Atkinson, Sangerville, Guilford — the corridor serves a substantial rural population with limited access to adult-use retail.</p>
-  </section>
-
-  <section>
-    <h2>Service Area</h2>
-    <p>GreenLife Milo serves the central Maine interior south of Dover-Foxcroft:</p>
-    <ul>
-      <li><strong>Milo</strong> (in town) — 5 min</li>
-      <li><strong>Sebec</strong> — 10 min north</li>
-      <li><strong>Atkinson</strong> — 15 min south</li>
-      <li><strong>Brownville</strong> — 15 min east</li>
-      <li><strong>LaGrange</strong> — 20 min north</li>
-      <li><strong>Howland</strong> — 25 min south</li>
-      <li><strong>Dover-Foxcroft</strong> — 15 min north (other Piscataquis County dispensary)</li>
-      <li><strong>Bangor</strong> — 45 min south</li>
-      <li><strong>Millinocket</strong> — 60 min northeast</li>
-      <li><strong>Greenville / Moosehead Lake</strong> — 75 min north</li>
-    </ul>
-    <p>For Piscataquis residents, GreenLife Milo is the most reliably-verified dispensary in the area; the Dover-Foxcroft status is currently "uncertain" per the spot-check on that guide. For Penobscot County customers east of Howland, GreenLife is closer than the Bangor dispensaries.</p>
-  </section>
-
-  <section>
-    <h2>How to Verify Before You Go</h2>
-    <ul>
-      <li><strong>Piscataquis Observer opening coverage:</strong> <a href="https://observer-me.com/2023/04/17/news/greenlife-opens-in-milo/">observer-me.com/2023/04/17/news/greenlife-opens-in-milo</a></li>
-      <li><strong>GreenLife directory listing:</strong> <a href="https://cannabisshop.com/stores/greenlife-recreational-dispensary/">cannabisshop.com/stores/greenlife-recreational-dispensary</a></li>
-      <li><strong>Dover-Foxcroft guide:</strong> <a href="/guides/dover-foxcroft-dispensary-guide">Dover-Foxcroft Dispensary Guide</a></li>
-      <li><strong>Piscataquis County dispensary directories:</strong> Search Weedmaps, Leafbuyer, or wheresweed.com for "Piscataquis County" or specific Milo / Dover-Foxcroft listings</li>
-    </ul>
-    <p>Adult-use customers: bring a valid government-issued photo ID showing you are 21 or older. Confirm current hours and menu with the operator before visiting.</p>
-  </section>
-
-  
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Downeast, Acadia and Aroostook cannabis guide cluster.</strong> This town guide is one of the 24 Maine Dispensary Guides that anchor the Downeast, Acadia and Aroostook regional hub. <a href="/guides/downeast-acadia-aroostook-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Downeast, Acadia and Aroostook regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Piscataquis County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/dover-foxcroft-dispensary-guide">Dover Foxcroft</a></li>
-      <li><a href="/guides/greenville-dispensary-guide">Greenville</a></li>
-      <li><a href="/guides/guilford-dispensary-guide">Guilford</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/milo-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there cannabis dispensaries in Milo, Maine?", a: "Yes. GreenLife Recreational Dispensary at 19 Park Street, Milo, ME 04463. Opened April 2023." },
-        { q: "Is GreenLife medical or adult-use?", a: "Adult-use / recreational per public directories. Serves 21+ customers with valid ID." },
-        { q: "What is the service area for GreenLife Milo?", a: "Piscataquis County: Milo, Dover-Foxcroft, Sebec, Atkinson, Brownville, LaGrange, Howland, central Maine interior." },
-        { q: "Who owns GreenLife in Milo?", a: "Bob Ade. Piscataquis Chamber's 2022 Business of the Year for Pat's Pizza franchises in Dover-Foxcroft and Milo." },
-        { q: "What is Milo Maine known for?", a: "Small Piscataquis County town on the Sebec River, ~2,300 residents. Regional service hub for the surrounding rural communities." }
-      ]}
-    />
-  </section>
-
-  <div class="verification">
-    <strong>Verification:</strong> Address, opening date, operator, and 4.9-star rating above are sourced from the Piscataquis Observer's April 2023 coverage of the grand opening, the cannabis dispensary directories, and Google reviews. The "Piscataquis Chamber's 2022 Business of the Year" framing for Bob Ade is per the Piscataquis Observer news coverage. Adult-use license framework is per public dispensary directory classifications. Always call ahead or check the operator's site to confirm current hours and product availability before visiting.
-  </div>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary status, hours, license categories, and product availability can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections#milo-dispensary-guide dexter-dispensary-guide" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
