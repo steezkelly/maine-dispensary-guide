@@ -1,110 +1,49 @@
 ---
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-07-29", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-12-15", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [
+  {
+    "question": "Is Lake Smoke Farms listed as an adult-use Store in Machias?",
+    "answer": "No. The November 30 export lists Lake Smoke Farms in the medical caregiver retail-town file, not as an active adult-use Store in Machias."
+  }
+];
 ---
-<CityGuide title="Machias, ME Dispensary Guide — Indian Trail Farms & Lake Smoke Farm 2026" description="Machias, Maine dispensary guide. Indian Trail Farms, Lake Smoke Farm — Washington County's Down East cannabis retail hub for 2026." heroImage="/images/heroes/machias-dispensary-guide.jpg" article={article} topics={topics}  continuationMode="pilot">
-
-  <div class="article-header">
-    <h1>Machias, ME Dispensary Guide</h1>
-    <p class="subtitle">Indian Trail Farms, Lake Smoke Farm & the Washington County Down East market</p>
+<CityGuide title="Machias, ME Dispensary Guide" description="What Maine’s records show for Machias, how its four caregiver registrations differ from adult-use stores, and where to check town rules." heroImage="/images/heroes/machias-dispensary-guide.jpg" article={article} topics={topics} continuationMode="pilot">
+  <div class="town-reading">
+    <header class="article-header">
+      <h1>Machias, ME Dispensary Guide</h1>
+      <p class="subtitle">What Maine’s records show for Machias, how its four caregiver registrations differ from adult-use stores, and where to check town rules.</p>
+      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+    </header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>No active adult-use Store matched Machias</h2>
+      <p>In the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use license export</a>, no distinct active Store license listed Machias as the licensed city. The search treated East Machias and Machiasport as separate places.</p>
+      <p>The snapshot is not a directory of shops that are open. Check the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current adult-use license search</a> before making a trip.</p>
+    </section>
+    <section id="medical"><h2>What the medical records show</h2>
+      <p>No active registered dispensary matched Machias. Four active caregiver registrations list Machias as the retail town: IT Farm Inc. (CGR27408), Lake Smoke Farms LLC (CGR25877), Green Life (CGR27634), and a registration that does not list a business name (CGR25390). That does not establish that four shops are open.</p>
+      <p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. Verify changes using the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical search</a>.</p>
+    </section>
+    <section id="town-rules"><h2>What the local records say</h2>
+      <p><a href="https://machiasme.org/wp-content/uploads/AdultUseMarijuanaOrdinance062722-06282022104436.pdf#page=7">Machias Adult Use Marijuana Ordinance §1-11</a>. The cited section sets standards for adult-use cultivation, manufacturing and testing facilities, including separation from certain sensitive uses. Those provisions do not establish an active retail Store or establish what is allowed under the separate medical program.</p>
+    </section>
+    <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2>
+      <ul><li><a href="/guides/calais-dispensary-guide">Calais guide</a></li><li><a href="/guides/baring-dispensary-guide">Baring Plantation guide</a></li></ul>
+      <p>Maine <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require age 21 or older and acceptable photo ID. Medical access follows <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>.</p>
+    </section>
+    <section id="faq"><h2>Common questions</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/machias-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Machias Cannabis Quick Facts</h2>
-    <table aria-label="Machias cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — town permits adult-use retail</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>2 medical (Indian Trail Farms, Lake Smoke Farm)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~2,500 (2020 Census)</td></tr>
-        <tr><td><strong>County</strong></td><td>Washington County (county seat, ~31,000 county pop)</td></tr>
-        <tr><td><strong>Position</strong></td><td>US-1 corridor, ~65 mi NE of Ellsworth, ~30 mi SW of Calais</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Machias</h2>
-
-    <h3>Indian Trail Farms</h3>
-    <p><strong>Address:</strong> 241 Dublin Street, Machias, ME 04654<br>
-    <strong>Phone:</strong> (207) 259-6223<br>
-    <strong>Hours:</strong> Daily ~9am–6:30pm (confirm before visiting)<br>
-    <strong>Type:</strong> Medical (MMMP) — valid medical card and photo ID required</p>
-    <p>Indian Trail Farms is a long-standing Down East medical cannabis dispensary in Machias. Every strain is grown and harvested in-house in Machias, and the store caters to medical patients across Washington County. First-time customers receive a free pre-roll with a regular purchase. <a href="http://indiantrailfarms.net/" rel="noopener noreferrer">indiantrailfarms.net</a></p>
-
-    <h3>Lake Smoke Farm</h3>
-    <p><strong>Address:</strong> 7 Water Street, Machias, ME 04654<br>
-    <strong>Phone:</strong> (207) 255-4201<br>
-    <strong>Hours:</strong> confirm before visiting<br>
-    <strong>Type:</strong> Medical (MMMP)</p>
-    <p>Lake Smoke Farm operates a medical storefront in downtown Machias, complementing Indian Trail Farms with a focus on in-house cultivation. The name references the operator's cultivation site near one of the area's many lakes, and the store carries a small-batch, caregiver-style product line. <a href="http://lakesmokefarms.com" rel="noopener noreferrer">lakesmokefarms.com</a></p>
-  </section>
-
-  <Callout title="Down East Anchor" type="passion">
-    Machias sits on US-1 between Ellsworth (~65 mi southwest) and Calais (~30 mi northeast), at the eastern edge of Maine's populated Down East coast. With two dispensaries operating, Machias is the local retail anchor for the entire easternmost stretch of Maine — including Cutler, Lubec, Eastport, Campobello, and the Passamaquoddy communities. The town's role as the county seat and home to the University of Maine at Machias gives it a year-round base that pure tourism markets lack.
-  </Callout>
-
-  <section>
-    <h2>Machias's Market Context</h2>
-    <p>Machias is the county seat of Washington County, Maine's easternmost and one of its most rural counties. The county has about 31,000 residents spread across 2,563 square miles — a density of roughly 12 people per square mile. Within that vast area, Machias is the most concentrated population node: home to the University of Maine at Machias, the Washington County courthouse, Down East Community Hospital, and the historic Burnham Tavern, where local patriots launched the first naval engagement of the American Revolution in June 1775.</p>
-    <p>For cannabis, Machias's two-store market is anchored by year-round local demand and seasonal traffic from visitors to the Machias River, the Bold Coast, and the Quoddy region. Indian Trail Farms and Lake Smoke Farm are both medical (MMMP) dispensaries serving the patient base, and the next dispensary cluster east is in Calais, roughly 30 minutes up US-1. Westbound, the next cluster is Ellsworth — more than an hour away.</p>
-    <p>Operators evaluating the Down East corridor should treat Machias as the mid-route anchor, with Calais to the northeast serving the New Brunswick border market and Ellsworth to the southwest serving the Acadia gateway. The Machias market is mature for its size, and any new entrant would need to differentiate on cultivation, brand, or specialty products rather than location.</p>
-  </section>
-
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Downeast, Acadia and Aroostook cannabis guide cluster.</strong> This town guide is one of the 24 Maine Dispensary Guides that anchor the Downeast, Acadia and Aroostook regional hub. <a href="/guides/downeast-acadia-aroostook-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Downeast, Acadia and Aroostook regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Washington County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/baring-dispensary-guide">Baring</a></li>
-      <li><a href="/guides/calais-dispensary-guide">Calais</a></li>
-      <li><a href="/guides/columbia-dispensary-guide">Columbia</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <Faq
-      questions={[
-        { q: "Are there cannabis dispensaries in Machias, Maine?", a: "Yes. Machias has two medical dispensaries: Indian Trail Farms (241 Dublin Street) and Lake Smoke Farm (7 Water Street). Both serve registered MMMP patients." },
-        { q: "What is the closest dispensary to Machias?", a: "Indian Trail Farms and Lake Smoke Farm are both in Machias. For a broader selection, Calais (~30 min NE) has additional dispensaries, and Ellsworth is ~65 mi SW on US-1." },
-        { q: "Does Machias allow recreational cannabis?", a: "Machias's established dispensaries — Indian Trail Farms and Lake Smoke Farm — are medical (MMMP). Confirm current adult-use availability directly with each store before visiting; recreational shoppers may need to look toward Calais or Ellsworth." },
-        { q: "What is Machias Maine known for?", a: "Machias is the county seat of Washington County — Maine's easternmost county with only ~31,000 residents across 2,563 sq mi. It is known for the University of Maine at Machias, the Burnham Tavern (1770, first naval engagement of the American Revolution), and the Machias River's wild Atlantic salmon fishery." },
-      ]}
-    />
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> Information is provided for general reference only. Dispensary hours, product availability, and policies can change. Always verify details directly with the dispensary before planning a visit.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-29</strong> by <strong>Calvin Waters + Margaret Finch</strong> against current operator listings and the OCP licensee roster. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
