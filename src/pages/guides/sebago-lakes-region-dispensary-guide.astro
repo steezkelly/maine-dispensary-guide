@@ -1,211 +1,49 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-import Callout from '../../components/Callout.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
+
 
 const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-05-13",
-  modifiedDate: "2026-05-13",
+  modifiedDate: "2026-12-15",
   section: "City Guides"
 };
-
 const topics = ["city", "market"];
+const faqSchema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many licenses appear in this comparison?", "acceptedAnswer": {"@type": "Answer", "text": "Seven active adult-use Store licenses, three active medical dispensary records and nine active caregiver retail-town registrations across these seven towns."}}, {"@type": "Question", "name": "Does a zero mean the town bans cannabis stores?", "acceptedAnswer": {"@type": "Answer", "text": "No. It means no record matched that category and town in the snapshot."}}, {"@type": "Question", "name": "Do these counts show summer demand?", "acceptedAnswer": {"@type": "Answer", "text": "No. A license snapshot does not measure people, purchases, inventory, or seasonal demand."}}, {"@type": "Question", "name": "What should visiting patients bring?", "acceptedAnswer": {"@type": "Answer", "text": "Check Maine’s current approved list and required credential and photo ID from the same recognized jurisdiction."}}, {"@type": "Question", "name": "Does this table show where a new store can open?", "acceptedAnswer": {"@type": "Answer", "text": "No. Check the municipality’s rules and State Office of Cannabis Policy before treating a specific site as eligible."}}]};
 
-
-const faqSchema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many dispensaries serve the Sebago Lakes Region?", "acceptedAnswer": {"@type": "Answer", "text": "Approximately 10-12 active dispensaries across five towns (Windham, Bridgton, Casco, Raymond, Standish) serving a year-round region of 60,000-70,000 residents plus seasonal visitors."}}, {"@type": "Question", "name": "Which towns in the Lakes Region have no dispensaries?", "acceptedAnswer": {"@type": "Answer", "text": "Naples, Sebago, Harrison, Fryeburg, Lovell, Denmark, Brownfield, and several smaller communities have no dispensary coverage. All represent opportunities for delivery services or first-mover retail operators."}}, {"@type": "Question", "name": "Is the market seasonal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Lakes Region sees a 30-50% population increase June through September from seasonal residents and tourists. Operators should plan inventory, staffing, and promotions around this cycle while maintaining year-round revenue from the resident population."}}, {"@type": "Question", "name": "Can out-of-state medical patients buy in the Lakes Region?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Maine has reciprocity with 27+ approved states. Out-of-state patients with valid medical credentials and a matching state ID can purchase at licensed medical dispensaries. This is particularly relevant during the summer season when seasonal residents from Massachusetts and other states arrive."}}, {"@type": "Question", "name": "What is the best way to enter the Lakes Region cannabis market?", "acceptedAnswer": {"@type": "Answer", "text": "Three approaches: (1) a storefront in an unserved town like Naples for first-mover advantage, (2) a delivery operation based in a lower-rent location serving the entire region, or (3) a differentiated premium retailer in an established market. Each has different capital requirements and risk levels."}}]};
 ---
-<CityGuide title="Sebago Lakes Region Cannabis Dispensary Guide (2026)" description="Complete guide to cannabis dispensaries across Maine's Sebago Lakes Region — Bridgton, Casco, Raymond, Standish, Windham, Naples, and the broader Lakes Region market for 2026." heroImage="/images/heroes/sebago-lakes-region-dispensary-guide.jpg" article={article} topics={topics} >
-<style>
-  .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
-  section { margin-bottom: 2rem; }
-  th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-  li { margin-bottom: 0.5rem; }
-  .disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.850rem; color: var(--color-disclaimer-text); }
-  .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); }
-  details { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1rem; margin-bottom: 1rem; border-radius: 0.5rem; }
-  summary { font-weight: 600; cursor: pointer; }
-  details p { margin-top: 0.5rem; }
-  .town-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
-  .town-card { padding: 1rem; background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); border-radius: 0.5rem; border-left: 3px solid var(--color-primary); }
-  .town-card h3 { margin-top: 0; font-size: 1rem; }
-  .town-card p { margin: 0; font-size: 0.9rem; }
-</style>
-<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-
-
-  <div class="article-header">
-    <h1>Sebago Lakes Region Dispensary Guide</h1>
-    <p class="subtitle">Cannabis dispensaries across Maine's Lakes Region — 2026 market overview</p>
+<CityGuide title="Sebago Lakes Region Dispensary Guide" description="Compare dated adult-use Store, medical dispensary and caregiver records in seven Maine towns, with state park and patient rules." heroImage="/images/heroes/sebago-lakes-region-dispensary-guide.jpg" article={article} topics={topics}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="town-reading">
+    <header><h1>Sebago Lakes Region Dispensary Guide</h1><p class="subtitle">Compare dated adult-use Store, medical dispensary and caregiver records in seven Maine towns, with state park and patient rules.</p><p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p></header>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Seven towns, three separate records</a></li><li><a href="#town-rules">How we counted</a></li><li><a href="#hub-cross-links">Plan a visit</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <section id="adult-use"><h2>Seven towns, three separate records</h2><p>Bridgton, Casco and Windham account for seven active adult-use Store licenses in this <strong>seven-town comparison</strong>. The same towns and their neighbors in the table have three active medical dispensary records and nine active caregiver records with a retail town. These are not counts of open shops, and this table does not define the whole Lakes Region.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Seven-town license comparison"><table><thead><tr><th scope="col">Town</th><th scope="col">Adult-use Store</th><th scope="col">Medical dispensary</th><th scope="col">Medical caregiver</th></tr></thead><tbody><tr><th scope="row"><a href="/guides/bridgton-dispensary-guide">Bridgton</a></th><td>3</td><td>0</td><td>2</td></tr><tr><th scope="row"><a href="/guides/casco-dispensary-guide">Casco</a></th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row"><a href="/guides/naples-dispensary-guide">Naples</a></th><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><a href="/guides/raymond-dispensary-guide">Raymond</a></th><td>0</td><td>0</td><td>2</td></tr><tr><th scope="row"><a href="/guides/sebago-dispensary-guide">Sebago</a></th><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><a href="/guides/standish-dispensary-guide">Standish</a></th><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row"><a href="/guides/windham-dispensary-guide">Windham</a></th><td>2</td><td>2</td><td>5</td></tr></tbody></table></div><p>November 30, 2026 OCP exports: <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use licenses</a>, <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishments</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver registrations</a>. Use the live <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use</a> and <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical</a> searches to check for changes.</p></section>
+    <section id="town-rules"><h2>How we counted</h2><p>Each column counts distinct active licenses or registration numbers. Adult-use Store and medical Dispensary use the license location city; caregiver uses the retail-town field, not home or cultivation address. A zero is a zero in this export, not a local ban. Check current licensing and town authorization separately if you are evaluating a business site. <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec401.html">Maine’s municipal cannabis statute</a> describes local authority.</p></section>
+    <section id="hub-cross-links"><h2>Plan a visit</h2><p>The <a href="https://apps.web.maine.gov/cgi-bin/online/doc/parksearch/details.pl?park_id=26">official park listing</a> puts the campground entrance in Naples and the day-use entrance in Casco, not in the Town of Sebago. A park reservation is not permission to consume cannabis. Check <a href="https://www1.maine.gov/dacf/parks/park_passes_fees_rules/park_rules.shtml">state park rules</a> and <a href="https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec1501.html">Maine’s adult-use consumption restrictions</a> before your visit.</p><p>Check the exact address and hours with the operator before traveling. For medical use, read the <a href="/guides/maine-out-of-state-patient-reciprocity">current visiting-patient requirements</a> before assuming your credential is accepted.</p></section>
+    <section id="faq"><h2>Common questions</h2>
+      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-1"><summary>How many licenses appear in this comparison?</summary><p>Seven active adult-use Store licenses, three active medical dispensary records and nine active caregiver retail-town registrations across these seven towns.</p></details>
+      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-2"><summary>Does a zero mean the town bans cannabis stores?</summary><p>No. It means no record matched that category and town in the snapshot.</p></details>
+      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-3"><summary>Do these counts show summer demand?</summary><p>No. A license snapshot does not measure people, purchases, inventory, or seasonal demand.</p></details>
+      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-4"><summary>What should visiting patients bring?</summary><p>Check Maine’s current approved list and required credential and photo ID from the same recognized jurisdiction.</p></details>
+      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-5"><summary>Does this table show where a new store can open?</summary><p>No. Check the municipality’s rules and State Office of Cannabis Policy before treating a specific site as eligible.</p></details>
+    </section>
+    <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/sebago-lakes-region-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Sebago Lakes Region at a Glance</h2>
-    <table aria-label="Sebago Lakes Region cannabis market data">
-      <caption>Lakes Region cannabis market overview for 2026</caption>
-      <thead><tr><th scope="col">Metric</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Total Active Dispensaries</strong></td><td>10-12 across all towns</td></tr>
-        <tr><td><strong>Year-Round Population Served</strong></td><td>60,000-70,000+</td></tr>
-        <tr><td><strong>Seasonal Surge</strong></td><td>30-50% increase (June-September)</td></tr>
-        <tr><td><strong>Towns with Dispensaries</strong></td><td>Windham, Casco, Bridgton, Raymond, Standish</td></tr>
-        <tr><td><strong>Towns Without Dispensaries</strong></td><td>Naples, Sebago, Harrison, Fryeburg, Lovell, Denmark, Brownfield, and more</td></tr>
-        <tr><td><strong>Key Economic Drivers</strong></td><td>Sebago Lake, Long Lake, Saco River, Scribner's ski area, outdoor recreation</td></tr>
-        <tr><td><strong>Typical Commercial Rent</strong></td><td>$10-18/sq ft (varies by town)</td></tr>
-        <tr><td><strong>Regulatory Environment</strong></td><td>All served towns have opted in to cannabis retail</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>The Regional Canvas</h2>
-    <p>The Sebago Lakes Region is Maine's most significant outdoor recreation corridor outside of Acadia. Sebago Lake — the state's largest by volume and second-largest by surface area — anchors a tourism economy that draws visitors to Casco, Raymond, Naples, Frye Island, and Standish each summer. Long Lake and the Saco River extend that draw westward into the mountains. In winter, Scribner's ski area near Bridgton and nearby Shawnee Peak (now Pleasant Mountain) in Bridgton sustain a quieter but real off-season economy.</p>
-    <p>The cannabis market in this region tells the same story as Maine's outdoor economy more broadly: year-round communities anchored in lakeside and mountain towns, with a seasonal surge that can increase the addressable customer base by 30-50% during the summer months. The total year-round population across the region's towns is approximately 60,000-70,000. Add seasonal residents, tourists, and day-trippers from the Portland metro area, and the peak-season market is substantially larger.</p>
-    <p>But the market is unevenly distributed. Five towns host nearly all the region's dispensaries, while dozens of smaller communities — many directly on lakeshore or riverfront — have none. This gap creates both an opportunity and a question: is it better to open a storefront in an unserved town, or to serve the gap through delivery?</p>
-  </section>
-
-  <Callout title="The Delivery Opportunity" type="passion">
-    At least 8 towns in the immediate Lakes Region have no dispensary coverage: Naples, Sebago, Harrison, Fryeburg, Lovell, Denmark, Brownfield, and others. Maine law (28-B M.R.S.) permits delivery from licensed dispensaries to any municipality regardless of opt-in status. A single delivery operation based in Windham, Bridgton, or Standish could serve all of them — a regional play that doesn't require a storefront in every town. See our <a href="/guides/maine-cannabis-delivery-rules">Cannabis Delivery Rules</a> guide for details.
-  </Callout>
-
-  <section>
-    <h2>Town-by-Town Breakdown</h2>
-    <div class="town-grid">
-      <div class="town-card">
-        <h3>Windham — 4-5 dispensaries</h3>
-        <p>Route 302 'Green Mile' corridor. The region's largest and most established cannabis market. Maine's Alternative Caring, JAR Cannabis Co., Alternative Essence. Commercial rents $14-18/sq ft.</p>
-      </div>
-      <div class="town-card">
-        <h3>Bridgton — 3-4 dispensaries</h3>
-        <p>Portland Road commercial corridor. Canuvo REC, Maine Only Medical. Lakes Region gateway with year-round and seasonal demand. Rents $12-18/sq ft.</p>
-      </div>
-      <div class="town-card">
-        <h3>Casco — 2 dispensaries</h3>
-        <p>Blue Lobster Cannabis, Landrace Cannabis Co. on Route 302/Roosevelt Trail. First recreational store in Casco. Direct Sebago Lake access. Rents $10-16/sq ft.</p>
-      </div>
-      <div class="town-card">
-        <h3>Raymond — 1 dispensary</h3>
-        <p><a href="/guides/eclipse-cannabis-company">Eclipse</a> Cannabis Company on Roosevelt Trail. Low competition, proximity to Windham cluster. Outdoor lifestyle alignment. Rents $10-16/sq ft.</p>
-      </div>
-      <div class="town-card">
-        <h3>Standish — 1 dispensary</h3>
-        <p>Lakewood Cannabis at 234 Northeast Road. Growing town (10,400+), low competition, Portland commuter overflow. Cheapest rents in the region at $10-14/sq ft.</p>
-      </div>
-      <div class="town-card">
-        <h3>Naples, Sebago, Harrison — 0 dispensaries</h3>
-        <p>No dedicated dispensaries. All represent delivery service opportunities. Naples and Harrison have year-round populations but lack retail. Direct lake and river access.</p>
-      </div>
-      <div class="town-card">
-        <h3>Fryeburg — 0 dispensaries</h3>
-        <p>Gateway to western Maine and the White Mountains. Fairgrounds bring seasonal events. No dispensary coverage, serving delivery opportunity from Bridgton or north.</p>
-      </div>
-      <div class="town-card">
-        <h3>Lovell, Denmark, Brownfield — 0 dispensaries</h3>
-        <p>Small towns with direct lake frontage (Kezar Lake, Norway Lake). No retail cannabis presence. Ideal delivery targets from nearby Bridgton or Fryeburg.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Market Dynamics and Trends</h2>
-
-    <h3>Seasonal Demand Patterns</h3>
-    <p>Sales in the Lakes Region follow a predictable pattern: steady year-round from the resident population (medical patients, regular recreational consumers, commuters), with a significant summer surge from May through September when seasonal residents arrive and Portland-area tourists visit the lakes. Fall foliage season (September-October) provides a second, smaller peak. November through April is the slowest period, with January-March typically the weakest months.</p>
-    <p>Smart operators manage inventory and staffing around these cycles. Pre-built products (pre-rolls, edibles, vapes) for the tourist season. Flower and specialty products for the year-round enthusiast base. Some operators run promotions during shoulder months to smooth the revenue curve.</p>
-
-    <h3>The Medical Market</h3>
-    <p>Maine's medical program is robust in the Lakes Region. Maine's Alternative Caring in Windham and Maine Only Medical in Bridgton serve medical patients who are exempt from the state's 10% <a href="/guides/maine-cannabis-taxes-2026">excise tax</a>. Medical patients in rural towns appreciate delivery — chronic pain patients, elderly patients, and those who cannot drive to the nearest dispensary during winter are the primary use case. Services like Trichome Traders (based in Winslow) already deliver to the Lakes Region with tiered pricing by distance.</p>
-
-    <h3>Reciprocity and Out-of-State Visitors</h3>
-    <p>Maine has medical cannabis reciprocity with 27+ states. This is particularly relevant in the Lakes Region, where a significant number of seasonal residents are from Massachusetts, Rhode Island, Connecticut, and other states with medical cannabis programs. A valid medical credential from an approved state allows purchasing at Maine medical dispensaries with a matching state ID. Out-of-state visitors should bring both their medical card and a valid government ID — the two documents must match by issuing state.</p>
-  </section>
-
-  <section>
-    <h2>Entry Strategies</h2>
-    <h3>Option 1: Storefront in an Unserved Town</h3>
-    <p>Towns like Naples, Fryeburg, or Harrison have no dispensaries. A first-mover in any of these towns captures the local market and the surrounding area. The risk is that the year-round population may be too small to sustain a retail operation without significant tourist traffic. Naples has the strongest case: direct Sebago Lake access, proximity to Casco and Raymond, and a year-round population supplemented by seasonal visitors.</p>
-
-    <h3>Option 2: Delivery Operation Serving the Region</h3>
-    <p>One delivery base in a lower-rent location (Standish, Windham, or Bridgton) can serve the entire region, including opt-out towns. Trichome Traders (Winslow) already demonstrates this model, delivering to most of Maine with zone-based pricing. The capital requirement is lower than a storefront (no high-visibility retail lease, fewer buildout costs), and the addressable market is larger. The tradeoff is less brand visibility and the challenge of building customer trust without a physical storefront.</p>
-
-    <h3>Option 3: Premium Retailer in an Established Market</h3>
-    <p>Entering an established market like Windham or Bridgton requires differentiation. The operator needs something the 4-5 existing dispensaries don't offer: a specialty product line (live resin, solventless concentrates, craft flower from specific Maine growers), a wellness-focused brand identity, price advantage through vertical integration, or a superior customer experience. This is the highest-risk, highest-reward strategy.</p>
-  </section>
-
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Greater Portland and Sebago Lakes cannabis guide cluster.</strong> This town guide is one of the 18 Maine Dispensary Guides that anchor the Greater Portland and Sebago Lakes regional hub. <a href="/guides/greater-portland-sebago-lakes-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Greater Portland and Sebago Lakes regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Cumberland County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/baldwin-dispensary-guide">Baldwin</a></li>
-      <li><a href="/guides/bridgton-dispensary-guide">Bridgton</a></li>
-      <li><a href="/guides/brunswick-dispensary-guide">Brunswick</a></li>
-      <li><a href="/guides/casco-dispensary-guide">Casco</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
-
-<section>
-    <div class="further-reading">
-      <AutoRelated currentPath="/guides/sebago-lakes-region-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-    </div>
-  </section>
-
-  <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <!-- analytics:faq-injected faq-id=faq-guides--sebago-lakes-region-dispensary-guide--s1-1 -->
-      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-1">
-      <summary>How many dispensaries serve the Sebago Lakes Region?</summary>
-      <p>Approximately 10-12 active dispensaries across five towns (Windham, Bridgton, Casco, Raymond, Standish) serving a year-round region of 60,000-70,000 residents plus seasonal visitors.</p>
-    </details>
-    <!-- analytics:faq-injected faq-id=faq-guides--sebago-lakes-region-dispensary-guide--s1-2 -->
-      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-2">
-      <summary>Which towns in the Lakes Region have no dispensaries?</summary>
-      <p>Naples, Sebago, Harrison, Fryeburg, Lovell, Denmark, Brownfield, and several smaller communities have no dispensary coverage. All represent opportunities for delivery services or first-mover retail operators.</p>
-    </details>
-    <!-- analytics:faq-injected faq-id=faq-guides--sebago-lakes-region-dispensary-guide--s1-3 -->
-      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-3">
-      <summary>Is the market seasonal?</summary>
-      <p>Yes. The Lakes Region sees a 30-50% population increase June through September from seasonal residents and tourists. Operators should plan inventory, staffing, and promotions around this cycle while maintaining year-round revenue from the resident population.</p>
-    </details>
-    <!-- analytics:faq-injected faq-id=faq-guides--sebago-lakes-region-dispensary-guide--s1-4 -->
-      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-4">
-      <summary>Can out-of-state medical patients buy in the Lakes Region?</summary>
-      <p>Yes. Maine has reciprocity with 27+ approved states. Out-of-state patients with valid medical credentials and a matching state ID can purchase at licensed medical dispensaries. This is particularly relevant during the summer season when seasonal residents from Massachusetts and other states arrive.</p>
-    </details>
-    <!-- analytics:faq-injected faq-id=faq-guides--sebago-lakes-region-dispensary-guide--s1-5 -->
-      <details data-faq data-faq-id="faq-guides--sebago-lakes-region-dispensary-guide--s1-5">
-      <summary>What is the best way to enter the Lakes Region cannabis market?</summary>
-      <p>Three approaches: (1) a storefront in an unserved town like Naples for first-mover advantage, (2) a delivery operation based in a lower-rent location serving the entire region, or (3) a differentiated premium retailer in an established market. Each has different capital requirements and risk levels.</p>
-    </details>
-  </section>
-
-  <p class="disclaimer"><strong>Disclaimer:</strong> This guide is provided for informational purposes only and does not constitute legal advice. Cannabis licensing requirements and municipal opt-in statuses change frequently. Always consult the Maine Office of Cannabis Policy and individual town governments for current regulations before making business decisions.</p>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
+  <style>
+    .town-reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .town-contents { padding: .9rem 1.1rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+    .town-contents ul { margin: 0; padding-left: 1.25rem; }
+    .town-contents a, summary { min-height: 44px; padding: .35rem 0; }
+    .town-contents a { display: inline-flex; align-items: center; text-decoration: underline; }
+    summary { cursor: pointer; }
+    section { scroll-margin-top: 7rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .4rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+    .table-wrap:focus-visible { outline: 2px solid var(--color-primary); }
+  </style>
 </CityGuide>
