@@ -63,6 +63,7 @@ export interface Correction {
 // ---------------------------------------------------------------------------
 
 export const CORRECTIONS: Correction[] = [
+  {"date": "2026-12-16", "slug": "southwest-harbor-columbia-greenville-credentials", "title": "Verified Southwest Harbor, Columbia and Greenville-area store records", "severity": "material", "category": "city-guide", "what_was_wrong": "The Southwest Harbor guide claimed four active storefronts. The Columbia and Greenville guides treated dated listing details as current without clearly distinguishing the caregiver record or Greenville Junction license city.", "what_is_correct": "The November 30 OCP files show one active Store in Southwest Harbor, two in Columbia and one in Greenville Junction. Columbia has a separate caregiver retail-town record; none of the three guides found an active medical dispensary match. The records are not a guarantee of current operations.", "verified_via": [{"label": "OCP adult-use license data", "url": "https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search"}, {"label": "OCP medical registrant data", "url": "https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search"}], "published_in": [{"name": "Southwest Harbor guide", "href": "/guides/southwest-harbor-dispensary-guide"}, {"name": "Columbia guide", "href": "/guides/columbia-dispensary-guide"}, {"name": "Greenville guide", "href": "/guides/greenville-dispensary-guide"}]},
   {
     "date": "2026-12-16",
     "slug": "bar-harbor-acadia-caregiver-and-store-records",

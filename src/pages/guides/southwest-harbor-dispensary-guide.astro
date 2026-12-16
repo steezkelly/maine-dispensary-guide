@@ -1,132 +1,30 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
 import Faq from '../../components/Faq.astro';
-
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-07", modifiedDate: "2026-06-07", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-07", modifiedDate: "2026-12-16", section: "City Guides" };
 const topics = ["city", "market"];
+const faqs = [{"question": "Did the OCP file list four active stores in Southwest Harbor?", "answer": "No. It listed one distinct active Store license, AMS600, on November 30, 2026."}];
 ---
-<CityGuide title="Southwest Harbor, ME Dispensary Guide — Mount Desert Island 2026" description="Southwest Harbor, Maine dispensary guide. 4 adult-use storefronts in Southwest Harbor: MERISTEM, LLC. 2026 consumer guide with addresses, pricing, and hours." heroImage="/images/heroes/southwest-harbor-dispensary-guide.jpg" article={article} topics={topics} >
-
-  <div class="article-header">
-    <h1>Southwest Harbor, ME Dispensary Guide — Mount Desert Island 2026</h1>
-    <p class="subtitle">Four adult-use storefronts on the western side of Mount Desert Island</p>
+<CityGuide title="Southwest Harbor, Maine Dispensary Guide" description="The November 30 state export listed one active adult-use Store in Southwest Harbor, not four." heroImage="/images/heroes/southwest-harbor-dispensary-guide.jpg" article={article} topics={topics}>
+  <div class="reading">
+    <header><h1>Southwest Harbor, Maine Dispensary Guide</h1><p>The November 30 state export listed one active adult-use Store in Southwest Harbor, not four.</p><p>Updated <time datetime="2026-12-16">December 16, 2026</time>.</p></header>
+    <nav aria-label="On this page" class="contents">
+      <strong>On this page</strong>
+      <ul><li><a href="#records">State records</a></li><li><a href="#local-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and verification</a></li><li><a href="#faq">Common question</a></li></ul>
+    </nav>
+    <section id="records"><h2>State records</h2><p><strong>Meristem, LLC (AMS600)</strong> appeared as an active adult-use Store at <strong>11 Seal Cove Road</strong>. The underlying data can list the same license on multiple lines. Count the license number once, and verify current operating status and hours before relying on it.</p><p>No active registered medical dispensary or active caregiver registration naming Southwest Harbor as its retail town matched the medical files. An adult-use license does not establish medical access.</p><p>Source: November 30, 2026 OCP exports for <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use licenses</a>, <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishments</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver registrations</a>. Counts use distinct active license or registration IDs by license city or caregiver retail town.</p></section>
+    <section id="local-rules"><h2>Local rules</h2><p>The <a href="https://www.southwestharbormaine.org/ordinances.html">Town of Southwest Harbor ordinance index</a> lists a local marijuana ordinance and directs readers to the town office for certified copies. Local approval and state licensure are separate under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html">28-B M.R.S. §402</a>.</p><p>The <a href="https://www.nps.gov/acad/planyourvisit/park-rules-and-regulations.htm">National Park Service’s Acadia rules</a> prohibit marijuana possession and use inside the park. Maine’s adult-use law and a Maine medical credential do not change the park’s rules.</p></section>
+    <section id="hub-cross-links"><h2>Nearby guides and verification</h2><p>See <a href="/guides/bar-harbor-dispensary-guide">Bar Harbor records</a> and the <a href="/guides/downeast-acadia-aroostook-cannabis-guide">Downeast, Acadia and Aroostook guide</a>. For changes since the snapshot, check OCP’s <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license search</a> and <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrant search</a>. Before a trip, confirm the address and hours independently.</p></section>
+    <section id="faq"><h2>Common question</h2><Faq faqs={faqs} /></section>
+    <p>Informational only. See our <a href="/about/corrections">corrections log</a>.</p>
+    <AutoRelated currentPath="/guides/southwest-harbor-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
   </div>
-
-  <section class="fact-box">
-    <h2>Southwest Harbor Cannabis Quick Facts</h2>
-    <table aria-label="Southwest Harbor cannabis market overview">
-      <thead><tr><th scope="col">Fact</th><th scope="col">Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Medical Legal</strong></td><td>Yes</td></tr>
-        <tr><td><strong>Recreational Legal</strong></td><td>Yes — Southwest Harbor permits adult-use retail</td></tr>
-        <tr><td><strong>Dispensaries in Town</strong></td><td>4 confirmed (see table below)</td></tr>
-        <tr><td><strong>Population</strong></td><td>~1,800 year-round</td></tr>
-        <tr><td><strong>Region</strong></td><td>Mount Desert Island / Acadia gateway</td></tr>
-        <tr><td><strong>County</strong></td><td>Hancock</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Southwest Harbor Dispensary Overview</h2>
-    <p>Southwest Harbor is a small Hancock County town on the western side of Mount Desert Island, just across the island from Bar Harbor and Acadia National Park. The town's adult-use retail market is concentrated along the Route 102 corridor that runs through Southwest Harbor and serves a broad downeast catchment including Mount Desert Island, the Trenton area, and the Blue Hill peninsula. Four storefronts operate in Southwest Harbor, with a mix of established and newer operators. The market has a substantial seasonal component — Acadia tourism drives summer volume — but the year-round community also supports a baseline market. Pricing tracks the state median for downeast, with a summer premium during tourist season.</p>
-  </section>
-
-  <section>
-    <h2>Dispensaries in Southwest Harbor</h2>
-    <p>The table below lists the licensed adult-use storefronts currently operating in Southwest Harbor. Hours, menus, and pricing change frequently — always verify directly with the operator before making the trip.</p>
-    <table aria-label="Licensed dispensaries in Southwest Harbor, Maine">
-      <thead>
-        <tr><th scope="col">Operator</th><th scope="col">Address</th><th scope="col">Website</th></tr>
-      </thead>
-      <tbody>
-      <tr><td>MERISTEM, LLC</td><td>11 Seal Cove Rd</td><td><a href="https://themeristem.com" rel="noopener" target="_blank">themeristem.com</a></td></tr>
-      </tbody>
-    </table>
-    <p>All storefronts are licensed by the Maine Office of Cannabis Policy (OCP) for both adult-use and medical sales. Medical patients pay only the 5.5% state sales tax; adult-use customers pay Maine's flat 14% state sales tax (effective January 1, 2026); medical patients pay the standard 5.5% state sales tax.</p>
-  </section>
-
-  <section>
-    <h2>What to Expect on a First Visit</h2>
-    <p>If you are 21 or older with a valid government-issued photo ID (Maine driver's license, out-of-state ID, or passport), you can walk into any adult-use dispensary in Southwest Harbor and purchase. The process is the same as a liquor store: show ID at the door, browse the menu, place an order, pay. Most stores accept cash and debit; many have an on-site ATM and some offer cashless debit through a third-party processor (there is typically a $2-3 fee).</p>
-    <p>First-time visitors should expect a brief intake — the <a href="/guides/maine-cannabis-staffing-licensing">budtender</a> will ask if you have used cannabis before, what effects you are looking for, and whether you have any preferences on format (flower, edible, vape, concentrate). Be honest; the staff is trained to recommend the right product for the right goal. There is no medical exam and no requirement to disclose your reasons for using.</p>
-    <p>For medical patients, bring your Maine medical cannabis card (or a valid out-of-state card if your state has a reciprocity agreement with Maine). Medical patients have access to higher-dose products, lower taxes, and the MMJP-only dispensaries that do not appear on the adult-use retail map.</p>
-  </section>
-
-  <section>
-    <h2>Pricing in Southwest Harbor</h2>
-    <p>Pricing at Southwest Harbor dispensaries tracks the Hancock County, with the usual seasonal and competitive variation. As of mid-2026:</p>
-    <ul>
-      <li><strong>Flower (eighth, 3.5g):</strong> $35-50, premium indoor can run higher</li>
-      <li><strong>Pre-rolls (single 1g):</strong> $12-18, multi-packs $25-50</li>
-      <li><strong>Edibles (100mg THC pack):</strong> $20-35, depending on format and brand</li>
-      <li><strong>Distillate cartridges (1g):</strong> $35-50</li>
-      <li><strong>Concentrates (1g):</strong> $40-80, depending on quality and format</li>
-    </ul>
-    <p>Medical patients pay the 5.5% state sales tax instead of the 14% adult-use rate — a meaningful discount on larger purchases. Adult-use customers should ask about first-time buyer promotions, birthday discounts, and weekday specials, which most Southwest Harbor stores offer.</p>
-  </section>
-
-  <section>
-    <AutoRelated currentPath="/guides/southwest-harbor-dispensary-guide" currentTopics={['city', 'market']} section="City Guides" limit={6} />
-  </section>
-
-  <section>
-    <h2>Frequently Asked Questions</h2>
-    <Faq faqs={[
-      { question: `Are there cannabis dispensaries in Southwest Harbor, Maine?`, answer: `Yes. Southwest Harbor has 4 licensed adult-use cannabis storefronts plus access to the broader Hancock County retail network. The storefronts are located along the main commercial corridor.` },
-      { question: `Can I buy recreational cannabis in Southwest Harbor, Maine?`, answer: `Yes. Southwest Harbor permits adult-use cannabis retail and the storefronts in town are licensed for both recreational (21+) and medical sales. Customers do not need a medical card to purchase.` },
-      { question: `What should I expect to pay at a Southwest Harbor dispensary?`, answer: `Pricing in Southwest Harbor tracks the Hancock County. As of 2026, an eighth of flower runs $35-50, an edible gummy pack (100mg THC) runs $20-35, and a 1g distillate cartridge runs $35-50. Adult-use customers pay Maine's flat 14% state sales tax on top of sticker (effective January 1, 2026); medical patients pay only 5.5%.` },
-      { question: `What is Southwest Harbor Maine known for?`, answer: `Southwest Harbor is a Hancock County town of approximately 1,800 year-round residents, in the Mount Desert Island / Acadia gateway region of Maine. The town's economy reflects the mix of local demand and the regional retail catchment it serves.` }
-    ]} />
-  </section>
-
-  <section class="further-reading">
-    <h2>Related Guides</h2>
-    <ul>
-      <li><a href="/guides/maine-cannabis-opt-in-tracker">Maine Cannabis Opt-In Tracker</a> — full list of OCP-licensed municipalities</li>
-      <li><a href="/guides/maine-dispensary-license">Maine Dispensary License</a> — how to open a dispensary in Hancock County</li>
-      <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes 2026</a> — adult-use excise and medical savings explained</li>
-    </ul>
-  </section>
-
-  <section class="disclaimer">
-    <p><em>This information is for informational and educational purposes only and does not constitute legal, business, or purchasing advice. Operator details, addresses, and licensing data are sourced from the Maine Office of Cannabis Policy public database (April 2026) and may not reflect the most current status. Always verify licensing and operating hours directly with the dispensary before visiting. Maine law prohibits public consumption of cannabis; consume only on private property with the property owner's consent.</em></p>
-  </section>
-
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p>
-  <aside class="consumer-hub-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 0.5rem 0.5rem 0;"><strong>First time buying cannabis in Maine?</strong> Our <a href="/learn" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Consumer's Guide</a> covers first-dispensary-visit prep, THC label reading, possession limits, delivery rules, and finding a caregiver — useful background for any resident or visitor.</aside>
-
-    <aside class="cluster-callout" style="background: color-mix(in oklab, var(--color-soft-green) 6%, transparent); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; margin: 2rem 0 0; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; line-height: 1.55;"><strong>Part of the Downeast, Acadia and Aroostook cannabis guide cluster.</strong> This town guide is one of the 24 Maine Dispensary Guides that anchor the Downeast, Acadia and Aroostook regional hub. <a href="/guides/downeast-acadia-aroostook-cannabis-guide" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">Browse the Downeast, Acadia and Aroostook regional hub →</a></aside>
-
-
-  <section id="hub-cross-links">
-    <h2>Read the operator guide</h2>
-    <p>For the Maine-specific rules and operator context behind the dispensaries above, start with these core and topic-specific references:</p>
-    <ul>
-    <li><a href="/guides/maine-cannabis-regulations">Maine Cannabis Regulations</a></li>
-    <li><a href="/guides/maine-cannabis-conditional-license">Maine Cannabis Conditional License</a></li>
-    <li><a href="/guides/maine-cannabis-taxes-2026">Maine Cannabis Taxes (2026)</a></li>
-    <li><a href="/guides/maine-cannabis-market">Maine Cannabis Market</a></li>
-    <li><a href="/guides/maine-cannabis-site-selection">Maine Cannabis Site Selection</a></li>
-    </ul>
-  </section>
-
-<section>
-    <h2>See also: Maine dispensary guides nearby</h2>
-    <p>Other Hancock County dispensary guides:</p>
-    <ul>
-      <li><a href="/guides/bar-harbor-dispensary-guide">Bar Harbor</a></li>
-      <li><a href="/guides/bucksport-dispensary-guide">Bucksport</a></li>
-      <li><a href="/guides/ellsworth-dispensary-guide">Ellsworth</a></li>
-    </ul>
-<!-- see-also-nearby-peers -->
-  </section>
+  <style>
+    .reading { max-width: 68ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+    .contents { border: 1px solid var(--color-border); border-radius: .65rem; padding: .8rem 1rem; }
+    .contents ul { margin: 0; padding-left: 1.25rem; }
+    .contents a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+    section { scroll-margin-top: 7rem; }
+  </style>
 </CityGuide>
