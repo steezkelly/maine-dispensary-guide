@@ -65,6 +65,55 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     "date": "2026-12-16",
+    "slug": "maine-inventory-metrc-and-pos-records",
+    "title": "Corrected adult-use inventory, Metrc and checkout guidance",
+    "severity": "critical",
+    "category": "compliance",
+    "what_was_wrong": "The inventory, Metrc and checkout guides used blanket tracking, cost and software claims. The POS comparison repeated dated vendor prices, ratings and features that did not establish current Maine support.",
+    "what_is_correct": "The four guides now distinguish statutory tracking from optional connected software, link current Maine rules and Metrc resources, verify the dated support fee, and explain how to reconcile records and evaluate vendors without using unverified prices or rankings.",
+    "verified_via": [
+      {
+        "label": "Maine tracking law",
+        "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec105.html"
+      },
+      {
+        "label": "Maine store operations law",
+        "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec504.html"
+      },
+      {
+        "label": "OCP adult-use rules",
+        "url": "https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+      },
+      {
+        "label": "Metrc Bulletin 71",
+        "url": "https://www.metrc.com/wp-content/uploads/2026/10/ME-IB-71-Monthly-Support-Fees-Update.pdf"
+      },
+      {
+        "label": "Metrc validated integrators",
+        "url": "https://www.metrc.com/validated-integrators/"
+      }
+    ],
+    "published_in": [
+      {
+        "name": "Maine Cannabis Inventory Management",
+        "href": "/guides/maine-cannabis-inventory-management"
+      },
+      {
+        "name": "Maine Metrc Compliance Guide",
+        "href": "/guides/maine-metrc-compliance-guide"
+      },
+      {
+        "name": "POS Systems for Maine Adult-Use Dispensaries",
+        "href": "/guides/maine-dispensary-pos"
+      },
+      {
+        "name": "Maine Cannabis POS Comparison",
+        "href": "/guides/maine-cannabis-pos-comparison"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
     "slug": "insurance-workers-comp-ownership-transfer",
     "title": "Corrected insurance, work injury and ownership-transfer guidance",
     "severity": "critical",
