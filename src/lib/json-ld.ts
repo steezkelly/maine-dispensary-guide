@@ -190,19 +190,17 @@ export function buildJsonLdGraph(
       keywords: article.topics && article.topics.length > 0 ? article.topics.join(', ') : undefined,
     };
 
-    // Add reviewer as a separate Person node when provided. Per
-    // schema.org/Article spec, `reviewedBy` accepts a Person or
-    // Organization. Google reads the second Person as a second E-E-A-T
-    // signal — exactly what the "double E-E-A-T" YMYL guidance calls for.
-    if (article.reviewer && article.reviewer.name) {
+    // reviewedBy belongs to WebPage, not Article.
+    if (article.reviewer?.name) {
       const reviewerNode = buildPersonNode(siteUrl, article.reviewer);
-      // Push as a top-level graph node so Rich Results can identify both
-      // Person entities independently. Then attach via `reviewedBy` on
-      // the Article node.
       graph.push(reviewerNode);
-      articleNode.reviewedBy = reviewerNode['@id']
-        ? { '@id': reviewerNode['@id'] }
-        : { '@type': 'Person', name: reviewerNode.name };
+      articleNode.mainEntityOfPage = {
+        '@type': 'WebPage',
+        '@id': article.pageUrl,
+        reviewedBy: reviewerNode['@id']
+          ? { '@id': reviewerNode['@id'] }
+          : { '@type': 'Person', name: reviewerNode.name },
+      };
     }
 
     graph.push(articleNode);

@@ -3,6 +3,14 @@ import Layout from '../../layouts/Layout.astro';
 import Callout from '../../components/Callout.astro';
 import { CORRECTIONS as corrections, type Correction } from '../../data/corrections-log';
 
+// Retain historical evidence and labels without sending readers to known 404s.
+const unavailableSources = new Set([
+  'https://cityofbelfast.org/m/newsflash/home/detail/1627',
+  'https://www.remainehumblefarms.com/visit-us/',
+  'https://legislature.maine.gov/statutes/28-B/title28-Bsec703-A.html',
+  'https://canuvo.org/about-us',
+]);
+
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
@@ -718,7 +726,11 @@ const correctionListJsonLd = {
               const id = `${c.slug}-fn-${n}`;
               return (
                 <li id={id} value={n}>
-                  <a href={src.url} rel="noopener noreferrer">{src.label}</a>
+                  {unavailableSources.has(src.url) ? (
+                    <span>{src.label} (original link unavailable)</span>
+                  ) : (
+                    <a href={src.url} rel="noopener noreferrer">{src.label}</a>
+                  )}
                   {src.note && <span class="fn-note">{src.note}</span>}
                   {' '}
                   <a
@@ -736,7 +748,11 @@ const correctionListJsonLd = {
             Verified via: {c.verified_via.map((src, i) => (
               <span>
                 {i > 0 && '; '}
-                <a id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined} href={src.url} rel="noopener noreferrer">{src.label}</a>
+                {unavailableSources.has(src.url) ? (
+                    <span id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined}>{src.label} (original link unavailable)</span>
+                  ) : (
+                    <a id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined} href={src.url} rel="noopener noreferrer">{src.label}</a>
+                  )}
               </span>
             ))}
           </p>
