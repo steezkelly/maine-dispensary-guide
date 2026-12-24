@@ -20,7 +20,7 @@ test('directory anchors every listing to its direct property source', () => {
 
 test('directory preserves the legal condition, review date, and visitor confirmation action', () => {
   assert.match(page, /title28-Bsec1501\.html/, 'must cite 28-B M.R.S. §1501');
-  assert.match(page, /Updated <time datetime=\{reviewedDate\}>December 15, 2026/i, 'must show a visible review date');
+  assert.match(page, /Updated <time datetime=\{reviewedDate\}>December 24, 2026/i, 'must show a visible review date');
   assert.match(page, /confirm[^.]{0,80}(?:policy|permission)[^.]{0,80}(?:in writing|written)/i, 'must tell visitors to confirm current policy in writing');
 });
 
@@ -33,6 +33,8 @@ test('directory keeps private residences separate from owner-permitted private p
 test('directory uses an honest selective-directory contract', () => {
   assert.match(page, /Property-published policies/i);
   assert.match(page, /not paid placement/i);
+  assert.match(page, /Dexter · Penobscot County/);
+  assert.match(page, /Availability is unconfirmed/);
   assert.match(page, /temporarily unable to accept new reservations/i);
   assert.doesNotMatch(page, /\b(best|all|guaranteed|legal consumption)\b/i);
 });

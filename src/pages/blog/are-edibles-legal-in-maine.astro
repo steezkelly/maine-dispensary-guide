@@ -8,20 +8,22 @@ const article = {
   authorId: "calvin-waters",
   authorTitle: "Licensing & Compliance Analyst",
   publishDate: "2026-07-21",
-  modifiedDate: "2026-12-10",
+  modifiedDate: "2026-12-24",
   section: "Policy & Legislation",
 };
 const topics = ["policy", "legislation", "edibles", "consumer-guide"];
 const sources = {
-  sales: 'https://legislature.maine.gov/statutes/28-b/title28-Bsec1501.html',
-  potency: 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/FINAL%20Testing%20FAQ%2010.16.2023.pdf#page=4',
-
+  sales: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html',
+  potency: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec703.html',
+  label: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec701.html',
+  testing: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec602.html',
+  manufacturing: 'https://legislature.maine.gov/statutes/28-B/title28-Bsec502.html',
   consumption: 'https://legislature.maine.gov/statutes/28-b/title28-Bsec1501.html',
   medical: 'https://www11.maine.gov/dafs/ocp/resources/faq',
   visitors: 'https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients',
   taxes: 'https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates',
   hemp: 'https://legislature.maine.gov/statutes/7/title7sec2231.html',
-  safety: 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Know%20Your%20Edibles%20Rack%20Card.pdf',
+  safety: 'https://www.poison.org/articles/marijuana',
   park: 'https://www.nps.gov/acad/planyourvisit/park-rules-and-regulations.htm',
 };
 const faqItems = [
@@ -33,7 +35,7 @@ const faqItems = [
 ];
 ---
 
-<Layout title="Are Edibles Legal in Maine? Adult-Use, Medical and Hemp Rules"
+<Layout title="Are Edibles Legal in Maine? Age, ID and THC Limits"
   description="Yes, Maine allows adult-use cannabis edibles for adults 21 and older. See THC limits, medical documentation and testing, tax rates, and separate hemp rules."
   heroImage="/images/heroes/maine-cannabis-edibles-compliance.jpg"
   article={article} topics={topics}
@@ -58,11 +60,12 @@ const faqItems = [
     <header>
       <h1>Are Edibles Legal in Maine?</h1>
       <p class="answer"><strong>Yes.</strong> Maine allows adult-use cannabis edibles for adults 21 or older at <a href={sources.sales}>state-licensed adult-use stores</a>. Bring valid government-issued photo ID. Medical cannabis and hemp-derived products have separate rules.</p>
-      <p class="byline">By <a href="/about/authors#calvin-waters">Calvin Waters</a> · <strong>Updated <time datetime={article.modifiedDate}>December 10, 2026</time></strong> · Originally published <time datetime={article.publishDate}>July 21, 2026</time></p>
+      <p class="byline">By <a href="/about/authors#calvin-waters">Calvin Waters</a> · <strong>Updated <time datetime={article.modifiedDate}>December 24, 2026</time></strong> · Originally published <time datetime={article.publishDate}>July 21, 2026</time></p>
     </header>
 
     <nav aria-label="On this page">
       <ul class="jump-list">
+        <li><a href="#check">How to check a store and a label</a></li>
         <li><a href="#adult-use-limits">Adult-use limits and testing</a></li>
         <li><a href="#medical-and-taxes">Medical access and taxes</a></li>
         <li><a href="#hemp-edibles">Hemp-derived edibles</a></li>
@@ -70,27 +73,45 @@ const faqItems = [
       </ul>
     </nav>
 
+    <section id="check">
+      <h2>How can I tell which rules apply to a gummy?</h2>
+      <p>Start with the program. A store sign that says “dispensary” alone won’t tell you whether you need a patient credential.</p>
+      <ul>
+        <li><strong>Adult use.</strong> Check the business name and address against the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">Maine Office of Cannabis Policy (OCP) license records</a>. Look for an active cannabis store license at that location. A pending application does not establish retail authorization.</li>
+        <li><strong>Medical.</strong> A medical registration serves qualifying patients. Visitors should check <a href={sources.visitors}>Maine’s current list of recognized jurisdictions</a> before relying on an out-of-state credential.</li>
+        <li><strong>Hemp.</strong> A THC amount on the front of the bag cannot tell you whether the product meets <a href={sources.hemp}>Maine’s hemp requirements</a>.</li>
+      </ul>
+      <p>On a regulated adult-use package, find the <a href={sources.label}>license numbers, batch number, THC information and allergen list</a>. Keep the original packaging so you can match the batch against <a href="https://www1.maine.gov/dafs/ocp/resources/recalls">OCP recalls and advisories</a>.</p>
+    </section>
+
     <section id="adult-use-limits">
       <h2>Adult-use limits and testing</h2>
-      <p>Maine law, 28-B §703(1)(F)–(F-1), as explained in <a href={sources.potency}>OCP’s testing FAQ</a>, sets a baseline of <strong>10 mg of THC per serving</strong> and <strong>200 mg per package</strong> for adult-use edible cannabis products. The statute specifies a 10% variance, with a minimum of 0.6 mg and a maximum of 5 mg for that variance, in addition to the separate testing-facility variance. The maximum is not a suggested serving; check the label for both amounts.</p>
-      <p>Maine’s adult-use program has <a href={sources.medical}>mandatory testing requirements</a> under 28-B §602. Ask about the batch’s test results if you want to see what was tested. Cutting an edible in half does not verify how much THC is in either piece.</p>
+      <p><a href={sources.potency}>Maine’s adult-use edible statute</a> sets a baseline of <strong>10 mg of THC per serving</strong> and <strong>200 mg per package</strong> for adult-use edible cannabis products. The statute specifies a 10% variance, with a minimum of 0.6 mg and a maximum of 5 mg for that variance, in addition to the separate testing-facility variance. A package marked 100 mg total and 10 mg per serving contains ten labeled servings. That arithmetic describes the label, not a recommended amount.</p>
+      <p>Maine’s adult-use program has <a href={sources.testing}>mandatory testing requirements</a> under 28-B §602. Ask about the batch’s test results if you want to see what was tested. Cutting an edible in half does not verify how much THC is in either piece.</p>
     </section>
 
     <section id="medical-and-taxes">
       <h2>Medical access and taxes</h2>
-      <p>A medical card is not required to buy adult-use cannabis. Maine’s medical program is for qualifying patients and has separate rules and documentation. <a href={sources.visitors}>Eligible visiting patients</a> must present a medical credential and photo ID from the same recognized jurisdiction, and their home jurisdiction must authorize that use. Maine’s Office of Cannabis Policy says <a href={sources.medical}>medical cannabis is not subject to mandatory contaminant testing</a>; some dispensaries and caregivers test voluntarily.</p>
-      <p><a href={sources.taxes}>Maine Revenue Services</a> lists a 14% adult-use cannabis sales tax effective January 1, 2026. Medical cannabis is generally taxed at 5.5%, but <strong>prepared food containing medical cannabis is taxed at 8%</strong>. Don’t assume every medical edible gets the 5.5% rate.</p>
+      <p>A medical card is not required to buy adult-use cannabis. Maine’s medical program is for qualifying patients and has separate rules and documentation. <a href={sources.visitors}>Eligible visiting patients</a> must present a medical credential and <a href={sources.medical}>photo ID from the same recognized jurisdiction</a>, and their home jurisdiction must authorize that use. Maine’s Office of Cannabis Policy says <a href={sources.medical}>medical cannabis is not subject to mandatory contaminant testing</a>; some dispensaries and caregivers test voluntarily.</p>
+      <p><a href={sources.taxes}>Maine Revenue Services</a> lists a 14% adult-use cannabis sales tax effective January 1, 2026. Medical cannabis is generally taxed at 5.5%, but <strong>prepared food containing medical cannabis is taxed at 8%</strong>. For a $20 pre-tax example, adult-use tax adds $2.80. Medical prepared food tax adds $1.60. These are examples, not quoted prices.</p>
     </section>
 
     <section id="hemp-edibles">
       <h2>Hemp-derived edibles have separate rules</h2>
-      <p>The kind of shop does not determine whether a product is legal. <a href={sources.hemp}>Maine’s hemp law</a> has separate age and packaging rules for potentially intoxicating hemp products. Federal rules apply separately, including exclusions tied to how the cannabinoids are made and the combined amount in a finished container. See the <a href="/guides/maine-hemp-cultivation-guide#hemp-federal-rules">federal hemp timeline and product rules</a>. A “hemp” or “CBD” label does not establish compliance.</p>
+      <p>The kind of shop does not determine whether a product is legal. <a href={sources.hemp}>Maine’s hemp law</a> has separate age and packaging rules for potentially intoxicating hemp products. For example, Maine prohibits sales of potentially intoxicating hemp products to anyone under 21. <a href="https://www.govinfo.gov/content/pkg/PLAW-119publ37/html/PLAW-119publ37.htm">Federal hemp rules (§781)</a> also address how cannabinoids are produced and the amount in a finished container. See the <a href="/guides/maine-hemp-cultivation-guide#hemp-federal-rules">federal definition and timeline</a>. A “hemp” or “CBD” label does not establish compliance.</p>
     </section>
 
     <section id="use-and-safety">
       <h2>Where you can consume edibles, and what to watch for</h2>
       <p><a href={sources.consumption}>Maine’s adult-use consumption rule</a> limits use to a private residence, including the area immediately around it, or to private property not generally accessible to the public where the owner explicitly allows it. Don’t consume in public or as a driver or passenger in a vehicle on a public way. The <a href={sources.park}>National Park Service’s Acadia rules</a> prohibit marijuana possession and use in the park.</p>
-      <p>The <a href={sources.safety}>Maine Office of Cannabis Policy’s edible guide</a> says edibles can take up to two hours to fully take effect. Don’t take more simply because you don’t feel the effects yet. Store edibles out of children’s reach and never drive impaired.</p>
+      <p><a href={sources.safety}>Poison Control</a> says effects can take several hours to peak. Don’t take more because you feel nothing yet. Store edibles locked away from children and never drive impaired.</p>
+      <h3>What if a child eats an edible?</h3>
+      <p>If the child collapses, has a seizure, has trouble breathing or cannot be awakened, <strong>call 911 immediately</strong>. Otherwise, <a href="https://www.poison.org/first-aid-for-poisonings">call Poison Control right away</a> at <a href="tel:18002221222">1-800-222-1222</a>.</p>
+    </section>
+
+    <section id="homemade">
+      <h2>Can I sell homemade edibles?</h2>
+      <p>No. Personal use gives you no authority to sell homemade cannabis food. Maine separates <a href={sources.consumption}>personal use</a> from <a href={sources.manufacturing}>licensed commercial manufacturing</a>. See the <a href="/guides/maine-cannabis-edibles-compliance#manufacturing">adult-use licensing checklist</a> for the roles of manufacturers and stores.</p>
     </section>
 
     <Faq faqs={faqItems} />
