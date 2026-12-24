@@ -65,6 +65,207 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
     {
       "date": "2026-12-23",
+      "slug": "operator-license-and-facility-scope-2026-12-23",
+      "title": "Clarified Maine adult-use licensing and facility boundaries",
+      "severity": "critical",
+      "category": "regulation",
+      "what_was_wrong": "Earlier operator guides mixed license categories, assumed costs and timelines, and generalized permissions across facilities and programs.",
+      "what_is_correct": "The revised guides distinguish statutory tiers and fee schedules, conditional licensing and local authorization, active license scope, and separate permissions for cultivation, manufacturing and retail. Shared-facility rules are not equivalent to shared retail permission.",
+      "verified_via": [
+        {
+          "label": "Maine Title 28-B §301",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec301.html"
+        },
+        {
+          "label": "Maine Title 28-B §207",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec207.html"
+        },
+        {
+          "label": "Maine Title 28-B §501",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec501.html"
+        },
+        {
+          "label": "Maine Title 28-B §502",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec502.html"
+        },
+        {
+          "label": "Maine Title 28-B §504",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec504.html"
+        },
+        {
+          "label": "OCP establishment application instructions",
+          "url": "https://www1.maine.gov/dafs/ocp/adult-use/application-process/establishment-application-instructions"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Cultivation licensing",
+          "href": "/blog/maine-cannabis-cultivation-license-2026"
+        },
+        {
+          "name": "Cultivation compliance",
+          "href": "/guides/maine-cannabis-cultivation-guide"
+        },
+        {
+          "name": "Wholesale reference",
+          "href": "/guides/maine-cannabis-wholesale-guide"
+        },
+        {
+          "name": "Vertical integration",
+          "href": "/guides/maine-cannabis-vertical-integration"
+        },
+        {
+          "name": "Extraction licensing",
+          "href": "/guides/maine-cannabis-extraction-licensing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "operator-financial-and-tax-assumptions-2026-12-23",
+      "title": "Replaced unsupported business and tax projections",
+      "severity": "critical",
+      "category": "compliance",
+      "what_was_wrong": "Earlier business references presented speculative budgets, earnings and payback scenarios as benchmarks and misstated the effect of federal §280E on Maine expense deductions.",
+      "what_is_correct": "Business and funding pages use documented inputs and illustrative arithmetic rather than universal forecasts. The dual-license reference distinguishes qualifying Schedule III products from remaining Schedule I activity and incorporates IRS Notice 2027-6 transition-year guidance and the nonbinding December 18 DEA recommended decision. Individual treatment requires qualified advice.",
+      "verified_via": [
+        {
+          "label": "IRS Notice 2027-6",
+          "url": "https://www.irs.gov/pub/irs-drop/n-27-06.pdf"
+        },
+        {
+          "label": "April 28 final rule",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm"
+        },
+        {
+          "label": "DEA recommended decision",
+          "url": "https://www.dea.gov/sites/default/files/2026-12/Proposed%20Marijuana%20Rescheduling_RD.pdf"
+        },
+        {
+          "label": "Maine ownership changes §210",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec210.html"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Business plan",
+          "href": "/guides/maine-dispensary-business-plan"
+        },
+        {
+          "name": "Funding",
+          "href": "/guides/maine-cannabis-funding-guide"
+        },
+        {
+          "name": "ROI scenario reference",
+          "href": "/blog/maine-dispensary-roi-what-to-expect-2026"
+        },
+        {
+          "name": "Business sale diligence",
+          "href": "/blog/maine-dispensary-business-for-sale"
+        },
+        {
+          "name": "Dual-license tax reference",
+          "href": "/guides/maine-cannabis-schedule-iii-dual-license-280e"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "operator-policy-and-enforcement-evidence-2026-12-23",
+      "title": "Distinguished proposed legislation, program administration and enforcement records",
+      "severity": "material",
+      "category": "regulation",
+      "what_was_wrong": "Prior copy described hypothetical licensing pathways and enforcement totals too broadly, and treated unsupported vendor or regulatory claims as verified.",
+      "what_is_correct": "The revised pages distinguish enacted license categories from failed bills, social equity administration from license eligibility, and inspections and complaints from proven illicit operations. They cite the applicable regulations and evidence without universal promises.",
+      "verified_via": [
+        {
+          "label": "Maine Title 28-B §301",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec301.html"
+        },
+        {
+          "label": "DECD social equity program",
+          "url": "https://www.maine.gov/decd/business-development/social-equity"
+        },
+        {
+          "label": "Maine Title 5 §13303",
+          "url": "https://www.legislature.maine.gov/statutes/5/title5sec13303.html"
+        },
+        {
+          "label": "OCP program rules",
+          "url": "https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Microbusiness license reference",
+          "href": "/blog/maine-cannabis-microbusiness-license-2026"
+        },
+        {
+          "name": "Social equity",
+          "href": "/blog/maine-cannabis-social-equity-program-2026"
+        },
+        {
+          "name": "Enforcement overview",
+          "href": "/blog/maine-cannabis-gray-market-ocp-enforcement-2026"
+        },
+        {
+          "name": "Unauthorized cultivation cases",
+          "href": "/blog/illegal-chinese-grow-operations-in-maine"
+        },
+        {
+          "name": "Marketing compliance",
+          "href": "/guides/maine-cannabis-marketing-compliance"
+        },
+        {
+          "name": "Security",
+          "href": "/guides/maine-dispensary-security"
+        },
+        {
+          "name": "Vendor evaluation",
+          "href": "/guides/maine-cannabis-vendor-directory"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "coverage-snapshot-labels-2026-12-23",
+      "title": "Clarified historic opt-in audit and directory coverage",
+      "severity": "material",
+      "category": "operator-data",
+      "what_was_wrong": "Earlier directory and publishing snapshot language treated editorial coverage or dated license records as current store or indexing counts. The archived August audit also needed clearer boundaries for its dated numbers.",
+      "what_is_correct": "The August audit now labels the 34-row original and 78-municipality corrected model, and distinguishes the 189 active Store IDs in the dated roster from 184 linked IDs. The town index counts guides, not open stores; site-health counts source files, not Google-indexed or fact-checked URLs. The historical dataset remains intact. Wells’s removal from the dated model did not establish a current prohibition; the published town code describes a combined approval cap.",
+      "verified_via": [
+        {
+          "label": "OCP opt-in communities",
+          "url": "https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities"
+        },
+        {
+          "label": "OCP licensee search",
+          "url": "https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search"
+        },
+        {
+          "label": "Maine Title 28-B §402",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec402.html"
+        },
+        {"label":"Wells land-use code §145-58.2","url":"https://ecode360.com/7612534"}
+      ],
+      "published_in": [
+        {
+          "name": "Town guide index",
+          "href": "/guides/all-cities"
+        },
+        {
+          "name": "August opt-in audit",
+          "href": "/blog/maine-opt-in-tracker-audit-2026"
+        },
+        {
+          "name": "Publishing snapshot",
+          "href": "/site-health"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "slug": "home-cultivation-law-and-variety-evidence-2026-12-23",
       "title": "Clarified Maine home cultivation law and variety evidence",
       "severity": "critical",
