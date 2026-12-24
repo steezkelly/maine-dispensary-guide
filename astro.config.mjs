@@ -21,6 +21,15 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         if (page.includes('/admin/')) return false;
+        // Keep aliases accessible, but advertise only the canonical pages.
+        const pathname = new URL(page).pathname.replace(/\/$/, '');
+        if ([
+          '/guides/maine-cannabis-staffing-licensing',
+          '/resources/maine-cannabis-official-resources',
+          '/blog/recreational-cannabis-near-acadia',
+          '/cite/market-stats',
+          '/cite/roi-calculator',
+        ].includes(pathname)) return false;
         for (const prefix of noindexPathPrefixes) {
           if (page.startsWith(prefix)) return false;
         }

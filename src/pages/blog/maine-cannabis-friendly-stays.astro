@@ -60,7 +60,12 @@ const schema = {
   description: 'A selective directory of Maine lodging and campground properties that publish a current cannabis-permission statement.',
   url: Astro.url.href,
   isPartOf: { '@type': 'WebSite', name: 'Maine Dispensary Guide', url: new URL('/', Astro.url).href },
-  hasPart: stays.map((stay) => ({ '@type': 'LodgingBusiness', name: stay.name, url: stay.source })),
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: stays.map((stay, i) => ({
+      '@type': 'ListItem', position: i + 1, name: stay.name, url: stay.source,
+    })),
+  },
 };
 ---
 
