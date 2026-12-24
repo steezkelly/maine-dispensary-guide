@@ -63,6 +63,169 @@ export interface Correction {
 // ---------------------------------------------------------------------------
 
 export const CORRECTIONS: Correction[] = [
+    {
+      "date": "2026-12-23",
+      "slug": "home-cultivation-law-and-variety-evidence-2026-12-23",
+      "title": "Clarified Maine home cultivation law and variety evidence",
+      "severity": "critical",
+      "category": "regulation",
+      "what_was_wrong": "Earlier versions included unsupported named-variety rankings, generalized climate and plant-count claims, vendor recommendations and blanket seed-shipping assertions.",
+      "what_is_correct": "The revised references distinguish personal adult-use from medical-program authorization; statutory plant categories, land permission and local rules; and scientific evidence from seller labels. They do not rank products or determine interstate shipping eligibility.",
+      "verified_via": [
+        {
+          "label": "Maine Title 28-B §1501",
+          "url": "https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html"
+        },
+        {
+          "label": "Maine Title 28-B §1502",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec1502.html"
+        },
+        {
+          "label": "22 M.R.S. §2423-A",
+          "url": "https://www.legislature.maine.gov/legis/statutes/22/title22sec2423-A.html"
+        },
+        {
+          "label": "PLOS One commercial cannabis chemistry study",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0267498"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Best outdoor cannabis strains for Maine? What the evidence can actually tell you",
+          "href": "/blog/best-cannabis-strains-maine-outdoor-2026"
+        },
+        {
+          "name": "How many cannabis plants can you grow at home in Maine?",
+          "href": "/blog/maine-home-grow-cannabis-guide-2026"
+        },
+        {
+          "name": "Outdoor home cannabis in Maine: what to check about the site",
+          "href": "/blog/outdoor-cannabis-grow-maine-2026"
+        },
+        {
+          "name": "Cannabis seeds, seedlings and clones: what Maine’s rules distinguish",
+          "href": "/resources/buy-cannabis-seeds-maine"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "cultivation-plant-health-evidence-2026-12-23",
+      "title": "Removed unsupported plant-health, timing and performance assertions",
+      "severity": "material",
+      "category": "cross-reference",
+      "what_was_wrong": "Earlier versions presented fixed diagnosis and recovery schedules, performance percentages, market prices, Maine-wide environmental targets and seller claims without adequate evidence for all locations or plant conditions.",
+      "what_is_correct": "Articles now distinguish general botanical references from cannabis-specific evidence, avoid guaranteed outcomes and universal treatment instructions, and link readers to relevant Maine regulations and authoritative resources.",
+      "verified_via": [
+        {
+          "label": "University of Maine Cooperative Extension houseplant pest and disease guidance",
+          "url": "https://extension.umaine.edu/publications/2613e/"
+        },
+        {
+          "label": "University of Minnesota Extension seedling damping-off",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/how-to-prevent-seedling-damping-off"
+        },
+        {
+          "label": "Maine OCP recalls and advisories",
+          "url": "https://www1.maine.gov/dafs/ocp/resources/recalls"
+        },
+        {
+          "label": "University of Maine analytical lab sample forms",
+          "url": "https://umaine.edu/soiltestinglab/home/forms/"
+        },
+        {
+          "label": "Photoperiod-insensitive flowering study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38625758/"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Autoflower vs. feminized cannabis seeds: two labels that can overlap",
+          "href": "/blog/autoflower-vs-feminized-maine-2026"
+        },
+        {
+          "name": "Cannabis seeds vs. clones: what is different about the plant you start with?",
+          "href": "/blog/cannabis-clones-vs-seeds-maine-2026"
+        },
+        {
+          "name": "What Does “Low-Stress Training” Mean in a Cannabis Guide?",
+          "href": "/blog/cannabis-lst-training-maine-2026"
+        },
+        {
+          "name": "Is a wilting cannabis plant overwatered? What to check first",
+          "href": "/blog/cannabis-overwatering-maine-2026"
+        },
+        {
+          "name": "Suspect pests or mold on cannabis? Separate plant diagnosis from product safety",
+          "href": "/blog/cannabis-pests-mold-maine-2026"
+        },
+        {
+          "name": "Cannabis seedlings falling over? Check the stem, not just the leaves",
+          "href": "/blog/cannabis-seedling-problems-maine-2026"
+        },
+        {
+          "name": "Soil for a Maine home garden: test the site before treating it",
+          "href": "/blog/cannabis-soil-maine-2026"
+        },
+        {
+          "name": "Does Autoflowering Tell You How a Cannabis Plant Responds to Topping?",
+          "href": "/blog/cannabis-topping-autoflower-maine-2026"
+        },
+        {
+          "name": "Wet trim vs. dry trim: what the terms mean, and what they don’t prove",
+          "href": "/blog/cannabis-trimming-maine-2026"
+        },
+        {
+          "name": "Why are my cannabis leaves yellow? Start with the pattern",
+          "href": "/blog/cannabis-yellow-leaves-maine-2026"
+        },
+        {
+          "name": "Cannabis drying and humidity: why a room reading isn’t a safety test",
+          "href": "/blog/drying-cannabis-maine-humidity-2026"
+        },
+        {
+          "name": "Can you use a greenhouse for personal cannabis in Maine? Check the parcel and the structure",
+          "href": "/blog/greenhouse-cannabis-maine-2026"
+        },
+        {
+          "name": "Indoor home cannabis in Maine: estimate real costs and check the room first",
+          "href": "/blog/indoor-cannabis-grow-setup-maine-cost-2026"
+        },
+        {
+          "name": "When does spring frost end in Maine? How to read the dates without treating them as deadlines",
+          "href": "/blog/when-to-start-cannabis-seeds-maine-2026"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "blog-index-date-labels-and-white-mountain-source-2026-12-23",
+      "title": "Clarified timeline labels and operator verification",
+      "severity": "minor",
+      "category": "cross-reference",
+      "what_was_wrong": "The blog index used the latest article date without consistently distinguishing original publication and subsequent updates. The White Mountain profile needed clearer verification of posted hours and separate nonretail licenses.",
+      "what_is_correct": "The index now distinguishes updated versus published dates. The existing operator profile retains the dated state record and clarifies where to verify hours, medical origins and operator information.",
+      "verified_via": [
+        {
+          "label": "OCP adult-use license search",
+          "url": "https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search"
+        },
+        {
+          "label": "White Mountain operator contact page",
+          "url": "https://www.whitemountaincraftcannabis.com/contact/"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Maine Cannabis Blog — Industry News, Guides & Analysis",
+          "href": "/blog"
+        },
+        {
+          "name": "White Mountain Craft Cannabis in Fryeburg: Adult-Use Store Record",
+          "href": "/guides/white-mountain-craft-cannabis"
+        }
+      ]
+    },
   {
     "date": "2026-12-16",
     "slug": "psychedelic-research-funding-and-mushroom-law",

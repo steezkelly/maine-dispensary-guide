@@ -3,12 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 import blogCrosslinks from '../../data/blog-crosslinks.json';
 import blogIndex from '../../data/blog-index.json';
 
-// Single source of truth: the build-generated blog index (53 posts).
+// Single source of truth: the build-generated blog index.
 // Never hardcode posts here — the index regenerates from the pages themselves.
 const posts = blogIndex.items.map((item) => ({
   url: item.href,
   title: item.title,
   date: item.date,
+  publishDate: item.publishDate,
   section: item.section,
   hero: item.heroImage ?? '/images/heroes/maine-compliance-hero.jpg',
 }));
@@ -16,7 +17,7 @@ const posts = blogIndex.items.map((item) => ({
 // Companion entries that live outside /blog/ but belong on this page for
 // internal-link equity (previously hardcoded; kept deliberately).
 const pinnedCompanions = [
-  { url: '/guides/maine-dispensary-license', title: 'How to Open a Maine Dispensary in 2026', date: '2026-07-21', section: 'Business Operations', hero: '/images/heroes/maine-dispensary-license-open-2026.jpg' },
+  { url: '/guides/maine-dispensary-license', title: 'How to Open a Maine Dispensary in 2026', date: '2026-12-10', publishDate: '2026-01-10', section: 'Business Operations', hero: '/images/heroes/maine-dispensary-license-open-2026.jpg' },
 ];
 
 const allEntries = [...posts, ...pinnedCompanions];
@@ -66,7 +67,7 @@ for (const topic of topics) for (const s of topic.sections) topicBySection.set(s
 const featuredUrl = '/blog/maine-cannabis-gray-market-ocp-enforcement-2026';
 const featured = allEntries.find((p) => p.url === featuredUrl) ?? allEntries[0];
 
-// Latest: the six newest blog posts that aren't the featured story.
+// Latest publication/update dates, excluding the pinned story.
 const latest = [...posts]
   .filter((p) => p.url !== featured.url)
   .sort((a, b) => b.date.localeCompare(a.date))
@@ -79,28 +80,32 @@ const postCount = allEntries.length;
 const newest = posts.reduce((m, p) => (p.date > m ? p.date : m), posts[0].date);
 const newestLabel = new Date(newest + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
+function dateLabel(post: { date: string; publishDate: string }): string {
+  return post.date > post.publishDate ? 'Updated' : 'Published';
+}
+
 function formatPostDate(iso: string): string {
   return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 // "Start here" pathways keep the corrected-delivery SEO contracts.
 const pathways = [
-  { href: '/blog/buying-cannabis-by-effect-2026', slug: 'buying-cannabis-by-effect-2026', desk: 'desk-buyer', label: 'Consumer Guide', note: 'Match Maine menu terms to the outcome you want before you choose a strain, edible, or concentrate.' },
-  { href: '/blog/maine-dispensary-gift-cards', slug: 'maine-dispensary-gift-cards', desk: 'desk-buyer', label: 'Consumer Guide', note: 'Check which gift-card options work for Maine stores and which purchase rules matter at checkout.' },
+  { href: '/blog/buying-cannabis-by-effect-2026', slug: 'buying-cannabis-by-effect-2026', desk: 'desk-buyer', label: 'Consumer Guide', note: 'Understand what product labels and common terms can and cannot establish.' },
+  { href: '/blog/maine-dispensary-gift-cards', slug: 'maine-dispensary-gift-cards', desk: 'desk-buyer', label: 'Consumer Guide', note: 'Understand the rules and limitations before relying on a gift card.' },
   { href: '/blog/maine-cannabis-budtender-careers', slug: 'maine-cannabis-budtender-careers', desk: 'desk-operator', label: 'Careers', note: 'Review pay bands, OCP worker requirements, interview signals, and retail cannabis career paths.' },
   { href: '/blog/maine-cannabis-delivery-business-guide-2026', slug: 'maine-cannabis-delivery-business-guide-2026', desk: 'desk-operator', label: 'Business Operations', note: 'Run lawful adult-use delivery as an existing licensee — §504(9) authority, vehicle controls, manifests, ID checks, and records. No standalone courier license exists.' },
   { href: '/blog/maine-medical-patient-delivery-services-2026', slug: 'maine-medical-patient-delivery-services-2026', desk: 'desk-patient', label: 'Medical Cannabis', note: 'How Maine medical cannabis patients lawfully access delivery through the responsible caregiver or registered dispensary — Title 22 rules and what is not permitted.' },
   { href: '/blog/portland-maine-cannabis-rules-2026', slug: 'portland-maine-cannabis-rules-2026', desk: 'desk-operator', label: 'Compliance', note: 'Verify local zoning, municipal approval, and operating constraints before planning in Portland.' },
-  { href: '/blog/maine-cannabis-social-equity-program-2026', slug: 'maine-cannabis-social-equity-program-2026', desk: 'desk-operator', label: 'Policy & Legislation', note: 'Understand eligibility, fee reductions, priority licensing, and support programs for applicants.' },
-  { href: '/blog/maine-cannabis-gray-market-ocp-enforcement-2026', slug: 'maine-cannabis-gray-market-ocp-enforcement-2026', desk: 'desk-operator', label: 'Policy & Legislation', note: 'Read the enforcement analysis behind caregiver leakage, out-of-state delivery, and OCP capacity limits.' },
-  { href: '/blog/maine-psilocybin-2026-guide', slug: 'maine-psilocybin-2026-guide', desk: 'desk-operator', label: 'Policy & Legislation', note: 'Track LD 1034, the state commission, federal research signals, and operational implications.' },
-  { href: '/blog/ibogaine-federal-executive-order-maine-2026', slug: 'ibogaine-federal-executive-order-maine-2026', desk: 'desk-operator', label: 'Policy & Legislation', note: 'Separate ibogaine policy signals from Maine\'s psilocybin debate and cannabis operator strategy.' },
+  { href: '/blog/maine-cannabis-social-equity-program-2026', slug: 'maine-cannabis-social-equity-program-2026', desk: 'desk-operator', label: 'Policy & Legislation', note: 'Distinguish economic development initiatives from cannabis licensing rules.' },
+  { href: '/blog/maine-cannabis-gray-market-ocp-enforcement-2026', slug: 'maine-cannabis-gray-market-ocp-enforcement-2026', desk: 'desk-operator', label: 'Policy & Legislation', note: 'A dated analysis of enforcement claims; compare with current state records.' },
+  { href: '/blog/maine-psilocybin-2026-guide', slug: 'maine-psilocybin-2026-guide', desk: 'desk-operator', label: 'Policy & Legislation', note: 'What LD 1034 proposed, why it did not become law, and the current legal and research context.' },
+  { href: '/blog/ibogaine-federal-executive-order-maine-2026', slug: 'ibogaine-federal-executive-order-maine-2026', desk: 'desk-operator', label: 'Policy & Legislation', note: 'Distinguish federal research and policy signals from Maine law.' },
 ];
 ---
 
 <Layout
   title="Maine Cannabis Blog — Industry News, Guides & Analysis"
-  description="Cannabis business guides, policy analysis, and industry news for Maine operators and investors. Cultivation licenses, dispensary operations, ROI, and psilocybin legislation."
+  description="Maine cannabis news, consumer and patient guides, local rules, career information, business and policy analysis."
   isHub={true}
 >
 <style>
@@ -582,8 +587,8 @@ const pathways = [
 
 <header class="blog-masthead">
   <p class="masthead-eyebrow">The Maine Desk</p>
-  <h1>Maine Cannabis Blog</h1>
-  <p class="masthead-dek">Industry news, operational guides, and policy analysis for Maine cannabis professionals — reported against OCP records, state statute, and operator interviews.</p>
+  <h1>Maine Cannabis News and Guides</h1>
+  <p class="masthead-dek">Start with the question that brought you here. We cover Maine’s adult-use and medical programs, local rules, and changes affecting consumers, patients, workers and operators. Dated news and analysis sit alongside reference guides.</p>
   <p class="masthead-stats">
     <span>
       <span class="term-tip" tabindex="0">
@@ -599,8 +604,8 @@ const pathways = [
     </span>
     <span>
       <span class="term-tip" tabindex="0">
-        Latest article published <strong>{newestLabel}</strong>
-        <span class="tip-bubble" role="tooltip">The publish date of our most recent article. New guides and updates land here as we write them.</span>
+        Most recent publication or update <strong>{newestLabel}</strong>
+        <span class="tip-bubble" role="tooltip">The latest article publication or revision date; each card labels which applies.</span>
       </span>
     </span>
   </p>
@@ -617,16 +622,16 @@ const pathways = [
     <img src={featured.hero} alt="Maine Office of Cannabis Policy license map graphic" width="640" height="360" loading="eager" fetchpriority="high" />
   </div>
   <div class="featured-body">
-    <p class="featured-kicker">Featured story · Business &amp; Policy</p>
+    <p class="featured-kicker">From the archive · Analysis · {dateLabel(featured)} {formatPostDate(featured.date)}</p>
     <h2><a href={featured.url}>{featured.title}</a></h2>
-    <p>Maine's Office of Cannabis Policy regulates a sprawling industry with fewer than 40 compliance staff. The result: a 1,500-caregiver gray market, a thriving out-of-state delivery trade, and a patient base that is increasingly buying outside the legal system.</p>
+    <p>A dated look at enforcement claims in Maine’s cannabis market. Analysis reflects the author’s interpretation; compare its date and sources with current state records.</p>
     <a class="featured-cta" href={featured.url}>Read the analysis →</a>
   </div>
 </section>
 
-<section class="latest-strip" aria-label="Latest articles">
+<section class="latest-strip" aria-label="New and recently updated articles">
   <div class="strip-head">
-    <h2>Latest articles</h2>
+    <h2>New and recently updated</h2>
     <span class="rule" aria-hidden="true"></span>
   </div>
   <div class="latest-grid">
@@ -636,7 +641,7 @@ const pathways = [
           <img src={hero640(post.hero)} alt="" width="640" height="360" loading="lazy" decoding="async" />
         </div>
         <div class="latest-body">
-          <span class="item-meta">{post.section} · {formatPostDate(post.date)}</span>
+          <span class="item-meta">{post.section} · {dateLabel(post)} {formatPostDate(post.date)}</span>
           <h3>{post.title}</h3>
         </div>
       </a>
@@ -645,8 +650,8 @@ const pathways = [
 </section>
 
 <section class="pathways" aria-label="Start here">
-  <h2>Need a specific Maine cannabis path?</h2>
-  <p>Use these topic pathways when you are comparing policy, operator, career, and consumer decisions across the Maine cannabis market.</p>
+  <h2>Start with your question</h2>
+  <p>Start with the <a href="/learn">consumer guide</a> or <a href="/guides/all-cities">town-guide index</a>. Medical readers can consult the <a href="/blog/maine-medical-marijuana-patient-guide">patient guide</a>; medical and adult-use rules differ. For personal cultivation see <a href="/blog/maine-home-grow-cannabis-guide-2026">plant limits</a> and the <a href="/blog/outdoor-cannabis-grow-maine-2026">site requirements</a>. Workers and operators can explore the <a href="/all-guides">guide library</a>. Check dates, proposed versus enacted law, and our <a href="/about/corrections">corrections log</a>.</p>
   <div class="pathway-grid">
     {pathways.map((pw) => (
       <a href={pw.href} class={`pathway-card ${pw.desk}`}>
@@ -681,7 +686,7 @@ const pathways = [
                   <span class="story-eyebrow">{post.section}</span>
                   <h3>{post.title}</h3>
                   <span class="story-meta">
-                    <time datetime={post.date}>{formatPostDate(post.date)}</time>
+                    <span>{dateLabel(post)} <time datetime={post.date}>{formatPostDate(post.date)}</time></span>
                     <span class="read-on">Read →</span>
                   </span>
                 </div>
