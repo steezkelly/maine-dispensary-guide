@@ -1,328 +1,70 @@
---- 
-import AutoRelated from '../../components/AutoRelated.astro';
-import Layout from '../../layouts/Layout.astro';
-import Callout from '../../components/Callout.astro';
-import Faq from '../../components/Faq.astro';
-
-const article = { author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", publishDate: "2026-01-20", modifiedDate: "2026-06-07", section: "Operations & Technology" };
-const topics = ["compliance"];
-export const title = "Cannabis Extraction Licensing";
-
-const extractionFaqs = [
-  { question: "What license do I need to extract cannabis concentrates in Maine?", answer: "You need a Manufacturing License from the OCP, which covers extraction operations. There are different license classes based on the extraction method used. Class 1 covers volatile solvents (butane, propane), Class 2 covers ethanol extraction, and Classes 3-5 cover various non-volatile methods." },
-  { question: "What is the difference between volatile and non-volatile extraction methods?", answer: "Volatile methods (butane, propane) produce high-quality concentrates but require extensive fire safety measures and closed-loop systems. Non-volatile methods (CO2, ice water, heat/pressure) are generally safer but may produce different product characteristics. Your license class depends on which methods you plan to use." },
-  { question: "How much does it cost to get an extraction license in Maine?", answer: "Manufacturing license fees vary by class and scale. Application fees plus annual renewal fees typically run $2,000-$10,000 depending on tier. Beyond licensing, extraction equipment costs $25,000-$500,000 depending on scale and automation level." }
-];
-const faqPageJsonLd = JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What license do I need to extract cannabis concentrates in Maine?","acceptedAnswer":{"@type":"Answer","text":"You need a Manufacturing License from the OCP, which covers extraction operations. There are different license classes based on the extraction method used. Class 1 covers volatile solvents (butane, propane), Class 2 covers ethanol extraction, and Classes 3-5 cover various non-volatile methods."}},{"@type":"Question","name":"What is the difference between volatile and non-volatile extraction methods?","acceptedAnswer":{"@type":"Answer","text":"Volatile methods (butane, propane) produce high-quality concentrates but require extensive fire safety measures and closed-loop systems. Non-volatile methods (CO2, ice water, heat/pressure) are generally safer but may produce different product characteristics. Your license class depends on which methods you plan to use."}},{"@type":"Question","name":"How much does it cost to get an extraction license in Maine?","acceptedAnswer":{"@type":"Answer","text":"Manufacturing license fees vary by class and scale. Application fees plus annual renewal fees typically run $2,000-$10,000 depending on tier. Beyond licensing, extraction equipment costs $25,000-$500,000 depending on scale and automation level."}}]});
-
 ---
-
+import Layout from '../../layouts/Layout.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
+import Faq from '../../components/Faq.astro';
+const article = { author: "Calvin Waters", authorId: "calvin-waters", authorTitle: "Licensing & Compliance Analyst", publishDate: "2026-01-20", modifiedDate: "2026-12-23", section: "Operations & Technology" };
+const topics = ["compliance"];
+---
 <Layout
-  title="Cannabis Extraction Licensing"
-  description="Maine cannabis extraction licensing guide. Solvent-based and solventless methods. Class 1-5 licensing. OCP compliance explained."
+  title="Maine cannabis extraction licensing: start with the right program"
+  description="Maine adult-use and medical manufacturing authorization, governing statutes, safety approvals and the limits of each license."
   heroImage="/images/heroes/maine-cannabis-extraction-licensing.jpg"
   article={article}
   topics={topics}
 >
-  <style>
-
-  article { max-width: 720px; margin: 0 auto; }
+<style>
+  article { max-width: 700px; margin: 0 auto; line-height: 1.65; overflow-wrap: break-word; }
   .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-  .subtitle { font-size: 1.25rem; color: var(--color-text-light); }
-  section { margin-bottom: 2rem; }
-  section h2, section h3 { margin-top: 1.5rem; }
-  section h2:first-child { margin-top: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-  th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-  th { background: var(--color-background); }
-  ul { padding-left: 1.5rem; }
-  li { margin-bottom: 0.5rem; }
-  .disclaimer { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; margin-top: 2rem; color: var(--color-disclaimer-text); }
-  .further-reading { background: color-mix(in oklab, var(--color-soft-green) 5%, transparent); padding: 1.5rem; border-radius: 1rem; margin-top: 3rem; }
-  .further-reading h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); }
-  .fact-box h2 { margin-top: 0; font-size: 1.25rem; }
-  .fact-box table { margin: 0; }
-
+  .subtitle { color: var(--color-text-light); font-size: 1.125rem; }
+  .byline { font-size: .95rem; color: var(--color-text-light); }
+  .last-updated { font-size: .875rem; color: var(--color-text-light); }
+  section { margin: 2rem 0; }
+  section h2 { font-family: var(--font-serif); }
+  .editorial-note { margin: 2rem 0; font-size: .9rem; color: var(--color-text-light); }
+  details { border-bottom: 1px solid var(--color-border); padding: .75rem 0; }
+  summary { font-weight: 600; cursor: pointer; }
 </style>
-<article>
-    <div class="article-header">
-      <h1>Cannabis Extraction Licensing</h1>
-      <p class="subtitle">Volatile vs non-volatile methods. Fire safety requirements explained.</p>
-    </div>
-
-    <section class="fact-box">
-      <h2>Extraction Requirements at a Glance</h2>
-      <table aria-label="Maine cannabis extraction licensing requirements">
-        <caption>Maine extraction licensing requirements and safety compliance</caption>
-        <thead><tr><th scope="col">Requirement</th><th scope="col">Details</th></tr></thead>
-        <tbody>
-          <tr><td><strong>License Required</strong></td><td>Manufacturing License from OCP</td></tr>
-          <tr><td><strong>Legal Basis</strong></td><td>28-B M.R.S. Section 501, OCP Rule Chapter 4</td></tr>
-          <tr><td><strong>Volatile Methods</strong></td><td>Local fire marshal sign-off required</td></tr>
-          <tr><td><strong>Non-Volatile</strong></td><td>Lower barrier, still requires license</td></tr>
-          <tr><td><strong>Testing</strong></td><td>Residual solvent testing mandatory</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>What Is Extraction?</h2>
-      <p>Extraction separates cannabinoids and terpenes from cannabis plant material. The result is a concentrate. Concentrates sell for more than flower. They are used for dabbing. They are used for vape cartridges. They are used for edibles.</p>
-      <p>Maine requires a manufacturing license for any extraction operation. This is separate from a retail license. You cannot extract at a dispensary without the proper license.</p>
-      <p>Maine categorizes extraction licenses by class. Class 1 covers volatile solvent extraction. Class 2 covers non-volatile methods. Classes 3-5 cover intermediate or specialized processes.</p>
-      <p>Unlike some states, Maine has clear rules. The state defines what equipment needs a license.</p>
-      <p>If you are using a closed-loop BHO system, you need Class 1. If you are pressing rosin with heat and a press, you need Class 2. The class determines your fee, inspection schedule, and approved products.</p>
-    </section>
-
-    <Callout title="Start With Non-Volatile" type="tip">
-      If you are new to extraction, start with rosin. You can also start with ice water hash. These methods use heat. They use pressure. They use water only. No solvents means no fire marshal drama. No solvents means no residual solvent testing anxiety. No solvents means a faster path to market. You can expand to volatile methods later.
-    </Callout>
-
-    <section>
-      <h2>Volatile vs. Non-Volatile Methods</h2>
-      <p>Extraction methods divide into two categories. Volatile methods use flammable solvents. Non-volatile methods do not.</p>
-      <p>Volatile methods produce larger yields. They require more infrastructure. Non-volatile methods are simpler and safer. They produce less concentrate.</p>
-      <p>For Maine operators, the choice affects your product line. It also affects your real estate requirements. Volatile extraction in Portland needs a commercially zoned space. It also needs fire suppression infrastructure. Non-volatile operations can fit into lighter commercial spaces.</p>
-
-      <h3>Licensing Application Steps</h3>
-      <ol>
-        <li>Secure a location with appropriate zoning and fire marshal pre-approval</li>
-        <li>Complete the OCP manufacturing license application with detailed equipment specifications</li>
-        <li>Submit floor plans showing extraction room layout, ventilation, and electrical systems</li>
-        <li>Provide equipment specifications for closed-loop systems (if volatile)</li>
-        <li>Pass local fire marshal inspection and obtain written sign-off</li>
-        <li>Complete OCP facility inspection before operations begin</li>
-      </ol>
-
-      <p>The entire process typically takes 6-12 months for volatile extraction. It takes 4-8 months for non-volatile. Budget accordingly when planning your product launch timeline.</p>
-    </section>
-
-    <section>
-      <h2>Method Comparison</h2>
-      <table aria-label="Maine cannabis extraction method comparison">
-        <caption>Extraction methods, volatility, fire risk, and startup costs</caption>
-        <thead>
-          <tr><th>Method</th><th>Type</th><th>Fire Risk</th><th>Startup Cost</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>BHO (Butane)</strong></td><td>Volatile</td><td>High</td><td>$100K+</td></tr>
-          <tr><td><strong>Propane (PHO)</strong></td><td>Volatile</td><td>High</td><td>$100K+</td></tr>
-          <tr><td><strong>CO2</strong></td><td>Volatile</td><td>Medium</td><td>$75-150K</td></tr>
-          <tr><td><strong>Ethanol (Cold)</strong></td><td>Volatile</td><td>Medium</td><td>$50-100K</td></tr>
-          <tr><td><strong>Rosin (Heat/Press)</strong></td><td>Non-Volatile</td><td>Low</td><td>$10-25K</td></tr>
-          <tr><td><strong>Ice Water Hash</strong></td><td>Non-Volatile</td><td>Low</td><td>$5-15K</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Fire Safety: The Local Approval Game</h2>
-      <p>Volatile extraction methods require local fire marshal approval. This is where most operators face delays. Fire code requirements vary by municipality. Some towns have cannabis-specific ordinances. Other towns apply generic commercial fire codes.</p>
-      <p>The difference can add months to your timeline. It can also add tens of thousands of dollars to your buildout.</p>
-      <p>Common fire safety requirements:</p>
-      <table aria-label="Maine cannabis extraction fire safety requirements">
-        <caption>Fire safety requirements for volatile extraction</caption>
-        <thead>
-          <tr><th>Requirement</th><th>What You Need</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Closed-loop systems</td><td>No open-path solvent recovery</td></tr>
-          <tr><td>Explosion-proof wiring</td><td>All electrical in extraction area rated for hazardous locations</td></tr>
-          <tr><td>Ventilation (HVAC)</td><td>Positive pressure, exhaust to exterior</td></tr>
-          <tr><td>Solvent storage</td><td>Fire-rated cabinet, limited quantity on site</td></tr>
-          <tr><td>Emergency exits</td><td>Direct exterior access from extraction room</td></tr>
-          <tr><td>Fire suppression</td><td>Sprinkler system or ABC extinguishers within reach</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <Callout title="Meet Your Fire Marshal First" type="warning">
-      Do not design your extraction facility before meeting with your local fire marshal. Every municipality interprets the rules differently. One fire marshal will approve a setup. Another will reject the same setup. Get verbal alignment before you spend money on equipment.
-    </Callout>
-
-    <section>
-      <h2>Residual Testing: 28-B M.R.S. Section 503</h2>
-      <p>All concentrates must pass residual solvent testing before sale. Maine sets limits at 5,000 ppm for common solvents:</p>
-      <table aria-label="Maine cannabis residual solvent testing limits">
-        <caption>Residual solvent testing limits in ppm</caption>
-        <thead>
-          <tr><th>Solvent</th><th>Limit (ppm)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Butane</td><td>5,000 ppm</td></tr>
-          <tr><td>Propane</td><td>5,000 ppm</td></tr>
-          <tr><td>Ethanol</td><td>5,000 ppm</td></tr>
-          <tr><td>CO2</td><td>5,000 ppm</td></tr>
-        </tbody>
-      </table>
-      <p>Testing is mandatory for every batch. Keep certificates on file. OCP can request them during inspections. Maine requires testing at licensed labs only. You cannot use an out-of-state lab for final compliance testing.</p>
-      <p>Concentrate product types regulated by Maine OCP include shatter, wax, budder, live resin, and vape oil. Each has specific stability and storage requirements. Vape cartridges require additional compliance with device safety standards.</p>
-      <p>Edibles manufacturers who source concentrate from your extraction operation must receive product that has passed all required testing. Only then can they incorporate it into food products.</p>
-    </section>
-
-    <section>
-      <h2>Maine Extraction Market Overview</h2>
-      <p>Maine's concentrate market has grown significantly. Concentrates and extracts accounted for about 28–35% of adult-use sales in 2025, up from 18% in 2023. Live resin and rosin products command the highest per-gram prices at retail, typically $40-80 per gram. Wholesale concentrate prices range from $15-35 per gram depending on quality and method.</p>
-      <p>Edibles manufacturers, vape cartridge producers, and dabbing consumers drive demand. The extract segment continues to grow as consumers seek concentrated products.</p>
-    </section>
-
-    <section>
-      <h2>The OCP Inspection Process for Extraction Facilities</h2>
-      <p>OCP inspectors check several items during facility visits. They verify closed-loop system certification. They confirm ventilation is working properly. They check solvent storage compliance. They review employee safety training records. They ensure METRC integration for concentrate tracking is active.</p>
-      <p>OCP conducts pre-licensing inspections and unannounced compliance inspections. Extraction facilities face more frequent inspections than retail-only operations. Budget for 2-4 inspections per year.</p>
-    </section>
-
-    <section>
-      <h2>Product Types and Their Requirements</h2>
-      <p>Each concentrate product type has specific compliance needs:</p>
-      <table aria-label="Maine concentrate product types and requirements">
-        <thead>
-          <tr><th>Product Type</th><th>Method</th><th>Special Requirements</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Shatter</td><td>Butane (BHO)</td><td>Stable at room temperature, requires warm storage</td></tr>
-          <tr><td>Wax/Budder</td><td>Butane (BHO)</td><td>Requires cold storage to maintain texture</td></tr>
-          <tr><td>Live Resin</td><td>Butane or propane</td><td>Cryogenic extraction, terpene preservation</td></tr>
-          <tr><td>Distillate</td><td>Multiple refining steps</td><td>High purity, winterization required</td></tr>
-          <tr><td>Rosin</td><td>Heat and pressure</td><td>No solvents, lower yield, press required</td></tr>
-        </tbody>
-      </table>
-      <p>Vape cartridges require additional compliance with device safety standards under OCP Rule Chapter 5. Battery and hardware components must be listed on your license.</p>
-    </section>
-
-    <section>
-      <h2>Investment by Method</h2>
-      <table aria-label="Maine cannabis extraction investment costs by method">
-        <caption>Investment costs by extraction method</caption>
-        <thead>
-          <tr><th>Method</th><th>Equipment</th><th>Facility</th><th>Total</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Rosin/Ice Water</td><td>$10-25K</td><td>$20-40K</td><td>$30-65K</td></tr>
-          <tr><td>Ethanol</td><td>$50-100K</td><td>$75-150K</td><td>$125-250K</td></tr>
-          <tr><td>BHO/CO2</td><td>$100-200K</td><td>$150-300K</td><td>$250-500K</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Key Takeaways</h2>
-      <ul>
-        <li>A manufacturing license is required for all extraction operations</li>
-        <li>Volatile methods require local fire marshal sign-off before you open</li>
-        <li>Meet your fire marshal before designing your facility</li>
-        <li>Rosin and ice water hash offer the lowest barrier to entry</li>
-        <li>All concentrates require residual solvent testing per batch</li>
-        <li>Budget $30K-$65K for non-volatile, $250K-$500K for BHO/CO2</li>
-      </ul>
-    </section>
-
-
-
-
-
-
-
-
-
-  <section class="further-reading">
-    <h2>External Resources</h2>
-    <ul>
-        <li><a href="https://www.maine.gov/dafs/ocp/adult-use" target="_blank" rel="noopener noreferrer">Maine dafs/ocp/adult-use</a></li>
-        <li><a href="https://www.metrc.com/" target="_blank" rel="noopener noreferrer">Metrc </a></li>
-    </ul>
+<article class="blog-post">
+  <header class="article-header">
+    <h1>Maine cannabis extraction licensing: start with the right program</h1>
+    <p class="subtitle">Maine adult-use and medical manufacturing authorization, governing statutes, safety approvals and the limits of each license.</p>
+    <p class="byline">By Calvin Waters</p>
+    <p class="last-updated">Published 2026-01-20 · Updated 2026-12-23</p>
+    <p class="historical-review">Historical reviewer attribution: Calvin Waters and Margaret Finch, 2026-07-06. This attribution refers to the former edition, not a new approval.</p>
+  </header>
+  <section>
+    <h2>The short answer</h2>
+    <p>If you are planning a commercial cannabis extraction facility in Maine, the first question is whether you are operating in the adult-use or medical program. The approvals are different. Neither a cultivation license nor the purchase of equipment makes a facility eligible to begin extraction.</p>
   </section>
   <section>
-    <p>For the complete reference to every Maine cannabis license category and fee — cultivation, nursery, manufacturing, retail, testing, and sample collector — see the <a href="/guides/maine-cannabis-license-types">Maine Cannabis Business Licensing guide</a>.</p>
-  </section>
-  <section class="disclaimer">
-      <p><em>This is for informational purposes only. Extraction involves significant safety and regulatory complexity. Consult qualified professionals before investing.</em></p>
-    </section>
-  <section>
-    <h2>Types of Extraction Methods in Maine</h2>
-    <h3>Butane Hash Oil (BHO)</h3>
-    <p>BHO extraction uses butane as a solvent to pull cannabinoids and terpenes from cannabis plant material. The resulting concentrate, often called shatter, wax, or budder depending on consistency, can contain 60-90% THC. Maine allows BHO extraction under specific safety protocols including closed-loop systems and explosion-proof equipment.</p>
-    <p>BHO extraction requires Class I Div 1 or Class I Div 2 electrical ratings for the extraction area. This means specialized explosion-proof wiring, ventilation systems that maintain negative pressure, and solvent storage that meets fire code requirements. The build-out costs for BHO-compliant space runs $150,000-$300,000 depending on facility size and existing infrastructure.</p>
-
-    <h3>CO2 Extraction</h3>
-    <p>Supercritical CO2 extraction uses pressurized carbon dioxide to extract cannabinoids without residual solvents. CO2 extraction produces a cleaner product that passes residual solvent testing more easily than BHO. Equipment costs run higher than BHO systems, typically $200,000-$500,000 for commercial-scale units, but operating costs may be lower due to solvent recovery and reuse capabilities.</p>
-    <p>CO2 extraction does not carry the explosion risk of hydrocarbon extraction, which simplifies facility requirements. However, the equipment requires professional installation and maintenance contracts to ensure pressure vessel compliance with Maine boiler and pressure vessel regulations.</p>
-
-    <h3>Ethanol Extraction</h3>
-    <p>Ethanol extraction uses food-grade alcohol as a solvent, making it one of the safest consumable solvent options. Ethanol extraction equipment costs range from $50,000-$200,000 depending on scale. The extraction process can be performed at cold temperatures to minimize chlorophyll extraction, producing a cleaner concentrate than room-temperature ethanol extraction.</p>
-    <p>Ethanol extraction's main disadvantage is the equipment required to recover solvent efficiently. Without proper recovery systems, ethanol consumption costs become prohibitive at commercial scale. Closed-loop ethanol systems with vacuum recovery reduce operating costs and improve safety profiles.</p>
+    <h2>Adult use</h2>
+    <p><a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec501.html">28-B M.R.S. §501</a> requires a cultivator that extracts to hold a separate products manufacturing facility license. <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec502.html">§502(7)</a> distinguishes processes involving an inherently hazardous substance from other regulated chemical processes. For the former, the licensee must submit to OCP a request that includes the required professional certification and obtain written approval. For a nonhazardous solvent or chemical process covered by §502(7)(A), check whether it is listed as approved by rule; if not, obtain written OCP approval. Nonhazardous does not mean unregulated.</p>
   </section>
   <section>
-    <h2>Extraction Equipment Requirements in Maine</h2>
-    <p>OCP requirements for extraction equipment include closed-loop systems for hydrocarbon extraction, adequate ventilation, and appropriate safety certifications. Equipment must be certified for its intended use and have documentation available for inspector review.</p>
-    <p>Closed-loop systems capture and recycle solvents rather than releasing them to the atmosphere. These systems require annual certification inspections documenting system integrity, leak testing, and safety valve calibration. Maintain certification records for five years.</p>
-    <p>Ventilation requirements for extraction facilities must handle both normal operating exhaust and emergency ventilation scenarios. Explosion-proof exhaust fans rated for the specific solvent being used must provide at least 10 air changes per hour in extraction areas. Backup ventilation systems with independent power supply may be required depending on facility classification.</p>
-    <p>Solvent storage requirements limit the quantity of solvents stored in extraction areas and mandate appropriate containment systems. Hydrocarbon storage requires flame-resistant storage cabinets or separate rated buildings. Bulk solvent storage outside the extraction area must meet additional fire code requirements.</p>
+    <h2>Medical use</h2>
+    <p>Start with <a href="https://legislature.maine.gov/legis/statutes/22/title22sec2423-F-1.html">22 M.R.S. §2423-F</a> and <a href="https://www1.maine.gov/dafs/ocp/medical-use/rules-statutes/18-691-C.M.R.-ch.-4">OCP's medical manufacturing rule, Chapter 4</a>. The medical program has its own framework for facility registration and for work involving inherently hazardous substances. Do not use medical tier names as categories for an adult-use license.</p>
   </section>
   <section>
-    <h2>Extraction Safety Protocols</h2>
-    <p>Extraction safety training must be documented for all personnel working in extraction areas. OCP inspectors verify that staff have received training on solvent handling, fire suppression, and emergency response procedures.</p>
-    <p>Hydrocarbon leak detection requires continuous monitoring in extraction areas. Catalytic bead sensors or infrared beam detection systems identify solvent leaks before concentrations reach explosive levels. Alarm systems must provide both audible and visual alerts and integrate with facility emergency response protocols.</p>
-    <p>Fire suppression for extraction facilities must use appropriate agents for hydrocarbon fires. Standard water sprinklers can actually spread hydrocarbon fires by distributing burning liquid. Dry chemical or carbon dioxide suppression systems appropriate for the specific solvent class are required.</p>
-    <p>Emergency response procedures should be posted in extraction areas and reviewed with all staff. Procedures for solvent release, fire evacuation, and medical emergencies must be documented and practiced. Annual drills verify that staff remember proper responses during high-stress situations.</p>
+    <h2>Before committing to a location</h2>
+    <p>Confirm authorization and building, electrical, and fire-code requirements with the applicable authorities, then check the license and facility documents against the <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">current adult-use rules</a> or the medical rules above. For adult use, §502 also identifies when a food establishment license is required and distinguishes in-house quality checks from mandatory testing. Confirm the testing requirements for the product under the applicable rules rather than assuming a universal panel.</p>
   </section>
-  
-    <section class="content-verification">
-    <div class="verification-badge">
-      <span class="verification-icon">◆</span>
-      <span class="verification-text"> Last reviewed <strong>2026-07-06</strong> by <strong>Calvin Waters + Margaret Finch</strong> against the OCP, legislature, and primary source documents cited in this page. Editor-pair review on file; methodology and reviewer bios at <a href="/about/corrections">/about/corrections</a> and <a href="/about/authors">/about/authors</a>. </span>
-    </div>
-  </section>
-<p class="editorial-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);"><strong>Editorial note.</strong> This guide is part of the Maine Dispensary Guide editorial corpus. Every material correction to this page is documented in our public <a href="/about/corrections" style="color: var(--color-primary); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix.</p>
-  <p class="authors-link" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 1rem;"><strong>About the authors.</strong> This guide is published under a <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">publisher-managed editorial byline</a> with reviewer attribution. See the full <a href="/about" style="color: var(--color-text); text-decoration: underline;">editorial team and methodology</a>.</p><AutoRelated currentPath="/guides/maine-cannabis-extraction-licensing" currentTopics={['compliance']} section="Operations & Technology" limit={6} /></article>
-
-  <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "How to Get a Cannabis Extraction License in Maine",
-      "description": "Step-by-step process for obtaining a Maine manufacturing license for cannabis extraction operations, from location selection through OCP facility inspection.",
-      "totalTime": "PT2880H",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Secure a Location",
-          "text": "Find a commercially zoned location with appropriate fire marshal pre-approval for volatile or non-volatile extraction methods.",
-          "position": 1
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Complete OCP Manufacturing License Application",
-          "text": "Submit the OCP manufacturing license application with detailed equipment specifications, Articles of Incorporation, and financial disclosures.",
-          "position": 2
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Submit Floor Plans",
-          "text": "Provide floor plans showing extraction room layout, ventilation systems, and electrical specifications designed for hazardous locations.",
-          "position": 3
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Provide Equipment Specifications",
-          "text": "For volatile extraction methods, submit closed-loop system specifications and certification documentation.",
-          "position": 4
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Pass Local Fire Marshal Inspection",
-          "text": "Complete fire marshal inspection and obtain written sign-off confirming explosion-proof wiring, ventilation, and solvent storage compliance.",
-          "position": 5
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Complete OCP Facility Inspection",
-          "text": "Pass the pre-operation OCP inspection verifying closed-loop systems, ventilation, solvent storage, and METRC integration before opening.",
-          "position": 6
-        }
-      ]
-    })}></script>
-
+<section><h2>Common questions</h2>
+<Faq faqs={[
+  {
+    "question": "Does an adult-use cultivation license alone authorize extraction?",
+    "answer": "No. Section 501 requires a separate products manufacturing facility license for extraction."
+  },
+  {
+    "question": "Are medical and adult-use manufacturing approvals interchangeable?",
+    "answer": "No. Title 22 and Title 28-B establish different rules."
+  },
+  {
+    "question": "Does a process without an inherently hazardous substance automatically avoid approval?",
+    "answer": "No. Section 502(7) also covers regulated nonhazardous solvents and chemical processes."
+  }
+]} />
+</section>
+  <p class="editorial-note"><strong>Editorial revision.</strong> Corrected inaccurate adult-use license-class descriptions and removed unsourced costs, timelines and equipment recommendations. See our <a href="/about/corrections">Editorial Corrections Log</a> and <a href="/about/authors">editorial byline information</a>. This is an informational reference, not legal, tax or business advice.</p>
+  <AutoRelated currentPath="/guides/maine-cannabis-extraction-licensing" currentTopics={['compliance']} section="Operations & Technology" limit={6} />
+</article>
 </Layout>
-
-<Faq faqs={extractionFaqs} />

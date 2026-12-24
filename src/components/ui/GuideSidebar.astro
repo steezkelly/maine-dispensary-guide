@@ -2,9 +2,11 @@
 interface Props {
   currentPath?: string;
   currentTopics?: string[];
+  modifiedDate?: string;
+  publishDate?: string;
 }
 
-const { currentPath = Astro.url.pathname, currentTopics = [] } = Astro.props;
+const { currentPath = Astro.url.pathname, currentTopics = [], modifiedDate, publishDate } = Astro.props;
 
 interface GuideEntry {
   title: string;
@@ -129,8 +131,8 @@ const hasRelatedContent = relatedCityGuides.length > 0 || relatedBusinessGuides.
       </svg>
     </div>
     <div class="author-content">
-      <span class="author-title">Expert Verified Guide</span>
-      <span class="author-date">Updated: July 2026</span>
+      <span class="author-title">Editorial reference</span>
+      {modifiedDate && modifiedDate !== publishDate ? <span class="author-date">Updated: {modifiedDate}</span> : publishDate ? <span class="author-date">Published: {publishDate}</span> : null}
     </div>
   </div>
 

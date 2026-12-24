@@ -5,6 +5,14 @@ import authors from '../data/authors.json';
 import { readdirSync, readFileSync, statSync } from 'fs';
 import { join, basename } from 'path';
 
+const article = {
+  author: "Eliot Nash",
+  authorId: "eliot-nash",
+  publishDate: "2026-06-06",
+  modifiedDate: "2026-12-23",
+  section: "About"
+};
+
 // Real content statistics computed at build time
 // This file reads the source tree directly so the numbers stay in sync
 // with whatever was on disk when the build ran. No fabrication, no
@@ -109,14 +117,13 @@ const top10 = recentUpdates.slice(0, 10);
 
 const buildDate = new Date().toISOString().split('T')[0];
 
-// Sitemap URL count
-const sitemapUrlCount = totalContentPages + corePages.length; // approx, real count comes from dist/sitemap-0.xml
+
 ---
 <Layout
-  title="Content Statistics & Editorial Dashboard"
-  description="A public, real-time view of what Maine Dispensary Guide publishes: how many guides, blog posts, and founder stories, how much editorial content, who writes it, and what changed recently. The site is a serious editorial property; this page documents the work."
+  title="Maine Dispensary Guide publishing snapshot"
+  description="A build-time snapshot of Maine Dispensary Guide source files, approximate source word counts, editorial coverage and a sample of dated updates."
   heroImage="/images/heroes/site-health.jpg"
-  article={{ author: "Eliot Nash", authorId: "eliot-nash", publishDate: "2026-06-06", modifiedDate: buildDate, section: "About" }}
+  article={article}
 >
 
 <style>
@@ -124,7 +131,7 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
   .intro p { font-size: 1.125rem; color: var(--color-text-light); line-height: 1.7; }
   .hero-stat-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 1.5rem;
     margin: 3rem 0;
   }
@@ -170,6 +177,7 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
     font-size: 1.125rem;
     margin: 1.5rem 0 0.75rem;
   }
+  .table-scroll { max-width: 100%; overflow-x: auto; }
   .breakdown-table {
     width: 100%;
     border-collapse: collapse;
@@ -192,7 +200,7 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
   .breakdown-table tr:last-child { font-weight: 700; }
   .city-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
     gap: 0.5rem;
     list-style: none;
     padding: 0;
@@ -207,7 +215,7 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
   }
   .author-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 1rem;
   }
   .author-card {
@@ -252,18 +260,20 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
   @media (max-width: 600px) {
     .recent-list li { grid-template-columns: 1fr; gap: 0.25rem; }
     .hero-stat .num { font-size: 2.25rem; }
+    .hero-stat, .methodology { padding: 1rem; }
+    .methodology { overflow-wrap: anywhere; }
   }
 </style>
 
 <article>
   <div class="article-header">
-    <h1>Content Statistics &amp; Editorial Dashboard</h1>
-    <p class="subtitle">A public, real-time view of what Maine Dispensary Guide publishes. The numbers below are computed from the source tree at build time, not curated by hand.</p>
+    <h1>Maine Dispensary Guide publishing snapshot</h1>
+    <p class="subtitle">These figures describe the version of the site you are viewing. They are computed from the source files at build time, not live search or licensing records.</p>
   </div>
 
   <div class="intro">
-    <p>Maine Dispensary Guide is a serious editorial property covering Maine's cannabis business landscape. We publish city guides for every town with a licensed dispensary, technical guides for the regulatory and operational questions operators face, and blog posts on topics from home cultivation to policy to cannabis science.</p>
-    <p>This page documents the work, in numbers, with no spin. The page count, word count, byline distribution, and recent-update feed are all computed from the source tree on every build. The numbers you see reflect the most recent commit to the <code>main</code> branch.</p>
+    <p>This is an editorial coverage snapshot, not a report on Google indexing, store openings or pages fact-checked. A source-file count may include supporting pages and differ from the number of public URLs in our <a href="/sitemap-index.xml">sitemap</a>.</p>
+    <p>The totals count Astro page files grouped by path and filename at build time. Word counts are rough source estimates, not precise reader-visible text. Neither measures editorial quality. <strong>Updated December 23, 2026.</strong></p>
   </div>
 
   <section id="at-a-glance">
@@ -271,47 +281,43 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
     <div class="hero-stat-grid">
       <div class="hero-stat">
         <span class="num">{totalPages}</span>
-        <span class="label">Total pages</span>
-        <span class="sub">indexable + utility</span>
+        <span class="label">Astro page files</span>
+        <span class="sub">including utility files</span>
       </div>
       <div class="hero-stat">
         <span class="num">{totalContentPages}</span>
-        <span class="label">Content pages</span>
-        <span class="sub">guides, posts, founders, downloads</span>
+        <span class="label">Selected content files</span>
+        <span class="sub">guides, posts, resources and downloads</span>
       </div>
       <div class="hero-stat">
         <span class="num">{Math.round(totalWords / 1000)}K</span>
-        <span class="label">Words published</span>
-        <span class="sub">across the whole site</span>
+        <span class="label">Approx. source words</span>
+        <span class="sub">all Astro page files</span>
       </div>
       <div class="hero-stat">
         <span class="num">{heroCount}</span>
-        <span class="label">Hero images</span>
-        <span class="sub">photography, generated art, illustrations</span>
+        <span class="label">Hero JPG files</span>
+        <span class="sub">excluding hidden and underscore files</span>
       </div>
       <div class="hero-stat">
         <span class="num">{authors.length}</span>
-        <span class="label">Byline authors</span>
-        <span class="sub">named editorial contributors</span>
-      </div>
-      <div class="hero-stat">
-        <span class="num">{Math.round(totalWords / totalContentPages).toLocaleString()}</span>
-        <span class="label">Avg words per page</span>
-        <span class="sub">content pages only</span>
+        <span class="label">Author records</span>
+        <span class="sub">listed in author registry</span>
       </div>
     </div>
   </section>
 
   <section id="content-breakdown">
     <h2>Content breakdown</h2>
-    <p>The site is organized into a small number of distinct content types, each with its own editorial standard. Here is the count and word count for each.</p>
+    <p>Counts and approximate source word totals by filename and path. Some section index files are outside the displayed categories, so the category rows may not sum to the total.</p>
+    <div class="table-scroll" role="region" aria-label="Source file breakdown" tabindex="0">
     <table class="breakdown-table">
       <thead>
         <tr>
           <th>Content type</th>
-          <th class="num">Pages</th>
-          <th class="num">Words</th>
-          <th class="num">Avg per page</th>
+          <th class="num">Files</th>
+          <th class="num">Approx. words</th>
+          <th class="num">Avg per file</th>
           <th>What it covers</th>
         </tr>
       </thead>
@@ -321,10 +327,10 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
           <td class="num">{cityGuides.length}</td>
           <td class="num">{cityWords.toLocaleString()}</td>
           <td class="num">{Math.round(cityWords / Math.max(cityGuides.length, 1)).toLocaleString()}</td>
-          <td>Per-town dispensary directory, market overview, and local consumer guide</td>
+          <td>Local editorial guides, not a licensing roster</td>
         </tr>
         <tr>
-          <td>Technical guides</td>
+          <td>Other guide files</td>
           <td class="num">{techGuides.length}</td>
           <td class="num">{techWords.toLocaleString()}</td>
           <td class="num">{Math.round(techWords / Math.max(techGuides.length, 1)).toLocaleString()}</td>
@@ -342,7 +348,7 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
           <td class="num">{founders.length}</td>
           <td class="num">{founderWords.toLocaleString()}</td>
           <td class="num">{Math.round(founderWords / Math.max(founders.length, 1)).toLocaleString()}</td>
-          <td>First-person operator interviews (urban, suburban, rural)</td>
+          <td>Founder scenario and planning pages</td>
         </tr>
         <tr>
           <td>Resource hubs</td>
@@ -374,12 +380,13 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
         </tr>
       </tbody>
     </table>
+    </div>
   </section>
 
   <section>
     <h2>City guide coverage</h2>
-    <p>One guide per town with at least one active adult-use retailer or caregiver storefront licensed by the Maine Office of Cannabis Policy. The list below is the full current coverage; towns are added as new OCP-licensed retailers come online.</p>
-    <p><strong>{cityGuides.length} cities</strong> covered. Sorted alphabetically.</p>
+    <p>Files matching the town-guide naming pattern. This is our editorial coverage, not a count of licensed stores or authorized municipalities. See our <a href="/guides/all-cities">A–Z town-guide index</a>.</p>
+    <p><strong>{cityGuides.length} town-guide files</strong>. Sorted alphabetically.</p>
     <ul class="city-list">
       {cityNames.map(c => <li>{c}</li>)}
     </ul>
@@ -387,25 +394,25 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
 
   <section id="editorial-team">
     <h2>Editorial team</h2>
-    <p>All content carries a named byline. No ghostwriting, no AI-only content, no unattributed reposts. The byline count below is the number of pages each author has written or co-written.</p>
+    <p>Author records from the site registry. The tally searches the first 2,500 characters of each source file for an author field; it is not a comprehensive count of contributions, reviews or co-authorship.</p>
     <div class="author-grid">
       {authors.map(a => (
         <div class="author-card">
           <div class="name">{a.name}</div>
           <div class="role">{a.role}</div>
-          <div class="count">{authorBylineCount[a.name] || 0} pages bylined</div>
+          <div class="count">{authorBylineCount[a.name] || 0} matched byline files</div>
         </div>
       ))}
     </div>
   </section>
 
   <Callout title="Editorial standards" type="note">
-    Every page carries a <code>publishDate</code> and <code>modifiedDate</code> in the source. Every content page has a named byline. Every blog post has a 5-7 question FAQ with primary-source answers. Every guide cross-links to at least three other pages in the same pillar. Sitemap and JSON-LD are validated on every build. If you spot a page that doesn't meet these standards, it's a bug, not a feature — <a href="/contact">let us know</a>.
+    Use an article’s published or updated date and its sources to understand what readers were told and when. See our <a href="/about/corrections">corrections log</a> for substantive fixes. If you spot a factual issue, <a href="/contact">send us the URL and supporting source</a>.
   </Callout>
 
   <section>
-    <h2>What changed recently</h2>
-    <p>The 10 most recently updated pages, sorted by <code>modifiedDate</code>. The full site is updated continuously as OCP rules change, as new municipal opt-ins are filed, and as the editorial team adds new content.</p>
+    <h2>Sample of dated updates</h2>
+    <p>Up to ten files with a modification date recognized in their first 2,500 characters, sorted by date. This is not an exhaustive change log and does not certify that every fact was checked or Google has re-indexed the page.</p>
     <ul class="recent-list">
       {top10.map(u => (
         <li>
@@ -418,8 +425,8 @@ const sitemapUrlCount = totalContentPages + corePages.length; // approx, real co
 
   <div class="methodology">
     <h3>How these numbers are computed</h3>
-    <p>This page reads the source tree at build time. Page count and word count are derived from the actual <code>.astro</code> files in <code>apps/maine-cannabis/src/pages/</code>; hero-image count is derived from <code>public/images/heroes/</code>; byline counts are derived from the <code>author:</code> field in each page's frontmatter. There is no manual curation, no separate spreadsheet, and no quarterly audit. The numbers refresh on every deploy. If you find a discrepancy, the source tree is the source of truth — not this page, and not the editorial team's recollection.</p>
-    <p>Last build: {buildDate}.</p>
+    <p>Page counts come from <code>src/pages/</code> Astro files. Word estimates strip frontmatter and HTML tags but can retain code. Hero JPG files come from <code>public/images/heroes/</code>. Byline and update samples match fields in the beginning of each file. These build-time counts are not search-engine or fact-checking measurements; the <a href="/sitemap-index.xml">public sitemap</a> lists URLs offered for discovery, and search engines decide what to index.</p>
+    <p>Snapshot built (UTC): {buildDate}.</p>
   </div>
 
 </article>

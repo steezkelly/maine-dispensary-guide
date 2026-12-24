@@ -770,7 +770,7 @@ const breadcrumbListJsonLd = breadcrumbListSchema
               </aside>
             )}
           </div>
-          <aside class="guide-sidebar-container" aria-label="Guide Navigation">{toc.length > 0 && <OnThisPage headings={toc} />}<GuideSidebar currentPath={Astro.url.pathname} currentTopics={topics} /></aside>
+          <aside class="guide-sidebar-container" aria-label="Guide Navigation">{toc.length > 0 && <OnThisPage headings={toc} />}<GuideSidebar currentPath={Astro.url.pathname} currentTopics={topics} modifiedDate={article?.modifiedDate} publishDate={article?.publishDate} /></aside>
         </div>
       ) : (
         <>
