@@ -63,8 +63,8 @@ const topics = [
 const topicBySection = new Map<string, string>();
 for (const topic of topics) for (const s of topic.sections) topicBySection.set(s, topic.klass);
 
-// Featured story: the gray-market enforcement analysis, pinned deliberately.
-const featuredUrl = '/blog/maine-cannabis-gray-market-ocp-enforcement-2026';
+// Feature the current federal policy analysis, separate from the evergreen archive.
+const featuredUrl = '/blog/us-psychedelic-policy-2027';
 const featured = allEntries.find((p) => p.url === featuredUrl) ?? allEntries[0];
 
 // Latest publication/update dates, excluding the pinned story.
@@ -105,7 +105,7 @@ const pathways = [
 
 <Layout
   title="Maine Cannabis Blog — Industry News, Guides & Analysis"
-  description="Maine cannabis news, consumer and patient guides, local rules, career information, business and policy analysis."
+  description="Maine cannabis news, U.S. drug policy analysis, consumer and patient guides, local rules, career information and business references."
   isHub={true}
 >
 <style>
@@ -588,7 +588,7 @@ const pathways = [
 <header class="blog-masthead">
   <p class="masthead-eyebrow">The Maine Desk</p>
   <h1>Maine Cannabis News and Guides</h1>
-  <p class="masthead-dek">Start with the question that brought you here. We cover Maine’s adult-use and medical programs, local rules, and changes affecting consumers, patients, workers and operators. Dated news and analysis sit alongside reference guides.</p>
+  <p class="masthead-dek">Start with the question that brought you here. We cover Maine’s adult-use and medical programs, local rules, and changes affecting consumers, patients, workers and operators. National policy news and analysis sit alongside Maine reference guides. For an alphabetical reference to Maine brand identities, see the <a href="/maine-cannabis-brands">Maine cannabis brands directory</a>.</p>
   <p class="masthead-stats">
     <span>
       <span class="term-tip" tabindex="0">
@@ -619,12 +619,12 @@ const pathways = [
 
 <section class="featured-story desk-operator" aria-label="Featured story">
   <div class="featured-media">
-    <img src={featured.hero} alt="Maine Office of Cannabis Policy license map graphic" width="640" height="360" loading="eager" fetchpriority="high" />
+    <img src={featured.hero} alt="" width="640" height="360" loading="eager" fetchpriority="high" />
   </div>
   <div class="featured-body">
-    <p class="featured-kicker">From the archive · Analysis · {dateLabel(featured)} {formatPostDate(featured.date)}</p>
+    <p class="featured-kicker">Policy analysis · {dateLabel(featured)} {formatPostDate(featured.date)}</p>
     <h2><a href={featured.url}>{featured.title}</a></h2>
-    <p>A dated look at enforcement claims in Maine’s cannabis market. Analysis reflects the author’s interpretation; compare its date and sources with current state records.</p>
+    <p>An investigational psilocybin application, proposed federal reforms and state differences: a look ahead at U.S. policy and what the research does and does not establish.</p>
     <a class="featured-cta" href={featured.url}>Read the analysis →</a>
   </div>
 </section>

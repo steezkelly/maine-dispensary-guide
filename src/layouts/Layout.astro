@@ -65,6 +65,7 @@ interface ArticleData {
   authorTitle?: string;
   authorId?: string;
   authorSchemaType?: 'Person' | 'Organization';
+  schemaType?: 'Article' | 'NewsArticle';
   publishDate?: string;
   modifiedDate?: string;
   section?: string;
@@ -180,6 +181,7 @@ const jsonLdGraph = noindex ? null : buildJsonLdGraph(
         title,
         description,
         author: article.authorSchemaType === 'Organization' ? undefined : article.author,
+        schemaType: article.schemaType,
         authorTitle: article.authorTitle,
         authorId: article.authorId,
         authorDescription: authorBio,
