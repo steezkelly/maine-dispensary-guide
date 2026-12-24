@@ -10,7 +10,7 @@
  *   - Plain-text copy-paste citation
  *   - BibTeX entry
  *   - Stable permalinks to each data section on the page
- *   - Note about the upcoming DOI-style permalink at /cite/<slug>
+ *   - Note about the site-local citation reference at /cite/<slug>
  *   - Optional list of primary sources cited on the page
  *
  * Replaces the duplicated inline Cite This Page blocks that lived directly
@@ -141,7 +141,7 @@ const sectionId = `cite-this-${slug}`;
   <h3>Plain-text (copy-paste)</h3>
   <div class="cite-box">
     <p style="margin: 0;">
-      {authorListPlain}. {pageTitle}. Maine Dispensary Guide. Published {publishDate}.
+      {authorListPlain}. {pageTitle}. Maine Dispensary Guide. Citation record dated {publishDate}.
       Accessed [date]. {pageUrl}
     </p>
   </div>
@@ -154,14 +154,14 @@ const sectionId = `cite-this-${slug}`;
   year    = {${year}}${monthShort ? `,\n  month   = ${monthShort}` : ''}${day ? `,\n  day     = ${parseInt(day, 10)}` : ''},
   url     = {${pageUrl}},
   urldate = {[YYYY-MM-DD]},
-  note    = {Maine Dispensary Guide. Reviewed ${publishDate}}
+  note    = {Maine Dispensary Guide. Citation record dated ${publishDate}}
 }`}</code></pre>
   </div>
 
   {sections.length > 0 && (
     <>
       <h3>Cite a specific section</h3>
-      <p>Each data section on this page has a stable permalink. Cite a section specifically when the data point comes from a single table:</p>
+      <p>Use the direct section link and record your access date when citing a particular table or section:</p>
       <ul style="font-family: monospace; font-size: 0.8125rem; line-height: 1.7;">
         {sections.map(s => (
           <li>
@@ -170,10 +170,7 @@ const sectionId = `cite-this-${slug}`;
         ))}
       </ul>
       <p style="font-size: 0.8125rem; color: var(--color-text-muted);">
-        For BibTeX or APA citation of a specific section, append the section anchor
-        to <code>{`https://mainedispensaryguide.com/cite/${slug}`}</code> — see the
-        DOI-style permalink page at that URL for the full citation bundle (copy
-        buttons, short-form for journalists, BibTeX).
+        Use the source-page section links above. The <a href={`/cite/${slug}`}>MDG citation record</a> provides copyable citation formats; it is not a registered DOI or a frozen version of the source page.
       </p>
     </>
   )}

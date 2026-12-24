@@ -1,12 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+
+const article = { author: "Steve Kelly", authorId: "steve-kelly", authorTitle: "Founder & Publisher", publishDate: "2026-01-01", modifiedDate: "2026-12-23", section: "Founder Planning" };
 ---
 
 <Layout 
-  title="Maine Cannabis Founder Stories" 
-  description="Real-world journeys of Maine cannabis entrepreneurs. From coastal boutiques to rural cultivators, learn how founders built their businesses."
+  title="Maine cannabis founders: three decisions before opening"
+  description="Three illustrative planning scenarios for Maine cannabis businesses, not interviews or reported outcomes. Start with the license, address and obligations."
   heroImage="/images/heroes/founders-index.jpg"
-  article={{ author: "Steve Kelly", authorId: "steve-kelly", authorTitle: "Founder & Publisher", publishDate: "2026-01-01", modifiedDate: "2026-05-12", section: "Founder Stories" }}
+  article={article}
 >
   <style>
 
@@ -18,7 +20,7 @@ import Layout from '../../layouts/Layout.astro';
   .details h2 { font-size: 2rem; color: var(--color-text); margin-bottom: 1.5rem; font-family: var(--font-serif); text-align: center; }
   .details p { font-size: 1.1rem; color: var(--color-text-light); line-height: 1.8; margin-bottom: 2rem; }
 
-  .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 3rem 0; }
+  .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 2rem; margin: 3rem 0; }
   .roadmap-item { background: var(--color-surface); padding: 2rem; border-radius: 1.5rem; border: 1px solid var(--color-border); transition: transform 0.2s; }
   .roadmap-item:hover { transform: translateY(-5px); border-color: var(--color-accent); }
   .roadmap-item h3 { font-size: 1.25rem; color: var(--color-text); margin-bottom: 0.75rem; }
@@ -64,7 +66,8 @@ import Layout from '../../layouts/Layout.astro';
   }
 
   @media (max-width: 768px) {
-    .details { padding: 2rem; }
+    .details { padding: 1rem; }
+    .roadmap-item { padding: 1rem; }
   }
 
   [data-theme="dark"] .roadmap-item {
@@ -73,72 +76,37 @@ import Layout from '../../layouts/Layout.astro';
 
 </style>
 <article class="coming-soon">
-    <div class="header-center">
-      <div class="hero-badge">Founder Perspectives</div>
-      <h1>The Founders Hub</h1>
-      <p class="lead">Real stories from the front lines of the Maine cannabis industry.</p>
+  <div class="header-center">
+    <div class="hero-badge">Planning scenarios</div>
+    <h1>Maine cannabis founders: three decisions before opening</h1>
+    <p class="lead">Illustrative planning examples, not interviews or reported business results.</p>
+    <p>Published {article.publishDate} · Updated {article.modifiedDate}</p>
+  </div>
+  <section class="details">
+    <h2>Start with the activity and location</h2>
+    <p>The questions change with the location and license. A seasonal coastal shop has to account for slow months. A Portland store needs a real address to test against city rules. A rural cultivator considering retail needs to understand the obligations of a separate activity.</p>
+    <div class="roadmap-grid">
+      <div class="roadmap-item">
+        <a href="/founders/maine-cannabis-founder-coastal-shop">
+          <h3>A small coastal shop</h3>
+          <p>Check the town's rules and how the slow season affects the budget.</p>
+        </a>
+      </div>
+      <div class="roadmap-item">
+        <a href="/founders/maine-cannabis-founder-portland-flagship">
+          <h3>A Portland storefront</h3>
+          <p>Compare proposed addresses against local requirements before spending on a build-out.</p>
+        </a>
+      </div>
+      <div class="roadmap-item">
+        <a href="/founders/maine-cannabis-founder-rural-cultivator">
+          <h3>A rural cultivator considering a store</h3>
+          <p>Understand what changes when a separately licensed retail activity is added.</p>
+        </a>
+      </div>
     </div>
-
-    <section class="details">
-      <h2>Learn from the Architects of the Pine Tree State</h2>
-      <p>The "Founders" section is dedicated to high-authority case studies of successful dispensary operators and cultivators in Maine. We analyze their strategies for municipal opt-in, 280E tax management, and brand building to provide you with a blueprint for your own passion project.</p>
-      <p>Every case study is sourced directly from the founder or their authorized representative and verified against public OCP licensing records. We do not publish anonymous accounts or unverified claims.</p>
-      
-      <div class="roadmap-grid">
-        <div class="roadmap-item">
-          <a href="/founders/maine-cannabis-founder-coastal-shop" style="text-decoration: none; color: inherit;">
-            <h3><span aria-hidden="true">◆</span> The Coastal Boutique</h3>
-            <p>How Sarah navigated a small-town council to build a high-end seaside dispensary. <span style="color: var(--color-accent);">Read Story &rarr;</span></p>
-          </a>
-        </div>
-        <div class="roadmap-item">
-          <a href="/founders/maine-cannabis-founder-portland-flagship" style="text-decoration: none; color: inherit;">
-            <h3><span aria-hidden="true">▲</span> The Portland Flagship</h3>
-            <p>Scaling operations in Maine's most competitive urban market. <span style="color: var(--color-accent);">Read Story &rarr;</span></p>
-          </a>
-        </div>
-        <div class="roadmap-item">
-          <a href="/founders/maine-cannabis-founder-rural-cultivator" style="text-decoration: none; color: inherit;">
-            <h3><span aria-hidden="true">●</span> The Rural Cultivator</h3>
-            <p>Building a vertically integrated brand in Maine's agricultural heartland. <span style="color: var(--color-accent);">Read Story &rarr;</span></p>
-          </a>
-        </div>
-      </div>
-
-      <div class="founder-faq">
-        <h3>Frequently Asked Questions</h3>
-        <div class="faq-item">
-          <h3>How do you select founders for case studies?</h3>
-          <p>We prioritize operators with a minimum of 2 years of successful licensed operation in Maine, clean OCP compliance records, and unique strategic insights. We do not accept payment for case studies.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can I remain anonymous in a case study?</h3>
-          <p>No. All case studies require named attribution. Anonymized accounts lack the E-E-A-T signals that make them valuable to readers and search engines.</p>
-        </div>
-        <div class="faq-item">
-          <h3>How often are case studies updated?</h3>
-          <p>We revisit each founder story annually to reflect market changes, new compliance requirements, and business evolution. Last updated: July 2026.</p>
-        </div>
-      </div>
-
-      <p class="cta-text">Are you a Maine dispensary founder with a story to share? We are always looking for new verified case studies. <a href="/contact">Get in touch</a> to join our network.</p>
-    </section>
-  </article>
-
-<section class="faq-section">
-  <h2>Frequently Asked Questions</h2>
-  <div class="faq-item">
-    <h3>What are the key compliance requirements?</h3>
-    <p>Consult the Maine OCP for current requirements. Key areas include licensing, inventory tracking via METRC, advertising restrictions, and product testing requirements.</p>
-  </div>
-  <div class="faq-item">
-    <h3>How do I renew my license?</h3>
-    <p>License renewal requirements are established by the Maine Office of Cannabis Policy. Submit renewal applications before expiration and ensure all documentation is current.</p>
-  </div>
-  <div class="faq-item">
-    <h3>What penalties apply for violations?</h3>
-    <p>Penalties vary by violation type and severity. The OCP maintains a penalty schedule that includes fines, license suspension, and revocation for serious or repeated violations.</p>
-  </div>
-</section>
-
+    <p>These scenarios are prompts for your own questions, not a record of specific operators, approvals or performance. For state licensing information, see <a href="https://www1.maine.gov/dafs/ocp/adult-use/application-process">Maine OCP's adult-use application process</a>.</p>
+    <p>If you have a correction or a firsthand story you want us to consider, <a href="/contact">contact the editorial team</a>. See the <a href="/about/corrections">corrections log</a> for substantive updates.</p>
+  </section>
+</article>
 </Layout>

@@ -1,35 +1,5 @@
 ---
-/**
- * /cite/[...rest] — DOI-style permalinks for citable pages.
- *
- * Renders a focused citation landing for each registered citable page.
- * Both the bare `/cite/<slug>` form AND the short-hash form
- * `/cite/<slug>-<6-char-hash>` resolve to the same content (the
- * short-hash form is what citations.json documents as the canonical
- * permalink_format, so journalists can paste it anywhere and have it
- * work even if the page slug ever changes).
- *
- *   /cite/roi-calculator                       → Finch & Nash (2026), ROI benchmarks
- *   /cite/roi-calculator-22b398                → same page, full DOI-style hash form
- *   /cite/roi-calculator#startup-costs         → same page, specific section
- *   /cite/market-stats                         → Nash & Finch (2026), multi-year stats
- *   /cite/market-stats-46c93f                  → same page, full DOI-style hash form
- *
- * The rest-parameter route shape accepts both forms because Astro
- * matches `[...rest]` against any number of trailing segments.
- * `/cite/<single-segment>` → rest = `<single-segment>`
- * `/cite/<a>-<b>`            → rest = `<a>-<b>`
- *
- * The short-hash suffix is sha256(pageUrl + "|" + publish_date) truncated
- * to 6 chars (lowercase hex). If the suffix is present, we verify it;
- * a mismatched hash returns a 404 (we do NOT silently render — that
- * would let anyone invent `/cite/foo-deadbeef` and get our cite page
- * back, which breaks the integrity of the DOI-style permalink).
- *
- * Adding a new citable page = 1 entry in `src/data/citations.json`.
- * No code change.
- */
-
+/** A shared citation page for bare aliases and the stable URL plus date-key hash. */
 import Layout from '../../layouts/Layout.astro';
 import citationsData from '../../data/citations.json';
 import { createHash } from 'node:crypto';
@@ -38,13 +8,11 @@ interface SectionLink {
   label: string;
   anchor: string;
 }
-
 interface AuthorEntry {
   surname: string;
   initials: string;
   full: string;
 }
-
 interface CitationPage {
   slug: string;
   page_url: string;
@@ -61,232 +29,141 @@ interface CitationPage {
   sections: SectionLink[];
 }
 
-const registry = citationsData as { pages: CitationPage[] };
-
-/**
- * Parse a rest-segment into either:
- *   - `<slug>` (bare form)
- *   - `<slug>-<6-char-hash>` (DOI-style hash form)
- *
- * Returns null if the rest is empty. Hash verification happens in
- * getStaticPaths — that emits a route only when the hash matches the
- * canonical computation, so malformed URLs (e.g. `/cite/foo-deadbeef`
- * where the hash was invented) get a clean 404 instead of returning
- * our cite page. We keep splitRest as documentation of the wire format
- * but the build branch is parameterized inside getStaticPaths.
- */
-// (intentionally unused — wire-format reference kept inline for clarity)
-
+// Preserve route keys, URLs and original citation dates exactly.
 export function getStaticPaths() {
-  // Re-import inside the function — Astro's getStaticPaths runs in a separate
-  // module-evaluation context and cannot see top-level frontmatter bindings.
-  // (See https://docs.astro.build/en/reference/routing-reference/#getstaticpaths)
   const data = citationsData as { pages: CitationPage[] };
-
   const routes: Array<{ params: { rest: string }; props: { page: typeof data.pages[0] } }> = [];
-
   for (const p of data.pages) {
-    // 1) Bare form: /cite/<slug>
     routes.push({ params: { rest: p.slug }, props: { page: p } });
-
-    // 2) Hash form: /cite/<slug>-<hash>. Compute hash from canonical inputs.
-    const hashInput = `${p.page_url}|${p.publish_date}`;
-    const shortHash = createHash('sha256').update(hashInput).digest('hex').slice(0, 6);
+    const shortHash = createHash('sha256').update(`${p.page_url}|${p.publish_date}`).digest('hex').slice(0, 6);
     routes.push({ params: { rest: `${p.slug}-${shortHash}` }, props: { page: p } });
   }
-
   return routes;
 }
-
 const { page } = Astro.props as { page: CitationPage };
-
-// short-hash suffix — sha256(page_url + publish_date) truncated to 6.
-// Astro runs on Node so crypto is available.
-const hashInput = `${page.page_url}|${page.publish_date}`;
-const sha = createHash('sha256').update(hashInput).digest('hex');
-const shortHash = sha.slice(0, 6);
-
-// Whether this route instance is the bare form (/cite/<slug>) or the
-// DOI-style hash form (/cite/<slug>-<hash>). The bare form is a convenience
-// alias; the hash form is the permanent permalink, so the bare form carries
-// a cross-page canonical pointing at it and a differentiated description to
-// avoid duplicate-meta signals between the two URL forms.
+const isMarket = page.slug === 'market-stats';
+const label = isMarket ? 'Maine Cannabis Market Stats' : 'Maine Dispensary ROI Calculator';
+const article = { author: page.authors[0].full, authorId: 'editorial-pool', publishDate: page.publish_date, modifiedDate: '2026-12-23', section: page.section };
+const dateModified = article.modifiedDate;
+const shortHash = createHash('sha256').update(`${page.page_url}|${page.publish_date}`).digest('hex').slice(0, 6);
+const citeUrl = `https://mainedispensaryguide.com/cite/${page.slug}-${shortHash}`;
+const aliasUrl = `https://mainedispensaryguide.com/cite/${page.slug}`;
 const isBareForm = Astro.params.rest === page.slug;
-
-// Year + month-short + day for BibTeX
 const [year, month, day] = page.publish_date.split('-');
+const prettyDate = new Date(page.publish_date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
 const monthShort = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'][parseInt(month, 10) - 1];
 const bibKey = `${page.authors[0].surname.toLowerCase()}${year}${page.slug.replace(/-/g, '')}`;
-const citeUrl = `https://mainedispensaryguide.com/cite/${page.slug}-${shortHash}`;
-const canonicalCiteUrl = `https://mainedispensaryguide.com/cite/${page.slug}`;
-
-// JSON-LD: ScholarlyArticle for the citable page
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ScholarlyArticle',
-  headline: page.title,
-  url: citeUrl,
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': citeUrl,
-  },
-  isBasedOn: page.page_url,
-  datePublished: page.publish_date,
-  dateModified: page.publish_date,
-  inLanguage: 'en',
-  license: 'https://creativecommons.org/licenses/by/4.0/',
-  publisher: {
-    '@type': 'Organization',
-    name: 'Maine Dispensary Guide',
-    url: 'https://mainedispensaryguide.com',
-  },
-  author: page.authors.map(a => ({
-    '@type': 'Person',
-    name: a.full,
-    jobTitle: 'Author',
-    affiliation: { '@type': 'Organization', name: 'Maine Dispensary Guide' },
-  })),
-};
-
-// BibTeX block
+const authorsApa = page.authors.map(a => `${a.surname}, ${a.initials}`).join(', & ');
+const sourceReport = 'https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=10';
+const marketNote = "The Maine Office of Cannabis Policy reported approximately $246.4 million in adult-use retail sales across 4.84 million transactions in calendar year 2025. Source: 2025 Adult Use Cannabis Program Annual Report, §3.3, " + sourceReport;
+const toolNote = "Maine Dispensary Guide’s ROI calculator is a scenario-planning tool. Its results depend on the assumptions entered; they should not be cited as typical startup costs, tax rates or expected returns.";
+const shortCitation = isMarket ? marketNote : toolNote;
+const sections = [...page.sections.map(s => s.anchor === 'product-mix' ? { ...s, label: 'Product mix, calendar year 2025' } : s), { label: 'Methodology and caveats', anchor: 'methodology' }];
 const bibtex = `@misc{${bibKey},
   author  = {${page.authors_bib}},
-  title   = {${page.title}},
+  title   = {${label}},
   year    = {${year}},
   month   = ${monthShort},
   day     = ${parseInt(day, 10)},
   url     = {${page.page_url}},
   urldate = {[YYYY-MM-DD]},
-  note    = {Maine Dispensary Guide. Reviewed ${page.publish_date} by ${page.reviewed_by}. Permanent DOI-style permalink: ${citeUrl}}
+  note    = {Maine Dispensary Guide. Original citation record ${page.publish_date}; stable citation URL: ${citeUrl}}
 }`;
----
 
+// This is a web citation record, not a scholarly article or a data snapshot.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `How to cite ${label}`,
+  url: citeUrl,
+  isBasedOn: page.page_url,
+  datePublished: page.publish_date,
+  dateModified,
+  inLanguage: 'en',
+  publisher: { '@type': 'Organization', name: 'Maine Dispensary Guide', url: 'https://mainedispensaryguide.com' },
+  author: page.authors.map(a => ({ '@type': 'Person', name: a.full })),
+};
+---
 <Layout
-  title={`Cite: ${page.title} | Maine Dispensary Guide`}
-  description={
-    isBareForm
-      ? `Convenience alias for the DOI-style citation of "${page.title}" — Maine Dispensary Guide, ${page.publish_date}. Canonical permalink: ${citeUrl}. CC BY 4.0.`
-      : `DOI-style permalink and full citation for "${page.title}" — Maine Dispensary Guide, ${page.publish_date}. CC BY 4.0.`
-  }
+  title={`Cite: ${label} | Maine Dispensary Guide`}
+  description={isBareForm ? `Convenience alias for the citation of ${label}. Stable citation URL: ${citeUrl}.` : `How to cite ${label}: copyable citation, source and access-date guidance.`}
   canonicalOverride={isBareForm ? citeUrl : undefined}
   heroImage="/images/heroes/ocp-license-map.jpg"
-  article={{
-    author: page.authors[0].full,
-    authorId: 'editorial-pool',
-    publishDate: page.publish_date,
-    modifiedDate: page.publish_date,
-    section: page.section,
-  }}
+  article={article}
   isHub={false}
 >
   <article class="cite-page">
     <header class="cite-header">
-      <p class="eyebrow">Citation Permalink · DOI-style · CC BY 4.0</p>
-      <h1>Cite: <span class="src-title">{page.title}</span></h1>
+      <p class="eyebrow">Citation reference · Maine Dispensary Guide</p>
+      <h1>How to cite <span class="src-title">{label}</span></h1>
       <p class="cite-meta">
-        <strong>Source page:</strong>
-        <a href={page.page_url}>{page.page_url}</a><br />
-        <strong>By:</strong> {page.authors_label} ·
-        <strong>Published:</strong> {page.publish_date} ·
-        <strong>Reviewed by:</strong> {page.reviewed_by}<br />
-        <strong>Permanent DOI-style permalink:</strong>
-        <code class="doi">{citeUrl}</code>
+        <strong>Source page:</strong> <a href={page.page_url}>{page.page_url}</a><br />
+        <strong>Original citation attribution:</strong> {page.authors_label}<br />
+        <strong>Original citation record date:</strong> <time datetime={page.publish_date}>{page.publish_date}</time> ·
+        <strong>Original reviewers:</strong> {page.reviewed_by}<br />
+        <strong>Citation reference updated:</strong> <time datetime={dateModified}>December 23, 2026</time><br />
+        <strong>Stable citation URL:</strong> <a class="doi" href={citeUrl}>{citeUrl}</a>
       </p>
+      {isMarket ? (
+        <p>For MDG's analysis, cite <a href={page.page_url}>{label}</a> with the section, reporting period and access date. This record links to a changing source page; it does not preserve the exact table you saw. Keep the dated source export or report needed to reproduce a figure.</p>
+      ) : (
+        <p>Cite <a href={page.page_url}>{label}</a> for the tool. When sharing a result, record the date you ran it, your inputs, expenses and tax assumptions. The citation URL does not preserve your inputs or an old calculator version.</p>
+      )}
+      <p>The July 9, 2026 citation date and author order are from MDG's original citation record. They are not a claim about the first publication, later editorial updates or observation dates of a particular figure on the linked source page.</p>
     </header>
 
     <section class="cite-formats">
-      <h2>Copy a citation</h2>
-
-      <h3>APA / Chicago (long form)</h3>
+      <h2>Copy a citation for the MDG {isMarket ? 'page' : 'tool'}</h2>
+      <h3>Long form</h3>
       <div class="cite-box">
-        <p style="margin:0;">
-          {page.authors_apa} ({year}, {page.publish_date}). <em>{page.title}.</em>
-          Maine Dispensary Guide. <a href={page.page_url}>{page.page_url}</a>
-        </p>
-        <!-- analytics:cta-injected id=cta-inline-cite--[...rest]-01 -->
-<button class="copy-btn" data-copy={`${page.authors_apa} (${year}, ${page.publish_date}). ${page.title}. Maine Dispensary Guide. ${page.page_url}`} data-cta-id="cta-inline-cite--[...rest]-01">Copy</button>
+        <p style="margin:0;">{authorsApa} ({year}, {prettyDate}). <em>{label}.</em> Maine Dispensary Guide. <a href={page.page_url}>{page.page_url}</a> (accessed [date]).</p>
+        <button class="copy-btn" data-copy={`${authorsApa} (${year}, ${prettyDate}). ${label}. Maine Dispensary Guide. ${page.page_url} (accessed [date]).`} data-cta-id="cta-inline-cite--[...rest]-01">Copy</button>
       </div>
-
-      <h3>Short-form (for journalists)</h3>
+      <h3>{isMarket ? 'Sourced note for the 2025 annual figure' : 'Short description'}</h3>
       <div class="cite-box cite-box-quote">
-        <p style="margin:0;">&ldquo;{page.short_citation}&rdquo;</p>
-        <!-- analytics:cta-injected id=cta-inline-cite--[...rest]-02 -->
-<button class="copy-btn" data-copy={page.short_citation} data-cta-id="cta-inline-cite--[...rest]-02">Copy</button>
+        {isMarket ? (
+          <p style="margin:0;">The Maine Office of Cannabis Policy reported approximately $246.4 million in adult-use retail sales across 4.84 million transactions in calendar year 2025. Source: <a href={sourceReport}>2025 Adult Use Cannabis Program Annual Report, §3.3</a>.</p>
+        ) : <p style="margin:0;">{toolNote}</p>}
+        <button class="copy-btn" data-copy={shortCitation} data-cta-id="cta-inline-cite--[...rest]-02">Copy</button>
       </div>
-
-      <h3>Plain-text</h3>
+      <h3>Plain text</h3>
       <div class="cite-box">
-        <p style="margin:0;">
-          {page.authors_plain}. {page.title}. Maine Dispensary Guide. Published {page.publish_date}.
-          Accessed [date]. {page.page_url}
-        </p>
-        <!-- analytics:cta-injected id=cta-inline-cite--[...rest]-03 -->
-<button class="copy-btn" data-copy={`${page.authors_plain}. ${page.title}. Maine Dispensary Guide. Published ${page.publish_date}. Accessed [date]. ${page.page_url}`} data-cta-id="cta-inline-cite--[...rest]-03">Copy</button>
+        <p style="margin:0;">{page.authors_plain}. {label}. Maine Dispensary Guide. Original citation record {page.publish_date}. Accessed [date]. {page.page_url}</p>
+        <button class="copy-btn" data-copy={`${page.authors_plain}. ${label}. Maine Dispensary Guide. Original citation record ${page.publish_date}. Accessed [date]. ${page.page_url}`} data-cta-id="cta-inline-cite--[...rest]-03">Copy</button>
       </div>
-
       <h3>BibTeX</h3>
       <div class="cite-box">
         <pre style="margin:0; white-space: pre-wrap;"><code>{bibtex}</code></pre>
-        <!-- analytics:cta-injected id=cta-inline-cite--[...rest]-04 -->
-<button class="copy-btn" data-copy={bibtex} data-cta-id="cta-inline-cite--[...rest]-04">Copy</button>
+        <button class="copy-btn" data-copy={bibtex} data-cta-id="cta-inline-cite--[...rest]-04">Copy</button>
       </div>
+      <p>{isMarket ? 'The citation URL identifies a live page, not a registered DOI or a frozen copy of the underlying market data.' : 'The citation URL identifies the live tool, not a registered DOI or a saved run of the calculator. To reproduce your estimate, retain the inputs and date.'}</p>
     </section>
 
-    {page.sections.length > 0 && (
-      <section class="cite-sections">
-        <h2>Cite a specific section</h2>
-        <p>
-          Each section on the source page has a stable anchor. Cite a section
-          specifically when the data point comes from a single table —
-          append <code>#{`{anchor}`}</code> to the source-page URL.
-          For DOI-style permalinks per section, prefix with <code>/cite/{page.slug}-section-</code>
-          (the section-anchor variant of this permalink system ships when the
-          editor pair approves the schema; the bare <code>/cite/{page.slug}</code>
-          form is canonical for now).
-        </p>
-        <ul class="section-list">
-          {page.sections.map(s => (
-            <li>
-              <strong>{s.label}</strong> —
-              <a href={`${page.page_url}#${s.anchor}`}>{page.page_url}#{s.anchor}</a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <section class="cite-sections">
+      <h2>{isMarket ? 'Use the right source for the claim' : 'Cite the method or law separately'}</h2>
+      {isMarket ? (
+        <p>Use the annual report for the 2025 total, the <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP retail sales dashboard</a> for newer preliminary adult-use figures, <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">OCP license records</a> for license status, and <a href="https://www3.maine.gov/revenue/taxes/tax-policy-office/sales-tax-reports">Maine Revenue Services</a> for taxable sales as filed. Retail transactions, tax-filer reports and license counts measure different things.</p>
+      ) : (
+        <p>For ordinary break-even math, see <a href="https://bec.www.sba.gov/">the SBA's formula</a>: fixed costs divided by the difference between unit price and variable cost per unit. This is an arithmetic reference, not evidence of SBA financing eligibility or of what the MDG tool implements. The <a href="https://www.federalregister.gov/d/2026-08176">April 28, 2026 federal final rule</a> has a limited scope; a calculator benchmark does not establish an operator's tax liability.</p>
+      )}
+      <h3>Cite a specific source section</h3>
+      <p>Use the real source-page anchor and the date you accessed it. Treat the sections as context, and independently check the sources and assumptions behind any figures you quote.</p>
+      <ul class="section-list">
+        {sections.map(s => (
+          <li><strong>{s.label}</strong> — <a href={`${page.page_url}#${s.anchor}`}>{page.page_url}#{s.anchor}</a></li>
+        ))}
+      </ul>
+    </section>
 
     <section class="cite-permalink-info">
-      <h2>About this permalink</h2>
-      <p>
-        This page is the canonical citation landing for
-        <a href={page.page_url}>{page.page_url}</a>. The URL
-        <code>{citeUrl}</code> is a DOI-style permalink — short, stable,
-        and content-addressable. The shorter form
-        <code>{canonicalCiteUrl}</code> resolves to the same content.
-      </p>
-      <p>
-        <strong>Hash derivation:</strong> first 6 hex characters of
-        <code>sha256(page_url + &quot;|&quot; + publish_date)</code>. The hash
-        changes whenever the source page URL or its publication date changes,
-        so old URLs stay stable when only the body text is updated.
-      </p>
-      <p>
-        <strong>License:</strong> All data and prose on the source page are
-        released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-        Attribution to the named author(s) and a link back to
-        <a href={page.page_url}>{page.page_url}</a> is the only requirement.
-      </p>
-      <p>
-        <strong>Reviewed:</strong> {page.publish_date} by {page.reviewed_by}.
-        Editor-pair review on file; methodology and reviewer bios at
-        <a href="/about/corrections">/about/corrections</a> and
-        <a href="/about/authors">/about/authors</a>.
-      </p>
+      <h2>About this citation URL</h2>
+      <p><a href={citeUrl}>{citeUrl}</a> is MDG's stable citation route. The shorter <a href={aliasUrl}>{aliasUrl}</a> is an alias for the same record. This hash uses the source URL and original citation date, not the contents of a document. Neither URL is a DOI, a registered persistent identifier or a preserved snapshot of the source.</p>
+      <p><strong>Reuse:</strong> Where material is marked <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, give appropriate credit, link to the license and indicate any changes. Check third-party material separately.</p>
+      <p>Original reviewers are listed above as historical attribution; this update does not attribute a new review to them. See <a href="/about/corrections">our corrections</a> and <a href="/about/authors">author information</a>.</p>
     </section>
   </article>
-
   <style>
-    .cite-page { max-width: 820px; margin: 0 auto; }
+    .cite-page { max-width: 820px; margin: 0 auto; overflow-wrap: anywhere; }
     .cite-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
     .eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-light); margin-bottom: 0.5rem; }
     .src-title { font-style: italic; }
@@ -303,13 +180,14 @@ const bibtex = `@misc{${bibKey},
       font-size: 0.875rem;
       position: relative;
     }
+    .cite-box pre, .cite-box code { white-space: pre-wrap; overflow-wrap: anywhere; }
     .cite-box-quote { background: var(--color-disclaimer-bg, #faf7f2); border-color: var(--color-disclaimer-border, #d4cab8); font-family: Georgia, 'Times New Roman', serif; font-size: 0.9375rem; }
 
     .copy-btn {
-      position: absolute; top: 0.5rem; right: 0.5rem;
+      display: inline-block; margin-top: 0.875rem; min-height: 44px;
       background: #143027; color: white;
       border: 0; border-radius: 0.375rem;
-      padding: 0.25rem 0.625rem; font-size: 0.75rem;
+      padding: 0.5rem 0.875rem; font-size: 0.75rem;
       cursor: pointer; font-weight: 600;
       transition: background 120ms;
     }
@@ -325,7 +203,6 @@ const bibtex = `@misc{${bibKey},
   </style>
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline></script>
-
   <script is:inline>
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.copy-btn').forEach(btn => {

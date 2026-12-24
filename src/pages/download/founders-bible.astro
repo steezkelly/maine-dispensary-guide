@@ -3,28 +3,27 @@ import Layout from '../../layouts/Layout.astro';
 import PineTree from '../../components/ui/PineTree.astro';
 import LeadMailtoForm from '../../components/LeadMailtoForm.astro';
 
-const pageTitle = "The Maine Cannabis Founders Bible | Free Download";
-const pageDescription = "The comprehensive 10-page roadmap for opening your Maine cannabis business — from licensing to financing, written by operators who have done it.";
+const pageTitle = "Starting a Maine adult-use cannabis business: what to check first";
+const pageDescription = "A state and local licensing reference and archived 10-page Founders Bible with a correction notice; not current licensing or tax guidance.";
 
 const pdfUrl = "/downloads/maine-dispensary-founders-bible-2026.pdf";
 const leadTo = "leads@mainedispensaryguide.com";
 const leadSubject = "Founders Bible request: {email}";
 const leadBody = "Hi — please send me the Maine Cannabis Founders Bible PDF.\n\nName: {name}\nEmail: {email}\nBusiness: {business}\nStage: {stage}\nSource page: /download/founders-bible";
 
-const article = { publishDate: "2026-06-06", modifiedDate: "2026-07-13" };
+const article = { publishDate: "2026-06-06", modifiedDate: "2026-12-23" };
 
 ---
 
 <Layout
   title={pageTitle}
   description={pageDescription}
+  article={article}
   noindex={false}
 >
   <style>
 
-  :global(body > *:not(.landing-page):not(script)) {
-    display: none;
-  }
+  /* Layout now wraps landing content in main; do not hide its ancestors. */
 
   .landing-page {
     min-height: 100vh;
@@ -305,38 +304,29 @@ const article = { publishDate: "2026-06-06", modifiedDate: "2026-07-13" };
     }
   }
 
+  .archive-notice { max-width: 100%; padding: 1rem; margin: 1.25rem 0; border: 2px solid var(--color-border); border-radius: .5rem; background: var(--color-surface); color: var(--color-text); text-align: left; overflow-wrap: anywhere; }
+  .archive-notice p { margin: 0 0 .6rem; }
+  .archive-notice p:last-child { margin: 0; }
+  @media (max-width: 480px) { .download-page { padding: 1rem .5rem; } .doc-header { padding: 1.5rem 1rem; } }
+
 </style>
 <div class="landing-page">
     <section class="hero">
       <div class="hero-badge">
         <PineTree size={20} color="var(--color-accent)" />
-        <span>Free Resource</span>
+        <span>Reference and archived PDF</span>
       </div>
-      <h1 class="hero-title">The Maine Cannabis<br/>Founders Bible</h1>
-      <p class="hero-subtitle">The comprehensive 10-page roadmap for opening your Maine cannabis business — from licensing to financing, written by operators who have done it.</p>
-      <div class="hero-meta">
-        <span class="meta-item">◆ 10 Pages</span>
-        <span class="meta-item">◆ Updated April 2026</span>
-        <span class="meta-item">◆ 847 Downloads</span>
-      </div>
+      <h1 class="hero-title">Starting a Maine adult-use cannabis business: what to check first</h1>
+      <p class="hero-subtitle">Check the activity, proposed premises and separate state and local licensing steps before relying on an old guide.</p>
+      <div class="hero-meta"><span class="meta-item">Archived PDF: April 2026 · 10 pages</span><span class="meta-item">Landing page updated Dec. 23, 2026</span></div>
     </section>
 
     <section class="value-props">
-      <h2 class="section-title">What's Inside</h2>
-      <ul class="value-list">
-        <li class="value-item">
-          <span class="value-icon">◆</span>
-          <span>Covers Maine Dept. of Health & Human Services licensing process step-by-step</span>
-        </li>
-        <li class="value-item">
-          <span class="value-icon">◆</span>
-          <span>Includes financing options: 280E, SBA loans, investor decks</span>
-        </li>
-        <li class="value-item">
-          <span class="value-icon">◆</span>
-          <span>Written in plain English for entrepreneurs, not lawyers</span>
-        </li>
-      </ul>
+      <h2 class="section-title">What to check first</h2>
+      <p>Identify the proposed activity and address before treating a site as eligible. <a href="https://www.legislature.maine.gov/statutes/28-B/title28-Bsec402.html">28-B M.R.S. §402</a> uses the property line of a covered preexisting school for its default 1,000-foot setback; an applicable local rule may set a shorter distance within statutory bounds. Confirm the actual local requirements.</p>
+      <p>See <a href="https://www1.maine.gov/dafs/ocp/adult-use/application-process">OCP's adult-use application process</a> and <a href="https://www11.maine.gov/dafs/ocp/adult-use/applications-forms">current applications and forms</a>. The state conditional license, municipal authorization and active state license are distinct. A conditional license alone does not authorize opening. Have a qualified adviser check current tax and financing obligations for the particular entity and activity.</p>
+      <p>You can read this on-page reference without giving an email address.</p>
+      <aside class="archive-notice" aria-label="Archived PDF notice"><p><strong>Archived PDF — not current licensing or tax guidance.</strong> The unchanged 10-page April 2026 Founders Bible contains an incorrect entrance-to-entrance setback description, unsupported charter language and outdated federal tax and financing assumptions. Do not rely on the PDF for current requirements. The December 23 update is to this landing page, not the document.</p></aside>
     </section>
 
     <section class="lead-capture">
@@ -348,9 +338,9 @@ const article = { publishDate: "2026-06-06", modifiedDate: "2026-07-13" };
               <polyline points="22 4 12 14.01 9 11.01"/>
             </svg>
           </div>
-          <h3>Check your inbox — the Founders Bible is on its way!</h3>
+          <h3>Archived PDF access</h3>
           <p class="direct-download">
-            Or <a href="/download/founders-bible" target="_blank" rel="noopener">download now without subscribing</a>
+            Or <a href={pdfUrl} target="_blank" rel="noopener">download the archived PDF now without subscribing</a>
           </p>
         </div>
 
@@ -410,7 +400,7 @@ const article = { publishDate: "2026-06-06", modifiedDate: "2026-07-13" };
 
           <!-- analytics:cta-injected id=cta-inline-download--founders-bible-01 -->
 <button type="submit" class="cta-button" data-cta-id="cta-inline-download--founders-bible-01">
-            Download Free — Enter Your Email
+            Request archived PDF by email
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
@@ -418,14 +408,11 @@ const article = { publishDate: "2026-06-06", modifiedDate: "2026-07-13" };
         </LeadMailtoForm>
 
         <div class="or-download">
-          <a href={pdfUrl} target="_blank" rel="noopener">Or download now without subscribing</a>
+          <a href={pdfUrl} target="_blank" rel="noopener">Download archived PDF now without subscribing</a>
         </div>
       </div>
     </section>
 
-    <section class="social-proof">
-      <p class="proof-text">Join <strong>847 Maine cannabis entrepreneurs</strong> who have downloaded this guide</p>
-    </section>
 
     <footer class="landing-footer">
       <p>© 2026 Maine Dispensary Guide</p>

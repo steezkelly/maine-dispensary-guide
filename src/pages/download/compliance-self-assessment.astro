@@ -9,44 +9,15 @@ const leadTo = "leads@mainedispensaryguide.com";
 const leadSubject = "Compliance Self-Assessment request: {email}";
 const leadBody = "Hi — please send me the Maine Dispensary Compliance Self-Assessment PDF.\n\nName: {name}\nEmail: {email}\nBusiness: {business}\nStage: {stage}\nSource page: /download/compliance-self-assessment";
 
-const faqPageJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is included in the Maine Dispensary Compliance Self-Assessment?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The self-assessment covers 8 compliance domains required by Maine OCP: facility security, inventory tracking (METRC), licensing documentation, employee records, financial reporting, product testing protocols, marketing compliance, and municipal authorization maintenance. Each domain includes a checklist of specific items OCP inspectors verify during announced and unannounced audits."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How often should Maine dispensaries conduct compliance self-audits?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "OCP recommends monthly internal self-assessments and quarterly comprehensive compliance audits. Dispensaries that self-audit monthly catch compliance gaps before they become enforcement issues. The operators with the cleanest OCP inspection records typically run internal audits every 30 days."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can this self-assessment replace a professional compliance audit?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. This self-assessment is a preparatory tool designed to help operators identify gaps before hiring a professional compliance consultant. It covers the same categories OCP inspectors examine, but a professional audit provides legal documentation, remediation plans, and expert interpretation of regulatory gray areas. Use this self-assessment for monthly internal reviews and engage a professional for annual comprehensive audits or when preparing for OCP inspection."
-      }
-    }
-  ]
-});
 
-const article = { publishDate: "2026-06-06", modifiedDate: "2026-06-06" };
+const article = { publishDate: "2026-06-06", modifiedDate: "2026-12-23" };
 
 ---
 
 <Layout
-  title="Free Maine Dispensary Compliance Self-Assessment"
-  description="Download the free 8-domain compliance self-assessment checklist used by Maine cannabis dispensaries to prepare for OCP inspections. Security, METRC, licensing, and more."
+  title="Maine adult-use cannabis store: a compliance self-check"
+  description="An on-page adult-use compliance reference and clearly marked archived July 2026 PDF with a correction notice."
+  article={article}
   noindex={false}
 >
   <style>
@@ -303,6 +274,11 @@ const article = { publishDate: "2026-06-06", modifiedDate: "2026-06-06" };
       .doc-title { font-size: 1.75rem; }
       .domain-grid { grid-template-columns: 1fr; }
     }
+    .archive-notice { max-width: 100%; padding: 1rem; margin: 1.25rem 0; border: 2px solid var(--color-border); border-radius: .5rem; background: var(--color-surface); color: var(--color-text); text-align: left; overflow-wrap: anywhere; }
+  .archive-notice p { margin: 0 0 .6rem; }
+  .archive-notice p:last-child { margin: 0; }
+  @media (max-width: 480px) { .download-page { padding: 1rem .5rem; } .doc-header { padding: 1.5rem 1rem; } }
+
   </style>
 
   <article class="download-page">
@@ -311,12 +287,23 @@ const article = { publishDate: "2026-06-06", modifiedDate: "2026-06-06" };
         <PineTree size={48} color="var(--color-primary)" />
       </div>
       <div class="doc-brand">Maine Dispensary Guide</div>
-      <h1 class="doc-title">Maine Dispensary<br/>Compliance Self-Assessment</h1>
-      <p class="doc-subtitle">The 8-domain checklist Maine operators use to prepare for OCP inspections</p>
-      <div class="doc-meta">Version 2026.1 &bull; Updated May 2026 &bull; 12 pages &bull; Free Download</div>
+      <h1 class="doc-title">Maine adult-use cannabis store: a compliance self-check</h1>
+      <p class="doc-subtitle">An internal reference, not an official inspection form.</p>
+      <div class="doc-meta">PDF edition: July 8, 2026 &bull; 22 pages &bull; Landing page updated Dec. 23, 2026</div>
+      <section aria-label="On-page adult-use compliance self-check" style="text-align: left;">
+    <h2>Maine adult-use store self-check</h2>
+    <p>This is an internal working aid, not an inspection form or a guarantee of passing an inspection. Maine's medical program has separate requirements.</p>
+    <ul>
+      <li><strong>Licensing and premises:</strong> verify the active license, authorized activity and premises; see <a href="https://www1.maine.gov/dafs/ocp/adult-use/application-process">OCP's application process</a> and <a href="https://www.legislature.maine.gov/statutes/28-B/title28-Bsec402.html">§402</a>.</li>
+      <li><strong>Inventory and records:</strong> check whether the relevant inventory and transaction records agree. Document discrepancies, and refer to <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">the current adult-use rules</a> for the applicable response and deadlines.</li>
+      <li><strong>People, premises and products:</strong> identify which current rules apply to access, security, records, testing, packaging and advertising. Note the authority, evidence and unresolved questions for the operator's compliance lead.</li>
+    </ul>
+  </section>
+      <aside class="archive-notice" aria-label="Archived PDF notice"><p><strong>Archived PDF — not current state requirements.</strong> The unchanged 22-page July 8, 2026 edition contains outdated or unsupported inventory tolerances, filing schedules, including a by-the-fifth monthly filing claim, and retention assertions. Do not use those examples as compliance requirements, permissions to ignore discrepancies or a substitute for current law. The December 23 update is to this landing page, not the PDF.</p></aside>
+      <p>You may read the on-page reference without providing an email address.</p>
       <div class="success-card" id="compliance-assessment-success" style="display: none;">
-        <h2>Check your inbox — the Compliance Self-Assessment is on its way.</h2>
-        <p>Or <a href={pdfUrl} download>download now without subscribing</a>.</p>
+        <h2>Archived PDF access</h2>
+        <p>Or <a href={pdfUrl} download>download archived PDF now without subscribing</a>.</p>
       </div>
       <LeadMailtoForm
         formId="compliance-self-assessment-lead-form"
@@ -350,105 +337,20 @@ const article = { publishDate: "2026-06-06", modifiedDate: "2026-06-06" };
         </div>
         <!-- analytics:cta-injected id=cta-inline-download--compliance-self-assessment-01 -->
         <button type="submit" class="cta-button" data-cta-id="cta-inline-download--compliance-self-assessment-01">
-          Download Free — Enter Your Email
+          Request archived PDF by email
         </button>
       </LeadMailtoForm>
       <div class="or-download">
-        <a href={pdfUrl} download>Or download now without subscribing</a>
+        <a href={pdfUrl} download>Download archived PDF now without subscribing</a>
       </div>
     </div>
 
-    <section>
-      <h2>What This Self-Assessment Covers</h2>
-      <p>OCP inspectors evaluate dispensaries across 8 core compliance domains. This self-assessment breaks each domain into specific, verifiable checklist items you can review internally before an inspection arrives.</p>
-
-      <div class="domain-grid">
-        <div class="domain-card">
-          <h3>1. Facility Security <span class="check-count">14 checks</span></h3>
-          <p>Camera coverage, 30-day retention, intrusion detection, vault specifications, access control systems, and alarm response protocols.</p>
-        </div>
-        <div class="domain-card">
-          <h3>2. METRC Inventory <span class="check-count">18 checks</span></h3>
-          <p>Tagging accuracy, reconciliation frequency, waste logging, transfer manifests, manifest reconciliation, and variance thresholds.</p>
-        </div>
-        <div class="domain-card">
-          <h3>3. Licensing <span class="check-count">10 checks</span></h3>
-          <p>License display, renewal status, ownership disclosure accuracy, principal changes reporting, and municipal authorization validity.</p>
-        </div>
-        <div class="domain-card">
-          <h3>4. Employee Records <span class="check-count">12 checks</span></h3>
-          <p>IIC/AIC status for all employees, training documentation, background check records, and authorized access area assignments.</p>
-        </div>
-        <div class="domain-card">
-          <h3>5. Financial Reporting <span class="check-count">11 checks</span></h3>
-          <p>280E compliance documentation, banking records, source of funds verification, and transaction log accuracy.</p>
-        </div>
-        <div class="domain-card">
-          <h3>6. Product Testing <span class="check-count">9 checks</span></h3>
-          <p>Batch testing records, lab results retention, failed batch handling, recall procedures, and coa accessibility.</p>
-        </div>
-        <div class="domain-card">
-          <h3>7. Marketing <span class="check-count">8 checks</span></h3>
-          <p>Advertising content review, proximity to schools, online age verification, promotional material approvals, and social media compliance.</p>
-        </div>
-        <div class="domain-card">
-          <h3>8. Municipal Auth <span class="check-count">6 checks</span></h3>
-          <p>Local license validity, zoning compliance, buffer distance maintenance, and local tax remittance status.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sop-preview">
-      <h2>Sample: METRC Daily Reconciliation SOP</h2>
-      <p>Every download includes 3 ready-to-customize SOP templates. Here's what a cannabis SOP looks like:</p>
-      <pre>
-STANDARD OPERATING PROCEDURE
-METRC Daily Inventory Reconciliation
-
-PURPOSE:
-Ensure physical inventory matches METRC records within
-acceptable variance thresholds.
-
-FREQUENCY: Daily, end of business day
-RESPONSIBLE: Inventory Manager + Shift Supervisor
-
-PROCEDURE:
-1. Export METRC Active Inventory report for current date
-2. Print Physical Inventory worksheet
-3. Count all on-hand product by category (flower,
-   concentrates, edibles, topicals)
-4. Record actual counts on Physical Inventory worksheet
-5. Compare METRC report to physical counts
-6. Document variances &gt; 1% on Variance Log (Form INV-01)
-7. If variance &gt; 5%, escalate to Compliance Officer
-   and pause sales until resolved
-8. File completed worksheets in compliance binder
-   (Section 6.2, dated order)
-
-ACCEPTABLE VARIANCE THRESHOLDS:
-- Flower: +/- 1.0% by weight
-- Concentrates: +/- 0.5% by weight
-- Edibles: +/- 2.0% by unit count
-- Topicals: +/- 1.5% by unit count
-
-DOCUMENT RETENTION: 5 years minimum
-REVIEW DATE: Quarterly (next review: July 2026)
-      </pre>
-    </section>
-
-    <section>
-      <h2>How Operators Use This Assessment</h2>
-      <p><strong>Monthly Self-Audit:</strong> Set a recurring calendar block. Walk through all 88 checklist items in 90 minutes. Score each item green (pass), yellow (needs attention), or red (non-compliant). Address all reds within 7 days.</p>
-      <p><strong>Pre-Inspection Prep:</strong> OCP typically provides 48 hours notice of routine audits. Use this assessment as your final walkthrough checklist. Operators who run the full assessment before inspection report significantly lower deficiency rates.</p>
-      <p><strong>Staff Training:</strong> Assign domain sections to relevant team members. The inventory manager owns Domain 2 (METRC). The compliance officer owns Domains 1, 3, 4, and 7. The GM owns Domains 5 and 8.</p>
-    </section>
-
     <div class="doc-header" style="margin-top: 3rem;">
-      <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Download the Full Assessment</h2>
-      <p class="doc-subtitle">12 pages &bull; 88 checklist items &bull; 3 SOP templates &bull; Print-ready PDF</p>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Archived PDF (historical edition)</h2>
+      <aside class="archive-notice" aria-label="Archived PDF notice"><p><strong>Archived PDF — not current state requirements.</strong> The unchanged 22-page July 8, 2026 edition contains outdated or unsupported inventory tolerances, filing schedules, including a by-the-fifth monthly filing claim, and retention assertions. Do not use those examples as compliance requirements, permissions to ignore discrepancies or a substitute for current law. The December 23 update is to this landing page, not the PDF.</p></aside>
       <!-- analytics:cta-injected id=cta-inline-download--compliance-self-assessment-02 -->
 <a href={pdfUrl} class="download-btn" download data-cta-id="cta-inline-download--compliance-self-assessment-02">
-        <span>&#8595;</span> Or download now without subscribing
+        <span>&#8595;</span> Download archived PDF now without subscribing
       </a>
     </div>
 

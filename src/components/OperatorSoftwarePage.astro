@@ -1,14 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Faq from './Faq.astro';
-import { formatReviewMonth, softwareEntries, type SoftwareEntry } from '../data/operator-software';
+import { SOFTWARE_PUBLICATION_DATE, softwareEntries, type SoftwareEntry } from '../data/operator-software';
 
 interface Props {
   entry: SoftwareEntry;
 }
 
 const { entry } = Astro.props;
-const reviewedLabel = formatReviewMonth(entry.reviewedDate);
 const relatedEntries = entry.relatedSlugs
   .map((slug) => softwareEntries.find((candidate) => candidate.slug === slug))
   .filter((candidate): candidate is SoftwareEntry => Boolean(candidate));
@@ -18,8 +17,8 @@ const schema = {
   '@type': 'Article',
   headline: entry.title,
   description: entry.description,
-  dateModified: entry.reviewedDate,
-  datePublished: entry.reviewedDate,
+  dateModified: entry.updatedDate ?? entry.reviewedDate,
+  datePublished: SOFTWARE_PUBLICATION_DATE,
   mainEntityOfPage: pageUrl,
   author: {
     '@type': 'Organization',
@@ -60,7 +59,8 @@ const referralLabels = {
       <p class="answer">{entry.answer}</p>
       <div class="hero-meta" aria-label="Page details">
         <span>Independent editorial profile</span>
-        <span>Reviewed {reviewedLabel}</span>
+        <span>Published {SOFTWARE_PUBLICATION_DATE}</span>
+        <span>{entry.updatedDate ? 'Updated' : 'Reviewed'} {entry.updatedDate ?? entry.reviewedDate}</span>
         <span>Maine operator focus</span>
       </div>
       <div class="hero-actions">
@@ -124,8 +124,13 @@ const referralLabels = {
         <section id={section.id} class:list={['content-section', index % 3 === 1 && 'content-section--tinted']}>
           <div class="section-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
           <div class="section-copy">
-            <h2>{section.heading}</h2>
+            <h2 id={section.id === "referral" && !entry.referral ? "referral-title" : undefined}>{section.heading}</h2>
             {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {section.sourceRefs && section.sourceRefs.length > 0 && (
+              <p class="section-source-links"><strong>Sources:</strong> {section.sourceRefs.map((ref, i) => (
+                entry.sources[ref] && <>{i > 0 && ' · '}<a href={entry.sources[ref].url} rel="noopener noreferrer">{entry.sources[ref].title}</a></>
+              ))}</p>
+            )}
             {section.bullets && (
               <ul class="checklist">
                 {section.bullets.map((bullet) => <li>{bullet}</li>)}
@@ -139,15 +144,15 @@ const referralLabels = {
     {entry.comparison && (
       <section class="comparison-section" aria-labelledby="comparison-title">
         <div class="section-intro">
-          <p class="kicker">Shortlist builder</p>
-          <h2 id="comparison-title">Platforms worth evaluating</h2>
+          <p class="kicker">Unranked examples</p>
+          <h2 id="comparison-title">Platforms to ask</h2>
           <p>Public positioning is a starting point, not a ranking. Ask each vendor to demonstrate the same Maine-specific workflow.</p>
         </div>
         <div class="comparison-grid">
           {entry.comparison.map((row) => (
             <article class="comparison-card">
               <h3>{row.name}</h3>
-              <p class="best-for"><strong>Best starting fit:</strong> {row.bestFor}</p>
+              <p class="best-for"><strong>Evaluation focus:</strong> {row.bestFor}</p>
               <p>{row.notes}</p>
               {row.profileSlug ? (
                 <a href={`/software/${row.profileSlug}`}>Read MDG profile <span aria-hidden="true">→</span></a>
@@ -182,7 +187,7 @@ const referralLabels = {
       <div class="section-intro">
         <p class="kicker">Primary-source record</p>
         <h2 id="sources-title">Sources</h2>
-        <p>Material product and program claims were checked against these official pages on {entry.reviewedDate}. Vendor pages and terms can change.</p>
+        <p>Read the linked official references and their individual access dates. Vendor documentation is not a test of the specific Maine implementation, quote or contract.</p>
       </div>
       <ol>
         {entry.sources.map((item) => (
@@ -212,6 +217,7 @@ const referralLabels = {
 
     <footer class="editorial-footer">
       <p><strong>Editorial independence:</strong> Compensation never determines inclusion, rankings, or conclusions. No product on this page is presented as “best” without a published, repeatable methodology.</p>
+      <p>See the <a href="/about/corrections">Editorial Corrections Log</a> for material revisions.</p>
       <p>This business information is not legal advice. Verify current Maine OCP rules, municipal requirements, contracts, and professional guidance for your operation.</p>
     </footer>
   </article>

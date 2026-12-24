@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const article = { author: "Steve Kelly", authorId: "steve-kelly", authorTitle: "Founder & Publisher", publishDate: "2026-07-11", modifiedDate: "2026-12-23", section: "Legal" };
 ---
 
 <Layout
   title="Terms of Service"
-  description="The terms governing your use of mainedispensaryguide.com — Maine's cannabis business resource for operators, founders, and entrepreneurs building licensed cannabis companies in Maine."
+  description="The terms governing use of mainedispensaryguide.com, an informational directory and reference publisher."
   heroImage="/images/heroes/privacy.jpg"
-  article={{ author: "Steve Kelly", authorId: "steve-kelly", authorTitle: "Founder & Publisher", publishDate: "2026-07-11", modifiedDate: "2026-07-11", section: "Legal" }}
+  article={article}
 >
   <style>
 
@@ -26,6 +27,7 @@ import Layout from '../layouts/Layout.astro';
 <article class="legal-page">
   <h1>Terms of Service</h1>
   <p class="last-updated">Last Updated: July 11, 2026</p>
+    <p class="last-updated">Factual review and clarifications: December 23, 2026. This review does not introduce new site practices or change the prior effective terms.</p>
 
   <section>
     <h2>1. Acceptance of Terms</h2>
@@ -34,9 +36,8 @@ import Layout from '../layouts/Layout.astro';
 
   <section>
     <h2>2. Description of Service</h2>
-    <p>Maine Dispensary Guide is an editorial resource for people building and operating licensed cannabis businesses in Maine. The Site currently publishes 109 city and town guides covering municipal licensing, zoning, and operating realities across the state; a library of technical guides for cultivators, manufacturers, retailers, and testing laboratories; a free ROI calculator that models revenue, cost of goods, and capital requirements under current Maine tax and regulatory structure; and lead-capture forms that connect readers with vetted attorneys, CPAs, architects, and service providers.</p>
-    <p>The Site is free to read. Some content and tools generate revenue through affiliate links (see Section 9) and through clearly labeled sponsored placements. We do not sell Maine cannabis directly, do not hold a cannabis license of any kind, and are not a participant in the cannabis supply chain. We are an information publisher serving the people who operate Maine-licensed cannabis businesses.</p>
-  </section>
+      <p>Maine Dispensary Guide is an informational directory and publisher for consumers, medical patients, and people researching or working in Maine's cannabis industry. The Site includes local guides, editorial references and illustrative calculators. Calculator inputs and results are not individual business forecasts or tax calculations. Directory entries and references are not guarantees, offers, endorsements, or professional advice.</p>      <p>The Site is free to read. See Section 9 and the Affiliate Disclosure for information about commercial relationships. We do not sell Maine cannabis directly, do not hold a cannabis license of any kind, and are not a participant in the cannabis supply chain.</p>
+    </section>
 
   <section>
     <h2>3. User Obligations</h2>
@@ -44,7 +45,7 @@ import Layout from '../layouts/Layout.astro';
     <ul>
       <li>Scrape, crawl, or otherwise extract content from the Site at scale, whether manually or by automated means, including the use of bots, spiders, scrapers, headless browsers, or large language models, without our prior written consent.</li>
       <li>Republish, redistribute, or syndicate any content from the Site, in whole or in part, on another site, in a newsletter, in a print publication, or in any artificial intelligence training dataset, except as permitted under Section 4.</li>
-      <li>Access cannabis-related content on the Site if you are under 21 years of age. Maine law restricts access to cannabis business information as well as to cannabis products, and the licensing pathways we cover are adult professions.</li>
+      <li>Access cannabis-related content on the Site if you are under 21 years of age. This is an existing Site usage term, distinct from Maine's adult-use store and purchasing requirements in <a href="https://www.legislature.maine.gov/statutes/28-B/title28-Bsec504.html">28-B M.R.S. § 504</a>.</li>
       <li>Attempt to probe, scan, or test the vulnerability of the Site, breach authentication, or interfere with its operation, including by introducing viruses, malware, or excessive load.</li>
       <li>Submit form data, lead-capture information, or contact requests that you know to be false, fraudulent, or submitted on behalf of a third party without authorization.</li>
     </ul>
@@ -54,7 +55,7 @@ import Layout from '../layouts/Layout.astro';
   <section>
     <h2>4. Intellectual Property</h2>
     <p>All content on mainedispensaryguide.com — including text, graphics, code, data compilations, layout, photography, and the underlying selection and arrangement of material — is the property of Maine Dispensary Guide or its licensors and is protected by United States and international copyright, trademark, and database-protection laws. The Site and all of its content are © 2026 Maine Dispensary Guide. All rights reserved.</p>
-    <p>You may read, save, and print individual pages for personal, non-commercial reference. If you wish to republish excerpts in a research paper, trade publication, or journalistic article, the official citation mechanism is the cite-this page at <code>/cite/&lt;slug&gt;-&lt;hash&gt;</code> — every editorial page exposes a permanent, content-addressed permalink there. Use that URL as your canonical citation. Do not paraphrase large passages without attribution.</p>
+    <p>You may read, save, and print individual pages for personal, non-commercial reference. If you wish to republish excerpts in a research paper, trade publication, or journalistic article, cite the article URL or the specific record in the <a href="/cite">citation library</a> where available. A citation reference is not an additional license to reproduce content and does not guarantee a permanent frozen version. Do not paraphrase large passages without attribution.</p>
     <p>You may not translate the entire Site or any substantial portion of it into another language, mirror it on another domain, or include it in any product or dataset offered to third parties without a written license from us. For licensing inquiries, contact us at the address in Section 12.</p>
   </section>
 
@@ -62,7 +63,7 @@ import Layout from '../layouts/Layout.astro';
     <h2>5. Disclaimers — Not Professional Advice</h2>
     <p>The content on this Site is published for general informational purposes only. It is not legal advice, financial advice, tax advice, medical advice, or a substitute for consultation with a licensed professional. No attorney-client, advisor-client, or fiduciary relationship is created by your use of the Site, the submission of a lead-capture form, or any communication with us. Always consult a Maine-licensed attorney, CPA, or other qualified professional before acting on information that affects your business, taxes, license, or compliance posture.</p>
     <p>Specifically with respect to operator and licensing data: the names, addresses, license types, and license numbers for Maine cannabis operators that appear in our city guides and operator profiles are compiled from publicly available filings with the Maine Office of Cannabis Policy (OCP) and municipal authorities. We make reasonable efforts to verify these records, but licensing status changes frequently. Before you rely on any operator record for a transaction, lease, supply contract, investment, or due diligence, verify the current status against the OCP's public records and the relevant municipal license file.</p>
-    <p>If you find an error in any data we have published, please report it. Our public corrections log at <a href="/about/corrections">/about/corrections</a> is the audit trail of every material correction we have made, with the date, the prior value, the corrected value, and the source. That log is the definitive record of fact changes on this Site.</p>
+    <p>If you find an error in any data we have published, please report it. Our public <a href="/about/corrections">corrections log</a> documents published corrections and supporting sources.</p>
   </section>
 
   <section>
@@ -84,7 +85,7 @@ import Layout from '../layouts/Layout.astro';
 
   <section>
     <h2>9. Affiliate Disclosure</h2>
-    <p>Some links on the Site are affiliate links, meaning we may receive a commission if you sign up for or purchase a product or service through them. We never let affiliate relationships change our editorial recommendations, and we disclose every material connection in compliance with FTC 16 CFR Part 255. The complete list of current affiliate partners, our editorial-independence policy, and the technical signals we use to mark paid placements are set out in detail on our <a href="/affiliate-disclosure">Affiliate Disclosure</a> page, which is incorporated into these Terms by reference.</p>
+    <p>Some links on the Site are affiliate links, meaning we may receive a commission if you sign up for or purchase a product or service through them. We never let affiliate relationships change our editorial recommendations, and we disclose every material connection in compliance with FTC 16 CFR Part 255. Information about material connections and the existing editorial disclosure standard is set out on our <a href="/affiliate-disclosure">Affiliate Disclosure</a> page, which is incorporated into these Terms by reference.</p>
   </section>
 
   <section>

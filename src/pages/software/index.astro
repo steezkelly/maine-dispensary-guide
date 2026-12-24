@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
-import { formatReviewMonth, softwareCategories, softwareVendors } from '../../data/operator-software';
+import { softwareCategories, softwareVendors } from '../../data/operator-software';
 
 // Static hints for the repository's AutoRelated generator.
 const autoRelatedMetadata = {
@@ -9,11 +9,12 @@ const autoRelatedMetadata = {
   section: 'Operations & Technology',
 };
 const topics = ['operator-guide', 'software'];
+const article = { modifiedDate: '2026-12-23' };
 
 const categoryCards = [
   {
     title: 'Cannabis POS & retail systems',
-    description: 'Compare Flowhub, Dutchie, Cova, Treez, BLAZE, Meadow, and other retail platforms through a Maine operator lens.',
+    description: 'Evaluate checkout and retail inventory systems against the workflow and regulatory requirements.',
     href: '/guides/maine-cannabis-pos-comparison',
     label: 'Existing in-depth guide',
   },
@@ -28,11 +29,11 @@ const categoryCards = [
 const faqs = [
   {
     question: 'Does MDG rank cannabis software vendors?',
-    answer: 'Not in this release. These pages organize vendor choices, public product information, Maine-specific questions, limitations, and official sources. Inclusion is not an endorsement or a best-of ranking.',
+    answer: 'No. The directory organizes software by workflow, public evidence and limitations. Inclusion is not an endorsement or ranking.',
   },
   {
     question: 'Are the vendor links affiliate links?',
-    answer: 'No active compensated vendor link is represented at launch. Several vendors publish referral or partner programs. If MDG activates one, the applicable page and link will carry a clear disclosure.',
+    answer: 'The directory does not represent an active compensated software-vendor link. See the applicable disclosures on individual vendor profiles.',
   },
   {
     question: 'Can software guarantee Maine cannabis compliance?',
@@ -48,8 +49,9 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Maine Cannabis Business Software Directory',
-  description: 'Independent category guides and vendor profiles for Maine cannabis operators.',
+  description: 'Informational guides and vendor-evaluation examples by operator task.',
   url: Astro.url.href,
+  dateModified: article.modifiedDate,
   hasPart: [
     ...categoryCards.map((item) => ({ '@type': 'WebPage', name: item.title, url: new URL(item.href, Astro.url).href })),
     ...softwareVendors.map((item) => ({ '@type': 'WebPage', name: item.title, url: new URL(`/software/${item.slug}`, Astro.url).href })),
@@ -69,8 +71,8 @@ const schema = {
     <header class="hub-hero">
       <div class="hero-copy">
         <p class="eyebrow">Maine operator resource center</p>
-        <h1>Choose cannabis software with clearer questions.</h1>
-        <p class="dek">Independent guides to POS, CRM, ecommerce, compliance, ERP, wholesale, and market-intelligence platforms—built for Maine operators and people planning a licensed cannabis business.</p>
+        <h1>Maine cannabis software: choose by the job it needs to do</h1>
+        <p class="dek">Start with the job that is slow, error-prone or hard to verify. For statewide adult-use inventory, begin with <a href="https://www1.maine.gov/dafs/ocp/stakeholders/inventory-tracking">Maine OCP’s inventory tracking resources</a>. Another platform does not replace that system.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#categories">Find software by job</a>
           <a class="button button-secondary" href="#vendors">Browse vendor profiles</a>
@@ -118,24 +120,22 @@ const schema = {
     <section id="vendors" class="hub-section vendor-section" aria-labelledby="vendors-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Initial profile set</p>
+          <p class="eyebrow">Vendor examples</p>
           <h2 id="vendors-title">Six vendor profiles</h2>
         </div>
-        <p>These are detailed orientation pages, not paid rankings. Each profile covers operator fit, buying questions, limitations, official sources, and the current public referral-program status.</p>
+        <p>These are orientation pages, not endorsements or rankings. Each profile contains evaluation questions, limitations and sources; confirm the current product, module, contractual terms and Maine workflow directly.</p>
       </div>
       <div class="vendor-grid">
         {softwareVendors.map((vendor) => (
           <article class="vendor-card">
             <div class="vendor-topline">
               <span>{vendor.eyebrow.replace('Vendor profile · ', '')}</span>
-              <span>Reviewed {formatReviewMonth(vendor.reviewedDate)}</span>
+              <span>{vendor.updatedDate ? 'Updated' : 'Reviewed'} {vendor.updatedDate ?? vendor.reviewedDate}</span>
             </div>
             <h3>{vendor.title}</h3>
             <p>{vendor.answer}</p>
             <div class="vendor-footer">
-              <span class:list={['relationship-badge', vendor.referral && 'relationship-badge--program']}>
-                {vendor.referral ? 'Public referral path found' : 'No program verified'}
-              </span>
+              <span class="relationship-badge">Evaluation reference</span>
               <a href={`/software/${vendor.slug}`}>Read profile <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -146,8 +146,8 @@ const schema = {
     <section class="method-section" aria-labelledby="method-title">
       <div class="method-copy">
         <p class="eyebrow">Editorial method</p>
-        <h2 id="method-title">Useful before monetized.</h2>
-        <p>MDG may earn referral revenue in the future, but the content must stand on its own first. A commercial relationship will never purchase a ranking, remove a limitation, or replace the operator’s own due diligence.</p>
+        <h2 id="method-title">Give every vendor the same test</h2>
+        <p>Ask for the same exact Maine workflow, including what staff see when an integration fails. Check <a href="https://www.metrc.com/validated-integrators/">Metrc’s validated integrator list</a> by state and integration area; it is not proof of a specific module or workflow. Compare itemized costs, setup, hardware, support, messaging and transaction charges, and written export and exit terms.</p>
         <a href="/about/editorial-policy">Read MDG’s editorial policy <span aria-hidden="true">→</span></a>
       </div>
       <div class="method-rules">
@@ -171,8 +171,8 @@ const schema = {
 
     <section class="local-intelligence" aria-labelledby="local-intelligence-title">
       <p class="eyebrow">Where MDG is different</p>
-      <h2 id="local-intelligence-title">National software cannot replace Maine market context.</h2>
-      <p>MDG’s software directory explains the vendor landscape. The planned Maine Cannabis Market Watch will address a different gap: municipal authorization, licenses, zoning, moratoria, local fees, market density, state metrics, and source-linked changes.</p>
+      <h2 id="local-intelligence-title">Maine market and regulatory context</h2>
+      <p>Software cannot substitute for current state records, local ordinances or source-dated market figures. Use these separate references for the questions they can answer.</p>
       <div class="local-links">
         <a class="button" href="/market-stats">Explore Maine market statistics <span aria-hidden="true">→</span></a>
         <a class="button" href="/guides/maine-cannabis-opt-in-tracker">Open the municipal opt-in tracker <span aria-hidden="true">→</span></a>
@@ -187,8 +187,8 @@ const schema = {
     </section>
 
     <footer class="hub-footer">
-      <p><strong>Current commercial status:</strong> No active compensated software-vendor link is represented in this launch. Public referral and partner opportunities are documented on relevant profiles so MDG can evaluate them transparently.</p>
-      <p>Last directory review: 2026-07-21. Vendor products, pricing, state support, integrations, and referral terms can change.</p>
+      <p><strong>Current commercial status:</strong> No active compensated software-vendor link is represented in this directory. Read the applicable disclosures on the individual profiles.</p>
+      <p>Updated 2026-12-23. Vendor products, pricing, state support, integrations and terms can change. See the <a href="/about/corrections">Editorial Corrections Log</a>.</p>
     </footer>
   </div>
 </Layout>

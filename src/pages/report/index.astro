@@ -3,22 +3,24 @@ import Layout from '../../layouts/Layout.astro';
 
 const reports = [
   {
-    title: 'Q3 2026 Maine Cannabis Industry Report',
-    description: 'The Q3 2026 Maine cannabis market, interpreted for decisions. What $6.10/g flower means for your margins, where the market is saturated, and what Schedule III does to your tax exposure. Primary-source data from OCP and MRS.',
+    title: 'July 2026 Maine Cannabis Industry Report',
+    description: 'Archive of the in-quarter research edition with a July 22, 2026 data cutoff. Read the edition notes and corrections before relying on the original report.',
     href: '/report/q3-2026',
-    status: 'Available now',
+    status: 'Archived edition',
   },
   {
-    title: 'Q3 2026 — Full Playbook (paid)',
-    description: 'Stop reading the market. Start deciding from it. The full 8-decision playbook: margins, saturation, tax exposure, licensing, hiring, category mix, municipal landscape, exit timing. From $29.',
+    title: 'July 2026 report offer status',
+    description: 'The original offer page remains available as a reference for readers who have its URL. See the public checkout status there.',
     href: '/report/q3-2026-offer',
-    status: 'Available now',
+    status: 'Offer reference',
   },
 ];
+const article = { modifiedDate: '2026-12-23' };
 ---
 <Layout
-  title="Maine Cannabis Industry Reports"
-  description="Quarterly Maine cannabis industry reports from Maine Dispensary Guide Research. Each edition translates primary-source OCP and MRS data into the decisions operators are making this quarter."
+  article={article}
+  title="Maine Cannabis Research and Reports"
+  description="Maine Dispensary Guide research archive, including the July 2026 edition notes and links to current state data sources."
 >
   <style>
     .reports-index { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
@@ -40,13 +42,14 @@ const reports = [
     }
   </style>
 
-  <main id="main-content" role="main" tabindex="-1">
     <article class="reports-index">
-      <h1>Maine Cannabis Industry Reports</h1>
+      <h1>Maine cannabis research and reports</h1>
+      <p>Updated <time datetime="2026-12-23">December 23, 2026</time></p>
       <p class="lede">
-        Quarterly research from Maine Dispensary Guide. Every figure traces to a primary source — Maine Office of Cannabis Policy operational dashboards, Maine Revenue Services tax-filer data, and federal regulatory filings — with a retrieval date and a status label.
+        This is our research archive. Start with the <a href="/report/q3-2026">July 2026 industry report</a> if you need what the edition recorded then. Its data cutoff was July 22, 2026, early in Q3. It is not a complete July–September report or a guide to current tax rules. Read the correction on the edition page before relying on its federal timeline.
       </p>
 
+      <h2>Archived edition and offer status</h2>
       {reports.map((r) => (
         <a class="report-card" href={r.href}>
           <h2>{r.title}</h2>
@@ -54,6 +57,9 @@ const reports = [
           <span class="status">{r.status}</span>
         </a>
       ))}
+      <section>
+        <h2>Where to find newer data</h2>
+        <p>Use <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">Maine OCP’s adult-use retail dashboard</a> for preliminary retail activity and <a href="https://www3.maine.gov/revenue/taxes/tax-policy-office/sales-tax-reports">Maine Revenue Services’ sales-tax reports</a> for taxable sales as filed. State the series and period when comparing them. For source citations, start with <a href="/cite">our citation index</a>.</p>
+      </section>
     </article>
-  </main>
 </Layout>

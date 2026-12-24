@@ -65,6 +65,186 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
     {
       "date": "2026-12-23",
+      "slug": "software-reference-evidence-2026-12-23",
+      "title": "Clarified what software documentation establishes",
+      "severity": "material",
+      "category": "compliance",
+      "what_was_wrong": "Earlier software references contained unverified rankings, prospective referral-program descriptions and implied Maine operating experience beyond available evidence.",
+      "what_is_correct": "Descriptions now identify the vendor documents reviewed and distinguish a third-party product from Maine’s required adult-use tracking system. Product comparisons are evaluation questions, not endorsements or verified deployments; vendor and CPA referral fees are no longer accepted.",
+      "verified_via": [
+        {
+          "label": "Maine OCP inventory tracking",
+          "url": "https://www1.maine.gov/dafs/ocp/stakeholders/inventory-tracking"
+        },
+        {
+          "label": "Maine program rules",
+          "url": "https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+        },
+        {
+          "label": "Maine Title 28-B §105",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec105.html"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Cannabis tools",
+          "href": "/maine-cannabis-tools"
+        },
+        {
+          "name": "Software reference",
+          "href": "/software"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "founder-scenario-evidence-2026-12-23",
+      "title": "Clarified the status of founder examples",
+      "severity": "material",
+      "category": "operator-data",
+      "what_was_wrong": "The founder pages described named operators, interviews and outcomes without enough publicly identified evidence to substantiate those claims.",
+      "what_is_correct": "The original URLs now carry clearly labeled illustrative planning scenarios. These are not presented as verified interviews or business outcomes. The revised pages direct readers to applicable state and municipal requirements.",
+      "verified_via": [
+        {
+          "label": "OCP establishment instructions",
+          "url": "https://www1.maine.gov/dafs/ocp/adult-use/application-process/establishment-application-instructions"
+        },
+        {
+          "label": "Title 28-B §402",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec402.html"
+        },
+        {
+          "label": "Title 28-B §501",
+          "url": "https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec501.html"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Founder examples",
+          "href": "/founders"
+        },
+        {
+          "name": "Coastal shop",
+          "href": "/founders/maine-cannabis-founder-coastal-shop"
+        },
+        {
+          "name": "Portland storefront",
+          "href": "/founders/maine-cannabis-founder-portland-flagship"
+        },
+        {
+          "name": "Rural cultivator",
+          "href": "/founders/maine-cannabis-founder-rural-cultivator"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "archive-and-calculator-scope-2026-12-23",
+      "title": "Clarified archive dates, calculator assumptions and citation records",
+      "severity": "critical",
+      "category": "compliance",
+      "what_was_wrong": "The earlier reference pages implied current forecasts, frozen citation versions, and current regulatory guidance in dated downloadable documents. Some old PDFs contain obsolete or incorrect filing, tax and licensing statements.",
+      "what_is_correct": "The calculator now describes its actual illustrative model and limitations. The citation records distinguish source-page attribution and dates from underlying data; the report is explicitly a July 22 historical snapshot, not completed Q3. Download landing pages warn readers about old document claims before legacy actions; the original files remain unaltered and are not current guidance.",
+      "verified_via": [
+        {
+          "label": "OCP adult-use rules",
+          "url": "https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules"
+        },
+        {
+          "label": "IRS Notice 2027-6",
+          "url": "https://www.irs.gov/pub/irs-drop/n-27-06.pdf"
+        },
+        {
+          "label": "OCP 2025 Annual Report",
+          "url": "https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "ROI calculator",
+          "href": "/roi-calculator"
+        },
+        {
+          "name": "Citation library",
+          "href": "/cite"
+        },
+        {
+          "name": "July report",
+          "href": "/report/q3-2026"
+        },
+        {
+          "name": "Compliance self-check",
+          "href": "/download/compliance-self-assessment"
+        },
+        {
+          "name": "Founders Bible",
+          "href": "/download/founders-bible"
+        },
+        {
+          "name": "Archived report",
+          "href": "/download/maine-cannabis-industry-report-q3-2026"
+        },
+        {
+          "name": "Metrc worksheet",
+          "href": "/download/metrc-reconciliation-checklist"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "site-disclosure-factual-clarifications-2026-12-23",
+      "title": "Clarified site descriptions and browser data references",
+      "severity": "material",
+      "category": "cross-reference",
+      "what_was_wrong": "Prior site pages included unverified operational promises, marketing counts and generalized accessibility or data-handling assurances.",
+      "what_is_correct": "The updated factual explanations distinguish confirmed features and current source references from unknown downstream operations. Existing legal clauses, original policy effective dates, and functional consent/submission controls are not represented as newly adopted policies. No new ads or affiliate program was created.",
+      "verified_via": [
+        {
+          "label": "W3C accessibility statements",
+          "url": "https://www.w3.org/WAI/planning/statements/"
+        },
+        {
+          "label": "FTC endorsement guides",
+          "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+        },
+        {
+          "label": "Google Analytics information",
+          "url": "https://support.google.com/analytics/answer/11593727?hl=en"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Accessibility",
+          "href": "/accessibility"
+        },
+        {
+          "name": "Advertising",
+          "href": "/advertising"
+        },
+        {
+          "name": "Affiliate disclosure",
+          "href": "/affiliate-disclosure"
+        },
+        {
+          "name": "Newsletter",
+          "href": "/newsletter"
+        },
+        {
+          "name": "Terms",
+          "href": "/terms"
+        },
+        {
+          "name": "Cookies",
+          "href": "/cookies"
+        },
+        {
+          "name": "Privacy",
+          "href": "/privacy"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "slug": "operator-license-and-facility-scope-2026-12-23",
       "title": "Clarified Maine adult-use licensing and facility boundaries",
       "severity": "critical",

@@ -7,43 +7,15 @@ const article = {
   author: "Eliot Nash", authorId: "eliot-nash",
   authorTitle: "Founder & Publisher",
   publishDate: "2026-04-25",
-  modifiedDate: "2026-07-26",
+  modifiedDate: "2026-12-23",
   section: "Newsletter"
 };
 
-const benefits = [
-  {
-    icon: "◆",
-    title: "Maine Licensing Updates",
-    desc: "OCP policy changes, new application windows, and fee adjustments — delivered as they happen, not months later."
-  },
-  {
-    icon: "◆",
-    title: "Market Intelligence",
-    desc: "Quarterly market snapshots, new dispenser count changes, and emerging opportunity towns before they saturate."
-  },
-  {
-    icon: "◆",
-    title: "Operator Interviews",
-    desc: "Founders from Portland, Bangor, and rural Maine share what they wish they'd known before they opened."
-  },
-  {
-    icon: "◆",
-    title: "New Guide Alerts",
-    desc: "When we publish new city guides, technical deep-dives, or updated compliance walkthroughs — you're first to know."
-  }
-];
-
-const recentIssues = [
-  { date: "April 20, 2026", subject: "2026 Tax Changes: What 14% Retail Tax Means for Your Margins", teaser: "The retail cannabis tax jumps from 10% to 14% on Jan 1, 2026. Here's the dollar impact on a $2M revenue shop." },
-  { date: "April 14, 2026", subject: "Portland's 12-Dispensary Market: Is It Too Late to Enter?", teaser: "We ran the math on Portland's density vs. Bangor's 4-store opportunity. The numbers are stark." },
-  { date: "March 28, 2026", subject: "Maine Delivery Rules: What Existing Licensees May Do", teaser: "A correction to the courier-license myth, with the current licensee, manifest, vehicle, ID, and local-rule requirements." }
-];
 ---
 
 <Layout
-  title="Maine Cannabis Newsletter — Weekly Operator Intelligence"
-  description="The weekly newsletter for Maine cannabis entrepreneurs. Licensing updates, market intelligence, and operator interviews. Free to subscribe."
+  title="Maine Cannabis Newsletter"
+  description="Maine Dispensary Guide newsletter interest form and free Maine cannabis informational references."
   heroImage="/images/heroes/newsletter.jpg"
   article={article}
 >
@@ -436,23 +408,17 @@ const recentIssues = [
     <div class="article-header">
       <div class="header-eyebrow">
         <PineTree size={16} color="var(--color-accent)" />
-        <span>Free Weekly Publication</span>
+        <span>Maine reference resource</span>
       </div>
-      <h1>Maine Cannabis Insider</h1>
-      <p class="subtitle">The weekly intelligence brief for Maine cannabis entrepreneurs — licensing updates, market analysis, and operator interviews delivered every Tuesday.</p>
+      <h1>Maine Cannabis Newsletter</h1>
+      <p class="subtitle">Maine Dispensary Guide publishes free directory and reference material. You do not need to submit this form to read our guides.<br />Factual review: December 23, 2026.</p>
     </div>
 
     <section class="subscribe-section">
       <div class="subscribe-card">
         <div class="subscribe-left">
-          <h2>Join 1,200+ Maine Cannabis Operators</h2>
-          <p>Free forever. No spam. Unsubscribe anytime. Published every Tuesday morning.</p>
-          <ul class="subscribe-perks">
-            <li>Weekly licensing and regulatory updates</li>
-            <li>Market intelligence by region and license type</li>
-            <li>Founder interviews from Maine operators</li>
-            <li>◆ New guide announcements</li>
-          </ul>
+          <h2>Register newsletter interest</h2>
+          <p>The form below remains available to register interest. A submission does not establish that a mailing-list enrollment succeeded. We have not verified delivery cadence or a current issue archive. No subscription payment is required. The existing commitment is to avoid spam and allow readers to unsubscribe if emails are sent; mailing operations remain unverified.</p>
         </div>
         <div class="subscribe-right">
           <div class="beehiiv-embed" id="beehiiv-embed-form">
@@ -485,61 +451,21 @@ const recentIssues = [
                 </select>
               </div>
               <!-- analytics:cta-injected id=cta-inline-newsletter-01 -->
-<button type="submit" class="form-btn" data-cta-id="cta-inline-newsletter-01">Subscribe Free</button>
+<button type="submit" class="form-btn" data-cta-id="cta-inline-newsletter-01">Submit newsletter interest</button>
               <input type="hidden" name="_subject" value="Newsletter Subscription — Maine Dispensary Guide" />
               <input type="hidden" name="_tags" value="newsletter" />
               <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
             </form>
-            <p class="form-note">Want the inside track? Subscribe right here on this page — no external service required.</p>
+            <p class="form-note">The form is configured to send your email and any selected stage to Formspree. Read the <a href="/privacy">Privacy Policy</a> before submitting. Do not include sensitive information.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="what-you-get">
-      <h2>What You'll Receive</h2>
-      <div class="benefits-grid">
-        {benefits.map(b => (
-          <div class="benefit-card">
-            <span class="benefit-icon">{b.icon}</span>
-            <div>
-              <h3>{b.title}</h3>
-              <p>{b.desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="sample-issues">
-      <h2>Recent Issues</h2>
-      <p class="section-intro">Every issue is written for Maine operators specifically — not national cannabis news, not generic business advice.</p>
-      <div class="issue-list">
-        {recentIssues.map(issue => (
-          <div class="issue-card">
-            <span class="issue-date">{issue.date}</span>
-            <h3>{issue.subject}</h3>
-            <p>{issue.teaser}</p>
-          </div>
-        ))}
-      </div>
-      <p class="sample-note">The full archive is available at <a href="https://mainedispensaryguide.beehiiv.com" target="_blank" rel="noopener noreferrer">mainedispensaryguide.beehiiv.com</a> once you subscribe.</p>
-    </section>
-
-    <section class="why-not-elsewhere">
-      <h2>Why This Isn't Just Another Newsletter</h2>
-      <p>Maine cannabis operators have access to national publications like MJBizDaily and Cannabis Business Times. Those cover the US industry broadly. This newsletter covers <em>Maine specifically</em> — OCP rule changes that only affect Maine operators, town-by-town market analysis you won't find anywhere else, and interviews with operators who opened dispensaries in Lewiston, Bangor, and Waterville.</p>
-      <p>If you're building a business in Maine's cannabis market, this newsletter is written for you.</p>
-    </section>
-
-    <section class="archive-cta">
-      <div class="archive-inner">
-        <h3>Missed an Issue?</h3>
-        <p>All past issues are archived on Beehiiv. Subscribe above to receive them weekly.</p>
-        <a href="https://mainedispensaryguide.beehiiv.com" target="_blank" rel="noopener noreferrer" class="archive-link">
-          Browse Past Issues →
-        </a>
-      </div>
+      <h2>Read the guides without signing up</h2>
+      <p>Start with the <a href="/all-guides">guide library</a> or the <a href="/learn">consumer guide</a>.</p>
+      <p>For licensing or policy questions, check the <a href="https://www.maine.gov/dafs/ocp/">Maine Office of Cannabis Policy</a> for official information. To flag a correction, <a href="/contact">send us the affected page link</a>.</p>
     </section>
   </article>
 
