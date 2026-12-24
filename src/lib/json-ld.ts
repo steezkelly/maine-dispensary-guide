@@ -36,6 +36,7 @@ export interface AuthorMeta {
 
 export interface ArticleMeta {
   title: string;
+  schemaType?: 'Article' | 'NewsArticle';
   description: string;
   author?: string;
   authorTitle?: string;
@@ -171,7 +172,7 @@ export function buildJsonLdGraph(
       : { '@id': orgId };
 
     const articleNode: GraphNode = {
-      '@type': 'Article',
+      '@type': article.schemaType ?? 'Article',
       headline: article.title,
       description: article.description,
       image: article.heroImage

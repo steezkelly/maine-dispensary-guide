@@ -65,6 +65,27 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
     {
       "date": "2026-12-23",
+      "slug": "psilocybin-schedule-x-citation-2026-12-23",
+      "title": "Corrected Maine Schedule X citation for psilocybin and psilocyn",
+      "severity": "material",
+      "category": "regulation",
+      "what_was_wrong": "The Maine psilocybin legality guide linked the correct statutory section but labeled the relevant provision as 17-A M.R.S. §1102(2)(H).",
+      "what_is_correct": "Maine lists psilocybin and psilocyn in Schedule X at 17-A M.R.S. §1102(2)(C)(6)–(7). The designation itself has not changed; the correction identifies the correct paragraphs.",
+      "verified_via": [
+        {
+          "label": "Maine Schedule X statute",
+          "url": "https://legislature.maine.gov/legis/statutes/17-A/title17-Asec1102.html"
+        }
+      ],
+      "published_in": [
+        {
+          "name": "Maine psilocybin legality guide",
+          "href": "/blog/maine-psilocybin-2026-guide"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "slug": "software-reference-evidence-2026-12-23",
       "title": "Clarified what software documentation establishes",
       "severity": "material",
