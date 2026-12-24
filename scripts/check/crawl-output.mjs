@@ -24,6 +24,16 @@ for (const url of urls) {
 }
 const config = JSON.parse(read('vercel.json'));
 assert.equal(config.trailingSlash, false);
+const cacheRules = config.headers.flatMap(({ source, headers }) =>
+  headers.filter(h => h.key.toLowerCase() === 'cache-control').map(h => [source, h.value])
+);
+assert.deepEqual(cacheRules.filter(([, value]) => /immutable/i.test(value)), [
+  ['/_astro/(.*)', 'public, max-age=31536000, immutable'],
+], 'Only fingerprinted Astro assets may use immutable caching');
+for (const iconPath of ['/favicon.ico', '/favicon.svg']) {
+  const policies = cacheRules.filter(([source]) => new RegExp('^' + source + '$').test(iconPath));
+  assert.deepEqual(policies.map(([, value]) => value), ['public, max-age=0, must-revalidate'], iconPath);
+}
 for (const [source, destination] of [
   ['/sitemap.xml', '/sitemap-index.xml'],
   ['/sitemap_index.xml', '/sitemap-index.xml'],
