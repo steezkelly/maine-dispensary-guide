@@ -1,0 +1,45 @@
+---
+import { events } from '../data/maineEvents2027';
+const { industry = false } = Astro.props;
+const date = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+const list = {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  name: 'Maine cannabis events in 2027',
+  itemListElement: events.map((e, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: {
+      '@type': 'Event', name: e.name, startDate: e.start, endDate: e.end, url: e.url,
+      description: industry ? e.industry : e.visitor,
+      location: { '@type': 'Place', name: e.venue, address: {
+        '@type': 'PostalAddress', addressLocality: e.city, addressRegion: 'ME', addressCountry: 'US'
+      }}
+    }
+  }))
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(list).replace(/</g, '\\u003c')} />
+<p class="stamp">Dates checked December 24, 2026 · All times Eastern</p>
+<p><a href="/maine-events-2027.ics" download>Save both Maine events to your calendar (.ics)</a></p>
+{events.map(e => (
+  <section id={e.id} class="listing">
+    <div class="when">
+      <time datetime={e.start}>{date.format(new Date(e.start))}</time>–<time datetime={e.end}>{e.end.slice(-2)}</time>, 2027
+      <div>{e.city}, ME</div>
+    </div>
+    <div>
+      <h2>{e.name}</h2>
+      <strong>{e.venue}</strong>
+      <p>{industry ? e.industry : e.visitor}</p>
+      <a href={e.url}>{e.name} schedule</a> · <a href={e.details}>Admission details</a>
+    </div>
+  </section>
+))}
+<style>
+  .stamp {font-size:.94rem}
+  .listing {display:grid;grid-template-columns: minmax(10rem, 1fr) 3fr;gap:1.2rem;border-top:1px solid currentColor;padding:1.6rem 0;scroll-margin-top:7rem}
+  .when {font-weight:700;font-variant-numeric:tabular-nums}
+  .when div {font-weight:400}
+  .listing h2 {margin:0 0 .3rem;font-size:1.55rem}
+  a {text-decoration:underline;text-underline-offset:.2em}
+  @media(max-width:640px){.listing {grid-template-columns:1fr;gap:.6rem}}
+</style>
