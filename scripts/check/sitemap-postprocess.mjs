@@ -98,14 +98,34 @@ export function extractMeta(srcPath) {
   return { lastmod, image };
 }
 
+/** Read only explicit updatedDate metadata for the dynamic software route.
+ * Do not inherit the directory index date for unrelated or unchanged entries. */
+export function softwareRouteLastmod(loc, pagesDir) {
+  try {
+    const match = new URL(loc).pathname.match(/^\/software\/([a-z0-9-]+)\/?$/);
+    if (!match) return undefined;
+    const registry = path.join(pagesDir, '..', 'data', 'operator-software.ts');
+    if (!fs.existsSync(registry)) return undefined;
+    const raw = fs.readFileSync(registry, 'utf8');
+    const entries = raw.matchAll(/^  \{\r?\n    slug: (["'])([a-z0-9-]+)\1,([\s\S]*?)^  \},/gm);
+    for (const entry of entries) {
+      if (entry[2] !== match[1]) continue;
+      return entry[3].match(/^    updatedDate: ["'](\d{4}-\d{2}-\d{2})["']/m)?.[1] ?? null;
+    }
+    return null;
+  } catch { return undefined; }
+}
+
 /**
  * Build a single <url>...</url> entry for the sitemap.
  * Always emits <loc>. Conditionally emits <lastmod> and <image:image>.
  */
 export function buildUrlEntry(loc, pagesDir, options = {}) {
-  const { lastmod, image } = (options.extractMeta || extractMeta)(
+  let { lastmod, image } = (options.extractMeta || extractMeta)(
     urlToSrcPath(loc, pagesDir),
   );
+  const softwareLastmod = softwareRouteLastmod(loc, pagesDir);
+  if (softwareLastmod !== undefined) lastmod = softwareLastmod;
   let entry = `<url><loc>${escapeXml(loc)}</loc>`;
   if (lastmod) entry += `<lastmod>${escapeXml(lastmod)}</lastmod>`;
   if (image) entry += `<image:image><image:loc>${escapeXml(image)}</image:loc></image:image>`;

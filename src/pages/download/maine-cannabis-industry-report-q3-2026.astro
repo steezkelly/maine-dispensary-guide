@@ -11,32 +11,19 @@ const leadSubject = "Q3 2026 Industry Report request: {email}";
 const leadBody = "Hi — please send me the Maine Cannabis Industry Report Q3 2026 PDF.\n\nName: {name}\nEmail: {email}\nBusiness: {business}\nStage: {stage}\nSource page: /download/maine-cannabis-industry-report-q3-2026";
 
 const faqItems = [
-  {
-    question: "What is the Maine Cannabis Industry Report Q3 2026?",
-    answer: "A data-driven snapshot of Maine's cannabis market as of Q3 2026, covering adult-use and medical sales, licensing trends, pricing, tax revenue, and federal regulatory developments. All figures are sourced from OCP dashboards, MRS tax filings, and federal records with a data cutoff of July 22, 2026."
-  },
-  {
-    question: "How current is the data in this report?",
-    answer: "The report uses the latest available data as of July 22, 2026: OCP operational dashboards through June 2026 (preliminary, unaudited) and MRS tax-filer data through May 2026 (filing-period-based, revisable). This is an in-quarter edition, not a final annual report."
-  },
-  {
-    question: "Is this report free?",
-    answer: "Yes. The Maine Cannabis Industry Report Q3 2026 is a free lead magnet from Maine Dispensary Guide. Enter your email to receive it, or download directly without subscribing."
-  },
-  {
-    question: "What is included in the report?",
-    answer: "Eight sections covering Maine market snapshot (June 2026 and YTD 2026 KPIs), legal/regulatory news, industry/tech/business context, economic performance and forecast, future outlook, conclusion, and references/methodology. Every figure includes its source URL, retrieval date, and status label (preliminary, unaudited, filing-period-based, revisable)."
-  },
-  {
-    question: "How is this report different from your market-stats page?",
-    answer: "The /market-stats page is a live, continuously-updated web surface. This Q3 2026 report is a fixed-snapshot PDF — the same frozen figures captured in a printable, lead-gated format suitable for sharing with investors, partners, or municipal stakeholders."
-  }
+  { question: "What period does this report cover?", answer: "This is a fixed in-quarter July 2026 snapshot, with data cutoff July 22. It is not a completed Q3 report or a current market report." },
+  { question: "What is the scope of the saved market figures?", answer: "The historic PDF uses preliminary OCP dashboard figures through June 2026 and MRS tax-filer data through May 2026. Those are different measures and both may be revised." },
+  { question: "Can I use the report’s federal dates as current law?", answer: "No. The PDF contains outdated or incorrect federal regulatory dates. Read the landing-page correction notice and current agency sources first." },
+  { question: "What do the license counts mean?", answer: "The saved edition reports unique active license IDs by license type as of its dated roster, not the number of currently open stores or individual businesses." },
+  { question: "Can I read the reference without giving an email?", answer: "Yes. The landing-page information and original archived PDF are available directly without entering an email address." }
 ];
+const article = { modifiedDate: "2026-12-23" };
 ---
 
 <Layout
-  title="Free Maine Cannabis Industry Report — Q3 2026"
-  description="Download the free Q3 2026 Maine Cannabis Industry Report. Adult-use sales, pricing trends, license counts, tax revenue, and federal regulatory updates — all sourced from OCP and MRS data."
+  title="Maine cannabis market report: July 2026 snapshot"
+  description="An archived 14-page July 2026 in-quarter market report with dated figures, primary data links and a correction notice for federal regulatory dates."
+  article={article}
   noindex={false}
 >
   <style>
@@ -224,6 +211,11 @@ const faqItems = [
       .doc-title { font-size: 1.75rem; }
       .report-highlights { grid-template-columns: 1fr; }
     }
+    .archive-notice { max-width: 100%; padding: 1rem; margin: 1.25rem 0; border: 2px solid var(--color-border); border-radius: .5rem; background: var(--color-surface); color: var(--color-text); text-align: left; overflow-wrap: anywhere; }
+  .archive-notice p { margin: 0 0 .6rem; }
+  .archive-notice p:last-child { margin: 0; }
+  @media (max-width: 480px) { .download-page { padding: 1rem .5rem; } .doc-header { padding: 1.5rem 1rem; } }
+
   </style>
 
   <article class="download-page">
@@ -232,28 +224,35 @@ const faqItems = [
         <PineTree size={48} color="var(--color-primary)" />
       </div>
       <div class="doc-brand">Maine Dispensary Guide</div>
-      <h1 class="doc-title">Maine Cannabis<br/>Industry Report — Q3 2026</h1>
-      <p class="doc-subtitle">Data-driven market snapshot: sales, pricing, licenses, tax revenue &amp; federal regulatory updates</p>
-      <div class="doc-meta">In-quarter edition &bull; Data cutoff July 22, 2026 &bull; 14 pages &bull; Free Download</div>
+      <h1 class="doc-title">Maine cannabis market report: July 2026 snapshot</h1>
+      <p class="doc-subtitle">A historical in-quarter publication, not a completed Q3 report or current market report.</p>
+      <div class="doc-meta">Archived PDF &bull; Data cutoff July 22, 2026 &bull; 14 pages &bull; Landing page updated Dec. 23, 2026</div>
 
+      <p><strong>Figures reported in the archived July 22, 2026 edition, not current metrics:</strong></p>
       <div class="kpi-strip">
         <div class="kpi">
           <div class="value">$20.7M</div>
-          <div class="label">June 2026 adult-use sales</div>
+          <div class="label">June 2026 adult-use sales (preliminary)</div>
         </div>
         <div class="kpi">
           <div class="value">346</div>
-          <div class="label">Active adult-use licenses</div>
+          <div class="label">Active adult-use license IDs, June 1, 2026</div>
         </div>
         <div class="kpi">
           <div class="value">$6.10</div>
-          <div class="label">YTD avg flower price/g</div>
+          <div class="label">2026 YTD through June avg flower price/g</div>
         </div>
       </div>
 
+      <section style="text-align: left;" aria-label="Current market data sources">
+        <h2>For a current comparison</h2>
+        <p>Start with <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP's preliminary adult-use retail sales dashboard</a>, <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license records</a> and Maine Revenue Services taxable-sales data linked from the dashboard. Reported retail sales, taxable sales and license counts are different measures. A license count is not a count of open stores.</p>
+      </section>
+      <aside class="archive-notice" aria-label="Archived PDF notice"><p><strong>Archived PDF — regulatory date corrections.</strong> The <a href="https://www.federalregister.gov/d/2026-08176">federal final rule</a> covering specified FDA-approved products and products subject to a qualifying state medical marijuana license took effect April 28, 2026, not April 22. It was not blanket adult-use rescheduling. <a href="https://www1.maine.gov/dafs/ocp/resources/guidance-documents">OCP's November 17, 2026 federal hemp notice</a> identified December 11, 2026 as the relevant scheduled date absent further federal changes rather than the PDF's November 12 date. Consult the current agency notices before relying on the report's regulatory section. The original PDF remains unchanged and carries a July 22 data cutoff.</p></aside>
+      <p>You can read this page without providing an email address.</p>
       <div class="success-card" id="q3-2026-report-success" style="display: none;">
-        <h2>Check your inbox — the Q3 2026 Industry Report is on its way.</h2>
-        <p>Or <a href={pdfUrl} download>download now without subscribing</a>.</p>
+        <h2>Archived PDF access</h2>
+        <p>Or <a href={pdfUrl} download>download now without subscribing (archived PDF)</a>.</p>
       </div>
       <LeadMailtoForm
         formId="q3-2026-industry-report-lead-form"
@@ -287,44 +286,17 @@ const faqItems = [
         </div>
         <!-- analytics:cta-injected id=cta-inline-download--q3-2026-industry-report-01 -->
         <button type="submit" class="cta-button" data-cta-id="cta-inline-download--q3-2026-industry-report-01">
-          Download Free — Enter Your Email
+          Request archived PDF by email
         </button>
       </LeadMailtoForm>
       <div class="or-download">
-        <a href={pdfUrl} download>Or download now without subscribing</a>
+        <a href={pdfUrl} download>Archived PDF: download now without subscribing</a>
       </div>
     </div>
 
     <section>
-      <h2>What's Inside the Report</h2>
-      <p>The Q3 2026 edition covers eight sections, each grounded in primary-source data from Maine's Office of Cannabis Policy, Maine Revenue Services, and federal regulatory filings.</p>
-
-      <div class="report-highlights">
-        <div class="highlight-card">
-          <h3>Maine Market Snapshot</h3>
-          <p>June 2026 adult-use sales of $20.7M, YTD $119.9M across 2.44M transactions. Average flower price compressed to $6.10/g YTD.</p>
-        </div>
-        <div class="highlight-card">
-          <h3>License Footprint</h3>
-          <p>346 active adult-use licenses (187 stores, 80 manufacturing, 76 cultivation, 3 testing) as of the June 1, 2026 OCP roster.</p>
-        </div>
-        <div class="highlight-card">
-          <h3>Tax Revenue</h3>
-          <p>May 2026 MRS data: $20.3M adult-use taxable sales, $2.7M sales-tax revenue, $1.1M excise revenue. Post-Jan 2026 rate reset analyzed.</p>
-        </div>
-        <div class="highlight-card">
-          <h3>Federal Regulatory Update</h3>
-          <p>Schedule III for medical effective April 22, 2026. Broader rescheduling NPRM in post-hearing-brief phase. Hemp definition change effective Nov 12, 2026.</p>
-        </div>
-        <div class="highlight-card">
-          <h3>Price Compression Trend</h3>
-          <p>Flower price per gram: $12.75 (2021) → $9.23 (2022) → $7.77 (2023) → $7.24 (2024) → $6.62 (2025) → $6.10 YTD 2026.</p>
-        </div>
-        <div class="highlight-card">
-          <h3>Methodology &amp; Sources</h3>
-          <p>Every figure traced to a primary source with retrieval date, status label, and revision caveats. CC BY 4.0 licensed.</p>
-        </div>
-      </div>
+      <h2>Historical scope</h2>
+      <p>The PDF preserves the original in-quarter methodology and figures, including preliminary OCP operational data through June 2026 and the revisable MRS tax-filer series through May 2026. The publication is marked CC BY 4.0. Cite its data cutoff and definitions rather than implying the results represent the full quarter.</p>
     </section>
 
     <Faq items={faqItems} />

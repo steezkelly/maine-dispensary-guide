@@ -9,41 +9,13 @@ const leadTo = "leads@mainedispensaryguide.com";
 const leadSubject = "METRC Checklist request: {email}";
 const leadBody = "Hi — please send me the Maine METRC Reconciliation Checklist PDF.\n\nName: {name}\nEmail: {email}\nBusiness: {business}\nStage: {stage}\nSource page: /download/metrc-reconciliation-checklist";
 
-const faqPageJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How often must Maine dispensaries reconcile METRC inventory?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Maine OCP requires daily inventory reconciliation for all licensed cannabis establishments. Dispensaries must verify that physical inventory matches METRC records at the close of each business day. Monthly comprehensive reconciliation reports must be filed with OCP by the 5th of each month, documenting any variances and corrective actions taken."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the acceptable inventory variance threshold in Maine METRC?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Maine OCP expects inventory variances below 1.0% by weight for flower and 0.5% by weight for concentrates. Edibles should maintain variance below 2.0% by unit count, and topicals below 1.5% by unit count. Variances exceeding these thresholds trigger an OCP compliance review and may result in a Notice of Deficiency. A variance over 5% requires immediate escalation to the compliance officer and suspension of sales until resolved."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if a Maine dispensary fails a METRC audit?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "OCP METRC audit failures are categorized by severity. Minor discrepancies (under 1% variance) require documented corrective action within 14 days. Moderate deficiencies (1-5% variance or missing records) trigger a Notice of Deficiency with a 30-day remediation deadline and potential $500-$2,000 fine. Major violations (over 5% variance, unaccounted product, or falsified records) can result in license suspension, $5,000-$10,000 fines, and referral for criminal investigation. Dispensaries with clean monthly reconciliation records typically receive warnings rather than fines for first-time minor issues."
-      }
-    }
-  ]
-});
+const article = { modifiedDate: "2026-12-23" };
 ---
 
 <Layout
-  title="Free METRC Monthly Reconciliation Checklist for Maine Dispensaries"
-  description="Download the free monthly METRC reconciliation checklist used by Maine cannabis dispensaries to maintain OCP compliance. Daily, weekly, and monthly tracking templates included."
+  title="Maine adult-use Metrc reconciliation worksheet"
+  description="An internal adult-use reconciliation reference and clearly marked archived July 2026 PDF with a correction notice."
+  article={article}
   noindex={false}
 >
   <style>
@@ -308,6 +280,11 @@ const faqPageJsonLd = JSON.stringify({
       .doc-title { font-size: 1.75rem; }
       .schedule-grid { grid-template-columns: 1fr; }
     }
+    .archive-notice { max-width: 100%; padding: 1rem; margin: 1.25rem 0; border: 2px solid var(--color-border); border-radius: .5rem; background: var(--color-surface); color: var(--color-text); text-align: left; overflow-wrap: anywhere; }
+  .archive-notice p { margin: 0 0 .6rem; }
+  .archive-notice p:last-child { margin: 0; }
+  @media (max-width: 480px) { .download-page { padding: 1rem .5rem; } .doc-header { padding: 1.5rem 1rem; } }
+
   </style>
 
   <article class="download-page">
@@ -316,12 +293,19 @@ const faqPageJsonLd = JSON.stringify({
         <PineTree size={48} color="var(--color-primary)" />
       </div>
       <div class="doc-brand">Maine Dispensary Guide</div>
-      <h1 class="doc-title">METRC Monthly<br/>Reconciliation Checklist</h1>
-      <p class="doc-subtitle">The daily, weekly, and monthly tracking system Maine operators use to pass OCP inventory audits</p>
-      <div class="doc-meta">Version 2026.1 &bull; Updated May 2026 &bull; 10 pages &bull; Free Download</div>
+      <h1 class="doc-title">Maine adult-use Metrc reconciliation worksheet</h1>
+      <p class="doc-subtitle">Record differences and check the applicable rules.</p>
+      <div class="doc-meta">PDF edition: July 8, 2026 &bull; 10 pages &bull; Landing page updated Dec. 23, 2026</div>
+      <section aria-label="On-page inventory reconciliation reference" style="text-align: left;">
+    <h2>Adult-use inventory reconciliation worksheet</h2>
+    <p>An internal worksheet helps identify and record differences but is not an OCP filing form. Start with <a href="https://legislature.maine.gov/statutes/28-b/title28-Bsec105.html">Maine's tracking statute, §105</a>, <a href="https://www.legislature.maine.gov/statutes/28-B/title28-Bsec504.html">§504</a> for store tracking, <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">the adult-use rules</a> and <a href="https://www.metrc.com/partner/maine/">Maine-specific Metrc resources</a>.</p>
+    <p>Document the date and time, premises, package identifier, product and unit, system quantity, physical quantity, difference, supporting record and responsible person, follow-up and disposition. Preserve underlying records rather than adjusting figures simply to make totals agree. Confirm the response and applicable reporting and retention obligations with the compliance lead and the rules, including <a href="https://www.legislature.maine.gov/statutes/28-b/title28-Bsec511.html">§511</a>.</p>
+  </section>
+      <aside class="archive-notice" aria-label="Archived PDF notice"><p><strong>Archived PDF — not current state requirements.</strong> The unchanged 10-page July 8, 2026 edition gives percentage tolerances, filing and retention assertions, including a purported monthly filing due by the fifth and a chapter 4 tracking citation not supported by the current adult-use rules index. Do not treat those assertions as general Maine requirements or permission to ignore smaller discrepancies. The December 23 update is to this landing page, not the PDF.</p></aside>
+      <p>You may read the on-page reference without providing an email address.</p>
       <div class="success-card" id="metrc-checklist-success" style="display: none;">
-        <h2>Check your inbox — the METRC Checklist is on its way.</h2>
-        <p>Or <a href={pdfUrl} download>download now without subscribing</a>.</p>
+        <h2>Archived PDF access</h2>
+        <p>Or <a href={pdfUrl} download>download archived PDF now without subscribing</a>.</p>
       </div>
       <LeadMailtoForm
         formId="metrc-reconciliation-checklist-lead-form"
@@ -355,126 +339,20 @@ const faqPageJsonLd = JSON.stringify({
         </div>
         <!-- analytics:cta-injected id=cta-inline-download--metrc-reconciliation-checklist-01 -->
         <button type="submit" class="cta-button" data-cta-id="cta-inline-download--metrc-reconciliation-checklist-01">
-          Download Free — Enter Your Email
+          Request archived PDF by email
         </button>
       </LeadMailtoForm>
       <div class="or-download">
-        <a href={pdfUrl} download>Or download now without subscribing</a>
+        <a href={pdfUrl} download>Download archived PDF now without subscribing</a>
       </div>
     </div>
 
-    <section>
-      <h2>Why METRC Reconciliation Matters</h2>
-      <p>Metrc inventory tracking is the #1 source of OCP compliance violations for Maine dispensaries. Unlike marketing or signage violations, inventory discrepancies trigger immediate regulatory scrutiny because they raise questions about product diversion, record falsification, and license integrity.</p>
-      <p>The operators with the cleanest OCP inspection records share one habit: a rigorous, repeatable inventory reconciliation process. This checklist distills the workflows used by high-performing Maine dispensaries into a system anyone can implement.</p>
-    </section>
-
-    <section>
-      <h2>Reconciliation Schedule</h2>
-      <p>OCP expects documented compliance at three frequencies. This checklist covers all three:</p>
-
-      <div class="schedule-grid">
-        <div class="schedule-card">
-          <h3>Daily <span class="check-count">8 checks</span></h3>
-          <p>End-of-day closing procedure to verify physical inventory matches METRC.</p>
-          <ul>
-            <li>Export METRC active inventory report</li>
-            <li>Count flower by strain and weight</li>
-            <li>Count concentrates by SKU</li>
-            <li>Count edibles by unit</li>
-            <li>Count topicals by unit</li>
-            <li>Record variances on log sheet</li>
-            <li>Escalate if variance &gt; 1%</li>
-            <li>File report in compliance binder</li>
-          </ul>
-        </div>
-        <div class="schedule-card">
-          <h3>Weekly <span class="check-count">6 checks</span></h3>
-          <p>Comprehensive spot checks and transfer manifest reconciliation.</p>
-          <ul>
-            <li>Reconcile all inbound transfer manifests</li>
-            <li>Verify outbound sales match METRC</li>
-            <li>Review waste logs for proper documentation</li>
-            <li>Check test-result associations</li>
-            <li>Audit package adjustments</li>
-            <li>Review failed batch handling</li>
-          </ul>
-        </div>
-        <div class="schedule-card">
-          <h3>Monthly <span class="check-count">10 checks</span></h3>
-          <p>Full OCP-ready reconciliation report due by the 5th of each month.</p>
-          <ul>
-            <li>Complete physical inventory count</li>
-            <li>Generate METRC inventory summary</li>
-            <li>Reconcile all transfers and adjustments</li>
-            <li>Document variances with root-cause analysis</li>
-            <li>Verify all lab results are linked</li>
-            <li>Update SOP if process gaps found</li>
-            <li>Sign and date reconciliation log</li>
-            <li>File with OCP monthly report</li>
-            <li>Review with compliance officer</li>
-            <li>Archive for 5-year retention</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="checklist-preview">
-      <h2>Sample: Daily Reconciliation Log</h2>
-      <p>Every download includes printable log sheets. Here's the daily closing template:</p>
-      <pre>
-METRC DAILY RECONCILIATION LOG
-Date: ___________  Location: ___________
-Completed By: ___________  Supervisor: ___________
-
-FLOWER INVENTORY
-Strain          METRC (g)  Physical (g)  Variance     Notes
-__________      __________  ___________  __________  ______
-__________      __________  ___________  __________  ______
-__________      __________  ___________  __________  ______
-
-CONCENTRATE INVENTORY
-SKU             METRC (g)  Physical (g)  Variance     Notes
-__________      __________  ___________  __________  ______
-
-EDIBLE INVENTORY
-Product         METRC (units)  Physical     Variance     Notes
-__________      ___________    __________  __________  ______
-
-VARIANCE SUMMARY
-Total Flower Variance: _______g (_____%)
-Total Concentrate Variance: _______g (_____%)
-Total Edible Variance: _______units (_____%)
-
-ESCALATION REQUIRED?  [ ] No  [ ] Yes — Contact: ___________
-
-SIGNATURES
-Inventory Manager: _________________ Date: _______
-Shift Supervisor:  _________________ Date: _______
-      </pre>
-    </section>
-
-    <section>
-      <h2>What's Included in the Download</h2>
-      <p><strong>Daily Reconciliation Log:</strong> One-page closing checklist for end-of-day inventory verification. Print a stack and keep them at your POS station.</p>
-      <p><strong>Weekly Transfer Manifest Tracker:</strong> Cross-reference all inbound and outbound transfers against METRC records. Flags missing manifests before they become audit issues.</p>
-      <p><strong>Monthly OCP Report Template:</strong> Pre-formatted reconciliation report that matches OCP's expected documentation structure. Includes variance analysis section and corrective action log.</p>
-      <p><strong>Variance Investigation Guide:</strong> Decision tree for responding to inventory discrepancies. Tells you when to escalate, when to document, and when to pause sales.</p>
-    </section>
-
-    <section>
-      <h2>How Operators Use This Checklist</h2>
-      <p><strong>New Dispensaries:</strong> Implement the full system from day one. The daily log trains staff on proper counting procedures before bad habits form. The monthly report template ensures your first OCP review shows organized, professional record-keeping.</p>
-      <p><strong>Established Dispensaries:</strong> Use the monthly template to standardize reporting across multiple locations. The variance investigation guide helps identify whether discrepancies are counting errors, METRC entry mistakes, or inventory shrinkage — each requiring different fixes.</p>
-      <p><strong>Pre-Inspection Prep:</strong> Run the full monthly checklist 30 days before any OCP audit. Operators who do this report significantly fewer deficiencies because they've already caught and documented the issues inspectors would otherwise flag.</p>
-    </section>
-
     <div class="doc-header" style="margin-top: 3rem;">
-      <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Download the Full Checklist</h2>
-      <p class="doc-subtitle">10 pages &bull; 24 checklist items &bull; 3 log templates &bull; Print-ready PDF</p>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Archived PDF (historical edition)</h2>
+      <aside class="archive-notice" aria-label="Archived PDF notice"><p><strong>Archived PDF — not current state requirements.</strong> The unchanged 10-page July 8, 2026 edition gives percentage tolerances, filing and retention assertions, including a purported monthly filing due by the fifth and a chapter 4 tracking citation not supported by the current adult-use rules index. Do not treat those assertions as general Maine requirements or permission to ignore smaller discrepancies. The December 23 update is to this landing page, not the PDF.</p></aside>
       <!-- analytics:cta-injected id=cta-inline-download--metrc-reconciliation-checklist-02 -->
 <a href={pdfUrl} class="download-btn" download data-cta-id="cta-inline-download--metrc-reconciliation-checklist-02">
-        <span>&#8595;</span> Or download now without subscribing
+        <span>&#8595;</span> Download archived PDF now without subscribing
       </a>
     </div>
 

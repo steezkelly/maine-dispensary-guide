@@ -8,11 +8,13 @@ import { funnelConfig } from '../../data/funnelConfig';
 const leadTo = "leads@mainedispensaryguide.com";
 const leadSubject = "Q3 2026 Report (free sample) request: {email}";
 const leadBody = "Hi — please send me the free Q3 2026 Maine Cannabis Industry Report sample.\n\nName: {name}\nEmail: {email}\nBusiness: {business}\nStage: {stage}\nSource page: /report/q3-2026";
+const article = { modifiedDate: '2026-12-23' };
 ---
 
 <Layout
-  title="Maine Cannabis Industry Report — Q3 2026"
-  description="The Q3 2026 Maine cannabis market, interpreted for decisions. What $6.10/g flower means for your margins, where the market is saturated, and what Schedule III does to your tax exposure. Primary-source data from OCP and MRS."
+  article={article}
+  title="Maine Cannabis Industry Report: July 2026 Snapshot"
+  description="Archived Maine cannabis industry research with a July 22, 2026 cutoff, edition notes, source distinctions and correction to the historical PDF."
   noindex={false}
 >
   <MetaPixel pixelId={funnelConfig.metaPixelId} />
@@ -80,6 +82,8 @@ const leadBody = "Hi — please send me the free Q3 2026 Maine Cannabis Industry
       border-radius: 1rem; background: var(--color-background);
     }
     .methodology strong { color: var(--color-text); }
+    .archive-request { margin-top: 1.5rem; text-align: left; }
+    .archive-request summary { cursor: pointer; min-height: 44px; }
     @media (max-width: 768px) { h1 { font-size: 1.75rem; } }
   </style>
 
@@ -87,22 +91,17 @@ const leadBody = "Hi — please send me the free Q3 2026 Maine Cannabis Industry
     <div class="hero">
       <PineTree size={48} color="var(--color-primary)" />
       <div class="brand">Maine Dispensary Guide Research</div>
-      <h1>The Maine Cannabis Market,<br/>Interpreted for Decisions</h1>
-      <p class="subtitle">Not another data dump. The Q3 2026 numbers from OCP and MRS, translated into what they mean for the next move you make.</p>
-
-      <div class="kpi-strip">
-        <div class="kpi"><div class="value">$6.10/g</div><div class="label">Flower price, YTD 2026</div></div>
-        <div class="kpi"><div class="value">346</div><div class="label">Active adult-use licenses</div></div>
-        <div class="kpi"><div class="value">$20.7M</div><div class="label">June 2026 adult-use sales</div></div>
-      </div>
-
-      <span class="free-note">The numbers below are free. What to do about them is the product.</span>
-
+      <h1>Maine cannabis industry report: July 2026 snapshot</h1>
+      <p>Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+      <p class="subtitle">Historical in-quarter research edition. Data cutoff: July 22, 2026. It covers earlier 2026 activity, not all of Q3.</p>
+      <p>Read the edition notes and correction below before relying on the original report. You can also read the <a href="/download/maine-cannabis-industry-report-q3-2026">archived report and its download notes</a> without requesting an email sample.</p>
       <div class="success-card" id="report-success" style="display: none;">
-        <h2>Check your inbox — the free sample decision is on its way.</h2>
-        <p>Ready for the full playbook? <a href="/report/q3-2026-offer">See all 8 decisions →</a></p>
+        <h2>Archive access</h2>
+        <p>If your email app opened, complete the send separately if you still want to request a sample. An email request does not guarantee delivery. <a href="/download/maine-cannabis-industry-report-q3-2026">Read the report download notes here.</a></p>
       </div>
-
+      <details class="archive-request">
+        <summary>Existing optional email sample request</summary>
+        <p>This request is not needed to read the archive; fulfillment and response timing are not confirmed. Provide information only if you want MDG to receive the request.</p>
       <LeadMailtoForm
         formId="q3-2026-funnel-lead-form"
         leadTo={leadTo}
@@ -134,31 +133,23 @@ const leadBody = "Hi — please send me the free Q3 2026 Maine Cannabis Industry
           </select>
         </div>
         <button type="submit" class="cta-button" data-cta-id="cta-funnel-free-sample-01">
-          Send Me the Free Decision
+          Request the original sample by email
         </button>
       </LeadMailtoForm>
+      </details>
     </div>
 
     <section class="bridge">
-      <h2>Numbers aren't decisions.</h2>
-      <p>Anyone can pull the OCP dashboard. The question isn't "what's the flower price?" — it's "what do I <em>do</em> about a $6.10/g market?" The Q3 2026 report answers eight of those questions, each grounded in primary-source data with every figure traced to its origin.</p>
-
-      <ul class="decision-list">
-        <li><strong>1. The margin math on $6.10/g flower</strong> — whether your store survives the compression, and which categories still hold margin <span class="free-tag">Free sample</span></li>
-        <li class="locked"><strong>2. The saturation map</strong> — which municipalities are over-licensed and which are still open before you sign a lease</li>
-        <li class="locked"><strong>3. Schedule III tax exposure</strong> — what the April 2026 effective date does to your 280E burden, modeled</li>
-        <li class="locked"><strong>4. License-tier selection</strong> — which tier fits your capital and canopy, with fee math</li>
-        <li class="locked"><strong>5. The hiring cost model</strong> — what a compliant team actually costs in your region</li>
-        <li class="locked"><strong>6. Category mix under compression</strong> — where margin is migrating as flower falls</li>
-        <li class="locked"><strong>7. The municipal landscape</strong> — opt-in status and what it means for siting</li>
-        <li class="locked"><strong>8. Exit and valuation timing</strong> — where the market is heading and what it means for your position</li>
-      </ul>
-
-      <a href="/report/q3-2026-offer" class="cta-button" data-cta-id="cta-funnel-to-offer-01">Get the Full Playbook — from $29</a>
+      <h2>How to read the data</h2>
+      <p>Compare the period and units before quoting a figure. <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP’s adult-use dashboard</a> reports preliminary retail activity, whereas <a href="https://www3.maine.gov/revenue/taxes/tax-policy-office/sales-tax-reports">Maine Revenue Services</a> publishes taxable sales as filed. A statewide flower price is not evidence of one store's margins. A dated <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">license roster</a> does not confirm which stores are open today or whether a town has room for another business.</p>
+      <h2>Correction to the original PDF</h2>
+      <p>The <a href="https://www.federalregister.gov/d/2026-08176">federal final rule (91 FR 22714)</a> became effective April 28, 2026, not April 22. It covers specified FDA-approved products and products subject to a qualifying state medical marijuana license, not adult-use cannabis generally. Maine OCP’s <a href="https://www1.maine.gov/dafs/ocp/resources/guidance-documents">November 17 notice</a> identifies December 11, 2026, not November 12, as the effective date of the federal hemp changes. Consult current federal and Maine sources for present decisions. The original PDF has not been rewritten.</p>
+      <p><a href="/download/maine-cannabis-industry-report-q3-2026">Read the archive warning and access the original report.</a> See also the <a href="/cite">citation index</a> for citing related source data and tools.</p>
+      <p>The original <a href="/report/q3-2026-offer" data-cta-id="cta-funnel-to-offer-01">report offer page</a> remains as a checkout-status reference.</p>
     </section>
 
     <div class="methodology">
-      <strong>How we work.</strong> Every figure in this report traces to a primary source — Maine Office of Cannabis Policy operational dashboards, Maine Revenue Services tax-filer data, and federal regulatory filings — with a retrieval date and a status label (preliminary, unaudited, filing-period-based, revisable). We don't aggregate other people's summaries. We go to the source, and we show you where. Data cutoff: July 22, 2026. This is an in-quarter edition — the best picture available <em>now</em>, for decisions you're making <em>now</em>.
+      <strong>Archive context.</strong> The July 22, 2026 cutoff is an historical edition date, not a complete Q3 period or an assertion of current tax law. Use the edition's original source and period labels when citing it.
     </div>
   </article>
 
