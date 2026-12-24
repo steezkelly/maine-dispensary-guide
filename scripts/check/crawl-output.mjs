@@ -24,9 +24,26 @@ for (const url of urls) {
 }
 const config = JSON.parse(read('vercel.json'));
 assert.equal(config.trailingSlash, false);
+for (const [source, destination] of [
+  ['/sitemap.xml', '/sitemap-index.xml'],
+  ['/sitemap_index.xml', '/sitemap-index.xml'],
+  ['/blog/index', '/blog'],
+]) {
+  const rule = config.redirects.find(r => r.source === source);
+  assert.equal(rule?.destination, destination, source);
+  assert.equal(rule.permanent, true, source);
+}
+assert.match(read('dist/sitemap-index.xml'), /<sitemapindex\b/);
+const icon = readFileSync('dist/favicon.ico');
+assert.equal(icon.readUInt32LE(0), 0x00010000, 'Expected an ICO header');
+assert.ok(icon.readUInt16LE(4) > 0, 'Missing icon images');
 for (const rule of config.redirects) {
   if (rule.has || !rule.destination.startsWith('/') || rule.destination.includes(':')) continue;
   const [path, anchor] = rule.destination.split('#');
+  if (path.endsWith('.xml')) {
+    assert.ok(read(join('dist', path)).length, rule.destination);
+    continue;
+  }
   const page = html(path);
   if (anchor) assert.ok(page.includes('id="' + anchor + '"'), rule.destination);
 }
