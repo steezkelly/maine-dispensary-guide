@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MaineEvents from '../../components/MaineEvents2027.astro';
+
+const article = {
+  authorSchemaType: 'Organization' as const,
+  publishDate: '2026-12-24', modifiedDate: '2026-12-24',
+  section: 'Compliance'
+};
+const topics = ["events", "compliance"];
+---
+<Layout title="Maine Cannabis Industry Events 2027" description="Plan exhibitor visits in Augusta and Starks, compare regional trade shows and check Maine permit deadlines and public hearing notices." article={article} topics={topics}>
+  <div class="calendar">
+    <h1>Maine Cannabis Industry Events 2027</h1>
+    <p>For an indoor medical trade show, start with Augusta in March. For an outdoor vendor space at a music festival, look at Starks in June. Confirm booth terms with each organizer before paying a deposit.</p>
+    <p><a href="#permits">Maine permit deadlines</a> · <a href="#meetings">Public meetings</a> · <a href="/learn/cannabis-events-2027">Visitor calendar</a></p>
+    <MaineEvents industry />
+    <h2>Regional trade shows outside Maine</h2>
+    <p><a href="https://necann.com/boston/">NECANN Boston</a> runs April 9–10 at the Hynes Convention Center in Massachusetts. The <a href="https://necann.com/">2027 convention schedule</a> also lists Providence, Rhode Island, for October 15–16. <a href="https://necann.com/maine/">NECANN’s Portland series ended in 2023</a>.</p>
+    <h2>Summer Expo · 2027 date unconfirmed</h2>
+    <p>The <a href="https://www.augustaciviccenter.org/events/maine-cannabis-expo-2026-summer-session">Augusta Civic Center summer listing</a> covers 2026. Check the <a href="https://mainecannabisexpo.com/">Expo organizer</a> for a separate summer application before reserving staff or freight.</p>
+    <h2 id="permits">When should a store start the permit process?</h2>
+    <p>For adult-use sales at a specified event, <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504-A.html">Maine Title 28-B, §504-A</a> sets two minimum lead times. Count back from the event date and allow extra time for local review.</p>
+    <ul>
+      <li><strong>At least 45 days ahead</strong> — submit the municipal approval request to the host municipality.</li>
+      <li><strong>At least 30 days ahead</strong> — submit the state permit application with proof of municipal approval.</li>
+    </ul>
+    <p>A booth assignment alone gives no permission to sell. For medical trade shows, caregivers should review the separate conditions for authorized conduct under <a href="https://legislature.maine.gov/statutes/22/title22sec2423-A.html">Title 22, §2423-A</a>. Check the organizer’s written restrictions as well.</p>
+    <h2 id="meetings">Public meetings and comment deadlines</h2>
+    <p>Check the Office of Cannabis Policy’s <a href="https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes/rulemaking/proposed-rules">adult-use proposals</a> and <a href="https://www.maine.gov/dafs/ocp/medical-use/rules-statutes/rulemaking">medical rulemaking notices</a>. Record the hearing time and the written comment deadline separately. Use the submission method in the specific notice.</p>
+    <p><a href="/guides/maine-cannabis-events-2026">Browse the 2026 archive</a></p>
+  </div>
+</Layout>
+<style>
+  .calendar {max-width:78ch;margin:0 auto;line-height:1.65;overflow-wrap:anywhere}
+  h2 {margin-top:1.6rem;scroll-margin-top:7rem}
+  li {margin-block:.75rem}
+  a {text-decoration:underline;text-underline-offset:.2em}
+</style>

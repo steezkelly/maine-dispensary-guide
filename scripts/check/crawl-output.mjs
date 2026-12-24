@@ -23,6 +23,27 @@ for (const url of urls) {
   }
 }
 const config = JSON.parse(read('vercel.json'));
+const calendar = read('dist/maine-events-2027.ics');
+const ranges = [['2027-03-20', '2027-03-21'], ['2027-06-17', '2027-06-20']];
+assert.equal(calendar.match(/BEGIN:VEVENT/g)?.length, ranges.length);
+for (const route of ['/learn/cannabis-events-', '/guides/maine-cannabis-events-']) {
+  const current = html(route + '2027');
+  assert.ok(urls.some(url => new URL(url).pathname === route + '2027'));
+  assert.ok(html(route + '2026').includes('href="' + route + '2027"'));
+  assert.ok(current.includes('href="' + route + '2026"'));
+  assert.ok(current.includes('href="/maine-events-2027.ics"'));
+  const list = [...current.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+    .map(match => JSON.parse(match[1])).find(data => data['@type'] === 'ItemList');
+  assert.deepEqual(list.itemListElement.map(({ item }) => [item.startDate, item.endDate]), ranges);
+  for (const { item } of list.itemListElement) {
+    assert.ok(current.includes('datetime="' + item.startDate + '"'));
+    assert.ok(current.includes('datetime="' + item.endDate + '"'));
+    const end = new Date(item.endDate);
+    end.setUTCDate(end.getUTCDate() + 1);
+    assert.ok(calendar.includes('DTSTART;VALUE=DATE:' + item.startDate.replaceAll('-', '')));
+    assert.ok(calendar.includes('DTEND;VALUE=DATE:' + end.toISOString().slice(0, 10).replaceAll('-', '')));
+  }
+}
 assert.equal(config.trailingSlash, false);
 const cacheRules = config.headers.flatMap(({ source, headers }) =>
   headers.filter(h => h.key.toLowerCase() === 'cache-control').map(h => [source, h.value])

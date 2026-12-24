@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MaineEvents from '../../components/MaineEvents2027.astro';
+
+const article = {
+  authorSchemaType: 'Organization' as const,
+  publishDate: '2026-12-24', modifiedDate: '2026-12-24',
+  section: 'Consumer Guide'
+};
+const topics = ["events", "consumer"];
+---
+<Layout title="Maine Cannabis Events Calendar 2027" description="Find confirmed 2027 dates for the Maine Cannabis Expo and The Happening, admission details, a calendar download and a watchlist for 4/20 events." article={article} topics={topics}>
+  <div class="calendar">
+    <h1>Maine Cannabis Events Calendar 2027</h1>
+    <p>Meet medical cannabis exhibitors in Augusta in March or spend a June weekend camping at Harry’s Hill in Starks. Both organizers have published their 2027 dates.</p>
+    <p><a href="#watchlist">4/20 and other unconfirmed events</a> · <a href="/guides/maine-cannabis-events-2027">Exhibitors and industry meetings</a></p>
+    <MaineEvents />
+    <h2 id="watchlist">2027 watchlist</h2>
+    <p>These earlier listings are leads for planning. We couldn’t verify a 2027 date for any of them as of December 24, 2026. They’re excluded from the download.</p>
+    <ul>
+      <li><strong>SeaWeed Co. 4/20 events · 2027 dates unconfirmed.</strong> The <a href="https://seaweedmaine.com/blog/420-deals-events-portland/">Portland and South Portland schedule</a> describes the 2026 weekend. Check for new store hours and locations before traveling.</li>
+      <li><strong>Maine Cannabis Expo summer session · 2027 date unconfirmed.</strong> The <a href="https://www.augustaciviccenter.org/events/maine-cannabis-expo-2026-summer-session">venue’s summer announcement</a> was for 2026. Only the March session is confirmed here.</li>
+      <li><strong>High 95 Cup · 2027 date unconfirmed.</strong> The <a href="https://high95.com/">competition site</a> lists past results. Look for a new venue announcement and public admission terms.</li>
+    </ul>
+    <h2>What does admission cover?</h2>
+    <p>Check the organizer’s ID requirements, accessibility arrangements and refund terms. Ask about patient credentials separately. Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504-A.html">Maine’s specified-event law</a>, adult-use consumption is prohibited on the permitted premises, even when adult-use sales are authorized.</p>
+    <p><a href="/learn/cannabis-events-2026">Browse the 2026 archive</a></p>
+  </div>
+</Layout>
+<style>
+  .calendar {max-width:78ch;margin:0 auto;line-height:1.65;overflow-wrap:anywhere}
+  h2 {margin-top:1.6rem;scroll-margin-top:7rem}
+  li {margin-block:.75rem}
+  a {text-decoration:underline;text-underline-offset:.2em}
+</style>
