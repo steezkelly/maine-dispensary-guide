@@ -80,20 +80,11 @@
       ]
     },
     {
-      "source": "/images/(.*)",
+      "source": "/favicon\\.(ico|svg)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/(.*\\.(?:css|js|woff2|svg|webp|jpg|png|ico))",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
