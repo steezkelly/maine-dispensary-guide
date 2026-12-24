@@ -1,205 +1,88 @@
 ---
-import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
+import AutoRelated from '../../components/AutoRelated.astro';
+
 const article = {
   publishDate: '2026-04-18',
-  modifiedDate: '2026-07-22',
+  modifiedDate: '2026-12-23',
   section: 'Home Cultivation',
 };
 const topics = ['home cultivation', 'plant limits', 'compliance'];
-
-const faqItems = [
-  {
-    question: 'How many cannabis plants can an adult grow in Maine?',
-    answer: 'An adult age 21 or older may cultivate up to six mature cannabis plants, 12 immature cannabis plants, and an unlimited number of seedlings for personal adult use. The limit applies per adult, subject to the property, visibility, access, tagging, and local-rule requirements in 28-B M.R.S. §1502.',
-  },
-  {
-    question: 'Can two adults in one household each use the adult-use limit?',
-    answer: 'The statute states the personal-use limit per adult age 21 or older. Each cultivator must comply with the location, labeling, access, and visibility rules. Before combining a larger household grow, verify the current statute, lease terms, and municipal rules for the property.',
-  },
-  {
-    question: 'Do Maine medical patients have a different plant limit?',
-    answer: 'A qualifying patient may cultivate—or designate an eligible caregiver to cultivate—up to a combined total of six mature plants, 12 immature plants, and unlimited seedlings for that patient. The patient and caregiver cannot each claim a separate six-plant allocation for the same patient.',
-  },
-  {
-    question: 'Do home-grow plants need labels in Maine?',
-    answer: 'Mature and immature adult-use plants must carry a legible tag with the cultivator’s name, driver’s-license or state-identification number, and a notation that the plants are being grown as authorized by 28-B M.R.S. §1502. When cultivation is on land owned by another person, those tags must also identify the property owner. The statute does not impose this tagging requirement on seedlings.',
-  },
-  {
-    question: 'Can a landlord prohibit cannabis cultivation?',
-    answer: 'Maine’s cannabis statute does not erase a lease, condominium rule, federal housing restriction, or other private-property condition. The statute requires written landowner permission only when the cultivator neither owns nor is domiciled on the land. Review the governing property documents before planting.',
-  },
-];
 ---
-
 <Layout
-  title="How Many Cannabis Plants Can You Grow in Maine? 2026"
-  description="Maine adults 21+ may grow six mature cannabis plants, 12 immature plants, and unlimited seedlings. See medical limits, location, tagging, visibility, access, and official sources."
+  title="How many cannabis plants can you grow at home in Maine?"
+  description="Maine personal adult-use and qualifying-patient plant ceilings, statutory definitions, property restrictions, access, tagging and local rules."
   heroImage="/images/heroes/maine-home-grow-cannabis-guide-2026.jpg"
   article={article}
   topics={topics}
 >
-  <style>
-    article { max-width: 760px; margin: 0 auto; }
-    .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
-    .subtitle { font-size: 1.2rem; color: var(--color-text-light); }
-    section { margin-bottom: 2.75rem; }
-    section h2, section h3 { color: var(--color-text); font-family: var(--font-serif); }
-    ul { padding-left: 1.5rem; }
-    li { margin-bottom: 0.75rem; }
-    .answer-capsule {
-      margin: 1.5rem 0 2rem;
-      padding: 1.25rem 1.5rem;
-      border-left: 4px solid var(--color-primary);
-      border-radius: 0 0.75rem 0.75rem 0;
-      background: color-mix(in oklab, var(--color-soft-green) 8%, transparent);
-      font-size: 1.03rem;
-      line-height: 1.65;
+<style>
+  article { max-width: 700px; margin: 0 auto; line-height: 1.65; }
+  .article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
+  .subtitle { color: var(--color-text-light); font-size: 1.125rem; }
+  .byline { font-size: .95rem; color: var(--color-text-light); }
+  .last-updated { font-size: .875rem; color: var(--color-text-light); }
+  section { margin: 2rem 0; }
+  section h2 { font-family: var(--font-serif); }
+  .editorial-note { margin: 2rem 0; font-size: .9rem; color: var(--color-text-light); }
+</style>
+<article class="blog-post">
+  <header class="article-header">
+    <h1>How many cannabis plants can you grow at home in Maine?</h1>
+    <p class="subtitle">Maine personal adult-use and qualifying-patient plant ceilings, statutory definitions, property restrictions, access, tagging and local rules.</p>
+    <p class="byline">By Maine Dispensary Guide Editorial Team. Earlier editorial review: July 22, 2026.</p>
+    <p class="last-updated">Published 2026-04-18 · Updated 2026-12-23</p>
+  </header>
+  <section id="plant-answer">
+    <h2>The short answer</h2>
+    <p>Maine’s personal adult-use ceiling for someone 21 or older is <strong>six mature plants, twelve immature plants and unlimited seedlings</strong>, subject to location, visibility, access, tagging and local rules. Those are distinct statutory categories, not a single pool of eighteen plants. See <a href="https://www.legislature.maine.gov/statutes/28-b/title28-Bsec1501.html">28-B M.R.S. §1501(1)(E)</a> and <a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec1502.html">§1502</a>.</p>
+  </section>
+  <section id="definitions">
+    <h2>Definitions that control the count</h2>
+    <p>The <a href="https://www.legislature.maine.gov/legis/statutes/28-B/title28-Bsec102-A.html">adult-use definitions in §102-A</a> distinguish mature plants, immature plants and seedlings. A mature plant is flowering. A seedling is a nonflowering plant or rooted cutting that is less than 24 inches in both dimensions specified by the statute; an immature plant is neither mature nor a seedling. Count according to current statutory categories, not the label a plant had when you got it.</p>
+  </section>
+  <section id="common-scenarios">
+    <h2>Do the limits restart at a second address?</h2>
+    <p>No. <a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec1502.html">Section 1502(1)</a> allows multiple locations when the statutory conditions are satisfied, while <a href="https://www.legislature.maine.gov/statutes/28-b/title28-Bsec1501.html">§1501(1)(E)</a> describes the personal plant ceilings at any one time. Local parcel limits may also apply; municipalities and the Maine Land Use Planning Commission must respect the protections for people domiciled on the parcel under §1502(3)–(4).</p>
+  </section>
+  <section>
+    <h2>Is your location covered?</h2>
+    <p><a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec1502.html">Section 1502(1)–(2)</a> distinguishes the parcel where you are domiciled, land you own elsewhere, and land where you neither live nor own the parcel. In the last case the owner’s written agreement is required. If renting, check your lease separately. The age, visibility and access requirements still apply; plants cannot be ordinarily visible from a public way, and reasonable precautions are required against unauthorized access by those under 21.</p><p>Each mature or immature adult-use plant must have a legible tag that identifies its cultivator and their driver’s license or ID number, notes its authorized personal adult use, and, for land owned by someone else, identifies the owner. Ask the municipal authority or the Maine Land Use Planning Commission, as applicable, about local rules. See our <a href="/blog/outdoor-cannabis-grow-maine-2026">address-level outdoor permissions guide</a>.</p>
+  </section>
+  <section>
+    <h2>Does the harvest provision also authorize unlimited transport?</h2>
+    <p>No. <a href="https://www.legislature.maine.gov/statutes/28-b/title28-Bsec1501.html">Section 1501(1)(E)</a> permits retention of all cannabis from lawful personal plants at the residence or grow site. It does not give unlimited permission to carry the harvest elsewhere. Paragraph B sets ordinary possession and transport at up to 2.5 ounces in total with no more than 10 grams of concentrate. The harvest provision is not permission to sell cannabis.</p>
+  </section>
+  <section>
+    <h2>Medical cultivation is a different provision</h2>
+    <p><a href="https://www.legislature.maine.gov/legis/statutes/22/title22sec2423-A.html">22 M.R.S. §2423-A(1)(B)</a> provides a qualifying patient’s cultivation or eligible caregiver designation at a combined total of six mature plants, twelve immature plants and unlimited seedlings for that patient. Do not assume separate programs or multiple parcels automatically increase an allowance. Consult <a href="https://www1.maine.gov/dafs/ocp/resources/faq">OCP’s program FAQs</a> if unsure which rules apply. At home, <a href="https://www1.maine.gov/dafs/ocp/safestorage">keep cannabis locked and away from children and pets</a>.</p>
+  </section>
+  <section>
+    <h2>Read next</h2>
+    <ul><li><a href="/blog/outdoor-cannabis-grow-maine-2026">Outdoor parcel and local rules</a></li><li><a href="/resources/buy-cannabis-seeds-maine">Seeds, seedlings and clones: legal categories</a></li></ul>
+  </section>
+<p><strong>Editorial correction history.</strong> The July 21, 2026 revision removed unsupported cost, yield, penalty, tax, provider, market and program-update claims. This revision clarifies the at-any-one-time and location provisions. See the <a href="/about/corrections">Editorial Corrections Log</a>.</p>
+  <section><h2>Common questions</h2>
+    <Faq faqs={[
+    {
+        "question": "How many plants may an adult possess, cultivate or transport for personal adult use?",
+        "answer": "Up to six mature, twelve immature and unlimited seedlings at any one time, subject to the requirements of section 1502."
+    },
+    {
+        "question": "Do separate addresses create new allocations?",
+        "answer": "No. Multiple permitted locations share the person’s statutory ceilings."
+    },
+    {
+        "question": "Can a patient and designated caregiver each claim a separate allocation for the same patient?",
+        "answer": "No. The medical cultivation limit is a combined total for that patient."
+    },
+    {
+        "question": "Do mature and immature adult-use plants need tags?",
+        "answer": "Yes. Section 1502(2)(C) identifies what must appear on the tag. The section does not impose this requirement on seedlings."
     }
-    .answer-capsule h2 { margin: 0 0 0.6rem; font-size: 1.3rem; }
-    .plant-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      margin: 1.5rem 0 2rem;
-    }
-    .plant-card {
-      border: 1px solid var(--color-border);
-      border-radius: 0.85rem;
-      padding: 1.15rem;
-      background: var(--color-surface);
-    }
-    .plant-card strong { display: block; color: var(--color-primary); font-size: 1.45rem; }
-    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
-    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-    th { background: var(--color-background); font-weight: 700; }
-    .source-note, .compliance-note {
-      padding: 1rem 1.25rem;
-      border: 1px solid var(--color-border);
-      border-radius: 0.75rem;
-      background: var(--color-surface);
-    }
-    .byline, .last-updated { color: var(--color-text-light); font-size: 0.9rem; }
-  </style>
-
-  <article>
-    <header class="article-header">
-      <h1>How Many Cannabis Plants Can You Grow in Maine?</h1>
-      <p class="subtitle">Adult-use and medical plant limits, plus the rules that make a home grow lawful</p>
-      <p class="byline">By Maine Dispensary Guide Editorial Team. Editorially reviewed against the cited primary sources on July 22, 2026.</p>
-      <p class="last-updated">Published April 18, 2026 · Corrected and editorially updated July 22, 2026</p>
-    </header>
-
-    <section class="answer-capsule" aria-labelledby="plant-answer">
-      <h2 id="plant-answer">The short answer</h2>
-      <p><strong>A Maine adult age 21 or older may grow up to six mature cannabis plants, 12 immature cannabis plants, and an unlimited number of seedlings for personal use.</strong> The grow must also comply with the statute's location, visibility, under-21 access, and labeling requirements.</p>
-    </section>
-
-    <div class="plant-grid" aria-label="Maine adult-use cannabis plant limits">
-      <div class="plant-card"><strong>6 mature</strong><span>Flowering plants per adult 21+</span></div>
-      <div class="plant-card"><strong>12 immature</strong><span>Nonflowering plants per adult 21+</span></div>
-      <div class="plant-card"><strong>Unlimited seedlings</strong><span>As defined by Maine law</span></div>
-    </div>
-
-    <section id="definitions">
-      <h2>Definitions that control the count</h2>
-      <p>Maine law distinguishes a <strong>mature plant</strong>, an <strong>immature plant</strong>, a <strong>seedling</strong>, and a <strong>cultivation area</strong>. Medical law separately defines a <strong>qualifying patient</strong>. Those categories determine which limit applies; do not count every plant at every growth stage as though it were mature.</p>
-      <p>For exact statutory definitions, use <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec102-A.html" rel="noopener noreferrer">28-B M.R.S. §102-A</a> and the medical definitions in <a href="https://legislature.maine.gov/statutes/22/title22sec2421-A.html" rel="noopener noreferrer">22 M.R.S. §2421-A</a>.</p>
-    </section>
-
-    <section id="common-scenarios">
-      <h2>Where can an adult grow?</h2>
-      <p>Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1502.html" rel="noopener noreferrer">28-B M.R.S. §1502</a>, an adult may cultivate on land the adult owns or is domiciled on. Written landowner permission is required when the cultivator <strong>neither owns nor is domiciled on</strong> the land. These are three distinct statutory paths: ownership, domicile, or written permission.</p>
-      <p>A tenant's domicile can satisfy the statutory location path, but that does not resolve every lease, condominium, federal-housing, or other private-property restriction. Check the current documents governing the property without treating landowner permission as a statutory requirement for every rented domicile.</p>
-      <table aria-label="Common Maine home-grow property scenarios">
-        <thead><tr><th scope="col">Rule</th><th scope="col">Common scenario</th><th scope="col">What to verify</th></tr></thead>
-        <tbody>
-          <tr><td>Ownership</td><td>The cultivator owns the land.</td><td>Plant, visibility, access, tagging, and generally applicable local rules.</td></tr>
-          <tr><td>Domicile</td><td>The cultivator lives at the property but does not own it.</td><td>Lease, condominium, federal-housing, and other private restrictions.</td></tr>
-          <tr><td>Written permission</td><td>The cultivator neither owns nor is domiciled on the land.</td><td>Written landowner permission plus every other statutory condition.</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Visibility, access, and plant-label requirements</h2>
-      <ul>
-        <li><strong>Public visibility:</strong> plants may not be visible from a public way without binoculars, aircraft, or another optical aid.</li>
-        <li><strong>Under-21 access:</strong> the cultivator must take reasonable precautions against unauthorized access by a person under 21.</li>
-        <li><strong>Plant tags:</strong> mature and immature plants must have a legible tag identifying the cultivator, the cultivator's driver's-license or state-identification number, and that the plant is grown under §1502. The statute does not impose this tagging requirement on seedlings.</li>
-        <li><strong>Someone else's land:</strong> the tag must also identify the property owner when cultivation is on land owned by another person.</li>
-        <li><strong>Local authority:</strong> municipalities may not restrict the areas where personal adult-use cultivation may occur. Generally applicable building, electrical, fire, and nuisance rules can still apply.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>How do medical-patient limits work?</h2>
-      <p>A Maine qualifying patient may cultivate up to six mature plants, 12 immature plants, and unlimited seedlings for that patient. The patient may instead designate an eligible caregiver to cultivate under the medical-use statute.</p>
-      <p>The limit is a combined allocation for the patient. If a patient and caregiver divide cultivation for the same patient, their combined total cannot exceed six mature and 12 immature plants for that patient. A caregiver's separate operating limits and registration requirements are more complex and should not be treated as the ordinary household home-grow limit.</p>
-      <p>The controlling medical provision is <a href="https://legislature.maine.gov/statutes/22/title22sec2423-A.html" rel="noopener noreferrer">22 M.R.S. §2423-A</a>.</p>
-    </section>
-
-    <section>
-      <h2>How much harvested cannabis may stay at the grow site?</h2>
-      <p>Maine's adult-use possession statute allows an adult to possess all cannabis produced by that adult's lawful plants at the adult's residence or at the cultivation location. Away from that location, the ordinary adult-use possession limit is up to 2.5 ounces total, including no more than 10 grams of concentrate.</p>
-      <p>The harvest-site rule is not permission to sell home-grown cannabis. Do not exchange cannabis for money, services, donations, entry fees, or another thing of value without the authorization required by Maine law.</p>
-    </section>
-
-    <section>
-      <h2>Planning an outdoor grow in Maine</h2>
-      <p>Maine's short season, wet fall weather, and regional temperature differences reward conservative planning. Choose a location with direct light, airflow, drainage, and a lawful visual barrier. Do not rely on a statewide planting date: coastal, inland, and northern sites have different frost risk.</p>
-      <p>Use cultivation advice as horticultural guidance, not a legal shortcut. A greenhouse, fence, or indoor tent still must meet the same location, access, and labeling rules. Avoid making pesticide or mold-treatment choices from a product label alone; follow applicable labeling and seek qualified guidance for anything used on a crop intended for consumption.</p>
-    </section>
-
-    <section>
-      <h2>Before you plant: a compliance checklist</h2>
-      <ul>
-        <li>Confirm every cultivator is at least 21.</li>
-        <li>Count mature plants, immature plants, and seedlings separately using current statutory definitions.</li>
-        <li>Confirm ownership, domicile, or written landowner permission.</li>
-        <li>Review the lease, condominium documents, housing rules, and municipal ordinances.</li>
-        <li>Plan screening from public ways and safeguards against under-21 access.</li>
-        <li>Prepare durable, legible tags for every mature and immature plant.</li>
-        <li>Recheck the Maine statutes and OCP guidance before changing the grow's size or location.</li>
-      </ul>
-    </section>
-
-    <aside class="compliance-note">
-      <strong>Do not stack allocations casually.</strong> Adult-use limits are stated per adult, while medical limits are stated per qualifying patient and can be shared with a designated caregiver. Household, patient, and caregiver arrangements are not interchangeable.
-    </aside>
-
-    <Faq items={faqItems} />
-
-    <aside class="source-note">
-      <strong>Primary sources:</strong> <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1502.html" rel="noopener noreferrer">28-B M.R.S. §1502</a> governs adult-use cultivation. <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec1501.html" rel="noopener noreferrer">§1501</a> covers possession. <a href="https://legislature.maine.gov/statutes/22/title22sec2423-A.html" rel="noopener noreferrer">22 M.R.S. §2423-A</a> covers qualifying-patient and caregiver conduct. Verify current text before relying on a limit.
-    </aside>
-
-    <section class="further-reading">
-      <h2>Related Maine Home Grow Guides</h2>
-      <ul>
-        <li><a href="/blog/best-cannabis-strains-maine-outdoor-2026">Best Cannabis Strains for Maine Outdoor 2026</a> — 7 mold-resistant and fast-finishing genetics with full cultivation detail</li>
-        <li><a href="/blog/when-to-start-cannabis-seeds-maine-2026">When to Start Cannabis Seeds in Maine 2026</a> — city-by-city planting calendar and frost dates</li>
-        <li><a href="/blog/indoor-cannabis-grow-setup-maine-cost-2026">Indoor Cannabis Grow Setup in Maine 2026</a> — equipment, electricity math, and CMP/Versant rates</li>
-        <li><a href="/blog/drying-cannabis-maine-humidity-2026">Drying Cannabis in Maine 2026</a> — humidity, equipment, and cure protocol for Maine's October</li>
-        <li><a href="/blog/autoflower-vs-feminized-maine-2026">Autoflower vs Feminized for Maine 2026</a> — seed-type decision matrix by latitude tier</li>
-        <li><a href="/blog/cannabis-clones-vs-seeds-maine-2026">Cannabis Clones vs Seeds in Maine 2026</a> — head-start options for Maine's compressed season</li>
-        <li><a href="/blog/greenhouse-cannabis-maine-2026">Greenhouse Cannabis in Maine 2026</a> — season extension with a hoop house or heated greenhouse</li>
-        <li><a href="/resources/buy-cannabis-seeds-maine">Where to Buy Cannabis Seeds in Maine 2026</a> — local dispensaries, online seed banks, and clones</li>
-      <li><a href="/blog/cannabis-lst-training-maine-2026">LST Low Stress Training for Cannabis in Maine 2026</a> — low-stress training technique for Maine's short season</li>
-      <li><a href="/blog/cannabis-topping-autoflower-maine-2026">Can You Top Autoflower Cannabis? Maine Guide 2026</a> — why autoflower topping is risky and what to do instead</li>
-      <li><a href="/blog/cannabis-trimming-maine-2026">Wet Trim vs Dry Trim for Cannabis in Maine 2026</a> — Maine October humidity and trim timing</li>
-      <li><a href="/blog/cannabis-seedling-problems-maine-2026">Cannabis Seedling Problems in Maine 2026</a> — leggy starts, damping off, slow growth, yellow leaves</li>
-      <li><a href="/blog/cannabis-yellow-leaves-maine-2026">Cannabis Yellow Leaves in Maine 2026</a> — diagnosis and treatment for nitrogen, pH, overwatering</li>
-      <li><a href="/blog/cannabis-overwatering-maine-2026">Overwatering Cannabis in Maine 2026</a> — Maine-specific watering frequency and recovery</li>
-      <li><a href="/blog/outdoor-cannabis-grow-maine-2026">Growing Cannabis Outdoors in Maine 2026</a> — zone selection, site prep, planting calendar, and harvest timing</li>
-      <li><a href="/blog/cannabis-soil-maine-2026">Cannabis Soil in Maine 2026</a> — native soil types, pH correction, raised beds, and fabric pots</li>
-      <li><a href="/blog/cannabis-pests-mold-maine-2026">Cannabis Pests & Mold in Maine 2026</a> — botrytis prevention, powdery mildew, deer, and IPM</li>
-      </ul>
-    </section>
-
-    <AutoRelated currentPath="/blog/maine-home-grow-cannabis-guide-2026" currentTopics={topics} section="Home Cultivation" limit={6} />
-
-    <p class="editorial-note"><strong>Editorial correction.</strong> The July 21, 2026 revision removed unsupported cost, yield, penalty, tax, provider, market, and program-update claims and rebuilt the guide around current primary statutes. See the <a href="/about/corrections">corrections policy</a>.</p>
-  </article>
+]} />
+  </section>
+  <AutoRelated currentPath="/blog/maine-home-grow-cannabis-guide-2026" currentTopics={topics} section="Home Cultivation" limit={6} />
+</article>
 </Layout>
