@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { modifiedDate: "2026-12-15",
+const article = { modifiedDate: "2026-12-24",
   author: "Margaret Finch",
   authorId: "margaret-finch",
   authorTitle: "Finance & Taxation Analyst",
@@ -22,15 +22,24 @@ const faqs = [
   }
 ];
 ---
-<Layout title="Maine Dispensary Prices: Compare the Total, Not the Sticker" description="Compare menus on the same basis, check which taxes apply, and understand what Maine’s statewide data can and can’t tell you." heroImage="/images/heroes/cheapest-maine-dispensary-2026.jpg" article={article} topics={topics}>
+<Layout title="Maine Dispensary Prices and Sales Tax in 2026" description="Compare menus on the same basis, check which taxes apply, and understand what Maine’s statewide data can and can’t tell you." heroImage="/images/heroes/cheapest-maine-dispensary-2026.jpg" article={article} topics={topics}>
   <article>
     <header class="article-header">
-      <h1>Maine Dispensary Prices: Compare the Total, Not the Sticker</h1>
+      <h1>Maine Dispensary Prices and Sales Tax in 2026</h1>
       <p>Compare menus on the same basis, check which taxes apply, and understand what Maine’s statewide data can and can’t tell you.</p>
-      <p>By <a href="/about/authors#margaret-finch">Margaret Finch</a>. Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+      <p>By <a href="/about/authors#margaret-finch">Margaret Finch</a>. Updated <time datetime="2026-12-24">December 24, 2026</time>.</p>
     </header>
-    <nav class="article-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#total">Calculate the out-the-door amount</a></li><li><a href="#units">Compare like formats and sizes</a></li><li><a href="#medical">Medical prices and taxes are a separate comparison</a></li><li><a href="#market-data">What public sales data can tell you</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
-    <section id="total"><h2>Calculate the out-the-door amount</h2><p>Maine’s published <a href="https://www3.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">sales tax rates</a> list 14% for adult-use cannabis from January 1, 2026. For a hypothetical adult-use product listed at $30 before tax, the tax is $4.20 and the total is $34.20 before any separately disclosed charges. If the listed price already includes tax, do not add it again.</p><p>For a fair comparison, use the same size and product type, and clarify whether the listed amount includes tax, fees, or a discount that only applies to some customers. This example is not a current store price.</p></section>
+    <nav class="article-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#total">Calculate the out-the-door amount</a></li><li><a href="#receipt">Read a tax-inclusive receipt</a></li><li><a href="#units">Compare like formats and sizes</a></li><li><a href="#medical">Medical prices and taxes are a separate comparison</a></li><li><a href="#market-data">What public sales data can tell you</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
+    <section id="total"><h2>Calculate the out-the-door amount</h2><p>Maine’s published <a href="https://www3.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">sales tax rates</a> list 14% for adult-use cannabis from January 1, 2026. For a fair comparison, use the same size and product type, and clarify whether the listed amount includes tax, fees, or a discount that only applies to some customers. This example is not a current store price.</p></section>
+    <section id="receipt">
+      <h2>Why can the same listed price produce different totals?</h2>
+      <p>Consider two hypothetical $30 receipts under <a href="https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">Maine’s 14% adult-use rate</a>, with no fees or discounts.</p>
+      <ul>
+        <li><strong>$30 before tax.</strong> The tax adds $4.20, bringing the total to $34.20.</li>
+        <li><strong>$30 including tax.</strong> Divide $30 by 1.14 to get about $26.32 before tax. The remaining $3.68 is already included.</li>
+      </ul>
+      <p>Use the receipt date and the tax line to check a comparison. These examples illustrate the calculation and do not represent a store quote.</p>
+    </section>
     <section id="units"><h2>Compare like formats and sizes</h2><ul><li>For flower, divide the final product cost by the labeled grams. For example, $34.20 for 3.5 grams is about $9.77 per gram.</li><li>For edibles, compare package count and listed THC per serving as well as the total. A per-package figure and a per-serving figure are not interchangeable. Price does not tell you what amount is suitable to use.</li><li>Record the date, location, package size and any eligibility restrictions if you are comparing two listings. A one-day promotion is not a statewide price estimate.</li></ul></section>
     <section id="medical"><h2>Medical prices and taxes are a separate comparison</h2><p><a href="https://www3.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/IB60%20FINAL%20Sales%20of%20Medical%20Cannabis_2025_12_22_0.pdf">Maine Revenue Services Bulletin 60</a> describes medical sales to qualifying patients: medical cannabis and products generally fall under the 5.5% general rate unless another category applies. Prepared food containing medical cannabis is taxed at 8%. Neither medical certification nor a menu labeled medical is a blanket tax exemption.</p><p>Confirm the applicable patient credential separately in the <a href="/blog/maine-medical-marijuana-patient-guide">Maine medical patient guide</a>. Do not compare a conditional medical promotion with a generally available adult-use price.</p></section>
     <section id="market-data"><h2>What public sales data can tell you</h2><p><a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP’s adult-use retail sales dashboard</a> is useful for statewide trends. It cannot tell you today’s lowest local price for a particular package or include every private promotion. We do not have a consistent, dated store-by-store price dataset, so we do not name a statewide cheapest seller.</p></section>

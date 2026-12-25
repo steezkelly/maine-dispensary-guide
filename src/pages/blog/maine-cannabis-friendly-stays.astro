@@ -5,11 +5,11 @@ import Layout from '../../layouts/Layout.astro';
 
 const article = {
   publishDate: '2026-08-06',
-  modifiedDate: '2026-12-15',
+  modifiedDate: '2026-12-24',
   section: 'Lifestyle & Travel',
 };
 const topics = ['travel', 'tourism', 'consumer law', 'lodging'];
-const reviewedDate = '2026-12-15';
+const reviewedDate = '2026-12-24';
 
 const stays = [
   {
@@ -17,12 +17,12 @@ const stays = [
     place: 'Harrison · Maine Lake Region',
     type: '21+ campground, cabins, and glamping',
     source: 'https://camplaughinggrass.com/',
-    policy: 'The property describes itself as a cannabis-friendly, 21+ campground with no day visitors. Its website displayed a notice that it was temporarily unable to accept new reservations when checked December 15, 2026.',
-    note: 'Check whether booking has reopened and verify permitted areas. Do not assume an earlier listing means reservations are available.',
+    policy: 'The property describes itself as a cannabis-friendly, 21+ campground with no day visitors. On December 24, 2026, its homepage advertised 2027 booking but also said it was temporarily unable to accept new reservations. Availability is unconfirmed.',
+    note: 'Confirm that the campground can accept your dates and payment before making travel arrangements.',
   },
   {
     name: 'The Lodge at Puffers Place',
-    place: 'Dexter · Piscataquis County',
+    place: 'Dexter · Penobscot County',
     type: 'Lakefront vacation rental',
     source: 'https://puffersplace.com/The-Lodge',
     policy: 'The property describes the rental as 420-friendly outdoors and separately states that smoking is not allowed inside.',
@@ -70,8 +70,8 @@ const schema = {
 ---
 
 <Layout
-  title="Maine Cannabis-Friendly Stays: Lodging and Campground Policies"
-  description="Direct Maine campground and lodging policies for cannabis-friendly stays. Confirm each property’s current written permission before booking."
+  title="Maine Cannabis-Friendly Stays and Guest Rules"
+  description="Compare three Maine lodging policies, including outdoor rules, age restrictions and conflicting reservation notices at Camp Laughing Grass."
   heroImage="/images/heroes/maine-cannabis-friendly-stays.jpg"
   article={article}
   topics={topics}
@@ -107,9 +107,10 @@ const schema = {
     <header class="article-header">
       <p class="eyebrow">Maine travel directory</p>
       <h1>Maine Cannabis-Friendly Stays</h1>
+      <p>The campground in Harrison restricts day visits. The lodge in <a href="https://www.maine.gov/mhpc/programs/education/civilwar/monument-town/dexter">Dexter, Penobscot County</a>, prohibits indoor smoking. The cabins in Lincoln specify outdoor use. Check each property’s policy below for guest restrictions.</p>
       <p class="subtitle">Three properties with published cannabis policies. Check who can book, where consumption is permitted, and whether reservations are open.</p>
       <p class="byline">By Maine Dispensary Guide Editorial Team. Direct property sources and the cited statute were reviewed on {reviewedDate}.</p>
-      <p class="last-updated">Published <time datetime="2026-08-06">August 6, 2026</time> · Updated <time datetime={reviewedDate}>December 15, 2026</time></p>
+      <p class="last-updated">Published <time datetime="2026-08-06">August 6, 2026</time> · Updated <time datetime={reviewedDate}>December 24, 2026</time></p>
     </header>
   <nav class="guide-toc" aria-label="On this page">
     <strong>On this page</strong>
