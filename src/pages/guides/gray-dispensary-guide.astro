@@ -5,7 +5,7 @@ import Faq from '../../components/Faq.astro';
 
 const article = {
   author: 'Eliot Nash', authorId: 'eliot-nash', authorTitle: 'Market & Real Estate Analyst',
-  publishDate: '2026-05-13', modifiedDate: '2026-12-11', section: 'City Guides'
+  publishDate: '2026-05-13', modifiedDate: '2026-12-27', section: 'City Guides'
 };
 const topics = ['city', 'market'];
 const grayCode = 'https://www.graymaine.org/DocumentCenter/View/1124/Zoning-Ordinance-PDF';
@@ -25,7 +25,7 @@ const faqs = [
     <header class="article-header">
       <h1>Gray, Maine Cannabis Guide</h1>
       <p class="subtitle">What the town allows and how to check medical listings</p>
-      <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 27, 2026</time></p>
     </header>
 
     <p><strong>Gray does not allow adult-use cannabis storefronts under its published zoning ordinance.</strong> <a href={grayCode + '#page=65'}>Gray’s §402.7.20</a> prohibits retail cannabis stores in all zoning districts. The town treats medical caregiver retail stores separately.</p>
@@ -34,6 +34,7 @@ const faqs = [
       <ul>
         <li><a href="#gray-adult-use">Adult-use rules</a></li>
         <li><a href="#gray-medical">Medical caregiver storefronts</a></li>
+        <li><a href="#gray-records">Caregiver records and hours</a></li>
         <li><a href="#gray-faq">Common questions</a></li>
       </ul>
     </nav>
@@ -49,6 +50,13 @@ const faqs = [
       <p>Use the <a href={medicalRoster}>Maine medical registrant search</a> and confirm current address and hours with the business. If you’re new to the program, see the <a href="/blog/maine-medical-marijuana-patient-guide">Maine medical patient guide</a> or the <a href="/guides/maine-out-of-state-patient-reciprocity">visiting-patient guide</a>.</p>
     </section>
 
+    <section id="gray-records">
+      <h2>Why do cannabis businesses appear on a map of Gray?</h2>
+      <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">November 30 caregiver file</a> lists three active records with Gray as their retail town: High Road LLC (CGR26920), Do-Si-Dos (CGR29622) and Hidden Ventures LLC (CGR32570). These records help explain why a map search can return local businesses even though the town bars adult-use retail stores.</p>
+      <p>Names in a town report can differ from those in the registry. For example, the earlier report mentions Token Cannabis. The November records don’t establish that any particular registrant now operates under that name.</p>
+      <h3>Does the town set business hours?</h3>
+      <p>Yes. <a href={grayCode}>Section 402.8.7</a> limits caregiver retail business hours to 8 a.m. through 8 p.m. A store may keep shorter hours. For a specific property, start with Table 402.5.3 for the zoning district, then check the siting restrictions in §402.8.7 and Planning Board review under §402.9.3.</p>
+    </section>
     <section id="hub-cross-links">
       <h2>Related Maine guides</h2>
       <ul>
