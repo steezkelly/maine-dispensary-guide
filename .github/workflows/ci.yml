@@ -39,3 +39,23 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Test editorial checks
+        run: node --test scripts/check/editorial.test.mjs
+
+      - name: Check out the PR base for rendered comparisons
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .editorial-base
+          persist-credentials: false
+
+      - name: Build original pages
+        if: github.event_name == 'pull_request'
+        working-directory: .editorial-base
+        run: npm ci && npm run build
+
+      - name: Flag substantial cuts for editorial review
+        if: github.event_name == 'pull_request'
+        run: npm run check:editorial -- .editorial-base/dist dist

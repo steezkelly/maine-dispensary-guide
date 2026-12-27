@@ -18,6 +18,8 @@ npm run preview
 
 ## Working on the site
 
+- For an update, preserve useful answers, examples, sources and section links. Correct what changed. Ask before replacing an article wholesale. See [editorial review](docs/editorial-review.md) for the rendered comparison in PR checks.
+
 - Keep patches scoped. Preserve established URLs unless a route change is explicitly in scope. For public factual claims, link controlling rules or original data near the claim; label opinion.
 - GitHub CI installs dependencies, typechecks, and builds. Verify Vercel separately: match the preview to the candidate commit, and after an approved merge match the production domain to the merged commit. Follow the maintainer's current release procedure; neither a green check nor an archived record is approval to merge.
 - Historic monorepo commands, local pre-push gates, and agent dispatch instructions are not current setup requirements. Use dated records for provenance, not as instructions to start work or change live systems.
