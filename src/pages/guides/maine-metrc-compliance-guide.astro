@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { publishDate: "2026-04-18", modifiedDate: "2026-12-16", author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", section: "Operations & Compliance" };
+const article = { publishDate: "2026-04-18", modifiedDate: "2026-12-28", author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", section: "Operations & Compliance" };
 const topics = ["compliance", "operations"];
 export const title = "Maine Metrc Compliance Guide";
 const faqs = [
@@ -14,25 +14,38 @@ const faqs = [
 ---
 <Layout title="Maine Metrc Compliance Guide" description="Where Maine adult-use licensees can check tracking rules, get training, and verify Metrc fees and notices." heroImage="/images/heroes/maine-metrc-compliance-guide.jpg" article={article} topics={topics}>
 <article>
-<header><h1>Maine Metrc Compliance Guide</h1><p>Where Maine adult-use licensees can check tracking rules, get training, and verify Metrc fees and notices.</p><p class="review-date">Updated <time datetime="2026-12-16">December 16, 2026</time></p></header>
+<header><h1>Maine Metrc Compliance Guide</h1><p>Where Maine adult-use licensees can check tracking rules, get training, and verify Metrc fees and notices.</p><p class="review-date">Updated <time datetime="2026-12-28">December 28, 2026</time></p></header>
 <nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#statute">What the state tracking system covers</a></li><li><a href="#training">Set up around the license and staff roles</a></li><li><a href="#costs">Separate platform fees from hardware and vendor quotes</a></li><li><a href="#when-stuck">When a submission does not land</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
 <section id="statute"><h2>What the state tracking system covers</h2>
 <p><a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec105.html">28-B M.R.S. §105</a> requires a tracking system for adult-use cannabis from immature plant through retail sale, return, disposal or destruction. It directs the system to allow both manual data submission and submission through connected software. OCP’s <a href="https://www1.maine.gov/dafs/ocp/stakeholders/inventory-tracking">inventory tracking page</a> identifies Metrc as the platform used for the Maine adult-use program.</p>
 <p>The statute includes group tracking provisions. Check OCP’s <a href="https://www1.maine.gov/dafs/ocp/stakeholders/batch-tracking">batch tracking guidance</a> and the <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">current published rules</a> before deciding which tags or records apply. Do not apply adult-use instructions to medical registrations.</p>
 
-</section>
+
+    <h3>Can two benches share a plant tag?</h3>
+    <p>Start with <a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec105.html">§105(1-A)–(1-B)</a> and the <a href="https://www1.maine.gov/dafs/ocp/stakeholders/batch-tracking">OCP batch tracking instructions</a>. Check the growth stage and cultivar, then document where and when each set was planted or transplanted. The law addresses simultaneous planting, simultaneous transplanting and a combination of planted and transplanted plants in the same specific area. Record the square footage and intended harvest group. Each qualifying group needs its identifying tag.</p>
+    <p>For example, two benches may hold the same cultivar at the same stage. If the grower plans to harvest one this week and the other next month, the plants fail the joint harvest condition. A shared room name alone tells the next shift too little to check the group. Include the boundaries on the room map.</p>
+  </section>
 <section id="training"><h2>Set up around the license and staff roles</h2>
 <p>Start from <a href="https://www1.maine.gov/dafs/ocp/resources/metrc">OCP’s Metrc resources</a> or the <a href="https://www.metrc.com/partner/maine/">Maine Metrc portal</a>. Use the Maine-specific training, current bulletins and user guides, then verify who can submit, reconcile, or correct records for your facility. Keep a current list of authorized users and make sure staff know who handles a rejected submission or incident.</p>
 
-</section>
+
+    <h3>A handoff test before the first shift</h3>
+    <p>Use a training example to trace one receipt from the register to the corresponding package and facility. Have the cashier identify the receipt number, the inventory lead locate the package and the manager find the submission result. Repeat with a rejected item and a staff member absent. Record who has permission to act and who can cover each role. Keep practice transactions out of live inventory.</p>
+  </section>
 <section id="costs"><h2>Separate platform fees from hardware and vendor quotes</h2>
 <p><a href="https://www.metrc.com/wp-content/uploads/2026/10/ME-IB-71-Monthly-Support-Fees-Update.pdf">Maine Metrc Bulletin 71</a> says the monthly support fee rose from $40 to $45 effective December 3, 2026. That figure is the support fee, not an all-in budget. Check current tag costs, optional software, equipment and support terms separately before preparing a budget.</p>
 
-</section>
+
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/An%20Update%20from%20OCP%20on%20Upcoming%20Adult%20Use%20Inventory%20Tracking%20System%20Features%20and%20Price%20Changes.pdf">OCP tag price table effective May 1, 2026</a> lists $0.26 per package tag and $0.46 per plant tag. An order of 200 package tags costs $52 before any other charges. A cultivator ordering 100 plant tags would budget $46 for those tags. Estimate actual tag orders separately from the number of units sold at checkout.</p>
+  </section>
 <section id="when-stuck"><h2>When a submission does not land</h2>
 <p>Save the affected package or receipt identifiers, the error, and the time. Check whether the state record accepted the event before re-entering it. Use the <a href="https://www.metrc.com/partner/maine/">Maine portal</a> for support and current notices, and check the approved procedure and applicable rule before continuing offline. For a store-level stock discrepancy, see <a href="/guides/maine-cannabis-inventory-management">inventory reconciliation</a>.</p>
 
-</section>
+
+    <h3>When a register reports a timeout</h3>
+    <p>Suppose the register shows three units sold from a package that began with 20, and the closing count is 17. Check for other movements and look for that specific receipt in the state record. A balance of 17 alone cannot tell you whether the same sale posted twice and another transaction failed.</p>
+    <p>If the receipt is present, flag the pending retry to the integration provider. If it is absent, save the queue status and rejection detail for the authorized person handling corrections. After resolution, check the receipt, package balance and physical count together. Keep the support ticket and the name of the person who verified the result.</p>
+  </section>
 <section id="questions"><h2>Common questions</h2><Faq faqs={faqs} /></section>
 <p class="source-note">This guide is informational. See our <a href="/about/authors">editorial bylines</a> and <a href="/about/corrections#maine-inventory-metrc-and-pos-records">corrections note</a>.</p>
 
