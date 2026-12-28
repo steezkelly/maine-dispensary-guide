@@ -81,6 +81,7 @@ function buildItem(absPath) {
   const text = fs.readFileSync(absPath, 'utf8');
   const fm = extractFrontmatter(text);
   const slug = path.basename(absPath, '.astro');
+  if (slug === 'index') return null; // The listing is not a story.
   const href = `/blog/${slug}`;
   const publish = extractField(fm, 'publishDate');
   if (!publish) return null;

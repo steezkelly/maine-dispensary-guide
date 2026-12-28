@@ -5,10 +5,18 @@ import { CORRECTIONS as corrections, type Correction } from '../../data/correcti
 
 // Retain historical evidence and labels without sending readers to known 404s.
 const unavailableSources = new Set([
+  'https://fullbloomcannabis.com/',
+  'https://thehigherclass420.com/',
   'https://cityofbelfast.org/m/newsflash/home/detail/1627',
   'https://www.remainehumblefarms.com/visit-us/',
   'https://legislature.maine.gov/statutes/28-B/title28-Bsec703-A.html',
   'https://canuvo.org/about-us',
+]);
+
+// Map moved sources without changing the historical correction entries.
+const sourceLocations = new Map([
+  ['https://www.legis.maine.gov/legis/statutes/28-B/title28-Bsec701.html', 'https://legislature.maine.gov/statutes/28-B/title28-Bsec701.html'],
+  ['https://www.raymondmaine.org/', 'https://www.raymondmaine.gov/'],
 ]);
 
 const breadcrumbs = [
@@ -81,7 +89,6 @@ const correctionListJsonLd = {
   "@type": "ItemList",
   "name": "Maine Dispensary Guide — Editorial Corrections Log",
   "url": "https://mainedispensaryguide.com/about/corrections",
-  "dateModified": today,
   "numberOfItems": corrections.length,
   "itemListElement": corrections.map((c, idx) => ({
     "@type": "CorrectionComment",
@@ -729,7 +736,7 @@ const correctionListJsonLd = {
                   {unavailableSources.has(src.url) ? (
                     <span>{src.label} (original link unavailable)</span>
                   ) : (
-                    <a href={src.url} rel="noopener noreferrer">{src.label}</a>
+                    <a href={sourceLocations.get(src.url) ?? src.url} rel="noopener noreferrer">{src.label}</a>
                   )}
                   {src.note && <span class="fn-note">{src.note}</span>}
                   {' '}
@@ -751,7 +758,7 @@ const correctionListJsonLd = {
                 {unavailableSources.has(src.url) ? (
                     <span id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined}>{src.label} (original link unavailable)</span>
                   ) : (
-                    <a id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined} href={src.url} rel="noopener noreferrer">{src.label}</a>
+                    <a id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined} href={sourceLocations.get(src.url) ?? src.url} rel="noopener noreferrer">{src.label}</a>
                   )}
               </span>
             ))}

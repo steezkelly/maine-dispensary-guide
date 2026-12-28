@@ -3,14 +3,13 @@ import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Callout from '../../components/Callout.astro';
 import Faq from '../../components/Faq.astro';
-import canonicalOverrides from '../../data/canonical-overrides.json';
 
 const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-06-05",
-  modifiedDate: "2026-12-10",
+  modifiedDate: "2026-12-28",
   section: "Consumer Guide"
 };
 const topics = ["acadia", "tourism", "bar-harbor"];
@@ -49,7 +48,7 @@ const faqItems = [
   heroImage="/images/heroes/recreational-cannabis-near-acadia.jpg"
   article={article}
   topics={topics}
-  canonicalOverride={canonicalOverrides["blog/recreational-cannabis-near-acadia"].target}
+
 >
   <style>
     :global(body:has(#acadia-cannabis-guide) .guide-sidebar .author-badge) { display: none; }
@@ -69,7 +68,7 @@ const faqItems = [
       <h1>Cannabis in Acadia National Park</h1>
       <div class="byline">
         <p>By <a href="/about/authors#eliot-nash">Eliot Nash</a>, Market &amp; Real Estate Analyst.</p>
-        <p><strong>Updated <time datetime={article.modifiedDate}>December 10, 2026</time></strong> · Originally published <time datetime={article.publishDate}>June 5, 2026</time></p>
+        <p><strong>Updated <time datetime={article.modifiedDate}>December 28, 2026</time></strong> · Originally published <time datetime={article.publishDate}>June 5, 2026</time></p>
       </div>
     </header>
 
@@ -89,7 +88,11 @@ const faqItems = [
       <h2>Check where the park begins</h2>
       <p>Mount Desert Island and Acadia are not the same place. The <a href={sources.maps}>official Acadia maps</a> show park areas around Mount Desert Island, Schoodic Peninsula and Isle au Haut. The park also describes <a href={sources.lands}>private inholdings and conservation lands</a>. Don’t assume a town address, trailhead name, or drive along the coast tells you whether you’re on park land. Check the map for your destination before heading out.</p>
       <p>Plan to enter the park without dispensary cannabis, even if you’re only driving through or stopping in a parking area. The park’s restriction is about possession as well as use.</p>
-    </section>
+
+    <h3>What if your lodging address says Bar Harbor?</h3>
+    <p>A postal address cannot tell you where a trail, parking area or scenic drive crosses the park boundary. Check each stop on the <a href="https://www.nps.gov/acad/planyourvisit/maps.htm">National Park Service maps</a>. The <a href="https://www.nps.gov/acad/planyourvisit/park-rules-and-regulations.htm">park rule</a> covers possession as well as use. Leaving a sealed package in a car that enters Acadia does not avoid the possession issue.</p>
+    <p>For municipal records outside the park, use the <a href="/guides/bar-harbor-dispensary-guide">Bar Harbor and Mount Desert Island guide</a>. It separates state license locations from search results for the wider island.</p>
+  </section>
 
     <section id="outside-the-park">
       <h2>Maine rules outside the park</h2>
