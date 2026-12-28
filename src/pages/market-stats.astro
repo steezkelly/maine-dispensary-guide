@@ -11,7 +11,7 @@ import { getSiteStats } from '../lib/site-stats';
 
 const article = {
   author: 'Eliot Nash', authorId: 'eliot-nash', publishDate: '2026-01-05',
-  modifiedDate: '2026-12-14', section: 'Market Data'
+  modifiedDate: '2026-12-28', section: 'Market Data'
 };
 
 const siteStats = getSiteStats();
@@ -511,8 +511,8 @@ Source page: https://mainedispensaryguide.com/market-stats`;
   <div class="article-header">
     <h1>Maine Cannabis Market Stats</h1>
     <p class="subtitle">Multi-year data on sales, establishments, county concentration, products, and tax revenue — for journalists, operators, researchers, and municipal officials.</p>
-    <p class="last-updated">Updated <time datetime={article.modifiedDate}>December 14, 2026</time></p>
-    <p class="last-updated">Annual sales: calendar year 2025 · Preliminary 2026 sales: January–June · Latest license export reviewed here: October 31, 2026.</p>
+    <p class="last-updated">Updated <time datetime={article.modifiedDate}>December 28, 2026</time></p>
+    <p class="last-updated">Annual sales: calendar year 2025 · Preliminary 2026 sales: January–June · <a href="#november-licenses">November 30, 2026 licenses</a> · 183 active adult-use Store IDs.</p>
   </div>
 
   <p class="answer-capsule">
@@ -675,8 +675,12 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       <li><strong>The launch ramp (2021) added $77.6M</strong> in year-one sales — a 19x jump off the $4.35M partial-year 2020 base. This is the period when supply, consumer awareness, and store count were all ramping together.</li>
       <li><strong>Growth years (2022–2024) added $161.9M</strong> in cumulative incremental sales — roughly $54M of growth per year, driven by new store openings and price normalization.</li>
       <li><strong>2025:</strong> Sales increased by about $2.5M from 2024. The annual average price dropped from $7.24 to $6.62 per gram. Transactions count sales events, not units of cannabis.</li>
-      <li><strong>H1 2026:</strong> $119.95M, 2.44M transactions and $6.10 per gram are preliminary January–June figures. Compare with the same months in the <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP retail sales series</a>, not a full prior year.</li>
+      <li><strong>H1 2026:</strong> $119.95M, 2.44M transactions and $6.10 per gram are preliminary January–June figures. Compare with the same months in the <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP retail sales series</a>, not a full prior year.</li>
     </ul>
+
+    <h3>What did a transaction average?</h3>
+    <p>Dividing the rounded sales totals above by the number of transactions gives about $50.91 per transaction for 2025 and $49.16 for January through June 2026. A transaction can include several products, and a customer can generate many transactions. These figures cannot tell us what an individual spent over a year.</p>
+    <p>To test a store budget, suppose a shop needs $50,000 in monthly sales before sales tax. At $49.16 per transaction, it needs about 1,017 transactions over 30 days, or 34 per day. At $40 it needs 1,250, about 42 per day. Use local receipts to replace the statewide assumption. See the <a href="/guides/maine-dispensary-costs">startup budget and break-even example</a> for the costs behind that target.</p>
   </section>
 
   <section id="establishments">
@@ -709,6 +713,21 @@ Source page: https://mainedispensaryguide.com/market-stats`;
     <p class="stat-source">
       Source: <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=8">OCP 2025 Adult Use Annual Report, Figures 3–5</a>. Active retail licenses rose from 169 to 180 in this comparison. Active licensing does not prove an outlet is open and selling.
     </p>
+
+    <h3 id="november-licenses">How many active licenses did Maine have in November 2026?</h3>
+    <p>Maine had <strong>338 active adult-use licenses on November 30</strong>, including 183 Store licenses. The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_31_Oct_2026.csv">October 31 export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30 export</a> include contacts. To reproduce the comparison, filter LICENSE_STATUS to Active in each CSV, keep one row per LICENSE and group by LICENSE_CATEGORY.</p>
+    <table class="year-table">
+      <caption>Distinct active adult-use license IDs by category, 2026</caption>
+      <thead><tr><th scope="col">Category</th><th scope="col">Oct 31</th><th scope="col">Nov 30</th><th scope="col">Change</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Store</th><td>185</td><td>183</td><td>−2</td></tr>
+        <tr><th scope="row">Manufacturing</th><td>81</td><td>79</td><td>−2</td></tr>
+        <tr><th scope="row">Cultivation</th><td>74</td><td>73</td><td>−1</td></tr>
+        <tr><th scope="row">Testing</th><td>3</td><td>3</td><td>0</td></tr>
+        <tr><th scope="row">Total</th><td>343</td><td>338</td><td>−5</td></tr>
+      </tbody>
+    </table>
+    <p>Comparing the Store IDs shows why the net change can be misleading. Both lists contain 180 of the same IDs. Three appear only in November (AMS1329, AMS1803, AMS1814) and five only in October (AMS559, AMS593, AMS1027, AMS1328 and AMS1507). The files alone cannot establish when a shop opened, why a license left the active list or whether the same address continued trading under a different ID.</p>
   </section>
 
   <section id="medical-program">
@@ -763,6 +782,15 @@ Source page: https://mainedispensaryguide.com/market-stats`;
 
   <section id="regional">
     <h2>Regional &amp; County Breakdown</h2>
+    <h3>Where were the 183 active Store licenses?</h3>
+    <p>In the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 OCP file</a>, Cumberland had 49 and York had 29. Together that is 78 of 183, or 42.6%. One license has no county listed. It stays in the statewide denominator.</p>
+    <ul>
+      <li>Androscoggin had 23, Kennebec 18, Penobscot 17, Oxford 10, Knox seven and Lincoln five.</li>
+      <li>Franklin, Piscataquis, Sagadahoc and Washington each had four.</li>
+      <li>Aroostook, Hancock, Somerset and Waldo each had two.</li>
+    </ul>
+    <p>Against the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_31_Oct_2026.csv">October export</a>, Androscoggin gained one active Store ID while Kennebec, Penobscot and Somerset each lost one on net. A county’s share of licenses cannot tell you its share of sales. To compare revenue per store, you would need sales and operating locations for the same period.</p>
+    <h3>Historical sales and the June model</h3>
 
     <p>In its October 2025 presentation, <a href={nhSources.ocpCounties}>Maine’s Office of Cannabis Policy (OCP)</a> reported that York and Cumberland counties accounted for 59% of recorded adult-use sales in 2024. OCP also found <a href={nhSources.ocpBorder}>an association</a> between proximity to New Hampshire and higher adult-use sales per adult resident. The modeled county sales below describe where stores recorded sales, not where customers lived.</p>
 
@@ -948,13 +976,13 @@ Source page: https://mainedispensaryguide.com/market-stats`;
     <p>The <a href="https://www1.maine.gov/dafs/ocp/resources/annual-reports">OCP annual report</a> puts 2025 growth at about 1%. The first-half 2026 figures shown here are not a projection or evidence that retailers absorbed the change in sales tax.</p>
 
     <h3>2. Compare like-for-like retail license snapshots</h3>
-    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_31_Oct_2026.csv">OCP October 31, 2026 export (CSV)</a> contains 185 distinct license numbers with status Active and type Store. Multiple rows may belong to the same license. This is a count of licenses, not storefronts, operators, openings, or closures. It should not be compared directly with the separately defined July storefront figure.</p>
+    <p>The <a href="#november-licenses">October and November exports</a> show a net decline of two active Store IDs. Both months show 27 in <a href="/blog/portland-maine-cannabis-rules-2026">Portland</a> and 12 in <a href="/guides/south-portland-dispensary-guide">South Portland</a>. A stable count can still hide changes in which licenses are active. Keep the July storefront count separate because it measures a different unit.</p>
 
     <h3>3. The Jan 1, 2026 tax restructure cuts two ways</h3>
     <p>The 14% retail sales tax and the $223-per-pound flower excise apply to different transactions. The statutory changes alone do not establish realized shelf prices or margins. See the <a href="/guides/maine-cannabis-2026-operator-cost-update">operator cost guide</a> for an illustrative comparison.</p>
 
     <h3>4. April 2026: testing-reform relief</h3>
-    <p>P.L. 2025, ch. 764 (emergency effective April 19, 2026) eliminates mandatory contaminant testing for adult-use edible products manufactured from concentrate that has already passed the required contaminant panel. Edibles still require THC-potency, cannabinoid-content, and homogeneity testing. This is a meaningful manufacturing-friction reduction for processors in the edibles-and-beverages category — a segment BDSA projects at +14.6% CAGR nationally through 2031.</p>
+    <p><a href="https://legislature.maine.gov/doc/12551#page=10">P.L. 2025, ch. 764</a> (emergency effective April 19, 2026) eliminates mandatory contaminant testing for adult-use edible products manufactured from concentrate that has already passed the required contaminant panel. Edibles still require THC-potency, cannabinoid-content, and homogeneity testing. The effect on a manufacturer’s costs depends on which tests the finished product would otherwise have needed.</p>
 
     <h3>5. The medical program is the structural counterweight</h3>
     <p>The <a href="https://www.legislature.maine.gov/doc/12333#page=12">medical annual report</a> shows 90 dispensary registrations in 2025 versus 70 in 2024. It also reports 5,291 registered employees in 2025 versus 4,358 in 2024. Those series are separate from printed certifications and do not explain what drove changes in registrations.</p>
@@ -966,7 +994,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
   <section id="national-context">
     <h2>National &amp; Federal Context — How Maine Compares</h2>
 
-    <p>Maine's $246.4M adult-use market is meaningful in-state but small in the national picture. This section places Maine in the broader US context: market size, jobs, tax burden, federal regulatory status, retail pricing benchmarks, and where Maine sits relative to New England + comparable legal states. Every figure here cites a primary federal or trade-press source; the source pack at <a href="https://github.com/mainedispensaryguide/docs/tree/main/research/market-stats-national-source-pack-2026-07-09.md" rel="noopener">docs/research/market-stats-national-source-pack-2026-07-09.md</a> carries the full citation trail and 5 documented caveats (Statista paywall, FBI UCR floor effect, DEA scheduling three-tier split, NSDUH 2021+ multimode break, Headset 12-market extrapolation).</p>
+    <p>Maine’s $246.4 million figure covers 2025 adult-use retail sales. The national figures below include forecasts, labor estimates and survey responses across different markets. Dividing Maine’s sales by the 2026 U.S. forecast would mix years and definitions. The price sample covers 12 markets, and the federal survey changed collection methods in 2021.</p>
 
     <div class="headline-grid">
       <div class="headline-card">
@@ -1079,7 +1107,7 @@ Source page: https://mainedispensaryguide.com/market-stats`;
     <h3>How to compare state taxes</h3>
     <p>Maine’s <a href="https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">14% adult-use retail sales tax</a> and <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">cultivation excise</a> use different bases. They are not a combined percentage. To compare states, check the retail rate, any additional local taxes, and who pays a separate excise. Compare the same transaction and date rather than ranking unlike rates.</p>
     <h3>Federal scheduling: what the April rule changed</h3>
-    <p>The <a href="https://www.federalregister.gov/d/2026-08176">April 28, 2026 final rule</a> moved covered FDA-approved and qualifying state-medical marijuana products to Schedule III. This was not blanket adult-use rescheduling, and a Maine credential does not establish federal registration or that a specific business qualifies for a deduction. See <a href="https://www.dea.gov/NPRM2026">DEA’s separate broader proceeding</a> for later developments.</p>
+    <p>The <a href="https://www.federalregister.gov/d/2026-08176">April 28, 2026 final rule</a> moved covered FDA-approved and qualifying state-medical marijuana products to Schedule III. This was not blanket adult-use rescheduling, and a Maine credential does not establish federal registration or that a specific business qualifies for a deduction. In the broader proceeding, the <a href="https://www.dea.gov/sites/default/files/2026-12/Proposed%20Marijuana%20Rescheduling_RD.pdf">December 18 recommended decision</a> found the government had not met its burden for the proposed change. The recommendation does not itself change the schedule. Check the <a href="https://www.dea.gov/marijuana-rescheduling-regulatory-actions">DEA regulatory actions</a> for a final order before changing a forecast. For businesses with medical and adult-use operations, review <a href="https://www.irs.gov/pub/irs-drop/n-27-06.pdf">IRS Notice 2027-6, §3.04</a> with a tax adviser before assuming both activities receive the same treatment.</p>
 
     <h3>Federal marijuana arrests — the post-legalization trend</h3>
     <table class="year-table" aria-label="U.S. federal marijuana arrests 2007 to 2023">
@@ -1153,17 +1181,16 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       { title: "OCP Adult Use Cannabis Program 2025 Annual Report", url: "https://www1.maine.gov/dafs/ocp/resources/annual-reports", sourceId: "ocp-au-annual-report-2025", note: "28-B M.R.S. §113 — primary source for Maine adult-use retail sales, store count, transactions, average price." },
       { title: "OCP Medical Use of Cannabis Program 2025 Annual Report", url: "https://legislature.maine.gov/doc/12333", note: "22 M.R.S. §2430-N — primary source for Maine medical patient, provider, caregiver data." },
       { title: "Maine Revenue Services (MRS) Adult-Use Cannabis Taxable Sales", url: "https://www1.maine.gov/revenue/" },
-      { title: "SAMHSA NSDUH 2024 (HHS Pub PEP25-07-007)", url: "https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health", note: "U.S. cannabis demand baseline." },
-      { title: "NCSL State Medical Cannabis Laws + Adult-Use Cannabis Laws", url: "https://www.ncsl.org/civil-and-criminal-justice/state-medical-cannabis-laws", note: "State-law tracker." },
+      { title: "SAMHSA NSDUH 2024 (HHS Pub PEP25-07-007)", url: "https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf", note: "U.S. cannabis demand baseline." },
+      { title: "NCSL State Medical Cannabis Laws + Adult-Use Cannabis Laws", url: "https://www.ncsl.org/health/state-medical-cannabis-laws", note: "State-law tracker." },
       { title: "DEA Marijuana Rescheduling page", url: "https://www.dea.gov/drug-information/drug-scheduling", note: "Federal status of cannabis." },
-      { title: "Federal Register: 91 FR 22777 (DEA rescheduling NPRM)", url: "https://www.federalregister.gov/documents/2026/05/29/" },
+      { title: "DEA broader scheduling proceeding", url: "https://www.dea.gov/NPRM2026" },
       { title: "Federal Register: 91 FR 22714 (final rule, April 28, 2026)", url: "https://www.federalregister.gov/d/2026-08176" },
-      { title: "Whitney Economics federal-tax-impact brief (April 9, 2026)", url: "https://www.cannabisbusinesstimes.com/" },
-      { title: "Vangst 2025 Jobs Report", url: "https://www.vangst.com/" },
+      { title: "Whitney Economics federal-tax-impact brief (April 9, 2026)", url: "https://www.cannabisbusinesstimes.com/cannabis-rescheduling/news/15821878/whitney-economics-refreshes-analysis-of-federal-tax-impact-on-legal-cannabis-operators" },
+      { title: "Vangst 2025 Jobs Report", url: "https://5711383.fs1.hubspotusercontent-na1.net/hubfs/5711383/Jobs%20Report%20-%202025/VangstJobsReport2025-FINAL02%20%282%29.pdf" },
       { title: "Headset June 2026 retail POS data (12-market panel)", url: "https://headset.io/" },
       { title: "BDSA 2026 State of the Cannabis Industry", url: "https://bdsa.com/" },
-      { title: "Flowhub 2026 Cannabis Industry Statistics", url: "https://www.flowhub.com/cannabis-industry-statistics" },
-      { title: "Statista cannabis market outlook (paywalled)", url: "https://www.statista.com/outlook/io-mo/cannabis/united-states" },
+      { title: "Flowhub 2026 Cannabis Industry Statistics (includes Statista projections)", url: "https://www.flowhub.com/cannabis-industry-statistics" },
       { title: "NORML FBI Crime Data Explorer analysis (Sept 25, 2024)", url: "https://norml.org/marijuana/fact-sheets/" },
       { title: "Maine Opt-In Tracker (MDG)", url: "/guides/maine-cannabis-opt-in-tracker" },
     ]}

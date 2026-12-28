@@ -7,7 +7,7 @@ const article = {
   author: "Margaret Finch",
   authorTitle: "Finance & Taxation Analyst",
   authorId: "margaret-finch",
-  modifiedDate: "2026-12-14",
+  modifiedDate: "2026-12-28",
   reviewer: { name: "Calvin Waters", jobTitle: "Licensing & Compliance Analyst", id: "calvin-waters" },
   publishDate: "2026-01-14",
   section: "Business Essentials"
@@ -72,7 +72,7 @@ const costsFaqs = [
   <header class="article-header">
     <h1>How Much Does It Cost to Open a Dispensary in Maine?</h1>
     <p class="subtitle">Start with the fees you can verify. Quote everything else for your specific site.</p>
-    <p>Updated <time datetime={article.modifiedDate}>December 14, 2026</time></p>
+    <p>Updated <time datetime={article.modifiedDate}>December 28, 2026</time></p>
   </header>
   <nav aria-label="On this page"><h2>On this page</h2><ul>
     <li><a href="#fees">State and local fees</a></li><li><a href="#quotes">What to quote</a></li>
@@ -92,12 +92,28 @@ const costsFaqs = [
       <li><strong>Operating cash:</strong> Quote insurance and banking where available. Budget inventory deposits, payroll and training before the first sale, ongoing inventory purchases, and replenishment during slower months.</li>
       <li><strong>Taxes:</strong> <a href="https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">Maine Revenue Services</a> lists a 14% adult-use retail sales tax. Keep tax collected separate from operating sales in your model, and have qualified tax help review the assumptions.</li>
     </ul>
+
+    <h3>What will a week of coverage cost?</h3>
+    <p>Build the schedule in paid hours. Two people covering ten hours a day for seven days takes 140 staff-hours before opening tasks, closing, break relief or training. At an assumed $20 per hour that is $2,800 in straight-time wages per week. Add payroll taxes, benefits, overtime where applicable and the cost of covering absences.</p>
+    <p>For a January 2027 opening, <a href="https://www1.maine.gov/labor/labor_laws/minimumwagefaq/">Maine Labor lists a $15.70 hourly minimum</a> beginning January 1. Check the local rate for the worksite as well. <a href="https://www.portlandmaine.gov/minimum-wage">Portland lists $17.75</a> for covered work in 2027.</p>
   </section>
   <section id="runway">
     <h2>Run the numbers using your quotes</h2>
     <p><strong>Opening cash:</strong> Add quoted one-time costs, inventory, and cash expected to be spent before opening. Separately model the biggest cash shortfall after opening; avoid counting the same inventory or expenses in both lines.</p>
     <p><strong>Illustration only:</strong> If a delay adds two months at $8,000 in unavoidable monthly pre-opening bills, it adds $16,000 to the cash requirement. If fixed costs after opening are $20,000 monthly and 40 cents of each sales dollar remains after variable costs, the simple operating break-even is $50,000 in monthly sales before sales tax. Recovering startup capital and paying debt or income taxes are separate questions.</p>
     <p>Test a later opening and weaker sales rather than assuming a typical Maine profit margin or break-even date. The <a href="/guides/maine-cannabis-market">Market Analysis</a> explains why statewide totals do not predict an individual store’s revenue.</p>
+
+    <h3>Worked example for one rented storefront</h3>
+    <p>These are invented figures for testing a budget. Replace each with a written quote or a payment schedule. Assume the landlord delivers a usable shell and the operator pays for the interior work.</p>
+    <ul>
+    <li><strong>$2,750 in state store fees</strong> using the OCP amounts above for one application and the first annual license.</li>
+    <li><strong>$7,250 for other approvals and professional help</strong> including local applications, design and legal review. Ask which fees are payable again if plans change.</li>
+    <li><strong>$12,000 security deposit</strong> tied up until the lease allows its return. Keep this separate from rent.</li>
+    <li><strong>$68,000 for improvements and equipment</strong> including contractor labor, security, counters and checkout hardware. Check who pays for electrical upgrades.</li>
+    <li><strong>$30,000 for initial stock</strong> due on delivery and <strong>$16,000 for two planned months</strong> of rent, payroll and other bills before opening.</li>
+    </ul>
+    <p>That takes <strong>$136,000 through opening</strong>. Suppose cash paid after opening exceeds collections by $9,000 in month one and $4,000 in month two, then collections cover bills. Include replacement inventory in those outflows and exclude sales tax held for remittance from available cash. The peak funding need reaches $149,000 before any contingency.</p>
+    <p>The two extra months in the delay example bring that to <strong>$165,000</strong>. If the contractor also needs $10,000 more, the total rises to $175,000. Put deposits, contractor draws and loan releases on actual dates. A reimbursement due after inspection leaves you funding the invoice in the meantime.</p>
   </section>
   <section id="cost-faq"><h2>Common questions</h2><Faq faqs={costsFaqs} /></section>
   <p class="disclaimer">Information only, not legal, financial or tax advice. Confirm current site requirements and get written quotes before making commitments.</p>
