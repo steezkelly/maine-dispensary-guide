@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
-const article = { publishDate: "2026-07-03", modifiedDate: "2026-12-16",
+const article = { publishDate: "2026-07-03", modifiedDate: "2026-12-28",
   author: "Calvin Waters",
   authorId: "calvin-waters",
   reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" },
@@ -20,20 +20,37 @@ const faqs = [
 ---
 <Layout title="Maine Cannabis POS Comparison" description="Compare vendors on what they can show for Maine, what they quote in writing, and what happens if you leave." heroImage="/images/heroes/maine-dispensary-pos.jpg" article={article} topics={topics}>
 <article>
-<header><h1>Maine Cannabis POS Comparison</h1><p>Compare vendors on what they can show for Maine, what they quote in writing, and what happens if you leave.</p><p class="review-date">Updated <time datetime="2026-12-16">December 16, 2026</time></p></header>
+<header><h1>Maine Cannabis POS Comparison</h1><p>Compare vendors on what they can show for Maine, what they quote in writing, and what happens if you leave.</p><p class="review-date">Updated <time datetime="2026-12-28">December 28, 2026</time></p></header>
 <nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#shortlist">Shortlist evidence, not rankings</a></li><li><a href="#written-quote">Get comparable written quotes</a></li><li><a href="#decision">Let the demo break a tie</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
 <section id="shortlist"><h2>Shortlist evidence, not rankings</h2>
 <p>Use <a href="https://www.metrc.com/validated-integrators/">Metrc’s validated-integrator directory</a> to check the Maine listing for the exact vendor and product. <a href="https://www.metrc.com/maine-integration-and-api/">Metrc’s Maine API page</a> describes vendor validation; a listing is not a feature-by-feature guarantee or an endorsement. Ask for a live demonstration of your workflows before committing.</p>
 <ul><li><span id="ref-1" aria-hidden="true"></span><span id="ref-2" aria-hidden="true"></span><span id="ref-3" aria-hidden="true"></span><span id="ref-4" aria-hidden="true"></span><strong>Flowhub:</strong> Its <a href="https://servd.flowhub.com/partners">partnership directory</a> lists Metrc. Ask for the specific Maine product, integration status and handling of failed receipts.</li><li><span id="ref-5" aria-hidden="true"></span><span id="ref-6" aria-hidden="true"></span><span id="ref-7" aria-hidden="true"></span><strong>Dutchie:</strong> <a href="https://www.metrc.com/retailid/retail-id-resource-center/">Metrc’s Retail ID resource center</a> lists Dutchie for Retail ID; that is not confirmation of a specific Maine POS plan. Ask what the Maine POS plan includes versus separate e-commerce services.</li><li><span id="ref-8" aria-hidden="true"></span><span id="ref-9" aria-hidden="true"></span><strong>Cova:</strong> Its <a href="https://www.covasoftware.com/pos/maine">Maine product page</a> describes two-way Metrc sync. Ask which operations sync in both directions and demonstrate a failed submission.</li></ul><p><span id="ref-10" aria-hidden="true"></span><span id="ref-11" aria-hidden="true"></span><span id="ref-12" aria-hidden="true"></span><span id="ref-13" aria-hidden="true"></span><span id="ref-14" aria-hidden="true"></span><span id="ref-15" aria-hidden="true"></span><span id="ref-16" aria-hidden="true"></span><span id="ref-17" aria-hidden="true"></span><span id="ref-18" aria-hidden="true"></span><span id="ref-19" aria-hidden="true"></span><span id="ref-20" aria-hidden="true"></span>Earlier references at these positions included historical vendor, ratings and referral information. We no longer use those references to estimate current pricing or Maine support. Use the directory and written confirmation for any vendor not profiled here.</p>
 
-</section>
+
+    <h3>What should each vendor show?</h3>
+    <ul>
+    <li><strong>Flowhub.</strong> Ask the demonstrator to locate one rejected receipt in a full day of transactions. Have a shift lead explain what failed and who has permission to retry it.</li>
+    <li><strong>Dutchie.</strong> Place a test order online, change the quantity at pickup and cancel the remaining item. Check when the reserved inventory becomes available again and which module records the change.</li>
+    <li><strong>Cova.</strong> Start with a received manifest and trace one package through import and checkout. Ask which fields came from Metrc and which a staff member had to enter.</li>
+    </ul>
+    <p>Run all three exercises with every finalist in a training environment. Save the exact plan name, required add-ons and a sample export alongside the quote. Treat a feature that only appears on a roadmap as unavailable for opening day.</p>
+  </section>
 <section id="written-quote"><h2>Get comparable written quotes</h2>
 <ul><li>Ask each vendor to quote the same stores, lanes, hardware, onboarding and support hours.</li><li>List payments and online ordering separately, including any mandatory add-ons and per-transaction charges.</li><li>Request the renewal price, contract length and cancellation terms. Ask which data you can export without a support ticket.</li><li>Keep the vendor price separate from state tracking expenses; see the <a href="/guides/maine-metrc-compliance-guide">Metrc fee note</a>.</li></ul>
-</section>
+
+    <h3>When the cheaper monthly plan costs more</h3>
+    <p>Suppose two fictional quotes cover the same two lanes and identical hardware. Plan A costs $300 a month plus $2,400 to set up. Plan B costs $425 a month plus $600 to set up. Assume no annual increase or transaction fee.</p>
+    <ul><li><strong>After 12 months</strong> A costs $6,000 and B costs $5,700.</li><li><strong>After 24 months</strong> A costs $9,600 and B costs $10,800.</li></ul>
+    <p>A saves $125 a month but starts $1,800 behind. It pulls ahead in month 15. If only A adds a five-cent fee on 3,000 monthly transactions, that adds $150 per month and wipes out the monthly saving. Use the chargeable transaction definition in the contract, including how refunds and voids are treated.</p>
+  </section>
 <section id="decision"><h2>Let the demo break a tie</h2>
 <p>Have each finalist walk through the same sample checkout, rejected receipt and export. Record what was shown, what is promised for later and what is not supported. Use the <a href="/guides/maine-dispensary-pos">Maine POS checkout and cutover checklist</a> for test cases. A lower quote is less useful if staff cannot tell whether the state has accepted the sale.</p>
 
-</section>
+
+    <h3>Switching a live store</h3>
+    <p>Before giving notice, export a day containing a return, discount and split payment. Rebuild the closing totals from that file. Check that the new system can preserve the identifiers needed to investigate an old sale. Get a written price for read-only access if historical receipts stay behind.</p>
+    <p>Choose who stops entries in the old register, who checks pending submissions and who signs off on opening balances. Reconcile physical quantities by package before enabling new sales. If the totals disagree, pause the switch and resolve the exceptions. Keep one system responsible for submitting each sale. The <a href="/guides/maine-metrc-compliance-guide">Metrc guide</a> walks through a timeout where retrying could duplicate a receipt.</p>
+  </section>
 <section id="questions"><h2>Common questions</h2><Faq faqs={faqs} /></section>
 <p class="source-note">This guide is informational. See our <a href="/about/authors">editorial bylines</a> and <a href="/about/corrections#maine-inventory-metrc-and-pos-records">corrections note</a>.</p>
 <AutoRelated currentPath="/guides/maine-cannabis-pos-comparison" currentTopics={['operations']} section="Operations & Technology" limit={6} />
