@@ -5,7 +5,7 @@ import Faq from '../../components/Faq.astro';
 
 const article = {
   author: 'Eliot Nash', authorId: 'eliot-nash', authorTitle: 'Market & Real Estate Analyst',
-  publishDate: '2026-05-13', modifiedDate: '2026-12-27', section: 'City Guides'
+  publishDate: '2026-05-13', modifiedDate: '2026-12-28', section: 'City Guides'
 };
 const topics = ['city', 'market'];
 const adultRoster = 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search';
@@ -25,7 +25,7 @@ const faqs = [
     <header class="article-header">
       <h1>Fryeburg, Maine Cannabis Guide</h1>
       <p class="subtitle">Adult-use and medical listings along the New Hampshire border</p>
-      <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 27, 2026</time></p>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 28, 2026</time></p>
     </header>
 
     <p>The <a href={snapshot}>Maine Office of Cannabis Policy’s November 30, 2026 export</a> lists one distinct active adult-use <strong>Store</strong> license in Fryeburg: White Mountain Craft Cannabis at 285 Main Street, license AMS1694. An active state license is not a guarantee that the storefront is open today.</p>
@@ -43,7 +43,11 @@ const faqs = [
       <p>For local authorization, use the <a href="/guides/maine-cannabis-opt-in-tracker">municipal opt-in tracker</a> as a starting point and check the current ordinance and location with the <a href={town}>Town of Fryeburg</a>. Town authorization and an active state business license are separate. The roster is not evidence of town permit terms or the first store to open.</p>
       <h3>Which town record answers your question?</h3>
       <p>If you’re checking a Main Street address, start with the licensed location in the state record. For a question about what the town allows at that address, open <a href="https://www.fryeburgmaine.org/DocumentCenter/View/502/Land-Use-Ordinance">Fryeburg’s land use ordinance</a>. Article 17 has separate entries for adult use (Y) and medical use (Z). Check with the town for amendments and decisions on the specific parcel. A proposed ordinance in an old meeting packet can give a different answer from the adopted text.</p>
-    </section>
+    
+    <h3>Why several listings can point to one store license</h3>
+    <p>In the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November adult-use export</a>, the address to compare is 285 Main Street and the Store identifier is AMS1694. If a directory shows the same address under two names, look up the identifier before treating it as two locations. A brand on a product, a property owner and a licensed retailer can all have different names.</p>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">medical caregiver export</a> separately lists four active retail-town IDs under Fryeburg. That explains why counting every cannabis-related listing produces a different result from counting Store licenses. It leaves open which providers accept new patients. Confirm access directly and keep the state border in mind when planning a return trip.</p>
+  </section>
 
     <section>
       <h2 id="fryeburg-medical" tabindex="-1">Medical records</h2>

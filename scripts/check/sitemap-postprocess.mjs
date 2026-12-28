@@ -83,7 +83,10 @@ export function extractMeta(srcPath) {
   if (!fm) return {};
   const code = fm[1];
   const heroImageMatch = raw.match(/heroImage\s*=\s*["']([^"']+)["']/);
-  const articleMatch = code.match(/article\s*=\s*\{([^}]+)\}/);
+  // Reviewer objects may precede the dates. Some pages pass a literal
+  // article prop instead of declaring a frontmatter variable.
+  const articleMatch = code.match(/\barticle\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}/)
+    ?? raw.slice(fm.index + fm[0].length).match(/\barticle\s*=\s*\{\s*\{((?:[^{}]|\{[^{}]*\})*)\}\s*\}/);
   let lastmod = null, image = null;
   if (articleMatch) {
     const articleBody = articleMatch[1];

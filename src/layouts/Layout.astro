@@ -138,7 +138,17 @@ const heroImageAvifSrcset = `${heroImageMobileAvif} 640w, ${heroImageAvif} ${her
 const heroImageWebpSrcset = `${heroImageMobileWebp} 640w, ${heroImageWebp} ${heroImageDims.w}w`;
 const heroImageJpegSrcset = `${heroImageMobile} 640w, ${heroImage} ${heroImageDims.w}w`;
 const isGuide = Astro.url.pathname.startsWith('/guides/') && Astro.url.pathname !== '/guides';
-const isContent = isGuide || Astro.url.pathname.startsWith('/founders/') || Astro.url.pathname.startsWith('/blog/');
+// Editorial pages outside the usual article directories. Landing pages,
+// forms and tools should not acquire Article markup from a date alone.
+const editorialPaths = [
+  '/market-stats', '/market-pulse-2026', '/report/q3-2026',
+  '/learn/cannabis-events-2026', '/learn/cannabis-events-2027',
+  '/launch-checklist', '/maine-cannabis-brands',
+  '/resources/buy-cannabis-seeds-maine', '/resources/maine-cannabis-education',
+  '/resources/maine-cannabis-official-resources',
+];
+const isContent = isGuide || Astro.url.pathname.startsWith('/founders/') ||
+  Astro.url.pathname.startsWith('/blog/') || editorialPaths.includes(Astro.url.pathname);
 
 // MDG-ANALYTICS-001 Ticket 006 Surface A — derive data-page-type for <body>.
 // Routes the page-type to GA4 event context (Layout.astro:351 already reads
@@ -279,7 +289,7 @@ const breadcrumbListJsonLd = breadcrumbListSchema
       heroImage={heroImage}
       heroImageDims={heroImageDims}
       isHub={isHub}
-      article={article}
+      article={isContent && !noindex ? article : undefined}
       noindex={noindex}
       canonicalUrl={Astro.url}
       canonicalOverride={canonicalOverride}
