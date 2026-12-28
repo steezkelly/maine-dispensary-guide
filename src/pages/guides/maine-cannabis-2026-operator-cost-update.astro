@@ -3,7 +3,7 @@ import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", modifiedDate: "2026-12-14", reviewer: { name: "Calvin Waters", jobTitle: "Licensing & Compliance Analyst", id: "calvin-waters" }, publishDate: "2026-06-07", section: "Compliance & Legal" };
+const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", modifiedDate: "2026-12-28", reviewer: { name: "Calvin Waters", jobTitle: "Licensing & Compliance Analyst", id: "calvin-waters" }, publishDate: "2026-06-07", section: "Compliance & Legal" };
 const topics = ["finance", "compliance", "tax", "operations"];
 const titleText = "Maine Cannabis 2026 Operator Cost Update: Excise & Metrc";
 
@@ -64,7 +64,7 @@ summary:hover { color: var(--color-text); }
   <div class="article-header">
     <h1>Maine Cannabis 2026 Operator Cost Update: Excise Tax Rates &amp; Metrc Contract</h1>
     <p class="subtitle">The January tax change and the two different Metrc price dates.</p>
-    <p class="last-updated">Published June 7, 2026 · Updated <time datetime={article.modifiedDate}>December 14, 2026</time></p>
+    <p class="last-updated">Published June 7, 2026 · Updated <time datetime={article.modifiedDate}>December 28, 2026</time></p>
   </div>
   <nav aria-label="On this page"><h2>On this page</h2><ul>
     <li><a href="#rates">Excise and retail tax</a></li><li><a href="#transfers">Transfers and filing deadlines</a></li>
@@ -82,13 +82,23 @@ summary:hover { color: var(--color-text); }
       <tr><th scope="row">Mature plant</th><td>$35</td><td>$23</td></tr>
       <tr><th scope="row">Seed</th><td>$0.30</td><td>$0.20</td></tr></tbody></table></div>
     <p>For municipal finance, <a href="https://legislature.maine.gov/statutes/36/title36sec1818-2.html">§1818</a> and <a href="https://legislature.maine.gov/statutes/36/title36sec4925-2.html">§4925</a> direct 9% of the respective adult-use sales-tax and excise receipts to the Adult Use Cannabis Public Health and Safety and Municipal Opt-in Fund from January 1, down from 12%. This is not a retailer’s tax rate or a payment to a particular town.</p>
+
+    <h3>Separate the price from the tax collected</h3>
+    <p>Suppose a store records $11,400 in receipts, all from transactions subject to the 14% adult-use rate, with tax included and no other charges. Divide by 1.14 to get $10,000 in sales before tax. The remaining $1,400 is tax collected. Multiplying the full $11,400 by 14% would apply tax to an amount that already includes it.</p>
+    <p>If the report mixes programs or rates, separate the transactions first. Reconcile refunds and discounts against the same period before comparing one month’s sales with another.</p>
   </section>
   <section id="transfers"><h2>Transfers and filing deadlines</h2>
     <p>The official compilation of <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">§4923(7)</a> prints two versions of the cultivation-transfer provision, labeled as conflicting. The version from Chapter 504 includes a nursery exception. Do not assume all nursery transfers are exempt; confirm the treatment of the transaction with Maine Revenue Services before invoicing or filing.</p>
     <p><a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">Section 4923(8)</a> separately addresses adult-use cannabis sent to a manufacturing facility and returned to the original cultivation facility in the same form and weight within 30 days. This is an exemption condition, not extra time to pay. <a href="https://legislature.maine.gov/statutes/36/title36sec4924.html">Section 4924</a> requires a return and payment by the 15th of the following month for the prior month’s liability.</p>
+
+    <h3>What to keep with a transfer</h3>
+    <p>Record the sender and receiver, each license type, the date, the material category, weight or count and the relevant invoice. For a manufacturing return, link the outward transfer to the return record. Compare the original facility, form, weight and dates before relying on subsection 8.</p>
+    <p>For example, a September 28 transfer and an October 17 return would be 19 days apart. The October 15 deadline for September falls before that return. Ask Maine Revenue Services how to handle the open item before the filing date. Do not wait for the return before checking the filing obligation.</p>
   </section>
   <section id="metrc"><h2>May 1 tags; December 3 monthly fee</h2>
     <p>OCP’s <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/An%20Update%20from%20OCP%20on%20Upcoming%20Adult%20Use%20Inventory%20Tracking%20System%20Features%20and%20Price%20Changes.pdf">April 2 notice</a> gave May 1 as the start for tag price changes: package tags rose from $0.25 to $0.26, and individual plant tags from $0.45 to $0.46. The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/OCP%20October%20Update%20on%20New%20Adult%20Use%20Inventory%20Tracking%20Features%20and%20Pricing.pdf">October 22 notice</a> set a different date for the monthly fee: from $40 to $45 on December 3, alongside expanded lab-test batches. <a href="https://www.metrc.com/wp-content/uploads/2026/10/ME-IB-71-Monthly-Support-Fees-Update.pdf">Metrc Bulletin 71</a> confirms the December fee date.</p>
+
+    <p>Check recurring charges against the billing date and tag charges against the order record. For a hypothetical order of 800 package tags and 200 plant tags at the new prices, the two lines are $208 and $92. At the former prices they were $200 and $90. The increase for that order is $10 before any other charges.</p>
   </section>
   <section id="example"><h2>Worked example: Keep each cost on its own line</h2>
     <ul>
@@ -97,6 +107,10 @@ summary:hover { color: var(--color-text); }
       <li>One monthly fee at $45 instead of $40 adds $60 over a full 12-month period at the new price, not $60 for all of 2026. Estimate tag costs separately from quantities actually ordered.</li>
     </ul>
     <p>The <a href="https://www.federalregister.gov/d/2026-08176">April 28, 2026 federal rule</a> covers qualifying medical marijuana products. It does not change these Maine adult-use costs or tell a business what it can deduct federally.</p>
+
+    <h3>How much changed for the same activity?</h3>
+    <p>For an illustration, assume one business has 12 monthly charges in 2026, eleven at $40 and one at $45. The total is $485, up $5 from twelve charges at the old rate. Add the $10 difference from the single tag order above and those two costs rose $15. The actual difference depends on billing dates and order quantities.</p>
+    <p>Keep that comparison separate from the $11,200 flower excise example. A store paying software fees might never owe the cultivation tax in that example. For a business with several licenses, assign every line to the entity that owes it before combining the budgets.</p>
   </section>
   <Faq items={faqItems} />
   <p class="disclaimer">For information only, not legal, tax or financial advice. Check current requirements with Maine Revenue Services or OCP and use your own invoices when budgeting.</p>

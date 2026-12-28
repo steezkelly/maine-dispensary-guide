@@ -4,7 +4,7 @@ import AutoRelated from '../../components/AutoRelated.astro';
 import Faq from '../../components/Faq.astro';
 import authors from '../../data/authors.json';
 const complianceReviewer = authors.find(a => a.id === 'calvin-waters');
-const article = { author: "Margaret Finch", authorId: "margaret-finch", authorTitle: "Finance & Taxation Analyst", publishDate: "2026-04-20", modifiedDate: "2026-12-16", section: "Policy & Legislation",
+const article = { author: "Margaret Finch", authorId: "margaret-finch", authorTitle: "Finance & Taxation Analyst", publishDate: "2026-04-20", modifiedDate: "2026-12-28", section: "Policy & Legislation",
   reviewer: complianceReviewer ? {
     name: complianceReviewer.name,
     jobTitle: complianceReviewer.role,
@@ -13,7 +13,7 @@ const article = { author: "Margaret Finch", authorId: "margaret-finch", authorTi
 };
 const topics = ["policy", "legislation", "psychedelics"];
 const tags = ["policy-watch"];
-const ldJson = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ibogaine Research After the 2026 Federal Executive Order", "description": "What the FDA’s ibogaine and noribogaine actions mean, and what they do not establish for patients in Maine.", "datePublished": "2026-04-20", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Maine Dispensary Guide Editorial Team"}, "publisher": {"@type": "Organization", "name": "Maine Dispensary Guide", "logo": {"@type": "ImageObject", "url": "https://mainedispensaryguide.com/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mainedispensaryguide.com/blog/ibogaine-federal-executive-order-maine-2026"}, "image": {"@type": "ImageObject", "url": "https://mainedispensaryguide.com/images/heroes/ibogaine-federal-executive-order-maine-2026.jpg"}};
+const ldJson = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ibogaine Research After the 2026 Federal Executive Order", "description": "What the FDA’s ibogaine and noribogaine actions mean, and what they do not establish for patients in Maine.", "datePublished": "2026-04-20", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Maine Dispensary Guide Editorial Team"}, "publisher": {"@type": "Organization", "name": "Maine Dispensary Guide", "logo": {"@type": "ImageObject", "url": "https://mainedispensaryguide.com/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mainedispensaryguide.com/blog/ibogaine-federal-executive-order-maine-2026"}, "image": {"@type": "ImageObject", "url": "https://mainedispensaryguide.com/images/heroes/ibogaine-federal-executive-order-maine-2026.jpg"}};
 const faqs = [
   {
     "question": "Did the $50 million go specifically to ibogaine?",
@@ -24,24 +24,36 @@ const faqs = [
 <Layout title="Ibogaine Research After the 2026 Federal Executive Order" description="What the FDA’s ibogaine and noribogaine actions mean, and what they do not establish for patients in Maine." heroImage="/images/heroes/ibogaine-executive-order-2026.jpg" article={article} topics={topics} tags={tags}>
 <script type="application/ld+json" set:html={JSON.stringify(ldJson)} />
 <article>
-<header><h1>Ibogaine Research After the 2026 Federal Executive Order</h1><p>What the FDA’s ibogaine and noribogaine actions mean, and what they do not establish for patients in Maine.</p><p class="review-date">Updated <time datetime="2026-12-16">December 16, 2026</time></p></header>
+<header><h1>Ibogaine Research After the 2026 Federal Executive Order</h1><p>What the FDA’s ibogaine and noribogaine actions mean, and what they do not establish for patients in Maine.</p><p class="review-date">Updated <time datetime="2026-12-28">December 28, 2026</time></p></header>
 <nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#different">Ibogaine and noribogaine are not interchangeable</a></li><li><a href="#october">What the FDA’s October request was about</a></li><li><a href="#funding">Where the $50 million figure comes from</a></li><li><a href="#access">A research announcement is not a treatment route</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
 <section id="different"><h2>Ibogaine and noribogaine are not interchangeable</h2>
-<p>On April 24, <a href="https://www.fda.gov/news-events/press-announcements/fda-accelerates-action-treatments-serious-mental-illness-following-executive-order">FDA said it allowed a phase I study of noribogaine</a> for alcohol use disorder to proceed. Noribogaine is a derivative of ibogaine. Allowing a particular study is not FDA approval of either compound, nor a finding that either is safe or effective for treatment.</p>
+<p>On April 24, <a href="https://www.fda.gov/news-events/press-announcements/fda-accelerates-action-treatments-serious-mental-illness-following-executive-order">FDA said it allowed an early-phase study of noribogaine</a> for alcohol use disorder to proceed. Noribogaine is a derivative of ibogaine. Allowing a particular study is not FDA approval of either compound, nor a finding that either is safe or effective for treatment.</p>
 
-</section>
+
+    <h3>How to check a trial headline</h3>
+    <p>Write down the substance, condition, study phase and decision described. In the April announcement those entries were noribogaine hydrochloride, alcohol use disorder, early human research and permission for the study to proceed. Changing the headline to “ibogaine approved for addiction” changes both the drug and the decision, and drops the specific condition being investigated.</p>
+    <p>If a story concerns veterans, check the study’s actual enrollment criteria and outcomes. A study involving veterans with one diagnosis cannot establish that a different compound helps everyone with a history of military service.</p>
+  </section>
 <section id="october"><h2>What the FDA’s October request was about</h2>
 <p>On October 5, <a href="https://www.fda.gov/news-events/press-announcements/fda-seeks-public-input-support-ibogaine-research">FDA announced a request for information</a> about the design of early studies of ibogaine products. The <a href="https://www.govinfo.gov/content/pkg/FR-2026-10-06/pdf/2026-20427.pdf">Federal Register notice</a> discusses safety oversight, including potential effects on heart rhythm. An early-study design proposal is not an approved product, dosing advice or proof of patient benefit.</p>
 
-</section>
+
+    <p>The comment period closed November 20, 2026. The questions in the notice concerned who could enroll, where a study would take place, how researchers would monitor cardiac and neurological problems and when they would stop a study for safety. Those are questions about designing research. To assess a claim of benefit, look for results that report how many participants completed follow-up, what comparison group was used and which adverse events occurred.</p>
+  </section>
 <section id="funding"><h2>Where the $50 million figure comes from</h2>
 <p><a href="https://www.whitehouse.gov/presidential-actions/2026/04/accelerating-medical-treatments-for-serious-mental-illness/">Executive Order 14401</a> directs HHS through ARPA-H to designate at least $50 million from existing funds for collaboration with qualifying states on psychedelic drug research and development. The language is broader than ibogaine and does not announce an award to Maine. See the <a href="/blog/trump-psychedelic-executive-order-maine-psilocybin-2026">full federal order explainer</a>.</p>
 
-</section>
+
+    <p>To check a funding claim, look for a separate award naming a recipient, a project and an amount. Even a grant to a research center would leave two further questions for a Maine reader. Is there a study site in Maine, and is that site recruiting for the condition in question?</p>
+  </section>
 <section id="access"><h2>A research announcement is not a treatment route</h2>
 <p>The executive order discusses investigational access for eligible patients. The <a href="https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/right-try">FDA Right to Try guide</a> explains that eligibility is limited and a sponsor does not have to provide a drug. Do not treat a headline as a reason to self-treat or interrupt current care. If you are seeking help, ask a qualified clinician about established treatment options and whether a regulated study is appropriate.</p>
 
-</section>
+
+    <h3>Questions to take to a clinician</h3>
+    <p>Use the <a href="https://clinicaltrials.gov/study-basics/learn-about-studies">ClinicalTrials.gov participant guide</a> to prepare. Ask for the study identifier, the named site, who oversees safety and who provides follow-up if symptoms return. Ask which expenses participants would have to pay. An entry for a study elsewhere does not confirm a local opening.</p>
+    <p>For help finding local services now, <a href="https://www3.maine.gov/dhhs/about/contact/hotlines">Maine DHHS lists 211</a> as a round-the-clock referral service. You can ask for substance use or mental health support in your area without waiting for a research decision.</p>
+  </section>
 <section id="questions"><h2>Common questions</h2><Faq faqs={faqs} /></section>
 <p class="source-note">This page is informational, not legal or medical advice. See our <a href="/about/authors">editorial bylines</a> and <a href="/about/corrections#psychedelic-research-funding-and-mushroom-law">corrections note</a>.</p>
 <AutoRelated currentPath="/blog/ibogaine-federal-executive-order-maine-2026" currentTopics={['policy', 'legislation', 'psychedelics']} section="Policy & Legislation" limit={6} />
