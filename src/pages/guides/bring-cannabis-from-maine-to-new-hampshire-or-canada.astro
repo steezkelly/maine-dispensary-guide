@@ -8,7 +8,7 @@ const article = {
   authorId: "calvin-waters",
   authorTitle: "Licensing & Compliance Analyst",
   publishDate: "2026-08-13",
-  modifiedDate: "2026-12-09",
+  modifiedDate: "2026-12-28",
   reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" },
   section: "Learn"
 };
@@ -28,7 +28,6 @@ const sources = {
   broadRule: "https://www.dea.gov/NPRM2026",
   nhMedical: "https://gc.nh.gov/rsa/html/X/126-X/126-X-2.htm",
   nhPossession: "https://gc.nh.gov/rsa/html/XXX/318-B/318-B-2-c.htm",
-  canadaLaw: "https://laws-lois.justice.gc.ca/eng/acts/C-24.5/section-11.html",
   cbsa: "https://www.cbsa-asfc.gc.ca/travel-voyage/cannabis-eng.html",
   cbp: "https://www.help.cbp.gov/s/article/Article-1444?language=en_US",
 };
@@ -67,7 +66,7 @@ const crossBorderFaqs = [
     <p>
       By {article.author}. Originally reviewed by {article.reviewer.name}.
       Published <time datetime={article.publishDate}>August 13, 2026</time>.<br />
-      <strong>Updated <time datetime={article.modifiedDate}>December 9, 2026</time>.</strong>
+      <strong>Updated <time datetime={article.modifiedDate}>December 28, 2026</time>.</strong>
     </p>
   </header>
 
@@ -80,6 +79,7 @@ const crossBorderFaqs = [
     <ul>
       <li><a href="#new-hampshire">Travel between Maine and New Hampshire</a></li>
       <li><a href="#canada">Crossing the Canadian border</a></li>
+      <li><a href="#travel-checklist">Travel checklist</a></li>
       <li><a href="#schedule-iii">What the federal Schedule III rule changed</a></li>
       <li><a href="#travel-faq">Frequently asked questions</a></li>
     </ul>
@@ -93,10 +93,21 @@ const crossBorderFaqs = [
 
   <section aria-labelledby="canada">
     <h2 id="canada">Crossing the Canadian border</h2>
-    <p><a href={sources.canadaLaw}>Section 11 of Canada’s Cannabis Act</a> prohibits importing or exporting cannabis without authorization. <a href={sources.cbsa}>Canada Border Services Agency guidance</a> says this applies entering or leaving Canada, including to edibles, topicals and products containing CBD. A patient card or medical document is not authorization, and declaring the product does not make bringing it legal.</p>
+    <p>Section 11 of Canada’s Cannabis Act prohibits importing or exporting cannabis without authorization. <a href={sources.cbsa}>Canada Border Services Agency guidance</a> says this applies entering or leaving Canada, including to edibles, topicals and products containing CBD. A patient card or medical document is not authorization, and declaring the product does not make bringing it legal.</p>
     <p>CBSA distinguishes prescription drugs containing cannabis, which have specific requirements, from other medical cannabis, for which a traveler needs a Health Canada exemption. If you rely on a prescription medicine containing cannabis, confirm its requirements before traveling using <a href={sources.cbsa}>Canada’s border guidance</a> and <a href={sources.cbp}>U.S. Customs and Border Protection’s medication guidance</a>. Do not assume that permission in one country covers the other.</p>
   </section>
 
+  <section id="travel-checklist">
+    <h2>What to check before leaving Maine</h2>
+    <p>Look at the whole itinerary, including a return trip, a detour or a connection. The destination alone can miss a border crossing.</p>
+    <ul>
+      <li><strong>Two Maine addresses with a shortcut through New Hampshire.</strong> The route crosses a state line twice. The fact that the trip ends in Maine does not change <a href={sources.ocp}>OCP’s travel guidance</a>. Leave dispensary cannabis behind.</li>
+      <li><strong>A day trip to New Brunswick.</strong> Check luggage and the vehicle for edibles, oils, topical products and CBD before heading to the crossing. The <a href={sources.cbsa}>Canadian border guidance</a> covers products that can look like ordinary snacks or toiletries.</li>
+      <li><strong>A flight home from another state.</strong> Driving from Maine to an airport in New Hampshire already involves crossing the state line. An airline’s baggage policy cannot authorize that part of the trip.</li>
+    </ul>
+    <h3>What if the product is a prescription medicine?</h3>
+    <p>Write down the exact drug name and active ingredients. Ask the prescribing clinician or pharmacist to help identify the product, then check the border agencies’ rules for that specific medicine in both directions. A patient certification for dispensary access and a prescription for a particular drug are different documents. Allow time to resolve the distinction before departure.</p>
+  </section>
   <section aria-labelledby="schedule-iii">
     <h2 id="schedule-iii">What the federal Schedule III rule changed</h2>
     <p>The <a href={sources.federal}>federal rule effective April 28, 2026</a> moved FDA-approved drug products containing marijuana and marijuana subject to a state medical marijuana license to Schedule III. The rule did not move adult-use marijuana to Schedule III; <a href={sources.broadRule}>DEA’s broader rulemaking</a> is separate. A change in a product’s federal classification does not make a state medical credential permission to take dispensary cannabis across a border.</p>

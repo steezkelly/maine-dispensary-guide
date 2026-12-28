@@ -8,7 +8,7 @@ const article = {
   authorId: "margaret-finch",
   authorTitle: "Finance & Taxation Analyst",
   publishDate: "2026-06-06",
-  modifiedDate: "2026-12-23",
+  modifiedDate: "2026-12-28",
   section: "Home Cultivation"
 };
 const topics = ["home-growing", "planting-calendar", "maine-climate"];
@@ -36,13 +36,33 @@ const topics = ["home-growing", "planting-calendar", "maine-climate"];
     <p class="subtitle">Read Maine spring freeze dates using NOAA station records, thresholds and probabilities instead of a statewide calendar.</p>
     <div class="byline">
       <p>By <a href="/about/authors#margaret-finch"><strong>Margaret Finch</strong></a>, Finance &amp; Taxation Analyst. <strong>Originally reviewed by <a href="/about/authors#thalia-greene">Thalia Greene</a>, Cultivation &amp; Horticulture Reviewer.</strong></p>
-      <p class="last-updated">Published June 6, 2026 · Updated December 23, 2026</p>
+      <p class="last-updated">Published June 6, 2026 · Updated December 28, 2026</p>
     </div>
   </div>
   <p>There isn’t one statewide start date. A last-freeze date is an estimate for a weather station and a temperature threshold, not a promise for the next season or your yard. This page explains how to read that estimate. It doesn’t assign a cannabis planting day to each town.</p>
   <section id="cta-inline-blog--when-to-start-cannabis-seeds-maine-2026-01">
     <h2>Pick a station and read the threshold.</h2>
-    <p><a href="https://www.ncei.noaa.gov/news/last-spring-freeze">NOAA’s explanation of last spring freeze</a> is a starting point. NOAA’s <a href="https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&amp;endDate=9996-12-31&amp;format=pdf&amp;startDate=0001-01-01&amp;stations=USC00171131">station normals for Cape Neddick</a> show what probability, station and temperature threshold mean in a real Maine example. At the 32°F threshold, May 1 corresponds to a 50% chance of a later spring freeze, while May 14 corresponds to 10%, based on the 1991–2020 climate record. Neither is a forecast. A probability of a freeze later than a listed date is not the probability that your site is already frost-free. Compare records that use the same temperature threshold and probability; don’t treat the Cape Neddick figures as dates for Bangor or Caribou.</p>
+    <p><a href="https://www.ncei.noaa.gov/news/last-spring-freeze">NOAA’s explanation of last spring freeze</a> is a starting point. NOAA’s <a href="https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&amp;endDate=9996-12-31&amp;format=pdf&amp;startDate=0001-01-01&amp;stations=USC00171131">station normals for Cape Neddick</a> show what probability, station and temperature threshold mean in a real Maine example. At the 32°F threshold, May 1 corresponds to a 50% chance of a later spring freeze, while May 14 corresponds to 10%, based on the 1991–2020 climate record. Neither is a forecast. The percentages apply to the station’s historical record, not to the forecast for a particular night. Compare records that use the same temperature threshold and probability; don’t treat the Cape Neddick figures as dates for Bangor or Caribou.</p>
+  </section>
+  <section id="maine-freeze-dates">
+    <h2>Spring and fall freeze dates at six Maine stations</h2>
+    <p>These <a href="https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&amp;format=csv&amp;stations=USC00171131,USW00014764,USW00014606,USW00014607,USW00014605,USW00014610&amp;includeStationName=true&amp;startDate=0001-01-01&amp;endDate=9996-12-31">NOAA 1991–2020 station normals (CSV)</a> use the same 32°F threshold throughout. The spring percentages describe the chance of a later freeze. The fall percentage describes the chance of an earlier freeze.</p>
+    <div class="freeze-scroll" role="region" aria-label="Maine freeze dates" tabindex="0">
+      <table>
+        <caption>Historical freeze probabilities at 32°F</caption>
+        <thead><tr><th scope="col">Station</th><th scope="col">Spring 50%</th><th scope="col">Spring 10%</th><th scope="col">Fall 50%</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cape Neddick</th><td>May 1</td><td>May 14</td><td>Oct 14</td></tr>
+          <tr><th scope="row">Portland Jetport</th><td>Apr 26</td><td>May 7</td><td>Oct 15</td></tr>
+          <tr><th scope="row">Augusta State Airport</th><td>Apr 27</td><td>May 7</td><td>Oct 16</td></tr>
+          <tr><th scope="row">Bangor International</th><td>May 4</td><td>May 17</td><td>Oct 4</td></tr>
+          <tr><th scope="row">Millinocket Municipal</th><td>May 8</td><td>May 24</td><td>Oct 1</td></tr>
+          <tr><th scope="row">Caribou Municipal</th><td>May 7</td><td>May 24</td><td>Oct 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two Portland sources can disagree by 11 days and both be quoting the Jetport correctly. April 26 is the midpoint for the last spring freeze. May 7 answers a different question: when does the historical chance of another freeze fall to one in ten? Neither date guarantees a frost-free night at a nearby address.</p>
+    <p>To reproduce the table, look for the last spring freeze columns ending in T32FP50 and T32FP10 and the first fall freeze column ending in T32FP50. Keep the station name with the date. A temperature recorded at an airport might differ from the reading in a low spot on your property.</p>
   </section>
   <section id="cta-inline-blog--when-to-start-cannabis-seeds-maine-2026-02">
     <h2>Use climate records and forecasts for different jobs.</h2>
@@ -105,3 +125,11 @@ const topics = ["home-growing", "planting-calendar", "maine-climate"];
   <AutoRelated currentPath="/blog/when-to-start-cannabis-seeds-maine-2026" currentTopics={['home-growing', 'planting-calendar', 'maine-climate']} section="Home Cultivation" limit={6} />
 </article>
 </Layout>
+
+<style>
+  .freeze-scroll { overflow-x: auto; max-width: 100%; }
+  .freeze-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .freeze-scroll caption { font-weight: 600; text-align: left; padding-block: .5rem; }
+  .freeze-scroll th, .freeze-scroll td { padding: .6rem; border-bottom: 1px solid currentColor; text-align: left; }
+  .freeze-scroll td { white-space: nowrap; }
+</style>

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import CiteThis from '../components/CiteThis.astro';
 import Faq from '../components/Faq.astro';
-const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", publishDate: "2026-01-15", modifiedDate: "2026-12-23", section: "Finance" };
+const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", publishDate: "2026-01-15", modifiedDate: "2026-12-28", section: "Finance" };
 ---
 <Layout
   title="Maine dispensary ROI calculator: test your break-even assumptions"
@@ -180,7 +180,7 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
 <section class="guide-header">
   <h1>Maine dispensary ROI calculator: test your break-even assumptions</h1>
   <p class="lead">Use your own monthly sales, expenses and investment assumptions. The tool estimates how long the modeled surplus would take to equal your initial investment if the same month repeated. It is not a profitability prediction, investment return or tax calculation.</p>
-  <p>Published January 15, 2026 · Updated December 23, 2026</p>
+  <p>Published January 15, 2026 · Updated December 28, 2026</p>
   <p>Historical reviewer credit: Margaret Finch and Calvin Waters, July 9, 2026. This refers to the former edition, not approval of this revision.</p>
   <p><a href="#calculator">Jump to the calculator</a> · <a href="#methodology">Read the assumptions</a></p>
 </section>
@@ -206,6 +206,14 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
   <p>Use monthly transactions, not unique customers, and an average sale excluding sales tax collected for the state. The default 800 transactions at $65 per sale produces $52,000 monthly sales and $624,000 annualized sales. Under the model’s assumptions, $28,600 inventory cost, $5,148 illustrative allowance and $15,000 recurring expenses leave $3,252 monthly surplus. A $400,000 initial investment gives 124 months before the display cap of “5+ Years.”</p>
 </section>
 
+<section class="content-section" id="break-even-example">
+  <h2>How many transactions cover the monthly expenses?</h2>
+  <p>With the default inputs, each dollar of sales leaves 45¢ after inventory. The illustrative allowance takes 22% of that 45¢, leaving 35.1¢ toward recurring expenses. At a $65 average sale, that works out to $22.815 per transaction before rounding.</p>
+  <p>Divide $15,000 by $22.815 and round up. The first whole number of transactions that covers the modeled monthly expenses is <strong>658</strong>. At 657 transactions the model is about $11 short. At 658 it has about $12 left. Neither figure accounts for recovering the initial investment.</p>
+  <h3>What if the average sale is lower?</h3>
+  <p>OCP’s <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf">2025 report</a> counts 4,835,682 transactions. Dividing statewide retail sales by that count gives about $50.96 per transaction. That average gives more weight to stores with more transactions. It can’t tell you what a particular location should expect.</p>
+  <p>Try a round $50 sale instead of $65, keeping the other defaults. At 800 transactions the model now shows a $960 monthly shortfall. It would take 855 transactions to cover the same expenses. Record both cases before using a payback estimate. If your actual inventory cost differs from 55%, calculate that scenario separately because the slider does not change the cost percentage.</p>
+</section>
 <section class="calculator-section" id="calculator">
     <h2>Run Your Own Numbers</h2>
     <p class="calculator-intro">Use estimated monthly transactions and the average sale excluding sales tax. The result is an illustrative monthly scenario, not a tax calculation or promise of profitability.</p>
@@ -377,7 +385,7 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
   pageUrl="https://mainedispensaryguide.com/roi-calculator"
   authors={["Finch, M.", "Nash, E."]}
   publishDate="2026-07-09"
-  shortCitation="Maine Dispensary Guide, Maine dispensary ROI calculator: test your break-even assumptions, updated December 23, 2026. Illustrative monthly surplus and simple payback model; not actual tax or profitability data."
+  shortCitation="Maine Dispensary Guide, Maine dispensary ROI calculator: test your break-even assumptions, updated December 28, 2026. Illustrative monthly surplus and simple payback model; not actual tax or profitability data."
   sections={[
     { label: "Maine data context", anchor: "national-overview" },
     { label: "Cross-state comparisons", anchor: "state-comparison" },
