@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Margaret Finch", authorId: "margaret-finch", authorTitle: "Finance & Taxation Analyst", publishDate: "2026-04-20", modifiedDate: "2026-12-23", section: "Finance" };
+const article = { author: "Margaret Finch", authorId: "margaret-finch", authorTitle: "Finance & Taxation Analyst", publishDate: "2026-04-20", modifiedDate: "2026-12-28", section: "Finance" };
 const topics = ["finance", "business", "market"];
 ---
 <Layout
@@ -27,21 +27,36 @@ const topics = ["finance", "business", "market"];
     <h1>Maine dispensary ROI: test your break-even and cash assumptions</h1>
     <p class="subtitle">An educational guide to operating break-even, cash flow, downside testing and cumulative-payback assumptions; no Maine-wide earnings promises.</p>
     <p class="byline">By <a href="/about/authors#margaret-finch"><strong>Margaret Finch</strong></a> · Maine Dispensary Guide editorial team</p>
-    <p class="last-updated">Published 2026-04-20 · Updated 2026-12-23</p>
+    <p class="last-updated">Published 2026-04-20 · Updated 2026-12-28</p>
     <p class="byline">Historical reviewer attribution: Calvin Waters and Margaret Finch, 2026-07-06. This attribution refers to the former edition, not a new approval.</p>
   </header>
   <p>No statewide average can tell you what a particular Maine store will earn. Build a model you can audit, then run a base case and a downside case. Judge monthly operating break-even, cash runway and investment payback separately.</p>
   <section>
     <h2>Start with contribution, not register receipts.</h2>
     <p>Separate sales tax collected from revenue and distinguish costs that change with each sale from expenses that continue even on a slow month. The <a href="https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point">SBA break-even formula</a> divides fixed costs by the contribution per unit. For an illustration only, $12,000 in monthly fixed costs and $12 per transaction after variable costs means 1,000 transactions to cover those modeled operating costs. At $9 contribution it takes at least 1,334 whole transactions. Neither result accounts for any cost you left out.</p>
+
+    <h3>Three ways the same month could turn out</h3>
+    <p>Keep fixed costs at $12,000. For a hypothetical $40 sale before sales tax with $28 in variable costs, the contribution is $12, or 30% of sales. Include discounts in the actual selling price and count each variable cost once. For a mix of products, divide total contribution by completed transactions to get a weighted average.</p>
+    <ul><li><strong>Base case.</strong> 1,200 transactions at $12 contribute $14,400. After fixed costs, $2,400 remains.</li>
+    <li><strong>Slower month.</strong> 900 transactions at $12 contribute $10,800. The operating shortfall is $1,200.</li>
+    <li><strong>Margin pressure.</strong> Even with 1,200 transactions, a drop to $9 contribution leaves the same $1,200 shortfall. Restoring traffic alone would miss the cause.</li></ul>
+    <p>With 25 open days, the base case assumes 48 transactions per day. Check that against actual checkout records for ordinary weekdays as well as weekends. Keep opening promotions in a separate column so a busy first week doesn’t set the annual forecast.</p>
   </section>
   <section>
     <h2>Build a second view for cash.</h2>
     <p>Show when inventory, deposits, debt principal, equipment and tax remittances come due. A month can meet operating break-even and still be cash-negative. To estimate payback, track cumulative cash after the initial investment instead of calling steady-state operating profit a return. Use a single consistent time period before comparing results.</p>
+
+    <h3>What happened to the $2,400?</h3>
+    <p>Suppose the base month also requires a $3,000 increase in inventory paid in cash and a $1,000 loan principal payment. With everything else settled that month and no other adjustments, cash falls by $1,600. Only the increase in stock is added here because the cost of the items already sold was included in the contribution calculation.</p>
+    <p>For opening costs, list deposits, construction, equipment, starting inventory and cash reserves separately. Mark refundable deposits and any money borrowed. When measuring the owner’s return, track the owner’s contributions and distributions separately from loan proceeds.</p>
   </section>
   <section>
     <h2>Test the assumptions that are hardest to replace.</h2>
-    <p>Run delayed opening, slower repeat visits, lower margins, and a higher working-capital requirement. Show what you used for each input and what it would take to revise it. Maine’s <a href="https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">sales tax guidance</a> is a starting point for remittance assumptions. <a href="https://www.irs.gov/pub/irs-drop/n-27-06.pdf">IRS Notice 2027-6</a> provides transitional guidance for affected taxpayers as of December 18, 2026, not a universal adult-use deduction rule. Consult a qualified adviser on the taxes and deductions your entity can actually use.</p>
+    <p>Run delayed opening, slower repeat visits, lower margins, and a higher working-capital requirement. Show what you used for each input and what it would take to revise it. Maine’s <a href="https://www1.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">sales tax guidance</a> is a starting point for remittance assumptions. <a href="https://www.irs.gov/pub/irs-drop/n-27-06.pdf">IRS Notice 2027-6</a> section 3.02 lets affected taxpayers selling covered Schedule III marijuana products treat rescheduling as occurring at the start of the tax year containing April 28, 2026 for purposes of section 280E. Check sections 3.03 and 3.04 for businesses also handling Schedule I or II products. Keep unconfirmed tax savings out of the forecast. Consult a qualified adviser on the taxes and deductions your entity can actually use.</p>
+
+    <h3>Payback and return at year three</h3>
+    <p>Consider a separate illustration. An owner invests $90,000 and receives $10,000, $25,000 and $35,000 in successive years. The $70,000 distributed leaves $20,000 unrecovered. A fourth year paying $2,000 each month would close that gap in ten months if no more investment were needed.</p>
+    <p>If the owner could instead sell at the end of year three for $30,000 net of debt and selling costs, total proceeds would be $100,000. The $10,000 gain divided by $90,000 invested is about 11.1% over three years before personal taxes. This simple return ignores payment timing. Do not add year-four distributions after assuming a year-three sale.</p>
   </section>
   <section><h2>Common questions</h2>
     <Faq faqs={[

@@ -4,7 +4,7 @@ import AutoRelated from '../../components/AutoRelated.astro';
 import Faq from '../../components/Faq.astro';
 import authors from '../../data/authors.json';
 const complianceReviewer = authors.find(a => a.id === 'calvin-waters');
-const article = { author: "Margaret Finch", authorId: "margaret-finch", authorTitle: "Finance & Taxation Analyst", publishDate: "2026-04-19", modifiedDate: "2026-12-16", section: "Policy & Legislation",
+const article = { author: "Margaret Finch", authorId: "margaret-finch", authorTitle: "Finance & Taxation Analyst", publishDate: "2026-04-19", modifiedDate: "2026-12-28", section: "Policy & Legislation",
   reviewer: complianceReviewer ? {
     name: complianceReviewer.name,
     jobTitle: complianceReviewer.role,
@@ -13,7 +13,7 @@ const article = { author: "Margaret Finch", authorId: "margaret-finch", authorTi
 };
 const topics = ["policy", "legislation", "psychedelics"];
 const tags = ["policy-watch"];
-const ldJson = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The Federal Psychedelic Research Order: What It Means for Maine", "description": "The April 2026 order directed federal agencies to speed research and review. It did not legalize psilocybin in Maine.", "datePublished": "2026-04-19", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Maine Dispensary Guide Editorial Team"}, "publisher": {"@type": "Organization", "name": "Maine Dispensary Guide", "logo": {"@type": "ImageObject", "url": "https://mainedispensaryguide.com/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mainedispensaryguide.com/blog/trump-psychedelic-executive-order-maine-psilocybin-2026"}, "image": {"@type": "ImageObject", "url": "https://mainedispensaryguide.com/images/heroes/trump-psychedelic-executive-order-maine-psilocybin-2026.jpg"}};
+const ldJson = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The Federal Psychedelic Research Order: What It Means for Maine", "description": "The April 2026 order directed federal agencies to speed research and review. It did not legalize psilocybin in Maine.", "datePublished": "2026-04-19", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Maine Dispensary Guide Editorial Team"}, "publisher": {"@type": "Organization", "name": "Maine Dispensary Guide", "logo": {"@type": "ImageObject", "url": "https://mainedispensaryguide.com/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mainedispensaryguide.com/blog/trump-psychedelic-executive-order-maine-psilocybin-2026"}, "image": {"@type": "ImageObject", "url": "https://mainedispensaryguide.com/images/heroes/trump-psychedelic-executive-order-maine-psilocybin-2026.jpg"}};
 const faqs = [
   {
     "question": "Is Right to Try the same as approval or a guarantee of access?",
@@ -24,21 +24,33 @@ const faqs = [
 <Layout title="The Federal Psychedelic Research Order: What It Means for Maine" description="The April 2026 order directed federal agencies to speed research and review. It did not legalize psilocybin in Maine." heroImage="/images/heroes/trump-psychedelic-executive-order-maine-psilocybin-2026.jpg" article={article} topics={topics} tags={tags}>
 <script type="application/ld+json" set:html={JSON.stringify(ldJson)} />
 <article>
-<header><h1>The Federal Psychedelic Research Order: What It Means for Maine</h1><p>The April 2026 order directed federal agencies to speed research and review. It did not legalize psilocybin in Maine.</p><p class="review-date">Updated <time datetime="2026-12-16">December 16, 2026</time></p></header>
+<header><h1>The Federal Psychedelic Research Order: What It Means for Maine</h1><p>The April 2026 order directed federal agencies to speed research and review. It did not legalize psilocybin in Maine.</p><p class="review-date">Updated <time datetime="2026-12-28">December 28, 2026</time></p></header>
 <nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#directive">What Executive Order 14401 directed</a></li><li><a href="#evidence">What happened after the order</a></li><li><a href="#maine">What it did not change in Maine</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
 <section id="directive"><h2>What Executive Order 14401 directed</h2>
 <p>The <a href="https://www.whitehouse.gov/presidential-actions/2026/04/accelerating-medical-treatments-for-serious-mental-illness/">April 18, 2026 executive order</a> directs federal agencies to support research, consider expedited review tools, and facilitate a pathway for eligible investigational access under Right to Try. It also directs HHS, through ARPA-H, to allocate at least $50 million from existing funds for work with qualifying state governments on psychedelic treatments for serious mental illnesses. That direction did not award the full sum to ibogaine or to Maine.</p>
 
-</section>
+
+    <h3>Who decides whether a patient can participate?</h3>
+    <p>The <a href="https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/right-try">FDA explanation of Right to Try</a> separates eligibility for the patient from eligibility for the investigational drug. Among other conditions, the patient must have a life-threatening disease or condition, have exhausted approved options and be unable to participate in a trial of that drug. Physician certification and written informed consent are part of the process.</p>
+    <p>The drug also has to meet development criteria, including completion of a Phase 1 trial. Even when both sets of criteria are met, the developer decides whether to supply it. A clinic advertising a future treatment cannot establish access by pointing to the executive order alone.</p>
+  </section>
 <section id="evidence"><h2>What happened after the order</h2>
 <p>On April 24, <a href="https://www.fda.gov/news-events/press-announcements/fda-accelerates-action-treatments-serious-mental-illness-following-executive-order">FDA announced priority vouchers and clinical research actions</a>. A voucher may speed a review; it is not an approval. On November 9, <a href="https://s204.q4cdn.com/927483861/files/doc_news/Compass-Pathways-Completes-COMP360-Psilocybin-New-Drug-Application-to-U-S--FDA-for-Treatment-Resistant-Depression-2026.pdf">Compass Pathways reported completing an FDA application for investigational COMP360</a>. Submission does not establish FDA approval, a launch date or legal access to retail mushrooms.</p>
 <p>FDA’s <a href="https://www.fda.gov/drugs/resources-drugs/psychedelic-drugs">psychedelic drug development page</a> tracks agency actions. Look for a formal product-specific decision before treating a research or filing headline as approval.</p>
 
-</section>
+
+    <h3>December 23 update on COMP360</h3>
+    <p><a href="https://s204.q4cdn.com/927483861/files/doc_news/Compass-Pathways-Announces-FDA-Acceptance-of-COMP360-New-Drug-Application-for-Treatment-Resistant-Depression-2026.pdf">Compass Pathways reported that FDA accepted the application for priority review</a> for treatment-resistant depression. The company reported a July 4, 2027 target action date and said the agency planned to act earlier. That is a review timetable. The outcome and timing remain uncertain.</p>
+    <p>Keep three entries separate when following this story. Submission records when the sponsor sent its application. Acceptance means the agency took it up for review. An approval decision would address a particular product and use. None of the first two steps establishes a date when a Maine patient could obtain the product.</p>
+  </section>
 <section id="maine"><h2>What it did not change in Maine</h2>
 <p>The order did not alter Maine’s Schedule X list. See our <a href="/blog/maine-psilocybin-2026-guide">Maine law and LD 1034 guide</a> for the state record, or <a href="/blog/ibogaine-federal-executive-order-maine-2026">the ibogaine explainer</a> for the separate clinical research updates.</p>
 
-</section>
+
+    <h3>What happened to Maine’s possession bill?</h3>
+    <p>The Legislature’s <a href="https://legislature.maine.gov/legis/bills/display_ps.asp?PID=1456&amp;ld=1034&amp;snum=132">132nd Legislature record for LD 1034</a> shows that enactment failed on June 10, 2025. The bill concerned adult possession of specified amounts of psilocybin. A favorable committee report in that history can be misleading if you stop before the final disposition.</p>
+    <p>For the current state classification, check <a href="https://www.legislature.maine.gov/statutes/17-a/title17-Asec1102.html">17-A M.R.S. §1102(2)</a>, which lists psilocybin in Schedule X. A future federal product decision and a change to Maine’s possession law would have separate records.</p>
+  </section>
 <section id="questions"><h2>Common questions</h2><Faq faqs={faqs} /></section>
 <p class="source-note">This page is informational, not legal or medical advice. See our <a href="/about/authors">editorial bylines</a> and <a href="/about/corrections#psychedelic-research-funding-and-mushroom-law">corrections note</a>.</p>
 <AutoRelated currentPath="/blog/trump-psychedelic-executive-order-maine-psilocybin-2026" currentTopics={['policy', 'legislation', 'psychedelics']} section="Policy & Legislation" limit={6} />
