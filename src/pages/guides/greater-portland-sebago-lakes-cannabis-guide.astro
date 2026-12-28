@@ -8,7 +8,7 @@ const source = clusterRegions.clusters.find((c) => c.slug === 'greater-portland-
 if (!source) throw new Error('Missing Greater Portland cluster');
 const cluster = { ...source, lede: 'Town and regional guides for Greater Portland and the Sebago Lakes area, with official sources for local rules and store records.', editorial_pilot: false };
 const siblingClusters = clusterRegions.clusters.filter((c) => c.slug !== cluster.slug);
-const article = { author: 'Calvin Waters', authorId: 'calvin-waters', publishDate: '2026-07-08', modifiedDate: '2026-12-11', section: 'Regional Guides' };
+const article = { author: 'Calvin Waters', authorId: 'calvin-waters', publishDate: '2026-07-08', modifiedDate: '2026-12-28', section: 'Regional Guides' };
 const snapshot = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv';
 const roster = 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search';
 const muni = 'https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html';
@@ -30,9 +30,9 @@ const clusterFaqs = [
   breadcrumbs={[{ label: 'Guides', href: '/guides' }, { label: cluster.display_name, href: Astro.url.pathname }]}
 >
 <article id="greater-portland-sebago-reference">
-  <RegionHubShell cluster={cluster} clusterFaqs={clusterFaqs} stageLabel="Updated December 11, 2026">
+  <RegionHubShell cluster={cluster} clusterFaqs={clusterFaqs} stageLabel="Updated December 28, 2026">
     <p slot="audit-callout" class="hub-note">
-      Published <time datetime={article.publishDate}>July 8, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time>. This is an index of local references, not a live store inventory.
+      Published <time datetime={article.publishDate}>July 8, 2026</time> · Updated <time datetime={article.modifiedDate}>December 28, 2026</time>. This is an index of local references, not a live store inventory.
     </p>
 
     <nav aria-label="In this guide">
@@ -47,18 +47,50 @@ const clusterFaqs = [
       <h2 id="read-the-region" tabindex="-1">How to use this guide</h2>
       <p>Choose the town or regional guide below. For adult-use storefront records, verify the type, status and licensed address in the <a href={roster}>Maine Office of Cannabis Policy’s license search</a>. Medical caregiver stores and registered dispensaries use the <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">separate medical registry</a>. Neither record confirms today’s opening hours.</p>
       <p>For a first visit, use the <a href="/guides/first-time-maine-dispensary-buyer">consumer checklist</a>; patients can start with the <a href="/blog/maine-medical-marijuana-patient-guide">Maine medical patient guide</a>. The <a href="/find-a-dispensary">site directory</a> also separates regional listings from statewide guides.</p>
+
+      <h3>Start with the address, then the program</h3>
+      <p>For a listing described as “Greater Portland,” look for the street address and municipality before using a city guide. If the address is in <a href="/guides/scarborough-dispensary-guide">Scarborough</a>, the Portland license process won’t answer your local question. If the listing mentions patients or caregivers, check the medical records even when the adult-use map shows no result.</p>
+      <p>For a seasonal visit, verify the exact date and hours with the business. For a market comparison, write down which days you observed and repeat the same weekday and weekend checks outside the summer season. A busy holiday weekend and a quiet winter morning tell you little about the difference between two towns.</p>
     </section>
 
     <section>
       <h2 id="local-authorization" tabindex="-1">Municipal rules change from town to town</h2>
       <p><a href={muni}>Maine law</a> makes local authorization specific to the municipality and establishment type. Portland’s <a href={portland}>Chapter 35</a> governs its city business license; the <a href="/guides/portland-dispensary-guide">Portland guide</a> covers current local steps. <a href="/guides/south-portland-dispensary-guide">South Portland</a> has a separate approval process.</p>
       <p>In <a href="/guides/gray-dispensary-guide">Gray</a>, the <a href={gray}>published ordinance</a> prohibits adult-use retail stores. Do not assume a place allows adult-use retail because it has medical businesses. Likewise, the lack of an active store in a state roster does not prove the town voted against retail. Use the <a href="/guides/maine-cannabis-opt-in-tracker">municipal tracker</a> as a starting point and check the current local rule.</p>
+
+      <p>In the November files, Gray had three active caregiver registrations listing a retail town of Gray. That explains how a search can return local cannabis businesses even with the adult-use retail restriction. In <a href="/guides/westbrook-dispensary-guide">Westbrook</a>, none of the three columns below had a match. For the legal reason behind a town’s policy, check the ordinance and <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities">OCP’s opt-in table</a> separately.</p>
     </section>
 
     <section>
       <h2 id="regional-evidence" tabindex="-1">What the market data show</h2>
       <p>The <a href={snapshot}>November 30, 2026 OCP export</a> listed 27 distinct active adult-use Store licenses with Portland as the licensed city and 12 with South Portland. We counted unique license IDs, not contact rows. These are examples from one dated export, not live storefront or region-wide counts.</p>
       <p>Road and tourism patterns are useful context, not proof of a store’s traffic, sales, or mix of customers. The <a href="/market-stats#new-hampshire-outlook">Market Stats regional outlook</a> explains what Maine’s county-level figures can and cannot show.</p>
+
+      <h3>Windham, Standish and the Sebago Lakes towns</h3>
+      <p><a href="/guides/windham-dispensary-guide">Windham</a> and <a href="/guides/casco-dispensary-guide">Casco</a> each had two active store licenses, yet the medical records looked quite different. Windham had two registered dispensaries and five caregiver retail-town records. Casco had neither. The two store IDs in Casco were AMS1484 and AMS1489.</p>
+      <p><a href="/guides/standish-dispensary-guide">Standish</a> had a medical dispensary record (DSP184), while <a href="/guides/raymond-dispensary-guide">Raymond</a> had two caregiver retail-town entries. Neither had an active adult-use store in the export. <a href="/guides/bridgton-dispensary-guide">Bridgton</a> had three, and <a href="/guides/naples-dispensary-guide">Naples</a> had none. A regional “Sebago Lake” search can combine all of these places.</p>
+      <h3>How to compare the records</h3>
+      <p>We matched the <a href={snapshot}>adult-use file</a> with the same date’s <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver</a> exports. For stores and dispensaries, count each active license once in its licensed city. For caregivers, count distinct active registrations with the town in the retail field. Leave blank retail towns out. A zero means no match in that file. Do not add the columns to estimate unique locations.</p>
+      <div class="town-scroll" role="region" aria-label="Town records comparison" tabindex="0">
+              <table>
+                <caption>Active Maine OCP records by town, November 30, 2026</caption>
+                <thead><tr><th scope="col">Town</th><th scope="col">Adult-use stores</th><th scope="col">Medical dispensaries</th><th scope="col">Caregiver retail records</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Portland</th><td>27</td><td>5</td><td>12</td></tr>
+                  <tr><th scope="row">South Portland</th><td>12</td><td>4</td><td>5</td></tr>
+                  <tr><th scope="row">Scarborough</th><td>0</td><td>0</td><td>2</td></tr>
+                  <tr><th scope="row">Westbrook</th><td>0</td><td>0</td><td>0</td></tr>
+                  <tr><th scope="row">Gorham</th><td>0</td><td>0</td><td>0</td></tr>
+                  <tr><th scope="row">Gray</th><td>0</td><td>0</td><td>3</td></tr>
+                  <tr><th scope="row">Standish</th><td>0</td><td>1</td><td>0</td></tr>
+                  <tr><th scope="row">Windham</th><td>2</td><td>2</td><td>5</td></tr>
+                  <tr><th scope="row">Raymond</th><td>0</td><td>0</td><td>2</td></tr>
+                  <tr><th scope="row">Casco</th><td>2</td><td>0</td><td>0</td></tr>
+                  <tr><th scope="row">Naples</th><td>0</td><td>0</td><td>0</td></tr>
+                  <tr><th scope="row">Bridgton</th><td>3</td><td>0</td><td>2</td></tr>
+                </tbody>
+              </table>
+            </div>
     </section>
 
     <p><a href="/about/corrections#greater-portland-sebago-market-and-licensing">See the editorial correction</a>.</p>
@@ -81,4 +113,11 @@ const clusterFaqs = [
   nav a { display: inline-block; padding-block: .2rem; }
   h2 { scroll-margin-top: 7rem; }
   .hub-note { color: var(--color-text-light); }
+.town-scroll { overflow-x: auto; margin-block: 1rem 2rem; }
+.town-scroll table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.town-scroll caption { text-align: left; font-weight: 700; padding-block: .6rem; }
+.town-scroll :is(th, td) { padding: .55rem .65rem; border-bottom: 1px solid var(--color-border); text-align: right; }
+.town-scroll th:first-child { text-align: left; white-space: nowrap; }
+.town-scroll thead th { vertical-align: bottom; overflow-wrap: normal; }
+.town-scroll tbody tr:nth-child(odd) { background: color-mix(in srgb, currentColor 4%, transparent); }
 </style>
