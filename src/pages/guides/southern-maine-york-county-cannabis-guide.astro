@@ -1,44 +1,124 @@
 ---
+import RegionalRecords from '../../components/RegionalRecords.astro';
 import Layout from '../../layouts/Layout.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 import RegionHubShell from '../../components/RegionHubShell.astro';
 import clusterRegions from '../../data/cluster-regions.json';
 
-const cluster = clusterRegions.clusters.find((c) => c.slug === 'southern-maine-york-county-cannabis-guide');
-if (!cluster) throw new Error('cluster-regions.json: missing slug "southern-maine-york-county-cannabis-guide"');
-const siblingClusters = clusterRegions.clusters.filter((c) => c.slug !== cluster.slug);
-const editorialStage = cluster.editorial_pilot ? 'Stage 2' : 'Stage 3';
-const clusterLabel = cluster.editorial_pilot ? 'Pilot cluster' : 'Roll-out cluster';
-
+const source = clusterRegions.clusters.find((c) => c.slug === 'southern-maine-york-county-cannabis-guide');
+if (!source) throw new Error('cluster-regions.json: missing slug "southern-maine-york-county-cannabis-guide"');
+const rows: Record<string, number[]> = {
+  "Alfred": [0, 1, 0],
+  "Arundel": [0, 0, 0],
+  "Berwick": [3, 1, 1],
+  "Biddeford": [3, 2, 8],
+  "Buxton": [0, 1, 1],
+  "Eliot": [6, 1, 1],
+  "Hollis": [0, 0, 0],
+  "Kennebunk": [0, 0, 0],
+  "Kennebunkport": [0, 0, 0],
+  "Kittery": [3, 0, 4],
+  "Lebanon": [5, 0, 3],
+  "Limerick": [0, 0, 5],
+  "Limington": [0, 0, 0],
+  "Lyman": [0, 0, 1],
+  "Ogunquit": [0, 0, 0],
+  "Old Orchard Beach": [1, 0, 0],
+  "Saco": [0, 5, 0],
+  "Sanford": [4, 0, 7],
+  "Waterboro": [0, 0, 0],
+  "Wells": [0, 2, 0],
+  "York": [0, 0, 0],
+};
+function directorySummary(name: string) {
+  const record = rows[name];
+  if (!record) return 'Business profile. Confirm the program and current address before visiting.';
+  const [stores, dispensaries, caregivers] = record;
+  if (!stores && !dispensaries && !caregivers) return 'No match in the three November files. Check local rules and nearby towns.';
+  return 'Nov. 30, 2026 · ' + [
+    stores && stores + (stores === 1 ? ' adult-use store license' : ' adult-use store licenses'),
+    dispensaries && dispensaries + (dispensaries === 1 ? ' medical dispensary' : ' medical dispensaries'),
+    caregivers && caregivers + (caregivers === 1 ? ' caregiver retail record' : ' caregiver retail records')
+  ].filter(Boolean).join(' · ');
+}
+const cluster = {
+  ...source,
+  lede: "Compare York County towns from Kittery to Old Orchard Beach and inland to Sanford. Check border rules, medical records and adult-use licenses before a visit.",
+  counties: ["York"],
+  guides: source.guides.map(g => ({
+    ...g,
+    summary: directorySummary(g.name)
+  }))
+};
 const clusterFaqs = [
-  { q: 'What counties does the ' + cluster.display_name + ' cannabis guide cover?', a: 'Primary counties: ' + cluster.counties.join(', ') + '. The hub links to every published Maine Dispensary Guide for towns in this cluster.' },
-  { q: 'How many towns in the ' + cluster.display_name + ' cluster have a published Maine Dispensary Guide?', a: 'This cluster carries ' + cluster.guide_count + ' guide references (towns + operator profiles). The directory below is the canonical list, sourced from the same registry as /find-a-dispensary.' },
-  { q: 'Is adult-use cannabis retail allowed in every town in the ' + cluster.display_name + ' cluster?', a: "No. Retail access depends on each town's opt-in vote under Maine's adult-use program. Some towns host active stores; others are opt-out or medical-only. See each town's guide for local status." },
-  { q: 'Where can I find pricing and menus for dispensaries in this region?', a: "Use the map-search link on each town card for live location data, then verify hours and menus directly with the operator. Maine Dispensary Guide does not host live menus." },
-  { q: 'When will this hub carry the full regional editorial body?', a: 'Stage 1 (this page) shipped the directory + canonical registry on 2026-07-08. Stage 2 fills in the 2,000+ word editorial body with primary-source regional data (OCP roster, ACS Census, opt-in voting records, drive-time matrices).' },
+  {
+    q: 'What counties does the ' + cluster.display_name + ' cannabis guide cover?',
+    a: 'The directory includes selected communities in ' + cluster.counties.join(', ') + (cluster.counties.length === 1 ? ' County.' : ' counties.') + ' The town table shows the exact places covered.'
+  },
+  {
+    q: 'How many towns in the ' + cluster.display_name + ' cluster have a published Maine Dispensary Guide?',
+    a: 'The directory covers ' + Object.keys(rows).length + ' place names and includes ' + (cluster.guides.length - Object.keys(rows).length) + ' separate business profiles. A profile can refer to a town already listed.'
+  },
+  {
+    q: 'Is adult-use cannabis retail allowed in every town in the ' + cluster.display_name + ' cluster?',
+    a: 'Do not assume regional permission. Check the town’s opt-in status for stores and its current ordinance. The state license table alone cannot tell you whether another store could be authorized.'
+  },
+  {
+    "q": "Does an adult-use store license in Kittery let me take cannabis into New Hampshire?",
+    "a": "No. Maine OCP says not to cross state lines with cannabis, including medical products."
+  },
+  {
+    "q": "Do Biddeford and Saco have the same cannabis records?",
+    "a": "No. The November 30 files showed three active adult-use stores in Biddeford and none in Saco. Saco had five registered medical dispensaries."
+  },
+  {
+    "q": "Can a visiting patient use identification from another state?",
+    "a": "Maine OCP requires photo identification from the same jurisdiction as the visiting patient’s valid medical credential. Check eligibility before traveling."
+  },
+  {
+    "q": "Where can I find pricing and menus for dispensaries in this region?",
+    "a": "Use the directory to find the local guide and map search. Confirm hours, appointments and menus with the business. State records do not report same-day availability."
+  }
 ];
 
-const article = { author: 'Eliot Nash', authorId: 'eliot-nash', publishDate: '2026-07-08', modifiedDate: '2026-07-08', section: 'Regional Guides' };
+const siblingClusters = clusterRegions.clusters.filter((c) => c.slug !== cluster.slug);
+const article = { author: 'Eliot Nash', authorId: 'eliot-nash', publishDate: '2026-07-08', modifiedDate: '2026-12-28', section: 'Regional Guides' };
 ---
 <Layout
-  title={cluster.display_name + ' Cannabis Guide — Regional Hub (2026)'}
-  description={cluster.lede + ' Stage 1 foundation: directory of ' + cluster.guide_count + ' town guides and operator profiles across ' + cluster.counties.join(', ') + '.'}
+  title={cluster.display_name + ' Cannabis Guide'}
+  description={cluster.lede}
   heroImage="/images/heroes/maine-portland-harbor-hero.jpg"
-  noindex={true}
   article={article}
   topics={['region', 'hub', 'market']}
   breadcrumbs={[{ label: 'Guides', href: '/guides' }, { label: cluster.display_name, href: Astro.url.pathname }]}
 >
 <article style="max-width: 760px; margin: 0 auto;">
-  <RegionHubShell cluster={cluster} clusterFaqs={clusterFaqs}>
-    <section style="margin-bottom: 2.5rem;">
-      <h2>{editorialStage} editorial body placeholder</h2>
-      <p>The 2,000+ word editorial body for the {cluster.display_name} cannabis guide cluster ships in {editorialStage} per docs/STAGE_2_TOWN_CLUSTER_PILOT_BRIEF_2026-07-08.md. {clusterLabel}. Author: {article.author}.</p>
+  <RegionHubShell cluster={cluster} clusterFaqs={clusterFaqs} stageLabel="Updated December 28, 2026">
+    <p slot="audit-callout">By {article.author} · Published July 8, 2026 · Updated <time datetime={article.modifiedDate}>December 28, 2026</time></p>
+    <nav aria-label="In this guide"><a href="#town-records">Compare town records</a> · <a href="#directory">Browse local guides</a> · <a href="#questions">Common questions</a></nav>
+    <section>
+      <h2>Kittery, Eliot and the New Hampshire border</h2>
+      <p>For a trip that includes both sides of the Piscataqua, check the state line before planning around a nearby map result. <a href="https://www1.maine.gov/dafs/ocp/resources/faq">Maine’s Office of Cannabis Policy</a> says not to take cannabis across state lines or mail it out of Maine. That includes medical cannabis. A medical credential does not create a travel exception.</p>
+      <p><a href="/guides/kittery-dispensary-guide">Kittery</a> had three active adult-use store licenses and four caregiver retail registrations in the November files. Eliot had six store licenses, a registered dispensary and a caregiver retail entry. These figures show the location of state records. They cannot tell you how many customers come from New Hampshire.</p>
+      <p>For a proposed store, <a href="https://ecode360.com/38579981">Kittery’s marijuana business code</a> limits retail stores to one per allowable zone. A count of three active licenses cannot establish availability in a particular district. Ask the town to confirm the parcel’s zone, whether a license is available there and the current application process before committing to a lease.</p>
     </section>
+    <section>
+      <h2>Biddeford, Saco and the beaches</h2>
+      <p>Start with the program when comparing the two cities. <a href="/guides/biddeford-dispensary-guide">Biddeford</a> had three active adult-use store licenses, two medical dispensaries and eight caregiver retail entries. <a href="/guides/saco-dispensary-guide">Saco</a> had five medical dispensaries and no active adult-use store match. A map search for “dispensary” can return results from both programs.</p>
+      <p>Old Orchard Beach had one adult-use store record. Wells had two medical dispensary registrations. Neither Kennebunk nor Kennebunkport appeared in these three categories. A business described as serving the Kennebunks may be located in another municipality. Check the address and confirm hours for the particular weekday and season.</p>
+      <p>For a beach vacation, separate the rules at the store from those at your destination. <a href="https://www1.maine.gov/dafs/ocp/resources/faq">OCP’s public-use guidance</a> covers cannabis in all forms, including edibles. Public consumption is prohibited, and private lodging owners can restrict possession or use. Check the rental policy before arrival. Neither passengers nor drivers may consume cannabis in a vehicle on a public way.</p>
+    </section>
+    <section>
+      <h2>Sanford and inland York County</h2>
+      <p>The four active adult-use store IDs in <a href="/guides/sanford-dispensary-guide">Sanford</a> were AMS1456, AMS1546, AMS1562 and AMS1662. A fifth record, AMS1875, was conditional on November 30. If you see a different count today, check whether its status or the date covered by the search has changed.</p>
+      <p>Berwick and Lebanon had three and five adult-use store licenses respectively. For the medical program, Buxton had one registered dispensary and one caregiver retail entry. Limerick had five caregiver retail entries and no registered dispensary. A single business profile in the directory below cannot describe all five registrations.</p>
+      <p>Visiting patients should check <a href="https://www1.maine.gov/dafs/ocp/resources/faq">OCP’s visiting-patient rules</a> before relying on an out-of-state card. Confirm that Maine recognizes your credential and that your photo identification comes from the same jurisdiction. Call the provider directly to confirm the location and whether an appointment is needed.</p>
+    </section>
+    <RegionalRecords rows={rows} guides={cluster.guides} />
     {siblingClusters.map((sibling) => (
       <article class="hub-sibling" slot="siblings">
         <h3><a href={sibling.hub_href}>{sibling.display_name}</a></h3>
-        <p>{sibling.guide_count} guides — {sibling.counties.join(', ')}</p>
+        <p>{sibling.guide_count} guide references</p>
       </article>
     ))}
     <AutoRelated slot="related" currentPath={'/guides/' + cluster.slug} currentTopics={['region', 'hub', 'market']} section="Regional Guides" limit={6} />
