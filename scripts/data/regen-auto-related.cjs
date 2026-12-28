@@ -323,13 +323,18 @@ function inferSection(url, fm) {
 
 function buildItems() {
     const files = listAstroFiles(PAGES_DIR);
+    // RegionHubShell supplies the H1 at render time. Use the same registry for cards.
+    const { clusters } = require('../../src/data/cluster-regions.json');
+    const regionalTitles = new Map(clusters.map(({ hub_href, display_name }) =>
+        [hub_href, display_name + ' Cannabis Guide']
+    ));
     const items = [];
     for (const f of files) {
         const url = getUrl(f);
         if (!isConcretePageUrl(url)) continue;
         const text = fs.readFileSync(f, 'utf8');
         const fm = extractFrontmatter(text);
-        const title = extractTitle(text, fm);
+        const title = regionalTitles.get(url) ?? extractTitle(text, fm);
         const section = inferSection(url, fm);
         const topics = inferTopics(url, fm);
         items.push({ title, section, topics, url });
