@@ -1,0 +1,49 @@
+---
+interface Props {
+  rows: Record<string, number[]>;
+  guides: { name: string; href: string }[];
+}
+const { rows, guides } = Astro.props;
+const links = new Map(guides.map(g => [g.name, g.href]));
+const towns = Object.keys(rows).sort();
+---
+<section id="town-records">
+  <h2>Compare the {towns.length} places in this directory</h2>
+  <p>Each number counts distinct active state IDs on November 30, 2026. Select a town for its local guide. A zero means no matching record in that column on that date. Separate registrations can share an address, so adding a row will not give a storefront count.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Town records comparison">
+    <table>
+      <caption>Maine Office of Cannabis Policy records · November 30, 2026</caption>
+      <thead><tr><th scope="col">Town or village</th><th scope="col">Adult-use stores</th><th scope="col">Medical dispensaries</th><th scope="col">Caregiver retail records</th></tr></thead>
+      <tbody>
+        {towns.map(town => (
+          <tr><th scope="row"><a href={links.get(town)}>{town}</a></th>{rows[town].map(n => <td>{n}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h3>How to verify a listing today</h3>
+  <p>For adults 21 and older, check the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use license search</a> for the Store type, Active status and licensed city. A conditional license is an earlier step in the application process. Patients should check the separate <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registry</a>. Confirm hours and appointments directly with the business.</p>
+  <p>For local permission, check the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities">state opt-in table</a> and the current town ordinance. Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec402.html">28-B M.R.S. §402</a>, authorization depends on the municipality and type of establishment. A town can authorize stores without having an active store license in the state file.</p>
+  <details>
+    <summary>Download the three source files and repeat the count</summary>
+    <p>In the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use CSV</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment CSV</a>, filter active records to Store and Dispensary respectively. Match the licensed city and count each license number once, even if several contacts appear.</p>
+    <p>In the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver CSV</a>, count distinct active registration numbers by listed retail town. Exclude blank retail towns. Residence and cultivation locations do not establish a retail address. The comparison covers the place names in this directory, not every municipality in the counties listed.</p>
+  </details>
+</section>
+<style>
+  section { scroll-margin-top: 6rem; }
+  .scroll { overflow-x: auto; margin-block: 1rem 2rem; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding-block: .6rem; }
+  th, td { padding: .65rem; border-bottom: 1px solid var(--color-border); text-align: right; }
+  th:first-child { text-align: left; white-space: nowrap; }
+  thead th { vertical-align: bottom; }
+  tbody tr:nth-child(odd) { background: color-mix(in srgb, currentColor 4%, transparent); }
+  a { text-decoration: underline; text-underline-offset: .15em; }
+  summary { cursor: pointer; padding-block: .8rem; font-weight: 600; }
+  @media(max-width: 560px) {
+    table { font-size: .875rem; }
+    th, td { padding: .6rem .3rem; }
+    th:first-child { white-space: normal; }
+  }
+</style>

@@ -1,44 +1,136 @@
 ---
+import RegionalRecords from '../../components/RegionalRecords.astro';
 import Layout from '../../layouts/Layout.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 import RegionHubShell from '../../components/RegionHubShell.astro';
 import clusterRegions from '../../data/cluster-regions.json';
 
-const cluster = clusterRegions.clusters.find((c) => c.slug === 'central-western-maine-cannabis-guide');
-if (!cluster) throw new Error('cluster-regions.json: missing slug "central-western-maine-cannabis-guide"');
-const siblingClusters = clusterRegions.clusters.filter((c) => c.slug !== cluster.slug);
-const editorialStage = cluster.editorial_pilot ? 'Stage 2' : 'Stage 3';
-const clusterLabel = cluster.editorial_pilot ? 'Pilot cluster' : 'Roll-out cluster';
-
+const source = clusterRegions.clusters.find((c) => c.slug === 'central-western-maine-cannabis-guide');
+if (!source) throw new Error('cluster-regions.json: missing slug "central-western-maine-cannabis-guide"');
+const rows: Record<string, number[]> = {
+  "Auburn": [7, 12, 3],
+  "Augusta": [5, 4, 8],
+  "Baldwin": [0, 0, 0],
+  "Bethel": [2, 3, 2],
+  "Bridgton": [3, 0, 2],
+  "Brownfield": [0, 0, 0],
+  "Carrabassett Valley": [2, 0, 0],
+  "Cornish": [0, 0, 1],
+  "Denmark": [0, 0, 0],
+  "Detroit": [1, 0, 2],
+  "Fairfield": [1, 3, 0],
+  "Farmington": [2, 2, 2],
+  "Fryeburg": [1, 0, 4],
+  "Gardiner": [2, 1, 2],
+  "Hallowell": [1, 2, 1],
+  "Harrison": [0, 0, 0],
+  "Hiram": [0, 0, 0],
+  "Lewiston": [8, 9, 12],
+  "Lovell": [0, 0, 0],
+  "Manchester": [2, 1, 1],
+  "Mechanic Falls": [1, 1, 2],
+  "Newry": [2, 0, 0],
+  "Norway": [0, 0, 0],
+  "Oxford": [4, 3, 2],
+  "Parsonsfield": [2, 0, 0],
+  "Peru": [1, 0, 0],
+  "Poland": [2, 0, 0],
+  "Porter": [0, 0, 0],
+  "Stratton": [0, 0, 0],
+  "Turner": [3, 2, 3],
+  "Waterford": [0, 0, 0],
+  "Waterville": [5, 4, 7],
+  "West Paris": [1, 0, 1],
+};
+function directorySummary(name: string) {
+  const record = rows[name];
+  if (!record) return 'Business profile. Confirm the program and current address before visiting.';
+  const [stores, dispensaries, caregivers] = record;
+  if (!stores && !dispensaries && !caregivers) return 'No match in the three November files. Check local rules and nearby towns.';
+  return 'Nov. 30, 2026 · ' + [
+    stores && stores + (stores === 1 ? ' adult-use store license' : ' adult-use store licenses'),
+    dispensaries && dispensaries + (dispensaries === 1 ? ' medical dispensary' : ' medical dispensaries'),
+    caregivers && caregivers + (caregivers === 1 ? ' caregiver retail record' : ' caregiver retail records')
+  ].filter(Boolean).join(' · ');
+}
+const cluster = {
+  ...source,
+  lede: "Compare Lewiston and Auburn, the Kennebec Valley and western mountain towns using adult-use store licenses and separate medical records.",
+  counties: ["Androscoggin", "Kennebec", "Somerset", "Oxford", "Franklin", "Cumberland", "York"],
+  guides: source.guides.map(g => ({
+    ...g,
+    summary: directorySummary(g.name)
+  }))
+};
 const clusterFaqs = [
-  { q: 'What counties does the ' + cluster.display_name + ' cannabis guide cover?', a: 'Primary counties: ' + cluster.counties.join(', ') + '. The hub links to every published Maine Dispensary Guide for towns in this cluster.' },
-  { q: 'How many towns in the ' + cluster.display_name + ' cluster have a published Maine Dispensary Guide?', a: 'This cluster carries ' + cluster.guide_count + ' guide references (towns + operator profiles). The directory below is the canonical list, sourced from the same registry as /find-a-dispensary.' },
-  { q: 'Is adult-use cannabis retail allowed in every town in the ' + cluster.display_name + ' cluster?', a: "No. Retail access depends on each town's opt-in vote under Maine's adult-use program. Some towns host active stores; others are opt-out or medical-only. See each town's guide for local status." },
-  { q: 'Where can I find pricing and menus for dispensaries in this region?', a: "Use the map-search link on each town card for live location data, then verify hours and menus directly with the operator. Maine Dispensary Guide does not host live menus." },
-  { q: 'When will this hub carry the full regional editorial body?', a: 'Stage 1 (this page) shipped the directory + canonical registry on 2026-07-08. Stage 2 fills in the 2,000+ word editorial body with primary-source regional data (OCP roster, ACS Census, opt-in voting records, drive-time matrices).' },
+  {
+    q: 'What counties does the ' + cluster.display_name + ' cannabis guide cover?',
+    a: 'The directory includes selected communities in ' + cluster.counties.join(', ') + (cluster.counties.length === 1 ? ' County.' : ' counties.') + ' The town table shows the exact places covered.'
+  },
+  {
+    q: 'How many towns in the ' + cluster.display_name + ' cluster have a published Maine Dispensary Guide?',
+    a: 'The directory covers ' + Object.keys(rows).length + ' place names and includes ' + (cluster.guides.length - Object.keys(rows).length) + ' separate business profiles. A profile can refer to a town already listed.'
+  },
+  {
+    q: 'Is adult-use cannabis retail allowed in every town in the ' + cluster.display_name + ' cluster?',
+    a: 'Do not assume regional permission. Check the town’s opt-in status for stores and its current ordinance. The state license table alone cannot tell you whether another store could be authorized.'
+  },
+  {
+    "q": "Why are there several Fryeburg guides but only one adult-use store record?",
+    "a": "The directory includes business profiles as well as town guides. The November 30 export contained one active adult-use store ID for Fryeburg. The medical caregiver file separately listed four registrations with Fryeburg as their retail town."
+  },
+  {
+    "q": "Does a Stratton address also need an Eustis search?",
+    "a": "Yes. Stratton is a village in Eustis. Check both names when comparing a mailing address with state and town records."
+  },
+  {
+    "q": "Can I take cannabis across the New Hampshire line?",
+    "a": "No. Maine’s Office of Cannabis Policy advises against crossing state lines with cannabis, including medical products."
+  },
+  {
+    "q": "Where can I find pricing and menus for dispensaries in this region?",
+    "a": "Use the directory to find the local guide and map search. Confirm hours, appointments and menus with the business. State records do not report same-day availability."
+  }
 ];
 
-const article = { author: 'Eliot Nash', authorId: 'eliot-nash', publishDate: '2026-07-08', modifiedDate: '2026-07-08', section: 'Regional Guides' };
+const siblingClusters = clusterRegions.clusters.filter((c) => c.slug !== cluster.slug);
+const article = { author: 'Eliot Nash', authorId: 'eliot-nash', publishDate: '2026-07-08', modifiedDate: '2026-12-28', section: 'Regional Guides' };
 ---
 <Layout
-  title={cluster.display_name + ' Cannabis Guide — Regional Hub (2026)'}
-  description={cluster.lede + ' Stage 1 foundation: directory of ' + cluster.guide_count + ' town guides and operator profiles across ' + cluster.counties.join(', ') + '.'}
+  title={cluster.display_name + ' Cannabis Guide'}
+  description={cluster.lede}
   heroImage="/images/heroes/maine-portland-harbor-hero.jpg"
-  noindex={true}
   article={article}
   topics={['region', 'hub', 'market']}
   breadcrumbs={[{ label: 'Guides', href: '/guides' }, { label: cluster.display_name, href: Astro.url.pathname }]}
 >
 <article style="max-width: 760px; margin: 0 auto;">
-  <RegionHubShell cluster={cluster} clusterFaqs={clusterFaqs}>
-    <section style="margin-bottom: 2.5rem;">
-      <h2>{editorialStage} editorial body placeholder</h2>
-      <p>The 2,000+ word editorial body for the {cluster.display_name} cannabis guide cluster ships in {editorialStage} per docs/STAGE_2_TOWN_CLUSTER_PILOT_BRIEF_2026-07-08.md. {clusterLabel}. Author: {article.author}.</p>
+  <RegionHubShell cluster={cluster} clusterFaqs={clusterFaqs} stageLabel="Updated December 28, 2026">
+    <p slot="audit-callout">By {article.author} · Published July 8, 2026 · Updated <time datetime={article.modifiedDate}>December 28, 2026</time></p>
+    <nav aria-label="In this guide"><a href="#town-records">Compare town records</a> · <a href="#directory">Browse local guides</a> · <a href="#questions">Common questions</a></nav>
+    <section>
+      <h2>Lewiston and Auburn across the Androscoggin</h2>
+      <p>Start with the city on the street address. A search for “Lewiston–Auburn” can return businesses on both sides of the river. In the November 30 files, <a href="/guides/lewiston-dispensary-guide">Lewiston</a> had eight active adult-use store licenses and <a href="/guides/auburn-dispensary-guide">Auburn</a> had seven. Change the search to registered medical dispensaries and the order reverses. Auburn had twelve and Lewiston had nine.</p>
+      <p>For a patient, the distinction is practical. A dispensary search and a caregiver search return different records. Lewiston had twelve caregiver registrations listing the city as a retail town, while Auburn had three. Before making a trip, confirm the location serves patients and ask which entrance or suite matches your appointment.</p>
+      <p>For a proposed business, <a href="https://www.lewistonmaine.gov/978/Marijuana-Information">Lewiston’s licensing instructions</a> start with Planning and Code Enforcement. The city directs applicants to check the district and performance standards before seeking the business license application from the clerk. Bring the parcel number, the unit and the planned activity. An approval across the river cannot answer a zoning question in Lewiston.</p>
     </section>
+    <section>
+      <h2>Augusta, Waterville and the Kennebec Valley</h2>
+      <p><a href="/guides/augusta-dispensary-guide">Augusta</a> and <a href="/guides/waterville-dispensary-guide">Waterville</a> each had five active store licenses and four medical dispensary registrations. They differed by just one caregiver retail record. That close match says nothing about the distance between addresses, appointment requirements or how many businesses are open on a Sunday.</p>
+      <p>For a more local comparison, look at Gardiner, Hallowell and Manchester separately. Gardiner and Manchester each had two active store licenses. Hallowell had one store license and two medical dispensary registrations. A regional map can put these results together even when a search restricted to the licensed city will not.</p>
+      <p>North of Waterville, <a href="/guides/fairfield-dispensary-guide">Fairfield</a> illustrates why a medical search needs both files. Three active dispensary IDs appeared there despite no match in the caregiver retail field. A blank result in one program is a reason to check the other source.</p>
+    </section>
+    <section>
+      <h2>Western lakes, mountain towns and the state line</h2>
+      <p>For the Bethel and Newry area, the adult-use column alone looks identical at two licenses each. Bethel also had three medical dispensary registrations and two caregiver retail entries. Newry had neither in these files. If your plans depend on medical access, confirm the actual town before relying on the name of a resort area.</p>
+      <p>In Franklin County, <a href="/guides/farmington-dispensary-guide">Farmington</a> had two records in each column. Carrabassett Valley had two adult-use store licenses. The <a href="https://eustismaine.org/">Town of Eustis identifies Stratton as its village</a>. We checked both names and found no qualifying records under either spelling. The table lists Stratton once to match the directory.</p>
+      <p>Several business profiles appear under <a href="/guides/fryeburg-dispensary-guide">Fryeburg</a>. Use the program and license number to check each one. For a western Maine trip that also includes New Hampshire, review the route before leaving. <a href="https://www1.maine.gov/dafs/ocp/resources/faq">Maine OCP says cannabis must stay within Maine</a>, including on trips that return to the state the same day.</p>
+    </section>
+    <RegionalRecords rows={rows} guides={cluster.guides} />
     {siblingClusters.map((sibling) => (
       <article class="hub-sibling" slot="siblings">
         <h3><a href={sibling.hub_href}>{sibling.display_name}</a></h3>
-        <p>{sibling.guide_count} guides — {sibling.counties.join(', ')}</p>
+        <p>{sibling.guide_count} guide references</p>
       </article>
     ))}
     <AutoRelated slot="related" currentPath={'/guides/' + cluster.slug} currentTopics={['region', 'hub', 'market']} section="Regional Guides" limit={6} />

@@ -1,29 +1,5 @@
 ---
-/**
- * RegionHubShell.astro — shared chrome for the 5 town-cluster hub pages.
- *
- * Stage 1 (2026-07-08) extracted this from 5 duplicated stubs. All 5 hubs at
- * /guides/{region}-cannabis-guide render through this single component so
- * the CSS, FAQ JSON-LD, and verification trail stay in sync. Stage 2/3
- * editorial bodies live in the <slot /> of each hub file.
- *
- * Props:
- *   cluster       — entry from apps/maine-cannabis/src/data/cluster-regions.json
- *   clusterFaqs   — array of { q: string, a: string } for the FAQPage JSON-LD
- *   stageLabel    — short label rendered in the badge ('Stage 1 Foundation' /
- *                   'Stage 2 pilot' / 'Stage 3 roll-out'); derived from
- *                   cluster.stage if not provided
- *
- * Renders 5 sections in order:
- *   1. header (h1 + subtitle + meta chips)
- *   2. Callout: stage status + cross-link to /find-a-dispensary
- *   3. fact-box: cluster at-a-glance table
- *   4. <slot /> — Stage 2/3 editorial body lives here
- *   5. town directory
- *   6. FAQ + FAQPage JSON-LD
- *   7. sibling hub cross-links
- *   8. AutoRelated + verification badge + editorial-pair note
- */
+// Shared regional directory, source links and visible FAQs with matching structured data.
 interface ClusterGuide { name: string; summary: string; href: string; mapUrl: string; }
 interface FaqItem { q: string; a: string; }
 interface Cluster {
@@ -44,13 +20,7 @@ interface Props {
   stageLabel?: string;
 }
 const { cluster, clusterFaqs = [], stageLabel } = Astro.props as Props;
-const resolvedStageLabel = stageLabel ?? (cluster.editorial_pilot ? 'Stage 2 pilot' : 'Stage 3 roll-out');
-const hubIsShipped = (stageLabel ?? '').toLowerCase().includes('shipped') || (stageLabel ?? '').toLowerCase().includes('published');
-const auditNote = hubIsShipped
-  ? 'Stage 2 editorial body shipped 2026-07-08 — directory, primary-source registry, and verified editorial by Calvin Waters + Margaret Finch.'
-  : cluster.editorial_pilot
-  ? 'Stage 1 foundation — Stage 2 editorial body lands on this hub next. The directory, primary-source registry, and verification badge below are live now.'
-  : 'Stage 1 foundation stub — directory + verification live; the 2,000+ word editorial body ships in Stage 3 with the two pilot hubs already shipped.';
+const resolvedStageLabel = stageLabel ?? 'Regional guide';
 
 function regionHubActionId(href: string, action: string): string {
   const guideKey = href
@@ -84,6 +54,8 @@ const faqJsonLd = JSON.stringify({
   .hub-fact-box th, .hub-fact-box td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid var(--color-border); }
   .hub-fact-box th { background: var(--color-background); }
   .hub-section { margin-bottom: 2.5rem; }
+  .hub-section h2 { scroll-margin-top: 6rem; }
+  .hub-fact-box { overflow-wrap: anywhere; }
   .hub-section h2, .hub-section h3 { margin-top: 1.5rem; }
   .hub-section h2:first-child { margin-top: 0; }
   .hub-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
@@ -110,16 +82,12 @@ const faqJsonLd = JSON.stringify({
     <p class="hub-subtitle">{cluster.lede}</p>
     <div class="hub-cluster-meta">
       <span class="hub-cluster-chip">{cluster.guide_count} guide references</span>
-      <span class="hub-cluster-chip">{cluster.counties.length} counties</span>
+      <span class="hub-cluster-chip">{cluster.counties.length} {cluster.counties.length === 1 ? 'county' : 'counties'}</span>
       {cluster.editorial_pilot && <span class="hub-cluster-chip">Pilot hub</span>}
     </div>
   </div>
 
-  <slot name="audit-callout">
-    <div style="background: rgba(88, 129, 87, 0.06); border-left: 3px solid var(--color-primary); padding: 1rem 1.25rem; border-radius: 0 0.5rem 0.5rem 0; margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.6;">
-      <strong>Stage status.</strong> {auditNote} Cross-reference: <a href="/find-a-dispensary">/find-a-dispensary</a> deep-links its region headings here.
-    </div>
-  </slot>
+  <slot name="audit-callout" />
 </section>
 
 <section class="hub-fact-box hub-section">
@@ -127,10 +95,9 @@ const faqJsonLd = JSON.stringify({
   <table aria-label="Cluster overview">
     <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
     <tbody>
-      <tr><td><strong>Hub Slug</strong></td><td><code>/guides/{cluster.slug}</code></td></tr>
       <tr><td><strong>Guide References</strong></td><td>{cluster.guide_count} (towns + operator profiles)</td></tr>
       <tr><td><strong>Counties Covered</strong></td><td>{cluster.counties.join(', ')}</td></tr>
-      <tr><td><strong>Editorial Stage</strong></td><td>{resolvedStageLabel}</td></tr>
+      <tr><td><strong>Guide date</strong></td><td>{resolvedStageLabel}</td></tr>
       <tr><td><strong>Primary Source</strong></td><td><a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" target="_blank" rel="noopener noreferrer">OCP adult-use license search</a></td></tr>
     </tbody>
   </table>
@@ -139,8 +106,8 @@ const faqJsonLd = JSON.stringify({
 <slot />
 
 <section class="hub-section">
-  <h2>Town directory — {cluster.display_name}</h2>
-  <p>Every guide reference below is part of the {cluster.display_name} cluster. Each card links to the published guide and a live map search.</p>
+  <h2 id="directory">Town directory — {cluster.display_name}</h2>
+  <p>The directory includes local guides and business profiles. Map searches may show results outside the named town.</p>
   <div class="hub-directory">
     {cluster.guides.map((g) => (
       <article class="hub-guide-card">
@@ -159,9 +126,9 @@ const faqJsonLd = JSON.stringify({
 
 {clusterFaqs.length > 0 && (
   <section class="hub-section">
-    <h2>Frequently asked questions</h2>
+    <h2 id="questions">Frequently asked questions</h2>
     <div class="hub-faq-list">
-      {clusterFaqs.map((f, i) => (
+      {clusterFaqs.map(f => (
         <details class="hub-faq-item">
           <summary>{f.q}</summary>
           <p>{f.a}</p>
@@ -178,7 +145,7 @@ const faqJsonLd = JSON.stringify({
 </style>
 
 <section class="hub-section">
-  <h2>Sibling regional hubs</h2>
+  <h2>Other regional guides</h2>
   <div class="hub-directory">
     <slot name="siblings" />
   </div>
@@ -188,14 +155,7 @@ const faqJsonLd = JSON.stringify({
   <slot name="related" />
 </section>
 
-<section class="hub-section">
-  <div style="font-size: 0.875rem; color: var(--color-text-light);">
-    <span style="color: var(--color-accent);">◆</span>
-    Stage 1 foundation stub registered <strong>2026-07-08</strong> against <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" target="_blank" rel="noopener noreferrer">OCP adult-use license search</a> + Maine Dispensary Guide <a href="/guides/maine-cannabis-opt-in-tracker">Opt-In Tracker</a>. The Stage 2/3 editorial body is reviewed by <strong>Calvin Waters + Margaret Finch</strong> per the publisher-managed byline pattern (see <a href="/about/corrections">/about/corrections</a>).
-  </div>
-</section>
-
-<p class="hub-editorial-note"><strong>Editorial note.</strong> This is part of the Maine Dispensary Guide editorial corpus. Every material correction is documented in our public <a href="/about/corrections" style="color: var(--color-text); text-decoration: underline;">Editorial Corrections Log</a> with the primary source that confirms the fix. See <a href="/about/authors" style="color: var(--color-text); text-decoration: underline;">/about/authors</a> for the byline + reviewer pair.</p>
+<p class="hub-editorial-note">Check the <a href="/guides/maine-cannabis-opt-in-tracker">municipal opt-in tracker</a> or return to the <a href="/find-a-dispensary">statewide directory</a>. See our <a href="/about/corrections">corrections log</a> and <a href="/about/authors">editorial bylines</a>.</p>
 
 {faqJsonLd !== '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[]}' && (
   <script type="application/ld+json" set:html={faqJsonLd} is:inline></script>
