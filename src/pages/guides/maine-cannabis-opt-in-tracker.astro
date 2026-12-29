@@ -78,7 +78,7 @@ const activityClass = (value: string) => value === 'Y' ? 'yes' : value === 'unkn
         <div class="summary-card"><strong>{meta.status_counts.explicit_opt_out}</strong><span>Explicit opt-outs with primary evidence</span></div>
         <div class="summary-card"><strong>{meta.status_counts.no_recorded_retail_authorization}</strong><span>No recorded retail authorization</span></div>
       </div>
-      <p class="metadata">OCP report model refresh: <strong>{formatOcpRefresh(meta.ocp_model_refreshed_at)}</strong> (timezone not supplied by OCP). Directory retrieved: <strong>{formatDate(meta.retrieved_at)}</strong>. Geography: <a href={meta.geography_source_url} target="_blank" rel="noopener noreferrer">Maine GeoLibrary</a>. Authorization source: <a href={meta.source_url} target="_blank" rel="noopener noreferrer">Maine Office of Cannabis Policy</a>.</p>
+      <p class="metadata">OCP report model refresh: <strong>{formatOcpRefresh(meta.ocp_model_refreshed_at)}</strong> (timezone not supplied by OCP). Directory retrieved: <strong>{formatDate(meta.retrieved_at)}</strong>. Geography: <a href={meta.geography_source_url} target="_blank" rel="noopener noreferrer">Maine GeoLibrary</a>. Authorization source: <a href={meta.source_url === 'https://www.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities' ? 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/opt-in-communities' : meta.source_url} target="_blank" rel="noopener noreferrer">Maine Office of Cannabis Policy</a>.</p>
     </section>
 
     <section>

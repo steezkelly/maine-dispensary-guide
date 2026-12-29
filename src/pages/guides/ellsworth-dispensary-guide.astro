@@ -8,20 +8,20 @@ const article = {
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
   publishDate: "2026-06-05",
-  modifiedDate: "2026-12-10",
+  modifiedDate: "2026-12-28",
   section: "City Guides",
 };
 const topics = ["city", "market"];
 const sources = {
-  city: 'https://www.ellsworthmaine.gov/services/licensing/',
+  city: 'https://www.ellsworthmaine.gov/wp-content/uploads/2026/03/Cannabis-Licenses-FAQs.pdf',
   adultUse: 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search',
   medical: 'https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search',
   patients: 'https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients',
 };
 const faqItems = [
   { q: "Does Ellsworth allow adult-use cannabis stores?", a: "The city has an adult-use store licensing process. City approval and an active state store license are separate; a conditional state record or building permit does not show a store is open." },
-  { q: "Did the state list an active adult-use store in Ellsworth?", a: "In the public state export checked December 10, 2026, no store record with Ellsworth as the license city had an Active status. That is a dated records check, not a count of open businesses or a guarantee about later changes." },
-  { q: "Are Curaleaf Maine and Maine Organic Therapy two Ellsworth dispensaries?", a: "No. The state medical establishment export checked December 10 lists both names under the same active Ellsworth dispensary registration, DSP105. The registration is not a verification of hours or inventory." },
+  { q: "Did the state list an active adult-use store in Ellsworth?", a: "In the public state export checked December 28, 2026, no store record with Ellsworth as the license city had an Active status. That is a dated records check, not a count of open businesses or a guarantee about later changes." },
+  { q: "Are Curaleaf Maine and Maine Organic Therapy two Ellsworth dispensaries?", a: "No. The state medical establishment export checked December 28 lists both names under the same active Ellsworth dispensary registration, DSP105. The registration is not a verification of hours or inventory." },
 ];
 ---
 <CityGuide
@@ -40,24 +40,32 @@ const faqItems = [
   <header class="article-header" id="ellsworth-records-guide">
     <h1>Ellsworth, Maine Dispensary Guide</h1>
     <p class="subtitle">What the city permits and what the state records actually show.</p>
-    <p class="dates">By <a href="/about/authors#eliot-nash">Eliot Nash</a> · <strong>Updated <time datetime={article.modifiedDate}>December 10, 2026</time></strong> · Originally published <time datetime={article.publishDate}>June 5, 2026</time></p>
+    <p class="dates">By <a href="/about/authors#eliot-nash">Eliot Nash</a> · <strong>Updated <time datetime={article.modifiedDate}>December 28, 2026</time></strong> · Originally published <time datetime={article.publishDate}>June 5, 2026</time></p>
   </header>
 
   <section class="fact-box" aria-labelledby="ellsworth-answer">
     <h2 id="ellsworth-answer">Medical and adult-use listings are separate</h2>
-    <p>Ellsworth has a <a href={sources.city}>city licensing process for adult-use stores</a>. In the <a href={sources.adultUse}>Maine Office of Cannabis Policy’s public download</a> checked December 10, 2026, no adult-use store record listed Ellsworth as the license city and “Active” as its status. The separate medical records show an active dispensary registration under the names Curaleaf Maine and Maine Organic Therapy.</p>
+    <p>Ellsworth has a <a href={sources.city}>city licensing process for adult-use stores</a>. In the <a href={sources.adultUse}>Maine Office of Cannabis Policy’s public download</a> checked December 28, 2026, no adult-use store record listed Ellsworth as the license city and “Active” as its status. The separate medical records show an active dispensary registration under the names Curaleaf Maine and Maine Organic Therapy.</p>
   </section>
 
   <section id="adult-use-records">
     <h2>Adult-use store records</h2>
-    <p>The city’s licensing page lists application and building-permit materials. Ellsworth separately requires an active state license before a store can operate. The state export included Ellsworth store records marked conditional or pending conditional; an application, permit, or conditional license does not establish an open storefront.</p>
+    <p>The <a href={sources.city}>city licensing FAQ (PDF)</a> describes a three-license limit for local adult-use stores, with a narrow first-year conversion provision for an existing medical dispensary that could allow a fourth. The lottery concerns local adult-use licenses. It does not award medical dispensary registrations or activate a state license. The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 state file</a> lists four distinct Ellsworth Store IDs as Conditional and two as Pending Conditional. Count each ID once because a license may have several contacts. Neither a building permit nor a conditional license establishes that a storefront is open.</p>
     <p>To check later changes, use the <a href={sources.adultUse}>state’s adult-use license search</a>. The download is a snapshot, not a real-time store directory. An active license also does not confirm opening hours.</p>
   </section>
 
   <section id="medical-records">
-    <h2>Medical dispensary records</h2>
-    <p>The <a href={sources.medical}>state’s medical establishment download</a> checked December 10 lists Primary Organic Therapy, Inc. with an active Ellsworth dispensary registration, <strong>DSP105</strong>. Curaleaf Maine and Maine Organic Therapy are two names on that same record. The state publishes registered caregiver information separately; this dispensary record is not a complete count of medical providers or storefronts. Confirm current operations and hours directly before traveling.</p>
+    <h2>Is Curaleaf in Ellsworth medical or recreational?</h2>
+    <p>The <a href={sources.medical}>state’s medical establishment download</a> checked December 28 lists Primary Organic Therapy, Inc. with an active Ellsworth dispensary registration, <strong>DSP105</strong>. Curaleaf Maine and Maine Organic Therapy are two names on that same record. The state publishes registered caregiver information separately; this dispensary record is not a complete count of medical providers or storefronts. Confirm current operations and hours directly before traveling.</p>
+    <p>There is also a separate adult-use application under Curaleaf Maine Adult Use, Inc. Look for <strong>AMS1842</strong> in the Store file. It was Conditional on November 30. That explains why the name can turn up in both searches while only the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical dispensary record</a> was active. Check each ID separately when looking for a change.</p>
+    <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver file</a> lists Main Street Medical (CGR27609) as active with Ellsworth as its retail town. This is a third kind of record. It does not add another licensed dispensary to the city total.</p>
     <p>Medical access requires separate patient documentation. If visiting from outside Maine, check <a href={sources.patients}>the state’s current visiting-patient requirements</a> for eligible credentials and photo ID.</p>
+  </section>
+
+  <section id="delivery">
+    <h2>Does the lack of an active store rule out delivery?</h2>
+    <p>No. The store file tells you where an establishment is licensed. It does not list service areas or promise same-day delivery. Under <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">28-B §504(9)</a>, municipalities cannot prohibit authorized adult-use deliveries outright. Designated safe zones are excluded. A hotel or business requires written consent from an authorized employee, and the delivery operator must keep a copy. A guest’s permission alone is insufficient.</p>
+    <p>For a medical visit, check <a href="https://legislature.maine.gov/statutes/22/title22sec2423-D.html">Maine’s visiting-patient law</a> separately. A reservation in Ellsworth or a state-issued driver’s license alone does not establish patient eligibility.</p>
   </section>
 
   <section id="planning-a-visit">
@@ -83,6 +91,6 @@ const faqItems = [
 
   <Faq questions={faqItems} />
 
-  <p class="disclaimer">This guide is for general information, not legal advice. The December 10 update checked licensing records, not menus, hours, or whether any storefront is serving customers today. See the <a href="/about/corrections#ellsworth-cannabis-license-snapshot">editorial correction</a>.</p>
+  <p class="disclaimer">This guide is for general information, not legal advice. The December 28 update checked licensing records, not menus, hours, or whether any storefront is serving customers today. See the <a href="/about/corrections#ellsworth-cannabis-license-snapshot">editorial correction</a>.</p>
   <AutoRelated currentPath="/guides/ellsworth-dispensary-guide" currentTopics={topics} section="City Guides" limit={6} />
 </CityGuide>
