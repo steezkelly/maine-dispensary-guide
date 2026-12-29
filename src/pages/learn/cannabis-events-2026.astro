@@ -14,14 +14,14 @@ const faqs = [{"question": "Does a 21+ ticket allow on-site adult-use consumptio
 ---
 <Layout title="Maine Cannabis Events 2026 Archive" description="Look back at 2026 events in Portland, South Portland and Augusta, or check the 2027 calendar for upcoming dates and admission details." heroImage="/images/heroes/maine-cannabis-events-2026.jpg" article={article} topics={topics}>
 <div class="reading">
-  <aside><strong>2026 archive</strong> &middot; <a href="/learn/cannabis-events-2027">View the 2027 Maine cannabis events calendar &rarr;</a></aside>
-  <header><h1>Maine Cannabis Events 2026 Archive</h1><p>Look back at 2026 events in Portland, South Portland and Augusta, or <a href="/learn/cannabis-events-2027">check the 2027 calendar for upcoming dates</a> and admission details.</p><p>Updated <time datetime="2026-12-28">December 28, 2026</time>.</p></header>
+  <aside><strong>2026 archive</strong> &middot; <a href="/learn/cannabis-events-2027" data-cta-id="cta-inline-archive-top" data-placement-id="top">View 2027 events &rarr;</a></aside>
+  <header><h1>Maine Cannabis Events 2026 Archive</h1><p>Look back at 2026 events in Portland, South Portland and Augusta, or <a href="/learn/cannabis-events-2027" data-cta-id="cta-inline-archive-intro" data-placement-id="intro">check the 2027 calendar for upcoming dates</a> and admission details.</p><p>Updated <time datetime="2026-12-28">December 28, 2026</time>.</p></header>
   <nav aria-label="On this page" class="contents"><strong>On this page</strong><ul><li><a href="#calendar">Which 2026 dates are on record?</a></li><li><a href="#on-site">Can attendees buy or consume cannabis?</a></li><li><a href="#visit">Before you leave</a></li><li><a href="#faq">Common question</a></li></ul></nav>
   <section id="calendar"><h2>Which 2026 dates are on record?</h2><ul>
     <li><strong>April 17–20 · Portland and South Portland.</strong> <a href="https://seaweedmaine.com/blog/420-deals-events-portland/">SeaWeed Co.’s 2026 announcement</a> listed a weekend of events at two stores. The individual activities varied by location.</li>
     <li><strong>August 8–9 · Augusta.</strong> The <a href="https://www.augustaciviccenter.org/events/maine-cannabis-expo-2026-summer-session">Augusta Civic Center</a> listed those dates for the Maine Cannabis Expo summer session. The venue listing is specific to 2026.</li>
   </ul>
-  <p>For the next Expo see <a href="/learn/cannabis-events-2027#expo">March 2027 in Augusta</a>. For a camping weekend, see <a href="/learn/cannabis-events-2027#happening">June 2027 in Starks</a>. Both dates come from the respective organizers.</p>
+  <p>For the next Expo see <a data-cta-id="cta-inline-archive-expo" data-placement-id="expo" href="/learn/cannabis-events-2027#expo">March 2027 in Augusta</a>. For a camping weekend, see <a data-cta-id="cta-inline-archive-happening" data-placement-id="happening" href="/learn/cannabis-events-2027#happening">June 2027 in Starks</a>. Both dates come from the respective organizers.</p>
   <p>This 2026 page is a planning reference, not a live ticket calendar. The <a href="https://necann.com/maine/">NECANN Maine page</a> describes its Portland convention as historical and says Maine is not on its current schedule. An old ticket page or recurring event name is not confirmation of a new date.</p><p>Before making plans, check a dated organizer or venue announcement for the exact location, hours, age and ID requirements, accessibility and cancellation terms. Ask the venue which activities are actually offered.</p></section>
   <section id="on-site"><h2>Can attendees buy or consume cannabis?</h2><p>A ticket is not proof of on-site sales or sampling. Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504-A.html">adult-use specified-event law</a> authorizes qualifying store sales under an event permit, but prohibits adult-use consumption on the permitted premises. The <a href="https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec1501.html">adult-use consumption rules</a> are separate; do not assume a private event or a ticket creates an exception.</p><p>Medical trade-show transfers have <a href="https://www.mainelegislature.org/legis/statutes/22/title22sec2423-A.html">separate rules for qualifying patients and authorized registrants</a>. A medical vendor at an event is not proof of adult-use sales or general access. If you are a visiting patient, check <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">Maine’s current patient-recognition guidance</a>.</p></section>
   <section id="visit"><h2>Before you leave</h2><p>Confirm transportation and don’t drive impaired. Keep products locked away from children and pets; see <a href="https://www11.maine.gov/dafs/ocp/safestorage">Safe Storage for ME</a>. For hearings, training and permit sources, use the <a href="/guides/maine-cannabis-events-2026">industry events guide</a>.</p></section>
@@ -30,6 +30,14 @@ const faqs = [{"question": "Does a 21+ ticket allow on-site adult-use consumptio
   <p>Informational only. See the <a href="/about/corrections">corrections log</a>.</p>
 </div>
 <style>
+  @media (max-width: 640px) {
+    aside a, #calendar a[data-cta-id] {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 48px; margin: .5rem 0; border: 1px solid currentColor;
+      border-radius: .5rem; font-weight: 700;
+    }
+    aside a { background: #15543e; color: white; }
+  }
   .reading {max-width:68ch;margin:0 auto;line-height:1.65;overflow-wrap:anywhere}
   .contents {border:1px solid var(--color-border);border-radius:.65rem;padding:.8rem 1rem}
   .contents ul {margin:0;padding-left:1.25rem}

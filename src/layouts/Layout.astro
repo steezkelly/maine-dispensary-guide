@@ -420,6 +420,22 @@ const breadcrumbListJsonLd = breadcrumbListSchema
           catch (_) { /* tracking must never break the page */ }
         }
 
+        document.addEventListener('mdg-town-filter', function (ev) {
+          // Never send the visitor's search string.
+          send('mdg_town_search', { result_count: ev.detail });
+        });
+        if ('IntersectionObserver' in window) {
+          var sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
+              send('mdg_section_view', { section_id: entry.target.dataset.section });
+              sectionObserver.unobserve(entry.target);
+            });
+          }, { threshold: 0.5 });
+          document.querySelectorAll('[data-section]').forEach(function (section) {
+            sectionObserver.observe(section);
+          });
+        }
         // --- scroll_depth (25/50/75/100) --------------------------------------
         var scrollFired = { 25: false, 50: false, 75: false, 100: false };
         var scrollPending = false;
@@ -655,6 +671,16 @@ const breadcrumbListJsonLd = breadcrumbListSchema
           // A deliberate selection qualifies the action even when the 750ms
           // viewport dwell has not elapsed or IntersectionObserver is absent.
           exposeAction(target);
+          // Keep navigation controls out of the GA4 selection rule.
+          var headerControl = metadata.action_id.indexOf('cta-inline-SiteHeader-') === 0;
+          if (headerControl) {
+            sendAction('mdg_header_control', metadata);
+            return;
+          }
+          if (metadata.placement_id === 'directory_regions' || metadata.placement_id === 'jump') {
+            sendAction('mdg_section_jump', metadata);
+            return;
+          }
           sendAction('mdg_action_select', metadata, path ? { destination_path: path } : {});
           if (target.getAttribute('data-referral-kind') === 'dispensary') {
             var partnerId = target.getAttribute('data-partner-id') || '';

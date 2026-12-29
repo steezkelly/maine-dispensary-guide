@@ -1987,12 +1987,70 @@ const directoryJsonLd = {
     .ocp-actions .btn-map, .ocp-actions .btn-guide-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 2.25rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-weight: 600; text-decoration: none; font-size: 0.8125rem; }
     .ocp-actions .btn-map { border: 1px solid var(--color-primary); color: var(--color-primary); }
     .ocp-actions .btn-guide-secondary { background: transparent; border: 1px solid var(--color-border); color: var(--color-text); }
+    .town-tools { max-width: 32rem; margin: 1rem auto; text-align: left; }
+    .town-tools output { display:block; margin-top:.5rem; }
+    .town-tools output:empty { display:none; }
+    .town-tools input { box-sizing: border-box; width: 100%; font: inherit; background: var(--color-surface); color: inherit; padding: .75rem; border: 1px solid currentColor; border-radius: .5rem; }
+    .town-tools :is(a, summary, label) { display:flex; align-items:center; min-height:46px; font-weight:700; cursor:pointer; }
+    .town-tools summary::after { content: '+'; margin-left:auto; }
+    .town-tools details[open] summary::after { content: '−'; }
+    [data-town][hidden], .region-section[hidden], .ocp-section[hidden] {display:none}
+    .region-section h2, #ocp-region { scroll-margin-top: 6rem; }
+
+    @media (max-width:640px) { .directory-header h1 {font-size:2rem; line-height:1.12;} }
+  </style>
+  <script>
+    const input = document.querySelector<HTMLInputElement>('#town-filter')!;
+    const status = document.querySelector<HTMLOutputElement>('#town-count')!;
+    const towns = Array.from(document.querySelectorAll<HTMLElement>('[data-town]'));
+    const groups = document.querySelectorAll<HTMLElement>('.region-section, .ocp-section');
+    let pending: number;
+    function filterTowns() {
+      const query = input.value.trim().toLowerCase();
+      let count = 0;
+      for (const town of towns) {
+        town.hidden = !town.dataset.town?.toLowerCase().includes(query);
+        if (!town.hidden) count++;
+      }
+      groups.forEach(group => { group.hidden = !group.querySelector('[data-town]:not([hidden])'); });
+      document.body.classList.toggle('town-filtering', Boolean(query));
+      status.textContent = query ? (count ? count + (count === 1 ? ' match' : ' matches') : 'No matches. Try a nearby town or browse by region.') : '';
+      clearTimeout(pending);
+      if (query) pending = window.setTimeout(() => {
+        document.dispatchEvent(new CustomEvent('mdg-town-filter', {detail: count}));
+      }, 750);
+    }
+    input.addEventListener('input', filterTowns);
+    document.querySelectorAll('.town-tools details a').forEach(link => link.addEventListener('click', () => {
+      input.value = '';
+      filterTowns();
+    }));
+    filterTowns();
+  </script>
+  <style is:global>
+    .town-filtering .market-overview, .town-filtering .directory-header :is(.hero-badge, .lead) {display:none}
   </style>
 
   <section class="directory-header">
+    <h1>Find a dispensary in Maine</h1>
+    <div class="town-tools">
+      <label for="town-filter">Find a town</label>
+      <input id="town-filter" type="search" placeholder="Enter a town or city" autocomplete="off" />
+      <output id="town-count" for="town-filter" aria-live="polite"></output>
+      <details>
+        <summary>Browse by region</summary>
+        {guideRegions.map(region => (
+          <a href={'#region-' + region.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
+             data-cta-id={'cta-inline-region-' + region.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
+             data-placement-id="directory_regions">{region.name}</a>
+        ))}
+        <a href="#ocp-region" data-cta-id="cta-inline-region-ocp" data-placement-id="directory_regions">Additional towns</a>
+      </details>
+      <a href="/guides/all-cities" data-cta-id="cta-inline-town-index" data-placement-id="directory_top">A–Z city index</a>
+    </div>
     <div class="hero-badge">{allGuides.length} Curated Local Guides + {ocpCities.filter(c => !allGuideNames.has(c.n.toLowerCase())).length} additional towns in OCP’s July 2026 snapshot</div>
-    <h1>Dispensary Near Me in Maine — Find a Local Dispensary</h1>
-    <p class="lead">Use this directory to jump into the local guide for each Maine town, city, or region where Maine Dispensary Guide has published coverage. Every card links to a real guide page and a map search for that local market.</p>
+
+    <p class="lead">Choose a town to read its guide or open a map search.</p>
   </section>
 
   <section class="market-overview">
@@ -2025,7 +2083,7 @@ const directoryJsonLd = {
         )}
         <div class="guide-grid">
           {region.guides.map((guide, guideIndex) => (
-            <article class="guide-card">
+            <article class="guide-card" data-town={guide.name}>
               <h3>{guide.name}</h3>
               <p>{guide.summary}</p>
               <div class="guide-actions">
@@ -2052,7 +2110,7 @@ const directoryJsonLd = {
     <p class="ocp-source">Lookup links and snapshot description updated <time datetime="2026-12-08">December 8, 2026</time>. The underlying data is still the July 8 snapshot.</p>
     <div class="ocp-grid">
       {[...ocpAuCities, ...ocpMedCities].sort((a, b) => a.n.localeCompare(b.n)).map((city, cityIndex) => (
-        <article class="ocp-card">
+        <article class="ocp-card" data-town={city.n}>
           <h3>
             {city.n}
             {city.t === 'au' ? <span class="ocp-tag au">Adult-Use</span> : <span class="ocp-tag med">Caregiver</span>}

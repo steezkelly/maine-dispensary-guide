@@ -159,6 +159,14 @@ const { policyUrl = '/cookies', inline = false } = Astro.props;
       to { opacity: 1; transform: translateY(0); }
     }
   }
+  .mdg-consent-banner .mdg-consent-banner__text,
+  .mdg-consent-banner .mdg-consent-banner__text a,
+  .mdg-consent-banner .mdg-consent-banner__close { color: inherit; }
+  .mdg-consent-banner .mdg-consent-banner__btn {
+    flex: 1; min-height: 44px; background: transparent; color: inherit;
+    border: 1px solid currentColor;
+  }
+  .mdg-consent-banner { max-height: 80dvh; overflow-y: auto; }
 </style>
 
 <div id="mdg-consent-banner" class:list={['mdg-consent-banner', { 'mdg-consent-banner--inline': inline }]} role={inline ? 'region' : 'dialog'} aria-labelledby="mdg-consent-title" aria-describedby="mdg-consent-text">
@@ -172,7 +180,7 @@ const { policyUrl = '/cookies', inline = false } = Astro.props;
       <button class="mdg-consent-banner__close" type="button" aria-label="Dismiss cookie banner" data-consent-action="dismiss">×</button>
       <h2 id="mdg-consent-title" class="mdg-consent-banner__title">Cookies &amp; analytics</h2>
       <p id="mdg-consent-text" class="mdg-consent-banner__text">
-        Allow optional Google Analytics to help us understand site use, including page views, scroll depth and form interactions? Choose what to allow.
+        Allow Google Analytics to measure page views, scrolling and form activity?
         <a href={policyUrl}>Cookie policy</a>
       </p>
     </>
