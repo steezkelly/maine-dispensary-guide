@@ -2090,7 +2090,7 @@ const directoryJsonLd = {
                 <!-- analytics:cta-injected id=generated-from-destination-action-and-card -->
                 <a href={guide.href} class="btn-guide" data-cta-id={findADispensaryActionId(guide.href, 'guide', `${region.name}-${guideIndex}`)}>Read guide</a>
                 <!-- analytics:cta-injected id=generated-from-destination-action-and-card -->
-                <a href={guide.mapUrl} class="btn-map" target="_blank" rel="noopener noreferrer" data-cta-id={findADispensaryActionId(guide.href, 'map', `${region.name}-${guideIndex}`)}>Map search</a>
+                <a href={guide.mapUrl} class="btn-map" data-action-kind="map_search" target="_blank" rel="noopener noreferrer" data-cta-id={findADispensaryActionId(guide.href, 'map', `${region.name}-${guideIndex}`)}>Map search</a>
               </div>
             </article>
           ))}
@@ -2119,7 +2119,7 @@ const directoryJsonLd = {
           {city.s && city.s.length > 0 && <p class="ocp-sample">{city.s.slice(0, 2).join(' · ')}</p>}
           <div class="ocp-actions">
             <!-- analytics:cta-injected id=generated-from-destination-action-and-card -->
-            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(city.n + ', ME cannabis')}`} class="btn-map" target="_blank" rel="noopener noreferrer" data-cta-id={findADispensaryActionId(city.n, 'ocp-map', String(cityIndex))}>Map search</a>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(city.n + ', ME cannabis')}`} class="btn-map" data-action-kind="map_search" target="_blank" rel="noopener noreferrer" data-cta-id={findADispensaryActionId(city.n, 'ocp-map', String(cityIndex))}>Map search</a>
             <!-- analytics:cta-injected id=generated-from-destination-action-and-card -->
             <a href={city.t === 'au' ? 'https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search' : 'https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search'} class="btn-guide-secondary" target="_blank" rel="noopener noreferrer" data-cta-id={findADispensaryActionId(city.n, 'ocp-search', String(cityIndex))}>{city.t === 'au' ? 'OCP adult-use licensees' : 'OCP medical registrants'}</a>
           </div>

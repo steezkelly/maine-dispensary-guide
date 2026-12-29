@@ -587,6 +587,18 @@ const breadcrumbListJsonLd = breadcrumbListSchema
           if (href) return 'external_url';
           return 'other';
         }
+        // Classify selections without sending outbound URLs or search terms.
+        // Only reviewed external links can carry a high-intent classification.
+        function selectionKind(target, family) {
+          if (family !== 'external_url') return family;
+          if (target.getAttribute('data-referral-kind') === 'dispensary') {
+            return target.getAttribute('data-partner-id') && target.getAttribute('data-referral-surface')
+              ? 'partner_referral' : 'external_url';
+          }
+          var kind = target.getAttribute('data-action-kind');
+          if (kind === 'map_search' || kind === 'organizer' || kind === 'directions' || kind === 'ticket') return kind;
+          return 'external_url';
+        }
         function sendAction(name, metadata, extra) {
           // gtag queues before its network library loads; transport_type asks
           // the loaded client to use beacon where available. Never await this.
@@ -669,17 +681,17 @@ const breadcrumbListJsonLd = breadcrumbListSchema
             sendAction('mdg_section_jump', metadata);
             return;
           }
-          sendAction('mdg_action_select', metadata, path ? { destination_path: path } : {});
-          if (target.getAttribute('data-referral-kind') === 'dispensary') {
-            var partnerId = target.getAttribute('data-partner-id') || '';
-            var referralSurface = target.getAttribute('data-referral-surface') || '';
-            if (partnerId && referralSurface && metadata.destination_family === 'external_url') {
-              sendAction('mdg_partner_referral', {
-                partner_id: partnerId,
-                referral_kind: 'dispensary',
-                referral_surface: referralSurface
-              });
-            }
+          var kind = selectionKind(target, metadata.destination_family);
+          var selection = { action_kind: kind };
+          if (path) selection.destination_path = path;
+          sendAction('mdg_action_select', metadata, selection);
+          if (kind === 'partner_referral') {
+            sendAction('mdg_partner_referral', {
+              action_id: metadata.action_id,
+              partner_id: target.getAttribute('data-partner-id'),
+              referral_kind: 'dispensary',
+              referral_surface: target.getAttribute('data-referral-surface')
+            });
           }
           // Deliberately do not preventDefault or await analytics: links and
           // form-control actions must remain reliable even when tracking fails.
