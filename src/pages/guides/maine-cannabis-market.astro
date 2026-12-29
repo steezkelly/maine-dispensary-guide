@@ -4,7 +4,7 @@ import AutoRelated from '../../components/AutoRelated.astro'; const article = {
   author: "Eliot Nash",
   authorTitle: "Market & Real Estate Analyst",
   authorId: "eliot-nash",
-  modifiedDate: "2026-12-14",
+  modifiedDate: "2026-12-29",
   reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" },
   publishDate: "2026-01-12",
   section: "Business Essentials"
@@ -17,7 +17,7 @@ import AutoRelated from '../../components/AutoRelated.astro'; const article = {
   <div class="article-header">
     <h1>Maine Cannabis Market Analysis</h1>
     <p class="subtitle">How to read Maine’s sales and license data before making a local decision.</p>
-    <p class="last-updated">Updated <time datetime={article.modifiedDate}>December 14, 2026</time></p>
+    <p class="last-updated">Updated <time datetime={article.modifiedDate}>December 29, 2026</time></p>
   </div>
   <nav aria-label="On this page"><h2>On this page</h2><ul>
     <li><a href="#market-size">What the state reports</a></li><li><a href="#local-market">How to assess a town</a></li>
@@ -36,7 +36,15 @@ import AutoRelated from '../../components/AutoRelated.astro'; const article = {
     <p>Start with <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP retail sales by month and product type</a>. Compare sales dollars, transactions and price measures separately. A fall in average price can coexist with more transactions; neither tells you what an individual store earned.</p>
     <p>Make separate assumptions for pre-tax selling prices, order volume, product costs and overhead. See the <a href="/guides/maine-cannabis-2026-operator-cost-update">operator cost guide</a> for the adult-use tax and fee changes, and <a href="/market-stats">Market Stats</a> for historical tables and source notes.</p>
   </section>
-  <section id="market-faq" class="faq"><h2>Market FAQ</h2><details><summary>What's the average profit margin for a Maine dispensary?</summary><p>State sales and license data do not establish a typical store margin. Use actual product costs, rent, payroll and applicable taxes to model low, base and high cases.</p></details>
+  <section>
+      <h2>How sales can rise while the average ticket falls</h2>
+      <p>Consider two hypothetical months. In the first, 1,000 transactions generate $50,000. In the second, 1,200 generate $54,000. Sales rise 8% and transactions rise 20%, yet spending per transaction falls from $50 to $45. A store planning staffing from revenue growth alone would miss much of the extra checkout work.</p>
+      <p>To run that comparison with <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">Maine retail data</a>, use sales and transactions for the same period and program. For a quarter, divide total sales by total transactions. Averaging the three monthly ticket values gives a slow month the same weight as a busy one. A customer can make multiple purchases, so keep the result in dollars per transaction.</p>
+      <h3>Check what changed in the product mix</h3>
+      <p>Compare each category’s sales with the total for the same period. If a category holds steady at $10,000 while total sales rise from $50,000 to $54,000, its share slips from 20% to about 18.5%. The category lost share even though its sales held steady.</p>
+      <p>Before drawing a conclusion about profitability, match those sales to actual product costs. A $45 basket with $30 in product costs leaves $15 in gross profit before operating expenses. Rent, payroll and other expenses still have to come out. These examples illustrate the calculations and supply no estimate of a typical Maine store’s earnings.</p>
+    </section>
+    <section id="market-faq" class="faq"><h2>Market FAQ</h2><details><summary>What's the average profit margin for a Maine dispensary?</summary><p>State sales and license data do not establish a typical store margin. Use actual product costs, rent, payroll and applicable taxes to model low, base and high cases.</p></details>
 <details><summary>Can I sell adjacent to a school?</summary><p><a href="https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec402.html">Maine’s adult-use law</a> sets a 1,000-foot school setback by default; a municipality may adopt a shorter distance of at least 500 feet. Check the exact parcel and current local ordinance before making a commitment.</p></details>
 <details><summary>Is the Maine market saturated?</summary><p>There is no single statewide answer. Check local authorization, active licenses and which stores are actually open. A town with no listed store may have limited demand or no authorization for that license type.</p></details>
 <details><summary>What's selling best in Maine right now?</summary><p>Check the latest comparable period on the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP retail dashboard</a>. Statewide product categories do not show your town’s sales or the margin on any product.</p></details>
