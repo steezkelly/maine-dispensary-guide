@@ -1,60 +1,6 @@
 ---
-/**
- * LeadIntakeForm.astro
- *
- * Server-side-aware lead-capture form. Replaces the pure-mailto path of
- * LeadMailtoForm.astro with a controlled server-side intake. The
- * `data-endpoint` attribute (Cloudflare Worker URL) is opt-in: if not
- * set, the form falls back to the same mailto: behavior as
- * LeadMailtoForm.astro. This means existing call sites keep working
- * unchanged and the new path can be enabled per-page.
- *
- * Architecture (cycle 15 Stage 2):
- *   Browser POSTs JSON to a Cloudflare Worker (data-endpoint).
- *   The Worker validates Turnstile + email + honeypot, then HMAC-signs
- *   the payload and forwards to a private n8n webhook (W13 Lead Intake,
- *   out of scope of this component).
- *   The n8n webhook writes to mdg_leads and may send an autoresponder via
- *   Purelymail SMTP.
- *   The browser falls back to mailto: on any non-2xx, network error, or
- *   when data-endpoint is empty.
- *
- * Props:
- *   formId         REQUIRED. The `<form id>` and JS lookup key.
- *   leadTo         REQUIRED. The mailto: recipient address. Used by the
- *                  mailto: fallback path.
- *   leadSubject    REQUIRED. mailto: subject template. Same placeholder
- *                  convention as LeadMailtoForm (e.g. "{email}").
- *   leadBody       REQUIRED. mailto: body template. Same convention.
- *   formName       REQUIRED. snake_case event label. Emitted as
- *                  lead_capture.form_name in GA4. Keep stable.
- *   successPath    REQUIRED. Path to redirect to on success (both paths).
- *   endpoint       OPTIONAL. The server-side intake URL. Empty string
- *                  (default) forces the mailto: path.
- *   trackFields    OPTIONAL. Field names included in the GA4 event.
- *                  Defaults to ['stage', 'interest', 'service'].
- *   consentText    OPTIONAL. Privacy-policy acceptance text shown next
- *                  to the consent checkbox. Default is the standard
- *                  MDG "I agree to receive an email reply..." copy.
- *
- * New behavior vs. LeadMailtoForm:
- *   1. POST to data-endpoint with JSON body. Server replies with a
- *      redirect URL (data-redirect) on success; we navigate to it
- *      (or fall back to successPath). On non-2xx or network error, the
- *      mailto: path runs.
- *   2. Hidden attribution fields (page_path, utm_*, referrer) are read
- *      from window.location and document.referrer at submit time and
- *      included in the POST body.
- *   3. An explicit consent checkbox gates submit.
- *   4. The `lead_capture` GA4 event is emitted only after a validated server
- *      success response. Mailto paths emit `lead_mailto_open`, which measures
- *      a client launch but never claims delivery or receipt.
- *
- * The component name `LeadIntakeForm` is the canonical name for new
- * call sites. The legacy `LeadMailtoForm.astro` is kept as a thin
- * compatibility wrapper that renders `LeadIntakeForm` with endpoint=''.
- */
-
+// Only a validated server acknowledgement can trigger lead_capture or a
+// success redirect. A mailto handoff measures intent even if no app opens.
 interface Props {
   formId: string;
   leadTo: string;
@@ -80,7 +26,16 @@ const {
 } = Astro.props;
 ---
 
+{!endpoint && (
+  <p id={`${formId}-instructions`} style="overflow-wrap:anywhere">
+    Open a draft, then review and send it in your email app.
+    If no draft opens, email {leadTo} directly.
+  </p>
+)}
+<!-- Without the handler, never send form fields in a GET query. -->
 <form
+  method="dialog"
+  aria-describedby={!endpoint ? `${formId}-instructions` : undefined}
   id={formId}
   class="lead-intake-form"
   data-endpoint={endpoint}
@@ -182,7 +137,7 @@ const {
         var elements = form.elements;
         for (var i = 0; i < elements.length; i++) {
           var el = elements[i];
-          if (!el.name) continue;
+          if (!el.name || (el.type === 'checkbox' && !el.checked)) continue;
           values[el.name] = escape(el.value);
         }
       } catch (_) {}
@@ -276,7 +231,6 @@ const {
       var subjectTpl = form.getAttribute('data-lead-subject') || '';
       var bodyTpl = form.getAttribute('data-lead-body') || '';
       var formName = form.getAttribute('data-form-name') || '';
-      var successPath = form.getAttribute('data-success-path') || '';
       var trackFields = (form.getAttribute('data-track-fields') || '').split(',').filter(Boolean);
 
       var values = readFields();
@@ -290,15 +244,14 @@ const {
         return;
       }
       // Honeypot: silently drop.
-      if (values.website) {
-        navigateToSuccess();
-        return;
+      if (values.website) return;
+
+      function openDraft(transport) {
+        fireGA4(form, formName, trackFields, 'lead_mailto_open', transport);
+        window.location.href = buildMailto(to, subjectTpl, bodyTpl, values);
       }
 
-      // Path 1: server-side intake.
       if (endpoint && endpoint.length > 0) {
-        // #188: lead_form_start on intent; lead_capture already fires inside
-        // the .then() after 2xx (see #197). Both use beacon transport.
         fireGA4(form, formName, trackFields, 'lead_form_start', 'server');
         // One fresh request_id per deliberate submission attempt. It travels in
         // the JSON body as the server-side idempotency key. A transport-level
@@ -339,35 +292,16 @@ const {
               showTemporaryFailure();
             }
           }).catch(function () {
-            // Network error or non-2xx: fall back to mailto:.
-            // DOCUMENTED BEHAVIOR (W13 incident): this path is unchanged.
-            // A non-2xx response or network failure opens the user's mail
-            // client with a pre-filled message, then redirects to successPath
-            // after 800ms. This is the pre-existing fallback and is NOT the
-            // same as the invalid-2xx containment above (which stays on page).
-            // record mailto-client intent without treating it as a received lead.
-            fireGA4(form, formName, trackFields, 'lead_mailto_open', 'mailto_fallback');
-            window.location.href = buildMailto(to, subjectTpl, bodyTpl, values);
-            setTimeout(function () {
-              if (successPath) { window.location.href = successPath; }
-            }, 800);
+            openDraft('mailto_fallback');
           });
-          return;
         } catch (_) {
-          // Synchronous fetch failure (rare): fall through to mailto:.
+          openDraft('mailto_fallback');
         }
+        return;
       }
 
-      // Path 2: mailto fallback. Opening a mail client is measurable intent,
-      // not proof that the user sent or that MDG received a lead.
       fireGA4(form, formName, trackFields, 'lead_form_start', 'mailto');
-      fireGA4(form, formName, trackFields, 'lead_mailto_open', 'mailto');
-      setTimeout(function () {
-        window.location.href = buildMailto(to, subjectTpl, bodyTpl, values);
-        setTimeout(function () {
-          if (successPath) { window.location.href = successPath; }
-        }, 800);
-      }, 150);
+      openDraft('mailto');
     });
   })();
 </script>

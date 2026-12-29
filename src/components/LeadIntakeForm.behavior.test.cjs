@@ -126,7 +126,8 @@ test('validator: newline redirect /\\n//evil.com → false', () => {
 // Build a minimal DOM/fetch harness that runs the submit handler end-to-end.
 // We extract the whole IIFE and run it against a fake document/window, then
 // dispatch a synthetic submit and assert on side effects.
-function runSubmitHarness({ responseBody, responseOk = true, jsonThrows = false, endpoint = 'https://example.com/api/lead' }) {
+function runSubmitHarness({ responseBody, responseOk = true, jsonThrows = false, endpoint = 'https://example.com/api/lead', consent = true }) {
+  let requests = 0;
   const events = [];          // captured gtag events
   const redirects = [];       // captured window.location.href assignments
   let appendedNode = null;    // node appended to the form (failure message)
@@ -170,10 +171,13 @@ function runSubmitHarness({ responseBody, responseOk = true, jsonThrows = false,
       crypto: { randomUUID: () => 'b78db437-757c-4c10-a497-50344c0feaea' },
     },
     setTimeout: (fn) => { Promise.resolve().then(() => fn()); },
-    fetch: () => Promise.resolve({
-      ok: responseOk,
-      json: () => (jsonThrows ? Promise.reject(new Error('bad json')) : Promise.resolve(responseBody)),
-    }),
+    fetch: async () => {
+      requests++;
+      return {
+        ok: responseOk,
+        json: () => (jsonThrows ? Promise.reject(new Error('bad json')) : Promise.resolve(responseBody)),
+      };
+    },
     URL: URL,
   };
   // window.location.href setter capture
@@ -192,7 +196,7 @@ function runSubmitHarness({ responseBody, responseOk = true, jsonThrows = false,
   // Dispatch a synthetic submit. Provide email + consent so the handler proceeds.
   form.elements = [
     { name: 'email', value: 'test@example.com' },
-    { name: 'consent', value: '1' },
+    { name: 'consent', value: '1', type: 'checkbox', checked: consent },
     { name: 'website', value: '' },
     { name: 'stage', value: 'research' },
   ];
@@ -200,7 +204,7 @@ function runSubmitHarness({ responseBody, responseOk = true, jsonThrows = false,
 
   // Return a promise that resolves after the fetch chain settles.
   return new Promise((resolve) => {
-    setTimeout(() => resolve({ events, redirects, appendedNode, form }), 20);
+    setTimeout(() => resolve({ events, redirects, appendedNode, form, requests }), 20);
   });
 }
 
@@ -284,17 +288,26 @@ test('behavior: lead_form_start fires on intent before fetch resolves', async ()
 
 test('behavior: non-2xx → mailto fallback is measured without claiming a verified capture', async () => {
   const { events, redirects } = await runSubmitHarness({ responseBody: null, responseOk: false });
-  assert.ok(redirects.some((r) => r.startsWith('mailto:')), 'non-2xx opens mailto fallback');
+  assert.equal(redirects.length, 1);
+  assert.ok(redirects[0].startsWith('mailto:'));
   assert.equal(events.filter((event) => event.eventName === 'lead_mailto_open').length, 1);
   assert.equal(events.filter((event) => event.eventName === 'lead_capture').length, 0);
 });
 
 test('behavior: mailto path records an open signal but never a verified lead capture', async () => {
-  const { events, redirects } = await runSubmitHarness({ responseBody: null, endpoint: '' });
-  assert.ok(redirects.some((r) => r.startsWith('mailto:')), 'mailto path opens the client');
+  const { events, redirects, requests } = await runSubmitHarness({ responseBody: null, endpoint: '' });
+  assert.equal(requests, 0);
+  assert.equal(redirects.length, 1);
+  assert.ok(redirects[0].startsWith('mailto:'));
+  assert.ok(events.every(e => e.payload.transport === 'mailto'));
   assert.deepEqual(events.map((event) => event.eventName), [
     'lead_form_start',
     'lead_mailto_open',
   ]);
   assert.equal(events.some((event) => event.eventName === 'lead_capture'), false);
+});
+
+test('unchecked consent prevents even draft intent', async () => {
+  const { events, redirects, requests } = await runSubmitHarness({ endpoint: '', consent: false });
+  assert.deepEqual([events.length, redirects.length, requests], [0, 0, 0]);
 });
