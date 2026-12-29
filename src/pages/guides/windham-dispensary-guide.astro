@@ -1,7 +1,7 @@
 ---
 import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-const article = { author:'Eliot Nash', authorId:'eliot-nash', authorTitle:'Market & Real Estate Analyst', publishDate:'2026-05-13', modifiedDate:'2026-12-11', section:'City Guides' };
+const article = { author:'Eliot Nash', authorId:'eliot-nash', authorTitle:'Market & Real Estate Analyst', publishDate:'2026-05-13', modifiedDate:'2026-12-29', section:'City Guides' };
 const topics = ['city','market'];
 const clerk = 'https://www.windhammaine.us/677/Marijuana-Business-License';
 const townCode = 'https://ecode360.com/37098232';
@@ -22,7 +22,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
     <header class="article-header">
       <h1>Windham, Maine Cannabis Guide</h1>
       <p class="subtitle">What the state lists and what to check with the town</p>
-      <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>May 13, 2026</time> · Updated <time datetime={article.modifiedDate}>December 29, 2026</time></p>
     </header>
     <p><strong>Windham allows adult-use stores under local rules, with a cap of two local store licenses.</strong> <a href={townCode}>Windham Chapter 128, §128-7(B)</a> sets the cap. The <a href={roster}>November 30, 2026 state export</a> also lists two distinct active Store licenses in Windham. The two figures describe different records; neither tells you whether the town is accepting new applications or whether a storefront is open.</p>
 
@@ -56,6 +56,13 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
       </ul>
     </section>
 
+    <section>
+      <h2>How to check a third proposed Windham address</h2>
+      <p>Suppose a landlord advertises a vacant unit in Commercial District I. The first question for the clerk is whether the town can consider another adult-use store application under <a href="https://ecode360.com/37098232">Chapter 128</a>. Ask for the dated local license list and the status of any pending selection process. Two active state records and a two-license local ceiling can coincide without telling you what happens next.</p>
+      <p>Take the unit number and parcel map to the planning office. Ask staff to identify the permitted use, any additional review and which parts of a shared building would be included. Windham’s two existing state records both specify units. Neither establishes permission for the suite next door.</p>
+      <h3>Compare the right part of the Lakes Region</h3>
+      <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November export</a> lists two active Store licenses in Casco and three in Bridgton, compared with two in Windham. If your question concerns patient access, use a different comparison. Windham has two active <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical dispensary licenses</a> and five <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver registrations</a> with Windham as retail town. A person comparing those seven medical records with the two-license cap would be counting activities outside the cap’s adult-use store category.</p>
+    </section>
     <section>
       <h2>Frequently asked questions</h2>
       {faqs.map(({question,answer},i)=>(
