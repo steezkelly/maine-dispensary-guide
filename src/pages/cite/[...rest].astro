@@ -54,7 +54,7 @@ const prettyDate = new Date(page.publish_date + 'T00:00:00Z').toLocaleDateString
 const monthShort = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'][parseInt(month, 10) - 1];
 const bibKey = `${page.authors[0].surname.toLowerCase()}${year}${page.slug.replace(/-/g, '')}`;
 const authorsApa = page.authors.map(a => `${a.surname}, ${a.initials}`).join(', & ');
-const sourceReport = 'https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=10';
+const sourceReport = 'https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=10';
 const marketNote = "The Maine Office of Cannabis Policy reported approximately $246.4 million in adult-use retail sales across 4.84 million transactions in calendar year 2025. Source: 2025 Adult Use Cannabis Program Annual Report, §3.3, " + sourceReport;
 const toolNote = "Maine Dispensary Guide’s ROI calculator is a scenario-planning tool. Its results depend on the assumptions entered; they should not be cited as typical startup costs, tax rates or expected returns.";
 const shortCitation = isMarket ? marketNote : toolNote;
@@ -142,9 +142,9 @@ const jsonLd = {
     <section class="cite-sections">
       <h2>{isMarket ? 'Use the right source for the claim' : 'Cite the method or law separately'}</h2>
       {isMarket ? (
-        <p>Use the annual report for the 2025 total, the <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP retail sales dashboard</a> for newer preliminary adult-use figures, <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">OCP license records</a> for license status, and <a href="https://www3.maine.gov/revenue/taxes/tax-policy-office/sales-tax-reports">Maine Revenue Services</a> for taxable sales as filed. Retail transactions, tax-filer reports and license counts measure different things.</p>
+        <p>Use the annual report for the 2025 total, the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP retail sales dashboard</a> for newer preliminary adult-use figures, <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">OCP license records</a> for license status, and <a href="https://www3.maine.gov/revenue/taxes/tax-policy-office/sales-tax-reports">Maine Revenue Services</a> for taxable sales as filed. Retail transactions, tax-filer reports and license counts measure different things.</p>
       ) : (
-        <p>For ordinary break-even math, see <a href="https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/">the SBA's formula</a>: fixed costs divided by the difference between unit price and variable cost per unit. This is an arithmetic reference, not evidence of SBA financing eligibility or of what the MDG tool implements. The <a href="https://www.federalregister.gov/d/2026-08176">April 28, 2026 federal final rule</a> has a limited scope; a calculator benchmark does not establish an operator's tax liability.</p>
+        <p>For ordinary break-even math, see <a href="https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/">the SBA's formula</a>: fixed costs divided by the difference between unit price and variable cost per unit. This is an arithmetic reference, not evidence of SBA financing eligibility or of what the MDG tool implements. The <a href="https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm">April 28, 2026 federal final rule</a> has a limited scope; a calculator benchmark does not establish an operator's tax liability.</p>
       )}
       <h3>Cite a specific source section</h3>
       <p>Use the real source-page anchor and the date you accessed it. Treat the sections as context, and independently check the sources and assumptions behind any figures you quote.</p>

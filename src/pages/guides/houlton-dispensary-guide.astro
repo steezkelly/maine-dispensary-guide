@@ -3,7 +3,7 @@ import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-12-15", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-06-05", modifiedDate: "2026-12-28", section: "City Guides" };
 const topics = ["city", "market"];
 const faqs = [
   {
@@ -21,9 +21,9 @@ const faqs = [
     <header class="article-header">
       <h1>Houlton, ME Dispensary Guide</h1>
       <p class="subtitle">The state files show no active adult-use Store or medical dispensary license in Houlton, but four separate caregiver retail-town records.</p>
-      <p>Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+      <p>Updated <time datetime="2026-12-28">December 28, 2026</time>.</p>
     </header>
-    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
+    <nav class="town-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#adult-use">Adult-use records</a></li><li><a href="#medical">Medical records</a></li><li><a href="#reading-the-records">Reading the records</a></li><li><a href="#town-rules">Local rules</a></li><li><a href="#border">Canadian border</a></li><li><a href="#hub-cross-links">Nearby guides and visitor basics</a></li><li><a href="#faq">Common questions</a></li></ul></nav>
     <section id="adult-use"><h2>No active adult-use Store record in Houlton</h2>
       <p><a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30, 2026 adult-use export</a>: No distinct active Store license shows Houlton as the licensed city. A state license is not proof of an open storefront. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">current state adult-use lookup</a>.</p>
     </section>
@@ -31,7 +31,19 @@ const faqs = [
       <p>No active medical dispensary record matches Houlton. Four active caregiver registrations list Houlton as their retail town: Budway (CGR27255), Bills and Binks (CGR25199), Vargas Farm, LLC (CGR26163), and Lifted (CGR26292). Those records do not confirm licensed dispensary status, exact storefront addresses, hours or local approvals.</p>
       <p>Source: November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment export</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver export</a>. See the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">current state medical lookup</a> for changes.</p>
     </section>
-    <section id="town-rules"><h2>What the local ordinance says</h2><p>The town’s <a href="https://www.houlton-maine.com/wp-content/uploads/2024/08/August-26-2024-Agenda-Packet.pdf#page=18">published Article XV text in its August 2024 council packet</a> distinguishes adult-use retail establishments from qualifying pre-existing medical caregiver stores under §§10-1503 and 10-1503A. That dated record is not a current approval for any specific shop. Check with the <a href="https://www.houlton-maine.com/about-houlton/town-office/">Houlton Town Office</a> for current code and site-specific status.</p></section>
+    <section id="reading-the-records">
+      <h2>Why a Houlton business can appear in just one search</h2>
+      <p>Take Lifted as an example. A search limited to medical dispensaries misses it because the November file puts CGR26292 in the caregiver register. In that register, check the registration number, status and <em>retail town</em>. A cultivation town or a residential town answers a different question. A familiar business name alone cannot tell you which program applies.</p>
+      <p>For comparison, the same November files show one active adult-use Store ID, one active medical dispensary ID and five active caregiver registrations with Presque Isle as retail town. Those figures apply to Presque Isle alone. A regional directory that combines the two towns can give a misleading answer about Houlton.</p>
+    </section>
+
+    <section id="town-rules"><h2>What the local ordinance says</h2><p>The town’s <a href="https://www.houlton-maine.com/wp-content/uploads/2024/08/August-26-2024-Agenda-Packet.pdf#page=18">published Article XV text in its August 2024 council packet</a> distinguishes adult-use retail establishments from qualifying pre-existing medical caregiver stores under §§10-1503 and 10-1503A. The packet describes a prohibition on recreational retail and a limited continuation provision for caregiver stores operating before July 25, 2024. It calls for notice to Code Enforcement, anticipated business hours and a copy of the caregiver registration, among other conditions. The date alone cannot establish that a particular location qualifies. Ask whether a move or change of operator affects the local determination. Check with the <a href="https://www.houlton-maine.com/about-houlton/town-office/">Houlton Town Office</a> for current code and site-specific status.</p></section>
+    <section id="border">
+      <h2>What changes at the New Brunswick border?</h2>
+      <p>A Maine medical credential does not authorize a border crossing with cannabis. <a href="https://www.cbsa-asfc.gc.ca/travel-voyage/cannabis-eng.html">Canada Border Services Agency guidance</a> covers CBD as well as THC and explains the special authorization required for medical products. Leave cannabis out of your luggage and check the vehicle before crossing, including any oils or edibles left in a bag.</p>
+      <p>Eligibility for medical use while in Maine is a separate question. Check the <a href="https://www1.maine.gov/dafs/ocp/medical-use/visiting-patients">OCP list of recognized jurisdictions</a> and <a href="https://legislature.maine.gov/statutes/22/title22sec2423-D.html">§2423-D</a> before relying on a credential from elsewhere. Recognition in Maine does not change Canadian import rules.</p>
+    </section>
+
     <section id="hub-cross-links"><h2>Nearby guides and visitor basics</h2><p>See the <a href="/guides/presque-isle-dispensary-guide">Presque Isle guide</a> for a state-recorded adult-use Store in a different Maine town. Do not assume New Brunswick and Maine share cannabis rules.</p>
       <p>Maine’s <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">adult-use sales rules</a> require acceptable photo identification and age 21 or older. For medical use, check the <a href="/guides/maine-out-of-state-patient-reciprocity">separate visiting-patient rules</a>. Use our <a href="/learn">consumer guide</a> for statewide safety and legal basics.</p>
     </section>

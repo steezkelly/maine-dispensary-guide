@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 const pages = citationsData.pages;
 const article = { author: 'Eliot Nash', authorId: 'editorial-pool', publishDate: '2026-07-09', modifiedDate: '2026-12-23', section: 'About' };
 const dateModified = article.modifiedDate;
-const sourceReport = 'https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=10';
+const sourceReport = 'https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=10';
 const records = pages.map(p => {
   const isMarket = p.slug === 'market-stats';
   const label = isMarket ? 'Maine Cannabis Market Stats' : 'Maine Dispensary ROI Calculator';
@@ -54,7 +54,7 @@ const records = pages.map(p => {
           <p class="meta-line"><strong>Original citation attribution:</strong> {p.authors_label} · <strong>Record date:</strong> {p.publish_date}</p>
           <p><a href={p.page_url}>{isMarket ? 'Read the tables' : 'Open the tool'}</a> · <a class="cite-link" href={stableUrl}>Copy a citation</a></p>
           {isMarket ? (
-            <p>For the 2025 annual figure, cite the <a href={sourceReport}>OCP annual report, §3.3</a>. Use the newer <a href="https://www.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP dashboard</a> for preliminary data and state the date you retrieved it.</p>
+            <p>For the 2025 annual figure, cite the <a href={sourceReport}>OCP annual report, §3.3</a>. Use the newer <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/retail-sales">OCP dashboard</a> for preliminary data and state the date you retrieved it.</p>
           ) : (
             <p>For a calculator estimate, retain your assumptions and run date. Cite it as a scenario, not as measured industry performance.</p>
           )}

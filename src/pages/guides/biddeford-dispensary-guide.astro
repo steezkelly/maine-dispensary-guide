@@ -2,7 +2,7 @@
 import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 import Faq from '../../components/Faq.astro';
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-01-15", modifiedDate: "2026-12-15", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-01-15", modifiedDate: "2026-12-28", section: "City Guides" };
 const topics = ["city", "market"];
 const faqs = [{"question": "How many active adult-use Store licenses are listed in Biddeford?", "answer": "Three in the November 30 state snapshot. One additional Store record is conditional, not active."}, {"question": "Do these licenses indicate business hours or customer traffic?", "answer": "No. They show the license category and status on the export date, not whether the storefront is open or how much business it does."}, {"question": "Does Saco have the same adult-use retail rules?", "answer": "No. Saco’s city code separately prohibits recreational retail stores."}, {"question": "Where can an operator confirm whether a location qualifies?", "answer": "Check the published city code and confirm the parcel, use, zoning and approvals with Biddeford Code Enforcement before signing a lease."}];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(({question, answer}) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) };
@@ -17,11 +17,11 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
   <div class="article-header">
     <h1>Biddeford, Maine Cannabis Dispensary Guide</h1>
     <p class="subtitle">The state lists three active adult-use Store licenses in Biddeford. Medical dispensaries and caregivers are listed separately.</p>
-    <p>Updated <time datetime="2026-12-15">December 15, 2026</time> · State records as of November 30, 2026.</p>
+    <p>Updated <time datetime="2026-12-28">December 28, 2026</time> · State records as of November 30, 2026.</p>
   </div>
   <nav class="town-contents" aria-label="On this page">
     <strong>On this page</strong>
-    <ul><li><a href="#adult-use">Adult-use licenses</a></li><li><a href="#medical">Medical registrations</a></li><li><a href="#local-rules">Local rules</a></li><li><a href="#questions">Common questions</a></li></ul>
+    <ul><li><a href="#adult-use">Adult-use licenses</a></li><li><a href="#medical">Medical registrations</a></li><li><a href="#biddeford-vs-saco">Biddeford vs. Saco</a></li><li><a href="#local-rules">Local rules</a></li><li><a href="#questions">Common questions</a></li></ul>
   </nav>
   <section id="adult-use"><h2>Adult-use licenses</h2>
     <p>In the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">November 30 OCP adult-use export</a>, the following unique Store licenses are Active under Biddeford:</p><ul><li>Stoner &amp; Co., AMS1495, 419 Hill Street</li><li>Landrace Cannabis Co. (Pine Tree Maine 2), AMS1596, 588 Elm Street</li><li>Coastal Roots – Biddeford, AMS1821, 4 Wellspring Road</li></ul><p>Ganja Candy Factory Rec’s AMS1868 at 597 Elm Street is Conditional, Jurisdiction Approved, not Active. Cultivation and manufacturing licenses do not count as Stores. Verify opening status and hours independently.</p>
@@ -29,10 +29,23 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
   <section id="medical"><h2>Medical registrations</h2>
     <p>The <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical dispensary file</a> lists two active Dispensary records under Biddeford: Blossom Cannabis (DSP111) and Starbase Med Mfg (DSP170). The state category does not establish that either address takes walk-ins. The separate caregiver file lists eight active registrations with Biddeford as the retail town. Registration IDs are not a count of eight distinct shops.</p>
   </section>
+  <section id="biddeford-vs-saco">
+    <h2>How Biddeford compares with Saco</h2>
+    <p>On November 30, Biddeford had three active adult-use Store licenses and two active medical dispensary records. Saco had no active adult-use Store licenses and five active medical dispensary records. <a href="https://ecode360.com/38421089">Saco’s Chapter 168 retail provision</a> specifically addresses recreational sales. A Saco listing in a medical search does not contradict that rule.</p>
+    <p>To reproduce the comparison, use the November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use</a>, <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">dispensary</a> and <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver</a> files. Filter for active status and the exact license city or retail town. Count unique IDs. The Biddeford adult-use file has nine active Store contact rows but only three Store licenses.</p>
+    <p>Names can also hide differences. Ganja Candy Factory appears under two active Biddeford caregiver IDs (CGR26298 and CGR26422). The separate adult-use record AMS1868 was still conditional. Counting by brand would merge three records with different meanings.</p>
+  </section>
+
   <section id="local-rules"><h2>Local rules and what to check</h2>
     <p>Biddeford’s <a href="https://ecode360.com/15170616">Land Development Regulations, Article VI §77</a>, set indoor-siting and odor rules and a 1,000-foot school-lot-line separation for cannabis establishments. Check the city’s <a href="https://www.biddefordmaine.org/2405/Permits-Zoning">permits and zoning resources</a> and ask Code Enforcement about the exact parcel, proposed use and local approvals before committing to a site. A state record is not proof another address qualifies.</p><p>For adult-use applications, the state process includes conditional licensure, local authorization and active licensure. See <a href="https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec205.html">28-B M.R.S. §205</a> and the <a href="https://www.mainelegislature.org/legis/statutes/28-B/title28-Bsec402.html">local authorization requirements in §402</a>.</p>
     <p>Start with the <a href="/learn">consumer guide</a> or <a href="/blog/maine-medical-marijuana-patient-guide">patient guide</a> if you are not sure which program applies. The <a href="/find-a-dispensary">statewide finder</a> covers other municipalities.</p>
   </section>
+  <section id="parcel-review">
+    <h2>What to check before pricing a Biddeford site</h2>
+    <p>Start with a parcel plan that marks the primary entrance. Under <a href="https://ecode360.com/15170616">Article VI §77</a>, the school measurement runs from the closest school property line to the establishment’s primary building entrance. A walking route from one front door to the other can give a different answer. Ask <a href="https://www.biddefordmaine.org/2179/Code-Enforcement">Code Enforcement</a> to confirm the use, zoning district, measurement and any other applicable separations in writing.</p>
+    <p>For a shared building, identify common areas on the plan and obtain an odor-control estimate before comparing rents. For example, a unit saving $500 a month saves $12,000 over two years. A required $15,000 ventilation upgrade would use all of that saving and another $3,000 before maintenance. These are illustrative amounts. Replace them with contractor quotes and the landlord’s written contribution.</p>
+  </section>
+
   <section id="questions"><h2>Common questions</h2>
     <Faq faqs={faqs} withoutSchema /><script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </section>

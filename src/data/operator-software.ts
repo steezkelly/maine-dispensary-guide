@@ -817,12 +817,12 @@ export const softwareEntries: SoftwareEntry[] = [
     title: "Flowhub POS for Maine: test what happens when a sale does not sync",
     description: "Flowhub POS product documentation, regulatory submission status and questions to ask about reconciliation, support and costs.",
     eyebrow: "Vendor profile · POS and retail operations",
-    answer: "Flowhub describes a retail register with Metrc integration. Its regulator-sales help page discusses ways to review submission records. That is vendor documentation, not a test of a Maine configuration.",
+    answer: "Flowhub describes a retail register with Metrc integration. Its public product page lists compliance reports. We have not tested a Maine configuration.",
     officialUrl: "https://www.flowhub.com/",
     evidence: {
       "pricingStatus": "The public documentation is not a quote. Request itemized current pricing for the exact scope.",
       "publicEvidence": [
-        "Flowhub POS product page and vendor help material cited below.",
+        "Flowhub’s POS overview and Maine OCP’s inventory tracking page.",
         "The official sources document the public product or help pages, not a Maine production deployment."
       ],
       "evaluationStatus": "MDG reviewed public documentation; it has not purchased, configured, or independently tested this vendor in Maine."
@@ -832,7 +832,7 @@ export const softwareEntries: SoftwareEntry[] = [
         "id": "operator-fit",
         "heading": "What the documentation shows",
         "paragraphs": [
-          "The Flowhub point-of-sale product page describes register, inventory, reporting and compliance features. The regulator-sales help article describes reviewing reported sales and submission details. Confirm which features apply to your proposed Maine license and configuration.",
+          "The Flowhub point-of-sale product page describes register, inventory, reporting and compliance features. Ask to see the submission details available to a manager, including rejection messages. Confirm which features apply to your proposed Maine license and configuration.",
           "In a demonstration with test records, ask the vendor to show a rejected or pending regulatory submission, who can see it, and how the manager determines it was accepted. Do not use live credentials or customer records for a demo."
         ]
       },
@@ -874,21 +874,16 @@ export const softwareEntries: SoftwareEntry[] = [
       {
         "title": "Flowhub POS product page",
         "url": "https://www.flowhub.com/product/pos",
-        "accessed": "2026-12-23"
-      },
-      {
-        "title": "Flowhub: Review Regulator Sales",
-        "url": "https://help.flowhub.com/en/articles/8435884-review-regulator-sales",
-        "accessed": "2026-12-23"
+        "accessed": "2026-12-28"
       },
       {
         "title": "Maine OCP inventory tracking",
         "url": "https://www1.maine.gov/dafs/ocp/stakeholders/inventory-tracking",
-        "accessed": "2026-12-23"
+        "accessed": "2026-12-28"
       }
     ],
-    reviewedDate: '2026-12-23',
-    updatedDate: '2026-12-23',
+    reviewedDate: '2026-12-28',
+    updatedDate: '2026-12-28',
     relatedSlugs: ['dispensary-ecommerce-menus', 'cova', 'dutchie'],
   },
   {
@@ -898,7 +893,7 @@ export const softwareEntries: SoftwareEntry[] = [
     description: "Dutchie POS and ecommerce documentation, system handoffs, data reconciliation and written quote questions for Maine.",
     eyebrow: "Vendor profile · POS and ecommerce",
     answer: "Dutchie offers retail software including point of sale and online ordering. Its Metrc integration documentation identifies actions that do and do not report to the state system; general integration documents do not prove every option is appropriate in Maine.",
-    officialUrl: "https://business.dutchie.com/",
+    officialUrl: "https://dutchie.com/business/",
     evidence: {
       "pricingStatus": "The public documentation is not a quote. Request itemized current pricing for the exact scope.",
       "publicEvidence": [
@@ -953,7 +948,7 @@ export const softwareEntries: SoftwareEntry[] = [
     sources: [
       {
         "title": "Dutchie POS product page",
-        "url": "https://business.dutchie.com/pos",
+        "url": "https://dutchie.com/business/pos",
         "accessed": "2026-12-23"
       },
       {
