@@ -5,7 +5,7 @@ import Faq from '../../components/Faq.astro';
 
 const article = {
   author: "Thalia Greene", authorId: "thalia-greene", authorTitle: "Cultivation & Horticulture Reviewer",
-  publishDate: "2026-06-06", modifiedDate: "2026-12-11", section: "Cannabis Science"
+  publishDate: "2026-06-06", modifiedDate: "2026-12-29", section: "Cannabis Science"
 };
 const topics = ["terpenes", "coa", "compliance", "consumer-guide"];
 const rules = "https://www11.maine.gov/dafs/ocp/adult-use/rules-statutes/rules";
@@ -13,24 +13,25 @@ const chapter5 = "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/file
 const chapter40 = "https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2040%20Final%20Effective%2012.07.26.pdf";
 const testing = "https://www11.maine.gov/dafs/ocp/open-data/adult-use/testing-data";
 const faqs = [
-  { question: "Does Maine require a terpene panel on an adult-use COA?", answer: "No. Chapter 40’s mandatory testing requirements do not include a terpene panel. Chapter 5 specifies that applicable terpene results appear on the certificate of analysis. No terpene panel does not mean the sample has no terpenes." },
+  { question: "Does Maine require a terpene panel on an adult-use COA?", answer: "There is no universal full-panel requirement. Under Chapter 5, §6(13), a lab must test for the specific terpenes that product labeling says the sample contains. No terpene panel does not mean the sample has no terpenes." },
   { question: "Where can I ask for the report?", answer: "Start with the retailer and the batch or lot identifier from the label. Ask whether a report or a summary for that product is available. The rules require the lab to send the report to the requester and OCP; the state’s public statistics are not an individual batch lookup." },
   { question: "What does a result below the reporting limit mean?", answer: "It is below the lab’s reporting limit for that analysis. It does not establish that the compound is absent. A compound with no row may not have been analyzed at all." },
   { question: "Does a higher total terpene number mean a product is better?", answer: "No. There is no Maine adult-use passing threshold for total terpenes. A terpene result is not a contaminant test or a reliable prediction of how a product will affect you." }
 ];
 ---
-<Layout title="How to Read a Maine Cannabis COA for Terpenes" description="How to match a Maine adult-use cannabis lab report to a batch, understand optional terpene results, and tell them apart from required tests." article={article} topics={topics} heroImage="/images/heroes/maine-cannabis-coa-2026.jpg">
+<Layout title="How to Read a Maine Cannabis COA for Terpenes" description="How to match a Maine adult-use cannabis lab report to a batch, understand terpene label claims, and tell them apart from required tests." article={article} topics={topics} heroImage="/images/heroes/maine-cannabis-coa-2026.jpg">
   <article id="maine-coa-reference">
     <header>
       <h1>How to read a Maine cannabis lab report</h1>
-      <p>Start with the sample, batch and test date. Then look for an optional terpene panel.</p>
+      <p>Start with the sample, batch and test date. Then compare the terpene names on the label with the results.</p>
     </header>
-    <p class="answer-capsule"><strong>The short answer:</strong> A certificate of analysis, or COA, reports what the lab found in a sample. Adult-use testing does not require a terpene panel in Maine. A missing terpene result is not a zero, and a higher number does not mean a safer or more effective product.</p>
+    <p class="answer-capsule"><strong>The short answer:</strong> A certificate of analysis, or COA, reports what the lab found in a sample. Maine requires testing for individual terpenes claimed on an adult-use product label under <a href={chapter5}>Chapter 5, §6(13)</a>. A missing terpene result is not a zero, and a higher number does not mean a safer or more effective product.</p>
     <nav aria-label="In this guide">
       <strong>In this guide</strong>
       <ul>
         <li><a href="#match-the-report">Match the report to the product</a></li>
         <li><a href="#read-terpene-results">Read the terpene results</a></li>
+        <li><a href="#worked-example">Example report and unit conversions</a></li>
         <li><a href="#required-testing">Know what Maine requires</a></li>
         <li><a href="#frequently-asked-questions">Common questions</a></li>
       </ul>
@@ -45,9 +46,21 @@ const faqs = [
       <p>If there is a panel, check which compounds the lab analyzed, the units and the reporting limits. For example, 1 mg/g means 1 milligram per gram of the tested material. Below the reporting limit is not the same as a measured zero. Chapter 5 allows equivalent reporting-limit terminology and distinguishes results below the reporting limit from results below the method’s detection limit.</p>
       <p>A COA is not a measurement of what is in a retail package today. The <a href="/blog/terpene-preservation-drying-curing-2026">drying and storage research guide</a> explains why a result for one sample cannot tell you how much has changed in another. For the meaning of common compound names, see our <a href="/blog/cannabis-terpenes-explained-maine-2026">terpene glossary and explainer</a>.</p>
     </section>
+    <section aria-labelledby="worked-example">
+      <h2 id="worked-example">A sample report, line by line</h2>
+      <p>Imagine a jar labeled “Batch B17” that lists limonene and myrcene. The shop shows you a report for the same variety, but the lab’s source package has a longer ID. Ask the shop to show how that ID connects to B17. A matching variety name alone leaves the batch unresolved.</p>
+      <p>Suppose the shop confirms the match. Here are three fictional results on the same weight basis.</p>
+      <ul>
+        <li><strong>Limonene, 0.42%.</strong> That is 0.42 grams per 100 grams, or 4.2 milligrams per gram. A menu showing 4.2 mg/g could be showing exactly the same result.</li>
+        <li><strong>Myrcene, 0.18%.</strong> That converts to 1.8 mg/g. The two quantified entries together account for 0.60% by weight. Call that a subtotal unless you know what else the lab included.</li>
+        <li><strong>Pinene, below 0.05% reporting limit.</strong> You cannot add 0.05% to the subtotal as a measured amount. Check the legend to see whether the lab also reports a detection limit.</li>
+      </ul>
+      <p>If a second report lists only limonene, compare limonene across the two reports. Comparing their totals would give the more extensive panel an advantage. If a named terpene is missing, ask for the complete report before drawing conclusions from a menu or screenshot.</p>
+    </section>
     <section aria-labelledby="required-testing">
       <h2 id="required-testing">Know what Maine requires</h2>
-      <p>OCP lists revised <a href={rules}>Chapters 5 and 40 as effective December 7, 2026</a>. <a href={chapter40}>Chapter 40</a> sets mandatory adult-use testing requirements, with different provisions depending on the material and which required tests were already done. <a href={chapter5}>Chapter 5</a> governs the lab’s report and addresses terpene results if applicable. A report with a voluntary terpene panel is not proof that every required test passed.</p>
+      <p>OCP lists revised <a href={rules}>Chapters 5 and 40 as effective December 7, 2026</a>. <a href={chapter40}>Chapter 40</a> sets mandatory adult-use testing requirements, with different provisions depending on the material and which required tests were already done. <a href={chapter5}>Chapter 5</a> governs the lab’s report and addresses terpene results if applicable. Under <a href={chapter5}>§6(13)</a>, a licensee can request individual results. When labeling states that the sample contains particular terpenes, testing for those compounds is mandatory and the lab reports concentrations to a hundredth of a percent.</p>
+      <p>Read the contaminant results separately. <a href={testing}>OCP’s testing dashboard</a> groups tests covering solvents and toxins, metals, molds and related contaminants, microbes, pesticides and potency or consistency. A terpene percentage tells you nothing about a pesticide result. When reading statewide figures, check whether you’re looking at initial results or retests. One batch can generate more than one result.</p>
       <p>Do not assume the adult-use rules apply to the medical program. <a href="https://www11.maine.gov/dafs/ocp/medical-use">OCP’s medical program page</a> says medical cannabis is not subject to mandatory contaminant testing. OCP also publishes <a href="https://www1.maine.gov/dafs/ocp/resources/recalls">separate adult-use recalls and medical patient advisories</a>. For general reader context, see the <a href="/learn">Consumer Guide</a>.</p>
     </section>
     <section aria-labelledby="frequently-asked-questions">
