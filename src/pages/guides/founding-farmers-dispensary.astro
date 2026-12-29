@@ -2,7 +2,7 @@
 import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
-const article = {author:'Eliot Nash',authorId:'eliot-nash',authorTitle:'Market & Real Estate Analyst',publishDate:'2026-07-04',modifiedDate:'2026-12-11',section:'City Guides'};
+const article = {author:'Eliot Nash',authorId:'eliot-nash',authorTitle:'Market & Real Estate Analyst',publishDate:'2026-07-04',modifiedDate:'2026-12-29',section:'City Guides'};
 const topics = ['city','market'];
 const caregiverRoster = 'https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv';
 const faqs = [
@@ -24,12 +24,13 @@ const faqs = [
   <article id="founders-location-reference">
     <header class="article-header">
       <h1>Founding Farmers in Limerick, Maine</h1>
-      <p class="visit-dates">Published <time datetime={article.publishDate}>July 4, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>July 4, 2026</time> · Updated <time datetime={article.modifiedDate}>December 29, 2026</time></p>
     </header>
     <p class="image-source">Image: AI-generated illustration. It does not show the actual storefront.</p>
     <p><strong>Founding Farmers lists a medical location at 16 Main Street, Limerick.</strong> The state lists a medical caregiver registration, not an adult-use store license for this location.</p>
     <nav aria-label="In this guide"><ul>
       <li><a href="#founders-location">Listed location</a></li>
+      <li><a href="#founders-hours">Hours and pickup</a></li>
       <li><a href="#founders-state">State registration</a></li>
       <li><a href="#founders-patients">Patient guidance</a></li>
     </ul></nav>
@@ -38,11 +39,24 @@ const faqs = [
       <p>The <a href="https://ffmaine.com/contact">Founding Farmers contact page</a> lists 16 Main Street, Limerick, and provides the current posted hours. The <a href="https://ffmaine.com/" data-cta-id="cta-referral-founding-farmers" data-action-id="referral-founding-farmers" data-action-family="cta_navigate" data-placement-id="operator_profile" data-referral-kind="dispensary" data-partner-id="founding-farmers" data-referral-surface="operator_profile">operator website</a> describes the location as medical and the business as founded in 2021. This does not establish the date the 16 Main Street storefront opened.</p>
     </section>
     <section>
+      <h2 id="founders-hours" tabindex="-1">Posted hours and pickup in Limerick</h2>
+      <p>On December 29, 2026, the <a href="https://ffmaine.com/contact">contact page</a> and <a href="https://ffmaine.com/faqs">operator FAQ</a> listed the same weekly schedule for 16 Main Street, Limerick, ME 04048.</p>
+      <ul>
+        <li><strong>Sunday through Wednesday</strong> — 11 a.m. to 7 p.m.</li>
+        <li><strong>Thursday through Saturday</strong> — 10 a.m. to 8 p.m.</li>
+      </ul>
+      <p>The FAQ says orders must be picked up in the store and that delivery is unavailable. If you’re coming from elsewhere in York County, call <a href="tel:+12073155259">207-315-5259</a> to confirm holiday hours, what credentials to bring and whether there is an earlier pickup cutoff.</p>
+      <p>The operator lists flower, edibles, concentrates and vapes as general categories. An older menu can still show a product that has sold out. Confirm availability and the exact location before making a trip.</p>
+    </section>
+    <section>
       <h2 id="founders-state" tabindex="-1">State registration</h2>
       <p>Maine’s <a href={caregiverRoster}>November 30, 2026 caregiver export</a> lists Founding Farmers 207 (CGR25784) as an active caregiver registration with Limerick as the retail town. The state export records the municipality, not the street address, current operating hours, or delivery services. See the <a href="/guides/limerick-dispensary-guide">Limerick town guide</a> for other state and municipal records.</p>
     </section>
     <section>
       <h2 id="founders-patients" tabindex="-1">Patient guidance</h2>
+      <h3>Is a driver’s license enough?</h3>
+      <p>The <a href="https://ffmaine.com/faqs">operator’s answer about residency</a> mentions being 21 and showing government ID. That answer leaves out a separate issue for medical patients. The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">November 30 adult-use file</a> showed no Store license in Limerick. The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment file</a> also showed no Limerick dispensary license. The matching registration is in the separate caregiver file above.</p>
+      <p>For visitors, <a href="https://www11.maine.gov/dafs/ocp/resources/faq">Maine OCP’s patient FAQ</a> explains that the photo ID and medical credential must come from the same jurisdiction. For example, if you recently moved and replaced your driver’s license, check your documents before traveling. A general answer about residency does not establish medical eligibility.</p>
       <p>Maine residents can start with the <a href="https://www11.maine.gov/dafs/ocp/medical-use/certification-process">state certification process</a>. If you are visiting Maine, review <a href="https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients">the state’s visiting-patient guidance</a> for a valid medical credential and photo ID from the same recognized jurisdiction.</p>
     </section>
     <section><h2>Frequently asked questions</h2><Faq faqs={faqs} /></section>
