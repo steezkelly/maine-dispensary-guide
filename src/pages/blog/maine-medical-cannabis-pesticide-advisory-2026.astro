@@ -12,7 +12,7 @@ const article = {
   authorId: 'margaret-finch',
   authorTitle: 'Finance & Taxation Analyst',
   publishDate: '2026-04-20',
-  modifiedDate: '2026-12-11',
+  modifiedDate: '2026-12-28',
   section: 'Patient Safety',
 };
 const topics = ['compliance', 'patient-safety', 'medical'];
@@ -49,11 +49,21 @@ const faqs = [
     <nav class="toc" aria-label="On this page">
       <strong>On this page</strong>
       <ul>
+        <li><a href="#timeline">Investigation timeline</a></li>
         <li><a href="#products">Products named in the advisory</a></li>
         <li><a href="#findings">What the tests found</a></li>
         <li><a href="#advisory-versus-recall">Advisory vs. recall</a></li>
       </ul>
     </nav>
+
+    <section aria-labelledby="timeline">
+      <h2 id="timeline" tabindex="-1">How the investigation unfolded</h2>
+      <ol>
+        <li><strong>January 2026.</strong> A patient reported a reaction after a purchase in Waterville. <a href={announcement}>OCP’s account</a> distinguishes the original samples from six additional batches it investigated. A complaint was the starting point for testing. It does not establish the cause of an individual’s symptoms.</li>
+        <li><strong>January 22.</strong> OCP issued the <a href={advisory}>statewide advisory</a> identifying five concentrate names. The agency said the seller met the minimum inventory record requirements but that those records made tracing the source difficult. That is why the notice offers less detail than a batch-specific adult-use recall.</li>
+        <li><strong>April 29.</strong> The <a href={bill}>legislative record for LD 1847</a> closed without enactment. This was a separate legislative action, not a second product notice.</li>
+      </ol>
+    </section>
 
     <section aria-labelledby="products">
       <h2 id="products" tabindex="-1">Products named in the advisory</h2>
@@ -65,6 +75,20 @@ const faqs = [
     <section aria-labelledby="findings">
       <h2 id="findings" tabindex="-1">What the tests found</h2>
       <p>OCP investigated a patient’s report of a reaction. The agency <a href={advisory}>reported finding bifenthrin in the products it first tested</a>. It tested six additional batches and found concerning pesticide levels in five of those six. In one Sexy Sally sample, OCP reported 38.1 parts per million of bifenthrin, compared with the adult-use pass/fail threshold of 0.2. That is a comparison of a lab result and a regulatory threshold, not a measure of an individual’s exposure or a diagnosis.</p>
+    </section>
+
+    <section aria-labelledby="lab-results">
+      <h2 id="lab-results" tabindex="-1">How to read the pesticide results</h2>
+      <p>The <a href={advisory}>OCP laboratory table</a> reports concentrations in parts per million (ppm). The examples below give one result per named concentrate. The state lists additional results for several products.</p>
+      <ul>
+        <li><strong>Denty Honey</strong> contained 8.02 ppm of cypermethrin. The comparison threshold was 1 ppm.</li>
+        <li><strong>Orange Kush Breath</strong> contained 0.357 ppm of permethrin. The threshold was 0.2 ppm.</li>
+        <li><strong>Pineapple Mimosa</strong> contained 8.88 ppm of pyridaben. The threshold was 0.2 ppm.</li>
+        <li><strong>Raw Honey</strong> contained 0.864 ppm of bifenthrin. The threshold was 0.2 ppm.</li>
+        <li><strong>Sexy Sally</strong> contained 38.1 ppm of bifenthrin. The threshold was 0.2 ppm.</li>
+      </ul>
+      <p>For the last sample, dividing 38.1 by 0.2 gives 190.5 times the adult-use threshold. That ratio compares concentrations. It cannot tell a patient how much they absorbed or predict whether they will develop symptoms.</p>
+      <p>If you contact OCP, have the product name, seller, purchase date and any package or batch number handy. Keep a photo of the label if available. Do not delay medical care to gather those details.</p>
     </section>
 
     <section aria-labelledby="advisory-versus-recall">

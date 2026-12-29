@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 
-const article = { modifiedDate: "2026-12-15",
+const article = { modifiedDate: "2026-12-28",
   author: "Eliot Nash",
   authorId: "eliot-nash",
   authorTitle: "Market & Real Estate Analyst",
@@ -27,11 +27,27 @@ const faqs = [
     <header class="article-header">
       <h1>How Many Dispensaries Are in Maine?</h1>
       <p>The November 30, 2026 state files show 183 active adult-use Store licenses and 101 active medical dispensary records. These are not counts of verified open storefronts.</p>
-      <p>By <a href="/about/authors#eliot-nash">Eliot Nash</a>. Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+      <p>By <a href="/about/authors#eliot-nash">Eliot Nash</a>. Updated <time datetime="2026-12-28">December 28, 2026</time>.</p>
     </header>
-    <nav class="article-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#snapshot">November 30, 2026 snapshot</a></li><li><a href="#scope">What not to add or infer</a></li><li><a href="#reproduce">How to reproduce the count</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
+    <nav class="article-contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#snapshot">November 30, 2026 snapshot</a></li><li><a href="#cities">Counts by city</a></li><li><a href="#scope">What not to add or infer</a></li><li><a href="#reproduce">How to reproduce the count</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
     <section id="snapshot"><h2>November 30, 2026 snapshot</h2><ul><li><strong>183 active adult-use Store licenses.</strong> In the <a href="https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">OCP adult-use establishment and contacts file</a>, 650 rows met Store and Active filters. Counting unique license numbers removes repeated contact rows. Conditional, jurisdiction-approved conditional and pending records are not included.</li><li><strong>101 active medical dispensary records.</strong> In the <a href="https://www1.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">OCP medical establishment file</a>, 940 rows met the Dispensary and Active filters. We counted unique license numbers, not rows.</li><li><strong>263 active caregiver registrations with a retail town listed.</strong> In OCP’s separate caregiver file, we counted unique active registrations with a nonblank retail-town field. Residential or cultivation town by itself is not a retail listing.</li></ul></section>
+    <section id="cities">
+      <h2>Where are Maine’s dispensaries?</h2>
+      <p>The November 30 <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use file (CSV)</a> shows the most active Store licenses in Portland (27), followed by South Portland (12). Bangor and Lewiston each have eight. Those four cities account for 55 of 183 licenses, about 30% of the statewide count.</p>
+      <p>Change the filter to Dispensary in the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment file (CSV)</a> and the order changes. Auburn has 12 active dispensary IDs, Lewiston has nine, and Portland and Saco have five each. These counts describe registrations in the listed city. They say nothing about customer traffic or sales.</p>
+      <h3>Why two searches for the same town can disagree</h3>
+      <ul>
+        <li><a href="/guides/ellsworth-dispensary-guide">Ellsworth</a> has one active medical dispensary and no active adult-use Store in these files. A conditional application does not change the active count.</li>
+        <li><a href="/guides/houlton-dispensary-guide">Houlton</a> has four active <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver registrations (CSV)</a> listing Houlton as the retail town, but neither an active dispensary nor an active adult-use Store.</li>
+        <li><a href="/guides/biddeford-dispensary-guide">Biddeford</a> has nine active Store contact rows. Counting each license number once brings the total to three.</li>
+      </ul>
+      <p>For a statewide comparison, keep the three files separate and use the same reporting date. If a listing has a different name, compare the legal name and the trade name before treating it as a second establishment.</p>
+    </section>
     <section id="scope"><h2>What not to add or infer</h2><p>The files report different credential types. Adding 183, 101 and 263 would not give the number of unique stores: it could count co-located records, and a caregiver with a retail town is not necessarily a public storefront. A current license does not establish business hours or prove a location is open.</p><p><a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf#page=7">OCP’s 2025 annual report, Figure 3</a> reported 180 active adult-use retail stores on December 31, 2025. Keep that year-end figure separate from the November 2026 file. Do not compare historical counts before checking the filters, date and unit.</p></section>
+    <section id="trend">
+      <h2>Is the adult-use store count growing?</h2>
+      <p>The two snapshots differ by three active Store licenses, about 1.7% above the end of 2025. That is a net change through November 2026. It does not tell us how many businesses opened, closed or changed status in between. For a year-end comparison, wait for the December 31 file and apply the same Store and Active filters.</p>
+    </section>
     <section id="reproduce"><h2>How to reproduce the count</h2><ol><li>From the two OCP pages above, use the November 30 dated adult-use establishment/contacts export, medical establishment export and medical caregiver export. Later files may show different totals.</li><li>In the adult-use and medical establishment files filter by LICENSE_TYPE and LICENSE_STATUS, then count distinct, nonempty LICENSE values. Use Store / Active for adult-use and Dispensary / Active for medical.</li><li>In the caregiver export filter REGISTRATION_STATUS to ACTIVE and require a nonblank RETAIL_TOWN; count distinct REGISTRATION_NUMBER values.</li></ol><p>To check a location rather than a statewide total, start with our <a href="/find-a-dispensary">Maine directory</a> and open the matching OCP program search.</p></section>
     <section id="questions"><h2>Common questions</h2><Faq faqs={faqs} /></section>
     <section><h2>Related guides</h2><ul><li><a href="/find-a-dispensary">Maine directory</a></li><li><a href="/blog/maine-medical-marijuana-patient-guide">Maine medical patient guide</a></li><li><a href="/market-stats">Market statistics</a></li><li><a href="/blog/best-maine-dispensaries-2026">Compare locations by region</a></li></ul></section>
