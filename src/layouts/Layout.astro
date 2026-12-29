@@ -214,6 +214,17 @@ const jsonLdGraph = noindex ? null : buildJsonLdGraph(
 );
 
 // ----------------------------------------------------------------------------
+// Dated reference pages have bylines but are not editorial articles.
+if (jsonLdGraph && article?.publishDate && ['/glossary', '/medical-disclaimer', '/site-health'].includes(Astro.url.pathname)) {
+  jsonLdGraph['@graph'].push({
+    '@type': 'WebPage',
+    url: Astro.url.href,
+    name: title,
+    datePublished: article.publishDate,
+    dateModified: article.modifiedDate || article.publishDate,
+  });
+}
+
 // BreadcrumbList JSON-LD (Sprint 78z — GSC audit remediation)
 // Audit finding: 0% BreadcrumbList coverage; 18 page-1 ranking pages were
 // missing the schema. Emitting in <head> is the canonical Google guidance

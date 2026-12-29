@@ -15,8 +15,17 @@ const unavailableSources = new Set([
 
 // Map moved sources without changing the historical correction entries.
 const sourceLocations = new Map([
+  ['https://www.maine.gov/dafs/ocp/adult-use/applications', 'https://www1.maine.gov/dafs/ocp/adult-use/applications-forms/'],
+  ['https://ecode360.com/BI1767', 'https://www.biddefordmaine.org/2179/Code-Enforcement'],
+  ['https://www.maine.gov/dafs/ocp/adult-use/licensing/licensee-map', 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search'],
   ['https://www.legis.maine.gov/legis/statutes/28-B/title28-Bsec701.html', 'https://legislature.maine.gov/statutes/28-B/title28-Bsec701.html'],
   ['https://www.raymondmaine.org/', 'https://www.raymondmaine.gov/'],
+]);
+
+const replacementLabels = new Map([
+  ['https://www.maine.gov/dafs/ocp/adult-use/applications', 'OCP adult-use applications and forms'],
+  ['https://ecode360.com/BI1767', 'Biddeford Code Enforcement (links to land development standards)'],
+  ['https://www.maine.gov/dafs/ocp/adult-use/licensing/licensee-map', 'Maine OCP adult-use applicant and licensee search'],
 ]);
 
 const breadcrumbs = [
@@ -736,7 +745,7 @@ const correctionListJsonLd = {
                   {unavailableSources.has(src.url) ? (
                     <span>{src.label} (original link unavailable)</span>
                   ) : (
-                    <a href={sourceLocations.get(src.url) ?? src.url} rel="noopener noreferrer">{src.label}</a>
+                    <a href={sourceLocations.get(src.url) ?? src.url} rel="noopener noreferrer">{replacementLabels.get(src.url) ?? src.label}</a>
                   )}
                   {src.note && <span class="fn-note">{src.note}</span>}
                   {' '}
@@ -758,7 +767,7 @@ const correctionListJsonLd = {
                 {unavailableSources.has(src.url) ? (
                     <span id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined}>{src.label} (original link unavailable)</span>
                   ) : (
-                    <a id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined} href={sourceLocations.get(src.url) ?? src.url} rel="noopener noreferrer">{src.label}</a>
+                    <a id={hasUniqueSlug ? `${c.slug}-ref-${i + 1}` : undefined} href={sourceLocations.get(src.url) ?? src.url} rel="noopener noreferrer">{replacementLabels.get(src.url) ?? src.label}</a>
                   )}
               </span>
             ))}
