@@ -1,7 +1,7 @@
 ---
 import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
-const article = { author: 'Eliot Nash', authorId: 'eliot-nash', authorTitle: 'Market & Real Estate Analyst', publishDate: '2026-01-15', modifiedDate: '2026-12-11', section: 'City Guides' };
+const article = { author: 'Eliot Nash', authorId: 'eliot-nash', authorTitle: 'Market & Real Estate Analyst', publishDate: '2026-01-15', modifiedDate: '2026-12-29', section: 'City Guides' };
 const topics = ['city','market'];
 export const title = 'Westbrook Dispensary Guide';
 const city = 'https://www.westbrookmaine.gov/285/Codes-in-Effect';
@@ -28,12 +28,13 @@ const faqSchema = {
     <header class="article-header">
       <h1>Westbrook, Maine Cannabis Guide</h1>
       <p class="subtitle">Adult-use establishments, medical rules and limited delivery</p>
-      <p class="visit-dates">Published <time datetime={article.publishDate}>January 15, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>January 15, 2026</time> · Updated <time datetime={article.modifiedDate}>December 29, 2026</time></p>
     </header>
     <p><strong>Westbrook prohibits adult-use cannabis stores and other adult-use establishments under its published land-use code.</strong> The <a href={city}>City’s Codes in Effect page</a> points to Chapter 335. The <a href={adult}>adult-use rule, §335-2.3</a>, is different from the medical provisions and from state rules governing limited delivery.</p>
     <nav aria-label="In this guide"><ul>
       <li><a href="#westbrook-adult-use">Adult-use establishments</a></li>
       <li><a href="#westbrook-medical">Medical cannabis</a></li>
+      <li><a href="#westbrook-records">Westbrook and nearby towns</a></li>
       <li><a href="#westbrook-delivery">Delivery</a></li>
     </ul></nav>
 
@@ -45,8 +46,17 @@ const faqSchema = {
     <section>
       <h2 id="westbrook-medical" tabindex="-1">Medical cannabis</h2>
       <p><a href={medical}>§335-2.20</a> sets a separate conditional-use process for medical dispensaries and medical caregiver cultivation facilities, including prior evidence of state authorization and site requirements. It does not establish that a medical storefront is open. Check the <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">state medical registrant search</a> or see the <a href="/blog/maine-medical-marijuana-patient-guide">Maine patient guide</a>.</p>
+      <h3>How Westbrook measures a medical site</h3>
+      <p>Under <a href={medical}>§335-2.20(B)</a>, the city measures in a straight line from the facility’s building entrance to the nearest property boundary of a listed sensitive use. The minimum is 500 feet. The list includes licensed child care facilities, places of worship, schools, public libraries, residential lots and parks, among other uses.</p>
+      <p>For example, a proposed dispensary could clear the nearest school and still be too close to a residential lot. Mark the entrance and nearby property boundaries on the same plan before asking the city to review it. This measurement applies to the named medical facilities. It creates no exception for an adult-use store.</p>
     </section>
 
+    <section>
+      <h2 id="westbrook-records" tabindex="-1">What the records show in Westbrook and nearby towns</h2>
+      <p>In the <a href={roster}>November 30, 2026 adult-use export</a>, Portland had 27 distinct active Store licenses, South Portland had 12 and Windham had two. Westbrook and Gorham had none in that category. These figures count license numbers once, even when a business has several contact rows. They use the licensed city, which can differ from the contact’s mailing address.</p>
+      <p>For Westbrook, the same date’s <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment file</a> showed no active dispensary license in the city. The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver file</a> also showed no active registration listing Westbrook as its retail town. Those fields cannot tell you how many patients live here or whether a caregiver serves a particular patient.</p>
+      <p>To check a listing today, look up the street address and program first. A delivery service area can include Westbrook even when the licensed store is elsewhere. Confirm the current license and hours before relying on a directory listing. A dated count cannot establish that a store is open today.</p>
+    </section>
     <section>
       <h2 id="westbrook-delivery" tabindex="-1">Delivery under Maine law</h2>
       <p><a href={state}>Maine’s §504(9)</a> governs limited adult-use delivery. The <a href={ocp}>Office of Cannabis Policy’s consumer FAQ</a> says eligible deliveries to a private residence are not dependent on the receiving municipality authorizing adult-use stores. That is not a blanket authorization for any seller or destination. See the <a href="/guides/maine-cannabis-delivery-rules">Maine delivery rules guide</a> for the separate details.</p>
