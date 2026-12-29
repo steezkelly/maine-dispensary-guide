@@ -694,7 +694,8 @@ const breadcrumbListJsonLd = breadcrumbListSchema
         }
         window.addEventListener('pagehide', flushQueuedActions);
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushQueuedActions(); });
-        if ('IntersectionObserver' in window) {
+        function observeSections() {
+          if (!('IntersectionObserver' in window)) return;
           var sectionObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
               if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
@@ -708,8 +709,10 @@ const breadcrumbListJsonLd = breadcrumbListSchema
         }
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', observeActions);
+          document.addEventListener('DOMContentLoaded', observeSections, { once: true });
         } else {
           observeActions();
+          observeSections();
         }
       })();
     </script>
