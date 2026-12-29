@@ -40,6 +40,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check resource request forms
+        run: node --test src/components/LeadIntakeForm*.test.cjs scripts/check/resource-forms.test.mjs
+
       - name: Test editorial checks
         run: node --test scripts/check/editorial.test.mjs
 
