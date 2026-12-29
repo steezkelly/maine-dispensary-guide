@@ -3,7 +3,7 @@ import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { author: "Calvin Waters", authorTitle: "Licensing & Compliance Analyst", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, publishDate: "2026-06-07", modifiedDate: "2026-12-11", section: "Compliance & Legal" };
+const article = { author: "Calvin Waters", authorTitle: "Licensing & Compliance Analyst", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, publishDate: "2026-06-07", modifiedDate: "2026-12-29", section: "Compliance & Legal" };
 const topics = ["licensing", "compliance", "business", "cultivation"];
 const conduct = "https://legislature.maine.gov/statutes/22/title22sec2423-A.html";
 const fees = "https://legislature.maine.gov/statutes/22/title22sec2425-A.html";
@@ -35,6 +35,7 @@ const faqs = [
       <strong>In this guide</strong>
       <ul>
         <li><a href="#limits">What the law changed</a></li>
+        <li><a href="#fee-comparison">Fees by registration tier</a></li>
         <li><a href="#winter-guidance">Winter 2027 guidance</a></li>
         <li><a href="#registration">Registration, fees and site rules</a></li>
         <li><a href="#frequently-asked-questions">Common questions</a></li>
@@ -45,6 +46,23 @@ const faqs = [
       <p>Public Law 2025, chapter 514 (LD 1897), took effect July 29, 2026. <a href={conduct}>Section 2423-A(2)(B-1)</a> sets a March through December window and a maximum of 150 mature plants and 300 immature plants, or 2,500 square feet of mature canopy and 5,000 square feet of immature canopy, with unlimited seedlings in either track. These are statutory ceilings. Use your approved registration tier, not the statewide maximum, to determine your authorized limits.</p>
       <p>The statute defines outdoor cultivation by primary use of sunlight for mature plants and does not allow standard and outdoor-only registration pathways to be used together. It also prohibits mixing plant-count and canopy measurement between maturity groups. OCP’s <a href={august}>August guidance</a> says the maximum is not an annual single-harvest limit. Our <a href={caregiver}>general caregiver guide</a> compares the standard option and explains who must register.</p>
     </section>
+    <section aria-labelledby="fee-comparison">
+      <h2 id="fee-comparison">Which annual fee goes with each limit?</h2>
+      <p>Read across one row of <a href={july}>OCP’s outdoor-only fee schedule</a>. The mature and immature limits apply separately. The fee covers the tier for the year, even if you use only part of the allowance.</p>
+      <table>
+        <caption>Outdoor-only caregiver registration by plant count</caption>
+        <thead><tr><th scope="col">Mature plants</th><th scope="col">Immature plants</th><th scope="col">Annual fee</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">30</th><td>60</td><td>$240</td></tr>
+          <tr><th scope="row">60</th><td>120</td><td>$480</td></tr>
+          <tr><th scope="row">90</th><td>180</td><td>$720</td></tr>
+          <tr><th scope="row">120</th><td>240</td><td>$960</td></tr>
+          <tr><th scope="row">150</th><td>300</td><td>$1,200</td></tr>
+        </tbody>
+      </table>
+      <p>For example, the $480 registration allows up to 60 mature and 120 immature plants. With 55 mature and 121 immature plants, you would be over the immature limit even though the combined count is under 180. Unused capacity in one group cannot cover the other.</p>
+      <p>The $1,500 canopy option measures both groups in square feet. Its maximums are 2,500 for mature canopy and 5,000 for immature canopy. That costs $300 more than the highest count tier. There is no fixed conversion from a plant count to a canopy area in this schedule. Check the unit on your registration before comparing your records with the limits in <a href={conduct}>§2423-A</a>.</p>
+    </section>
     <section aria-labelledby="winter-guidance">
       <h2 id="winter-guidance">Winter 2027 guidance is temporary</h2>
       <p><a href={august}>OCP’s August 27, 2026 guidance</a> says it will allow registered outdoor-only caregivers to maintain immature plants and seedlings in January and February 2027 while awaiting legislative clarification. The March–December window for mature plants still applies. The agency says that, absent clarification or changes, it will require a stop to all cultivation activities in January and February starting January 1, 2028. Check for updated guidance before relying on that temporary position.</p>
@@ -52,7 +70,9 @@ const faqs = [
     <section aria-labelledby="registration">
       <h2 id="registration">Registration, fees and site rules</h2>
       <p>Use the <a href={forms}>OCP medical program forms</a> for application or renewal. The <a href={august}>August guidance</a> narrows the earlier July change instructions: existing caregivers may use the Change/Reissue Form once to switch from standard to outdoor-only through July 29, 2027. After that, OCP says the form cannot be used to change cultivation type; the choice made on application or renewal governs.</p>
-      <p><a href={july}>OCP’s July fee schedule</a> lists five outdoor-only plant-count tiers from $240 to $1,200 and $1,500 for the canopy option. See <a href={fees}>§2425-A(5)</a> for the statutory fee authority. For enclosure, access and disclosed-area rules, consult <a href={conduct}>§2423-A(3)(B)</a> and the state’s <a href={august}>outdoor-site security guidance</a>. This option does not move a caregiver into the adult-use program: <a href="https://www11.maine.gov/dafs/ocp/medical-use">OCP says medical cannabis is not subject to statewide inventory tracking</a>.</p>
+      <h3>What to check before filing</h3>
+      <p>Compare the location and boundaries on your paperwork with the actual enclosure. Under <a href={august}>OCP’s August fencing guidance</a>, the outdoor area needs chain link or stockade fencing at least six feet high. Snow, livestock and welded wire fencing do not qualify. Check that locks or other security devices restrict entry to authorized people. A fence that meets the height requirement can still fail the material or access requirements.</p>
+      <p>See <a href={fees}>§2425-A(5)</a> for the statutory fee authority. For enclosure, access and disclosed-area rules, consult <a href={conduct}>§2423-A(3)(B)</a> and the state’s <a href={august}>outdoor-site security guidance</a>. This option does not move a caregiver into the adult-use program: <a href="https://www11.maine.gov/dafs/ocp/medical-use">OCP says medical cannabis is not subject to statewide inventory tracking</a>.</p>
     </section>
     <section aria-labelledby="frequently-asked-questions">
       <h2 id="frequently-asked-questions">Frequently asked questions</h2>
