@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 
-const article = { publishDate: "2026-01-19", modifiedDate: "2026-12-16", author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", section: "Operations & Technology" };
+const article = { publishDate: "2026-01-19", modifiedDate: "2026-12-29", author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", section: "Operations & Technology" };
 const topics = ["operations"];
 
 const faqs = [
@@ -14,20 +14,32 @@ const faqs = [
 ---
 <Layout title="Maine Cannabis Inventory Management" description="An adult-use store’s practical guide to checking stock, finding inventory mismatches, and documenting what happened." heroImage="/images/heroes/maine-cannabis-inventory-management.jpg" article={article} topics={topics}>
 <article>
-<header><h1>Maine Cannabis Inventory Management</h1><p>An adult-use store’s practical guide to checking stock, finding inventory mismatches, and documenting what happened.</p><p class="review-date">Updated <time datetime="2026-12-16">December 16, 2026</time></p></header>
-<nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#records">Start with three records</a></li><li><a href="#receive">Check what arrived before it goes on the shelf</a></li><li><a href="#close">Reconcile sales and physical stock</a></li><li><a href="#exceptions">Document unresolved differences</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
+<header><h1>Maine Cannabis Inventory Management</h1><p>An adult-use store’s practical guide to checking stock, finding inventory mismatches, and documenting what happened.</p><p class="review-date">Updated <time datetime="2026-12-29">December 29, 2026</time></p></header>
+<nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#records">Start with three records</a></li><li><a href="#receive">Check what arrived before it goes on the shelf</a></li><li><a href="#close">Reconcile sales and physical stock</a></li><li><a href="#audit">Trace a two-package mismatch</a></li><li><a href="#exceptions">Document unresolved differences</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
 <section id="records"><h2>Start with three records</h2>
 <p>Compare the physical count, your point-of-sale (POS) records, and Metrc, the state tracking system. <a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec504.html">28-B M.R.S. §504</a> requires adult-use stores to track inventory from receipt through the applicable endpoint, including sale, return, transfer to a testing facility, disposal or destruction. See the <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">adult-use rules index</a> for the applicable recordkeeping and tracking rules. This guide does not cover the medical program.</p>
 
 </section>
 <section id="receive"><h2>Check what arrived before it goes on the shelf</h2>
+<p>For an authorized transfer, <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf">Chapter 30, §2(2)(F)</a> requires the receiving establishment to check condition and quantity against the manifest. Record damage, refusals and differences in the tracking system and relevant business records. Enter the goods received before the end of business that day. Complete the receiving signature and individual identification card number on the manifest.</p>
 <p>Compare package identifiers, quantities and units with the source documents and the package record. If anything differs, save the discrepancy and ask the designated lead what to do before putting the affected stock on sale. Keep stock awaiting a decision separate from available inventory so a shelf count does not turn into an approval decision.</p>
 <ul><li>Capture the date, facility, package identifier, expected amount and actual amount.</li><li>Distinguish a transfer not yet received from inventory already accepted in the system.</li><li>Keep the source manifest or receipt and note who resolved the discrepancy.</li></ul>
 </section>
 <section id="close"><h2>Reconcile sales and physical stock</h2>
-<p>For a quick close check, start with packages that moved today. Compare the physical count with sales, returns or voids, pending transfers and any integration errors. Use the same unit and cutoff time across all three records. A terminal receipt confirms the sale was recorded there; it does not by itself prove Metrc accepted the data.</p>
+<p><a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf">Chapter 30, §2(1)(D)</a> requires daily reconciliation in the tracking system by 11:59 p.m. that day. Include all inventory on site and in transit, plus sales records including deliveries. The receiving deadline above can come earlier. If the store closes at 7 p.m., don’t leave a shipment received at 4 p.m. for an 11 p.m. entry.</p>
+<p>Start with packages that moved today, then cover the remaining inventory. Compare the physical count with sales, returns or voids, pending transfers and any integration errors. Use the same unit and cutoff time across all three records. A terminal receipt confirms the sale was recorded there; it does not by itself prove Metrc accepted the data.</p>
 <p>For example, if 12 sealed units arrived and 3 sold, 9 should remain absent other movement. If the shelf has 9 and Metrc still shows 10, look for a rejected or pending receipt before treating the difference as physical loss.</p>
 
+</section>
+<section id="audit"><h2>Trace a two-package mismatch</h2>
+<p>Imagine two packages of the same product. The inventory report shows 14 units from package A and 6 from package B. A count finds 12 from A and 8 from B. The total is 20 either way, so a check by product name alone would miss both differences.</p>
+<ol>
+  <li><strong>Recount by identifier.</strong> Ask a second person to count each package without seeing the expected totals. Include back stock and set-aside items, recording where each was found.</li>
+  <li><strong>Trace the last matching count.</strong> List receipts, sales and other movements for each package since then. Check whether a sale of two units was assigned to B while staff removed units from A. That would explain the numbers, but the counts alone cannot establish it.</li>
+  <li><strong>Test the explanation.</strong> Compare the original receipt, package scans and state entries. If the register mapped both packages to one shortcut, check other sales using that shortcut before deciding how far back the issue goes.</li>
+  <li><strong>Verify the result.</strong> Retain the original figures, supporting records, reviewer and any authorized correction. Recheck both package balances independently. If the evidence remains inconclusive, keep the exception open.</li>
+</ol>
+<p>Use the same exercise after a <a href="/guides/maine-dispensary-pos">register change</a>. Check that the exported history preserves each package link even when two packages share a product name.</p>
 </section>
 <section id="exceptions"><h2>Document unresolved differences</h2>
 <p>Do a second count, check units and identifiers, record what you know, and route the issue to the designated lead. Follow the governing rule and your approved procedure for any correction or required report; don’t enter a generic adjustment just to make counts match. The <a href="/guides/maine-metrc-compliance-guide">Maine Metrc guide</a> links to state rules, training and bulletins.</p>

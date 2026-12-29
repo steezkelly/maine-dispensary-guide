@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
-const article = { publishDate: "2026-01-20", modifiedDate: "2026-12-16", author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", section: "Operations & Technology" };
+const article = { publishDate: "2026-01-20", modifiedDate: "2026-12-29", author: "Calvin Waters", authorId: "calvin-waters", reviewer: { name: "Margaret Finch", jobTitle: "Finance & Taxation Analyst", id: "margaret-finch" }, authorTitle: "Licensing & Compliance Analyst", section: "Operations & Technology" };
 const topics = ["operations"];
 
 const faqs = [
@@ -14,8 +14,8 @@ const faqs = [
 ---
 <Layout title="POS Systems for Maine Adult-Use Dispensaries" description="Test a Maine dispensary POS before switching. Check Metrc receipts, inventory, permissions and exports with a practical cutover checklist." heroImage="/images/heroes/maine-dispensary-pos.jpg" article={article} topics={topics}>
 <article>
-<header><h1>POS Systems for Maine Adult-Use Dispensaries</h1><p>What a point-of-sale system should prove before you put it behind the counter.</p><p class="review-date">Updated <time datetime="2026-12-16">December 16, 2026</time></p></header>
-<nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#required">What the software does, and what Maine requires</a></li><li><a href="#checkout">Test checkout from end to end</a></li><li><a href="#cutover">Before you switch terminals</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
+<header><h1>POS Systems for Maine Adult-Use Dispensaries</h1><p>What a point-of-sale system should prove before you put it behind the counter.</p><p class="review-date">Updated <time datetime="2026-12-29">December 29, 2026</time></p></header>
+<nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#required">What the software does, and what Maine requires</a></li><li><a href="#checkout">Test checkout from end to end</a></li><li><a href="#outages">Troubleshoot a missing receipt</a></li><li><a href="#cutover">Before you switch terminals</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
 <section id="required"><h2>What the software does, and what Maine requires</h2>
 <p>A point-of-sale system records checkout activity. <a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec105.html">28-B M.R.S. §105</a> allows both manual entry into the state tracking system and submissions by connected software. <a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec504.html">28-B M.R.S. §504</a> contains store requirements including age verification and tracking. A POS subscription or scanner is not proof that a particular sale, inventory record or tax treatment is correct.</p>
 <p>Use the <a href="https://www1.maine.gov/dafs/ocp/adult-use/rules-statutes/rules">current adult-use rules</a> for retail restrictions and reporting. Ask the vendor to demonstrate the Maine adult-use product and current settings, not their default demo from another state.</p>
@@ -24,8 +24,21 @@ const faqs = [
 <section id="checkout"><h2>Test checkout from end to end</h2>
 <ul><li>Use sample packages and compare item, quantity and unit at the register with the package record and the receipt sent to the state system.</li><li>Ask the vendor to show Maine age-check and sale-limit settings and how staff see an exception before completing a sale.</li><li>Test a permitted correction in a demo, see exactly what is recorded and verify who is allowed to make it.</li><li>Test a rejected submission and the retry behavior. Require a way to see what is pending, accepted or failed without guessing.</li></ul>
 </section>
+<section id="outages"><h2>Troubleshoot a missing receipt</h2>
+<p>Suppose the register shows a completed sale but the vendor dashboard still says “pending.” Start by checking whether an authorized employee can access Metrc directly. A failed connection between two applications and a loss of access to the state system call for different responses.</p>
+<h3>Metrc is available</h3>
+<p>Check the receipt number, sale time, package ID and quantity against the state record. If the sale already appears there, save that evidence before anyone retries the transmission. A second submission could count the sale twice. If it’s missing, check the error log and assign one person to resolve it under your store procedure. Keep the original record and confirm the final state entry.</p>
+<p>Ask the vendor to demonstrate how it prevents a queued transaction from posting again after a manual entry. Under <a href="https://legislature.maine.gov/legis/statutes/28-B/title28-Bsec105.html">§105(1)</a>, any interface used for required submissions must be able to transmit all required tracking data. Test the actual fields your staff use.</p>
+<h3>The store loses access to Metrc</h3>
+<p>Under <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf">Chapter 30, §2(1)(F)</a>, immediately notify the Department. Log when access failed, the cause and the restoration time. Keep complete records of inventory activity during the interruption. When access returns, enter that activity and notify the Department of restoration.</p>
+<p>Unless the Department gives written permission, suspend transport and receipt of cannabis or cannabis products between establishments until access is back and the records are entered. A vendor support ticket alone does not satisfy the notification requirement.</p>
+</section>
 <section id="cutover"><h2>Before you switch terminals</h2>
 <p>Confirm how to export receipts, product and package links and activity history; get a sample export before signing. Reconcile starting counts and open transactions, train staff on escalation, and choose a time to cut over when there is time to check results. Test the outage procedure without creating duplicate state records.</p>
+<h3>Compare the first year and the renewal separately</h3>
+<p>Ask for an itemized quote covering hardware, migration, training, each terminal, integration fees, support hours and the cost of exporting records when you leave. For example, a fictional $250 monthly plan with $1,200 setup costs $4,200 in year one. A $320 plan with no setup costs $3,840. If rates stay flat and the services match, the first plan costs $840 less in year two.</p>
+<h3>Run a practice close</h3>
+<p>Have a cashier explain a rejected transaction and a manager check the correction history. Ask both to find the package in the <a href="/guides/maine-cannabis-inventory-management">inventory reconciliation</a>. Under <a href="https://www11.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2030%20Final.pdf">Chapter 30, §2(1)</a>, people entering tracking data must use their own accounts. Check permissions again after a role change.</p>
 <p>For side-by-side questions to ask vendors, see <a href="/guides/maine-cannabis-pos-comparison">the POS comparison</a>. For spotting discrepancies after launch, see <a href="/guides/maine-cannabis-inventory-management">the inventory guide</a>.</p>
 
 </section>
