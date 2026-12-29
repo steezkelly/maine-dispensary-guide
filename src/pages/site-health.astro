@@ -9,7 +9,7 @@ const article = {
   author: "Eliot Nash",
   authorId: "eliot-nash",
   publishDate: "2026-06-06",
-  modifiedDate: "2026-12-23",
+  modifiedDate: "2026-12-28",
   section: "About"
 };
 
@@ -29,7 +29,8 @@ function walkAstro(dir: string): string[] {
     let entries;
     try { entries = readdirSync(cur, { withFileTypes: true }); } catch { continue; }
     for (const e of entries) {
-      const p = join(cur, e.name);
+      // The category checks below use URL separators on every build host.
+      const p = join(cur, e.name).replace(/\\/g, '/');
       if (e.isDirectory()) stack.push(p);
       else if (e.isFile() && e.name.endsWith('.astro')) out.push(p);
     }
@@ -268,12 +269,13 @@ const buildDate = new Date().toISOString().split('T')[0];
 <article>
   <div class="article-header">
     <h1>Maine Dispensary Guide publishing snapshot</h1>
+    <p>Published <time datetime={article.publishDate}>{article.publishDate}</time> &middot; Text updated <time datetime={article.modifiedDate}>{article.modifiedDate}</time></p>
     <p class="subtitle">These figures describe the version of the site you are viewing. They are computed from the source files at build time, not live search or licensing records.</p>
   </div>
 
   <div class="intro">
     <p>This is an editorial coverage snapshot, not a report on Google indexing, store openings or pages fact-checked. A source-file count may include supporting pages and differ from the number of public URLs in our <a href="/sitemap-index.xml">sitemap</a>.</p>
-    <p>The totals count Astro page files grouped by path and filename at build time. Word counts are rough source estimates, not precise reader-visible text. Neither measures editorial quality. <strong>Updated December 23, 2026.</strong></p>
+    <p>The totals count Astro page files grouped by path and filename at build time. Word counts are rough estimates from source files. Neither measure indicates editorial quality. Counts refresh at build time.</p>
   </div>
 
   <section id="at-a-glance">
@@ -416,7 +418,7 @@ const buildDate = new Date().toISOString().split('T')[0];
     <ul class="recent-list">
       {top10.map(u => (
         <li>
-          <span class="recent-date">{u.date}</span>
+          <time class="recent-date" datetime={u.date}>{u.date}</time>
           <span class="recent-title"><a href={u.path}>{u.title}</a></span>
         </li>
       ))}
