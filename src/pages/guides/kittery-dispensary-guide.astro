@@ -2,7 +2,7 @@
 import CityGuide from '../../components/CityGuide.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 import CrossLinkFromGuide from '../../components/signal/CrossLinkFromGuide.astro';
-const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-01-15", modifiedDate: "2026-12-14", section: "City Guides" };
+const article = { author: "Eliot Nash", authorId: "eliot-nash", authorTitle: "Market & Real Estate Analyst", publishDate: "2026-01-15", modifiedDate: "2026-12-29", section: "City Guides" };
 const topics = ["city", "market"];
 const faqItems = [["How many active adult-use Store licenses are listed?", "Three in the November 30 OCP export. That does not confirm how many stores are open today."], ["Can I take a purchase into New Hampshire?", "A Maine license and a legal Maine purchase do not authorize taking cannabis across state lines."], ["Does a state license tell me whether another site can open?", "No. Kittery has a separate local process and site requirements under Chapter 5.11."], ["Does Kittery require a local cannabis license?", "Yes. Chapter 5.11 describes licensing for marijuana businesses and precertification for initial retail applicants."], ["Does an adult-use store license cover medical care?", "No. State adult-use stores and medical dispensaries or caregivers are recorded separately."]];
 const faqPageJsonLd = JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqItems.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))});
@@ -19,7 +19,7 @@ const faqPageJsonLd = JSON.stringify({"@context":"https://schema.org","@type":"F
   <div class="article-header">
     <h1>Kittery, Maine Cannabis Dispensary Guide</h1>
     <p class="subtitle">Three active adult-use Store licenses appear in the state snapshot. Kittery also requires a separate local license for marijuana businesses. For operators, local licensing and state approval are separate.</p>
-    <p>Updated <time datetime="2026-12-14">December 14, 2026</time> · State records as of November 30, 2026.</p>
+    <p>Updated <time datetime="2026-12-29">December 29, 2026</time> · State records as of November 30, 2026.</p>
   </div>
   <nav class="town-contents" aria-label="On this page">
     <strong>On this page</strong>
@@ -41,7 +41,15 @@ const faqPageJsonLd = JSON.stringify({"@context":"https://schema.org","@type":"F
     <p>For the distinction between adult-use and medical credentials, see the <a href="/learn">Maine consumer guide</a>. The <a href="/find-a-dispensary">statewide finder</a> can help you locate nearby options; confirm the program and hours before traveling. A Maine license does not authorize transporting cannabis across state lines.</p>
     <CrossLinkFromGuide slug="kittery" city="Kittery" />
   </section>
-  <section id="questions"><h2>Common questions</h2>
+  <section>
+      <h2>Route 236, Dexter Lane and State Road</h2>
+      <p>Kittery’s three records point to three different streets. If you are matching an old map entry, keep the full suite designation for Theory Wellness. The first 8 in 8 Dexter Lane is the street number, and the second identifies Unit 8. For JAR, the November license lists State Road. A search limited to Route 236 will miss both.</p>
+      <p>The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Adult_Use_Establishments_And_Contacts_as_of_30_Nov_2026.csv">adult-use export</a> shows how quickly a regional count can change. Eliot has six active Store licenses and York has none. Grouping both with Kittery would give nine licenses across three towns. Only three of those fall within Kittery’s licensing jurisdiction. A regional total gives no indication of how many local applications the town will accept.</p>
+      <h3>Before pricing a site</h3>
+      <p>The <a href="https://ecode360.com/38579981">town’s licensing chapter</a> describes a lottery for initial retail applications by allowable zone and a wait list for each zone. Ask the town which process applies today, which zone contains the parcel and whether an existing wait list affects it. Get the answer before paying for a site plan.</p>
+      <p>When comparing two leases, put each parcel’s application status next to the date rent begins. Ask what happens to the deposit if the town never invites a full application. A landlord’s willingness to rent the property cannot answer that question.</p>
+    </section>
+    <section id="questions"><h2>Common questions</h2>
     <div><!-- analytics:faq-injected -->{faqItems.map(([q,a],i)=><details data-faq data-faq-id={`faq-guides--kittery-dispensary-guide--s1-${i+1}`}><summary>{q}</summary><p>{a}</p></details>)}</div>
     <script type="application/ld+json" set:html={faqPageJsonLd} is:inline></script>
   </section>
