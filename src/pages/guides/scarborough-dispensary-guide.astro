@@ -2,7 +2,7 @@
 import AutoRelated from '../../components/AutoRelated.astro';
 import CityGuide from '../../components/CityGuide.astro';
 
-const article = { author:'Eliot Nash', authorId:'eliot-nash', authorTitle:'Market & Real Estate Analyst', publishDate:'2026-01-15', modifiedDate:'2026-12-11', section:'City Guides' };
+const article = { author:'Eliot Nash', authorId:'eliot-nash', authorTitle:'Market & Real Estate Analyst', publishDate:'2026-01-15', modifiedDate:'2026-12-29', section:'City Guides' };
 const topics = ['city','market'];
 export const title = 'Scarborough Dispensary Guide';
 const ordinance = 'https://resources.finalsite.net/images/v1772735167/scarboroughmaineorg/kiqqcvoighezqy8ncpmt/1018-Cannabis-Establishment-Licensing-Ordinance.pdf';
@@ -26,27 +26,44 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage', mainEntity:f
     <header class="article-header">
       <h1>Scarborough, Maine Cannabis Guide</h1>
       <p class="subtitle">Which businesses the town allows and which rules come from Maine</p>
-      <p class="visit-dates">Published <time datetime={article.publishDate}>January 15, 2026</time> · Updated <time datetime={article.modifiedDate}>December 11, 2026</time></p>
+      <p class="visit-dates">Published <time datetime={article.publishDate}>January 15, 2026</time> · Updated <time datetime={article.modifiedDate}>December 29, 2026</time></p>
     </header>
     <p><strong>Scarborough does not permit adult-use cannabis stores under its published ordinance.</strong> <a href={ordinance + '#page=4'}>Chapter 1018</a> treats that storefront category differently from licensed cultivation, manufacturing, testing and some medical establishments.</p>
 
     <nav aria-label="In this guide"><ul>
       <li><a href="#scarborough-adult-use">Adult-use storefronts and facilities</a></li>
+      <li><a href="#scarborough-site">Property and licensing checks</a></li>
       <li><a href="#scarborough-medical">Medical uses</a></li>
       <li><a href="#scarborough-delivery">Limited delivery</a></li>
     </ul></nav>
 
     <section>
       <h2 id="scarborough-adult-use" tabindex="-1">Adult-use storefronts and facilities</h2>
-      <p>The <a href={roster}>November 30, 2026 Maine OCP export</a> had no Store licenses with Scarborough as the licensed city. It did show cultivation and manufacturing records. An active record in one category does not authorize another.</p>
+      <p>The <a href={roster}>November 30, 2026 Maine OCP export</a> had no Store licenses with Scarborough as the licensed city. Counting each active license number once, the file showed two cultivation licenses and five manufacturing licenses. A sixth manufacturing record, AMF1860, was pending conditional approval and is excluded from the active count. An active record in one category does not authorize another.</p>
       <p><a href={ordinance}>Chapter 1018</a> requires a Town Council license and a registered cannabis property for a covered establishment. A state cultivation license alone is not enough. Check the <a href={clerk}>Town Clerk’s application materials</a> and the <a href="https://code.communityscale.io/scarborough-me/zoning/">town zoning ordinance</a> for the use and address before relying on a site or fee estimate.</p>
     </section>
 
+    <section>
+      <h2 id="scarborough-site" tabindex="-1">What to verify before committing to a property</h2>
+      <p>Suppose a listing advertises a building as an existing cannabis facility. Ask for the approved activity and the space it covers. A manufacturing tenant’s paperwork cannot establish that the next tenant can operate a public sales counter.</p>
+      <p>For a permitted category, <a href={ordinance + '#page=7'}>Chapter 1018, §5</a> calls for separate evidence about the applicant, the premises and the state authorization. Keep these items together when checking an address.</p>
+      <ul>
+        <li><strong>Site control.</strong> Identify the suite on the lease, ownership record or other agreement establishing a right to occupy it. Compare that description with the application.</li>
+        <li><strong>Property registration.</strong> The application can include proof of registration or a pending registration application. A pending application alone does not authorize operations.</li>
+        <li><strong>School map.</strong> The town asks for a tax map showing school property lines within 1,000 feet. Check licensed preschools and day care facilities as well as public and private schools under the town’s definition.</li>
+        <li><strong>Proposed use.</strong> Describe the business and hours, then match that activity to the required state authorizations. Ask the clerk which documents apply to your category.</li>
+      </ul>
+    </section>
     <section>
       <h2 id="scarborough-medical" tabindex="-1">Medical uses are separate</h2>
       <p>The town ordinance includes a medical dispensary category but does not permit new medical caregiver retail stores. Its <a href={ordinance + '#page=11'}>grandfathering provision</a> addresses certain medical uses that operated with municipal approval before December 13, 2018 and still requires local licensing. Neither provision tells you that a particular medical location is open. Check <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">Maine’s medical registrant search</a> and see the <a href="/blog/maine-medical-marijuana-patient-guide">Maine patient guide</a>.</p>
     </section>
 
+    <section>
+      <h2 id="scarborough-records" tabindex="-1">Why the state listings look different across town lines</h2>
+      <p>On November 30, the <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Establishments_as_of_30_Nov_2026_0.csv">medical establishment file</a> had no active dispensary license with Scarborough as the licensed city. The <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/Maine_Medical_Use_Caregivers_as_of_30_Nov_2026_1.csv">caregiver file</a> had two active registrations naming Scarborough as the retail town. That field alone cannot establish whether either registration qualifies under the town’s grandfathering rule or has a public storefront.</p>
+      <p>For comparison, the same <a href={roster}>adult-use snapshot</a> counted 12 active Store licenses in South Portland, one in Old Orchard Beach and three in Biddeford. Those counts use the business address and distinct license numbers. A delivery area or directory search covering several towns can produce a different result.</p>
+    </section>
     <section>
       <h2 id="scarborough-delivery" tabindex="-1">Limited delivery does not mean a storefront is allowed</h2>
       <p><a href={state}>Maine’s §504(9)</a> governs limited adult-use delivery. The <a href={ocp}>Office of Cannabis Policy’s consumer FAQ</a> says eligible deliveries to private residences are not contingent on the town authorizing adult-use stores. That is not permission for every seller or destination. For the separate limits, see the <a href="/guides/maine-cannabis-delivery-rules">Maine delivery guide</a>.</p>
