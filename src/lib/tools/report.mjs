@@ -10,14 +10,22 @@ import {
   version,
 } from './model.mjs';
 import { towns, changed, density } from './files.mjs';
-export async function report(stores, personal = false) {
+export async function report(stores, personal = false, format = 'pdf') {
+  const transcript = [
+    'Maine Dispensary Guide | Planning illustration | Model ' + version,
+    'mainedispensaryguide.com/roi-calculator',
+  ];
   const pdf = await PDFDocument.create(),
     font = await pdf.embedFont(StandardFonts.Helvetica),
     bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+  pdf.setTitle('Maine Dispensary Guide financial projection');
+  pdf.setLanguage('en-US');
   const pine = rgb(0.06, 0.24, 0.19),
     rust = rgb(0.65, 0.24, 0.1);
   let page, y;
   function line(text, size = 10, heavy = false, color = pine) {
+    if (size < 20 && !text.startsWith('MAINE DISPENSARY GUIDE     /'))
+      transcript.push(text);
     const ensureSpace = () => {
       if (y < 51 && size < 20) sheet('Projection continued');
     };
@@ -37,6 +45,7 @@ export async function report(stores, personal = false) {
     y -= size + 4;
   }
   function sheet(title) {
+    if (title !== 'Projection continued') transcript.push('', title, '');
     page = pdf.addPage([612, 792]);
     y = 746;
     line(
@@ -187,7 +196,17 @@ export async function report(stores, personal = false) {
       thickness: 0.6,
     });
     y -= 130;
+    let columns;
     function table(values, head = false) {
+      if (head) columns = values;
+      else
+        transcript.push(
+          '',
+          ...values.map(
+            (value, index) => (index ? columns[index] : 'Year') + ': ' + value,
+          ),
+        );
+
       if (head || Number(values[0]) % 2 === 0)
         page.drawRectangle({
           x: 40,
@@ -363,5 +382,6 @@ export async function report(stores, personal = false) {
       9,
     );
   }
+  if (format === 'text') return transcript.join('\n') + '\n';
   return pdf.save();
 }

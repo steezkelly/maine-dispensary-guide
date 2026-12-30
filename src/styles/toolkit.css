@@ -178,6 +178,9 @@
   opacity: 0.65;
   cursor: not-allowed;
 }
+html:has(.kit :focus-visible) {
+  scroll-behavior: auto;
+}
 .kit :focus-visible {
   outline: 3px solid #102e25;
   outline-offset: 2px;
@@ -237,7 +240,18 @@
   max-height: 24rem;
   max-width: 100%;
 }
-.kit table {
+body:has(.kit .scroll:focus) #back-to-top {
+  visibility: hidden;
+}
+.kit .scroll caption {
+  text-align: left;
+}
+.kit .scroll table {
+  display: table;
+  overflow: visible;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
   white-space: nowrap;
   font-size: 0.9rem;
   border-collapse: collapse;

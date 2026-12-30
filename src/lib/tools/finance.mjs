@@ -160,7 +160,7 @@ function facts(s) {
 }
 function table(rows, label) {
   const keys = Object.keys(rows[0]);
-  return `<div tabindex="0" class="scroll" role="region" aria-label="${label}"><table><caption>${label}</caption><thead><tr>${keys.map((k) => '<th scope="col">' + k.replace(/[A-Z]/g, (x) => ' ' + x.toLowerCase()) + '</th>').join('')}</tr></thead><tbody>${rows.map((row) => '<tr>' + keys.map((k) => '<td>' + (['year', 'month', 'date', 'transactions'].includes(k) ? row[k] : money(row[k])) + '</td>').join('') + '</tr>').join('')}</tbody></table></div>`;
+  return `<p>Focus the table and use arrow keys to scroll, or swipe to see more columns.</p><div tabindex="0" class="scroll" role="region" aria-label="${label}"><table><caption>${label}</caption><thead><tr>${keys.map((k) => '<th scope="col">' + k.replace(/[A-Z]/g, (x) => ' ' + x.toLowerCase()) + '</th>').join('')}</tr></thead><tbody>${rows.map((row) => '<tr>' + keys.map((k) => '<td>' + (['year', 'month', 'date', 'transactions'].includes(k) ? row[k] : money(row[k])) + '</td>').join('') + '</tr>').join('')}</tbody></table></div>`;
 }
 function projection(s, r) {
   const returns = [
@@ -211,7 +211,8 @@ function calculate() {
   el('preview').textContent = '';
   document.querySelectorAll('[data-index]').forEach((panel, i) => {
     const s = list[i],
-      error = check(s);
+      invalidFields = new Set(),
+      error = check(s, invalidFields);
     panel.querySelector('.facts').innerHTML = facts(s);
     const localButton = panel.querySelector('[data-municipal]');
     localButton.hidden = s.facts.initialLocal === null || changed(s);
@@ -230,10 +231,7 @@ function calculate() {
     if (i === 0) fields.push(...el('period').querySelectorAll('[data-key]'));
     for (const field of fields) {
       const key = field.dataset.key;
-      if (
-        error &&
-        (!field.validity.valid || error.startsWith('Check ' + key + ' '))
-      ) {
+      if (error && (!field.validity.valid || invalidFields.has(key))) {
         field.setAttribute('aria-invalid', 'true');
         field.setAttribute('aria-describedby', brief.id);
       } else {
@@ -255,7 +253,15 @@ function calculate() {
       `${towns[s.town].name} · ${programs[s.program]} · ${s.years} years · rent ${money(s.rent)} · ${s.sales} sales · ${r.warning}. `;
   });
   el('switch-mode').setAttribute('aria-disabled', String(!valid));
-  for (const id of ['pdf', 'csv', 'json', 'save', 'copy-budget', 'switch-mode'])
+  for (const id of [
+    'text-report',
+    'pdf',
+    'csv',
+    'json',
+    'save',
+    'copy-budget',
+    'switch-mode',
+  ])
     el(id).toggleAttribute('disabled', !valid);
 }
 el('calculator').addEventListener('input', (e) => {
@@ -426,6 +432,7 @@ el('update').onclick = () => {
   list = list.map(updated);
   render();
   status('Updated working copy. Review overrides and save with a new name.');
+  el('file-status').focus();
 };
 el('import').onchange = async (e) => {
   const file = e.target.files[0];
@@ -450,23 +457,27 @@ el('csv').onclick = () => {
     'text/csv',
   );
 };
-el('pdf').onclick = async () => {
+el('pdf').onclick = () => exportReport('pdf');
+el('text-report').onclick = () => exportReport('text');
+async function exportReport(format) {
+  const plain = format === 'text';
+  const label = plain ? 'Text report' : 'PDF';
   const copy = structuredClone(list),
     personal = el('include-share').checked;
-  status('Preparing PDF…');
+  status(`Preparing ${label}…`);
   try {
     const { report } = await import('./report.mjs');
     download(
-      'mdg-projection.pdf',
-      await report(copy, personal),
-      'application/pdf',
+      plain ? 'mdg-projection.txt' : 'mdg-projection.pdf',
+      await report(copy, personal, format),
+      plain ? 'text/plain;charset=utf-8' : 'application/pdf',
     );
     count('download');
-    status('PDF ready.');
+    status(label + ' ready.');
   } catch {
-    status('PDF unavailable. Try the CSV or reload after saving.');
+    status(label + ' unavailable. Try the CSV or reload after saving.');
   }
-};
+}
 try {
   const raw = sessionStorage.getItem(transfer);
   if (raw) {

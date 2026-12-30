@@ -217,8 +217,8 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 103);
-  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 50);
+  assert.equal(entries.length, 110);
+  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 53);
   for (const [id, site] of entries) {
     assert.equal(
       towns[site.town].au.filter(([key]) => key === id).length,
@@ -413,6 +413,17 @@ test('CSV and annual totals agree, personal column opt-in, early sale truncates'
   const r = project(pair[0]);
   assert.equal(annual(r.months)[0].closing, r.months[11].closing);
   assert.equal(annual(r.months)[0].sales, 480000);
+});
+test('Text projections label each year and keep personal returns opt-in', async () => {
+  const store = { ...pair[0], personal: true, contribution: 0 };
+  const text = await report([store], false, 'text');
+  assert.equal(text.match(/^Year: /gm).length, store.years);
+  assert.equal(text.match(/^Closing cash: /gm).length, store.years);
+  assert.doesNotMatch(text, /My share|Personal cash contribution/);
+  assert.match(
+    await report([store], true, 'text'),
+    /Personal cash contribution/,
+  );
 });
 test('PDF supports both full projections and negative cash', async () => {
   const doc = await PDFDocument.load(

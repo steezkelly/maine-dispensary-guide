@@ -91,7 +91,12 @@ export function range(key, s) {
   if (['federal', 'maine'].includes(key) && s.tax !== 'custom') return [0, 100];
   return limits[key] ?? [0, 100000000];
 }
-export function check(s) {
+export function check(s, invalidFields) {
+  function issue(message, ...keys) {
+    if (invalidFields instanceof Set)
+      keys.forEach((key) => invalidFields.add(key));
+    return message;
+  }
   for (const [key, value] of Object.entries(defaults)) {
     let v = s[key];
     if (options[key]) {
@@ -116,16 +121,17 @@ export function check(s) {
       v > max ||
       (integer.includes(key) ? !Number.isInteger(v) : cents(v) !== v)
     )
-      return (
+      return issue(
         'Check ' +
-        key +
-        ' (' +
-        min +
-        ' to ' +
-        max +
-        ', ' +
-        (integer.includes(key) ? 'whole numbers' : 'up to two decimals') +
-        ').'
+          key +
+          ' (' +
+          min +
+          ' to ' +
+          max +
+          ', ' +
+          (integer.includes(key) ? 'whole numbers' : 'up to two decimals') +
+          ').',
+        key,
       );
   }
   if (
@@ -135,13 +141,18 @@ export function check(s) {
       (1 + s.season / 100) >
     1e11
   )
-    return 'Reduce sales or growth for this period.';
-  if (s.loan > capital(s)) return 'Borrowing exceeds startup capital.';
+    return issue('Reduce sales or growth for this period.', 'sales', 'growth');
+  if (s.loan > capital(s))
+    return issue('Borrowing exceeds startup capital.', 'loan');
   if (s.personal && s.contribution > cents(capital(s) - s.loan))
-    return 'Your contribution exceeds total owner funding.';
-  if (s.exit > s.years * 12) return 'Sale must fall inside the forecast.';
+    return issue(
+      'Your contribution exceeds total owner funding.',
+      'contribution',
+    );
+  if (s.exit > s.years * 12)
+    return issue('Sale must fall inside the forecast.', 'exit');
   if (s.delay >= (s.exit || s.years * 12))
-    return 'Allow at least one open month.';
+    return issue('Allow at least one open month.', 'delay');
   return '';
 }
 export const capital = (s) => cents(s.setup + s.stock + s.working);
