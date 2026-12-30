@@ -63,7 +63,8 @@ const fields = {
   working: 'Working cash ($)',
   extra: 'Extra inventory / month ($)',
   application: 'State application ($)',
-  annual: 'State annual ($)',
+  annual: 'State annual license or registration ($)',
+  renewal: 'State renewal application ($)',
   initialLocal: 'Local first year, including application ($)',
   local: 'Local annual renewal ($)',
   delay: 'Months before opening',
@@ -75,7 +76,7 @@ const fields = {
   rate: 'Annual interest (%)',
   term: 'Term (months)',
   reserve: 'Cash reserve ($)',
-  payout: 'Profit distributed (%)',
+  payout: 'Available cash distributed (%)',
   exit: 'Sale month (0 for none)',
   price: 'Sale price ($)',
   selling: 'Selling costs ($)',
@@ -121,10 +122,10 @@ function render() {
  <h2>Budget ${i + 1}</h2>${inputs(s, 'town program')}<div class="facts"></div>
  <h3>Your monthly estimates</h3>${inputs(s, 'rent sales ticket margin other wages')}
  <div class="brief" role="status"></div>
- ${group('Startup, inventory and fees', inputs(s, 'setup stock working extra application annual initialLocal local') + '<p>Blank fees are excluded. Enter zero only if confirmed. The first year is charged in month 1. Renewals start in month 13 and repeat every year at the same rate.</p><button data-fee>Use available OCP fees</button> <button data-municipal>Use local fees</button>')}
+ ${group('Startup, inventory and fees', inputs(s, 'setup stock working extra application annual renewal initialLocal local') + '<p>Blank fees are excluded. Enter zero only if confirmed. Month 1 includes the initial application, annual license and local first year. Every 12 months after that, we charge the renewal application, annual license and local renewal.</p><button data-fee>Use available OCP fees</button> <button data-municipal>Use local fees</button>')}
  ${group('Opening, seasonality and growth', inputs(s, 'delay ramp season growth inflation'))}
  ${group('Financing, distributions and sale', inputs(s, 'loan rate term reserve payout exit price selling'))}
- ${group('Income tax scenarios', inputs(s, 'tax') + '<div class="tax">' + taxFields(s) + '</div><p>Future treatment is hypothetical. Confirm eligibility and payment timing with an adviser.</p>')}
+ ${group('Income tax scenarios', inputs(s, 'tax') + '<div class="tax">' + taxFields(s) + '</div><p>These scenarios use your assumptions. Check the tax rules and timing below before using the results.</p>')}
  ${group('My share', `<label><input data-key="personal" type="checkbox" ${s.personal ? 'checked' : ''}> Calculate my return</label><div class="share" ${s.personal ? '' : 'hidden'}>${inputs(s, 'contribution share')}</div>`)}
  <div class="projection"></div></section>`,
     )
@@ -155,7 +156,7 @@ function facts(s) {
     f = s.facts;
   return `<p><strong>${f.count} records</strong> · ${f.date} · ${density(f)} per 10,000<br>Residents (${f.populationYear}) · ${f.population?.toLocaleString() ?? 'Unavailable'}</p>
  <p>${f.optIn ? 'Retail authorization recorded ' + f.optIn + '. Verify site approval.' : 'Verify local authorization with the clerk.'} ${s.town === 'warren' && s.program === 'au' ? '<a href="/guides/maine-cannabis-opt-in-tracker#warren-local-ordinance">Check conflicting records</a>' : ''} ${t.guide ? `<a href="${t.guide}">${t.name} guide</a>` : ''}</p>
- <small>State application ${money(f.application)} · annual ${money(f.annual)} · reviewed ${f.feeDate}.</small>${localSummary(s)}`;
+ <small>State application ${money(f.application)} · annual license ${money(f.annual)} · renewal application ${money(f.renewal)} · reviewed ${f.feeDate}.</small>${localSummary(s)}`;
 }
 function table(rows, label) {
   const keys = Object.keys(rows[0]);
@@ -172,6 +173,7 @@ function projection(s, r) {
       ? null
       : project({ ...s, tax: 'none', federal: null, maine: null });
   return `<h3>${r.months.length} months · ${s.start} to ${r.months.at(-1).date}</h3>
+ <p>Fees included · month 1 <b>${money(r.months[0].fees)}</b>${r.months.length > 12 ? ` · month 13 <b>${money(r.months[12].fees)}</b>` : ''} · excludes blanks</p>
  <p>Lowest cash <b>${money(r.low)}</b> · Funding gap <b>${money(r.gap)}</b> · Ending cash ${money(r.months.at(-1).closing)}</p>
  ${returns.map(([name, v]) => `<div class="return"><strong>${name} · ${percent(v.roi)} ROI</strong><br>Invested ${money(v.invested)} · Returned ${money(v.received)}<br>${v.payback ? 'First payback in month ' + v.payback : 'No payback in period'} · Unrecovered ${money(v.remaining)}</div>`).join('')}
  ${pretax ? `<p>Before income tax · business ${percent(pretax.business.roi)} · owners ${percent(pretax.owners.roi)} · business payback ${pretax.business.payback ?? 'outside period'} (months) · first month cash flow ${money(pretax.months[0].flow)}</p>` : ''}
@@ -212,8 +214,11 @@ function calculate() {
       error = check(s);
     panel.querySelector('.facts').innerHTML = facts(s);
     const localButton = panel.querySelector('[data-municipal]');
-    localButton.hidden =
-      s.facts.initialLocal === null || s.facts.local === null || changed(s);
+    localButton.hidden = s.facts.initialLocal === null || changed(s);
+    localButton.textContent =
+      s.facts.local === null
+        ? 'Use first-year local fee only'
+        : 'Use local fees';
     const feeButton = panel.querySelector('[data-fee]');
     feeButton.hidden = s.facts.application === null && s.facts.annual === null;
     feeButton.textContent = changed(s)
@@ -260,9 +265,15 @@ el('calculator').addEventListener('input', (e) => {
     s[k] = v;
     if (['town', 'program'].includes(k)) {
       s.initialLocal = s.local = null;
-      if (k === 'program') s.annual = s.application = null;
+      if (k === 'program') s.annual = s.renewal = s.application = null;
       s.facts = fresh(s).facts;
-      for (const key of ['initialLocal', 'local', 'application', 'annual'])
+      for (const key of [
+        'initialLocal',
+        'local',
+        'application',
+        'annual',
+        'renewal',
+      ])
         panel.querySelector(`[data-key="${key}"]`).value = s[key] ?? '';
     }
     if (k === 'tax') {
@@ -294,7 +305,7 @@ el('budgets').onclick = (e) => {
     s = list[panel.dataset.index];
   for (const k of municipal
     ? ['initialLocal', 'local']
-    : ['annual', 'application'])
+    : ['annual', 'application', 'renewal'])
     if (s.facts[k] != null)
       panel.querySelector(`[data-key="${k}"]`).value = s[k] = s.facts[k];
   calculate();

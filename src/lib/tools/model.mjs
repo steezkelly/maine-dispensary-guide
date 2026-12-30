@@ -12,9 +12,9 @@ export const programs = {
   cg: 'Caregiver retail store',
 };
 export const schedule = {
-  au: [250, 2500],
-  med: [null, 5000],
-  cg: [null, null],
+  au: [250, 2500, 250],
+  med: [null, 5000, null],
+  cg: [null, null, null],
 };
 export const version = 1;
 export const defaults = {
@@ -38,6 +38,7 @@ export const defaults = {
   stock: 50000,
   working: 50000,
   application: null,
+  renewal: null,
   annual: null,
   initialLocal: null,
   local: null,
@@ -62,9 +63,9 @@ export const options = {
   program: programs,
   tax: {
     none: 'Before income tax',
-    ordinary: 'Deduct operating costs',
-    limited: '§280E limits both bases',
-    adjusted: '§280E with Maine adjustment',
+    ordinary: 'Hypothetical deductions in both bases',
+    limited: 'Gross profit in both bases',
+    adjusted: 'Federal gross profit, Maine operating surplus',
     custom: 'Custom monthly amounts',
   },
   payer: { store: 'Store pays', owners: 'Owners pay' },
@@ -168,18 +169,31 @@ export function lease(a, b) {
 }
 export function warnings(s) {
   const issues = [];
-  if (s.initialLocal === null || s.local === null)
+  const renews = (s.exit || s.years * 12) > 12;
+  if (s.initialLocal === null || (renews && s.local === null))
     issues.push('Incomplete costs: municipal fees omitted where blank');
   else if (
     s.initialLocal === s.facts?.initialLocal &&
     s.local === s.facts?.local
   )
     issues.push('Municipal schedule estimate. Check dates and extras');
+  else if (s.facts?.initialLocal == null || (renews && s.facts?.local == null))
+    issues.push('Incomplete verification. Municipal costs use your estimate');
   else issues.push('Custom municipal estimate. Confirm with the clerk');
-  if (s.annual === null || s.application === null)
+  if (
+    s.annual === null ||
+    s.application === null ||
+    (renews && s.renewal === null)
+  )
     issues.push('Incomplete costs: state charges omitted where blank');
   if (s.tax !== 'none' && (s.federal === null || s.maine === null))
     issues.push('Incomplete taxes: missing estimates excluded');
+  if (s.tax === 'ordinary' && s.program === 'au')
+    issues.push(
+      'Hypothetical only. Adult use alone does not qualify for federal medical relief',
+    );
+  if (['ordinary', 'limited', 'adjusted'].includes(s.tax))
+    issues.push('Tax sensitivity only. Positive months taxed separately');
   return issues.join('. ');
 }
 function returns(invested) {
@@ -244,10 +258,16 @@ export function project(s) {
     const rent = cents(s.rent * factor),
       payroll = cents(s.wages * factor),
       other = cents(s.other * factor);
+    const stateFees =
+      (month - 1) % 12 === 0
+        ? cents(
+            (s.annual ?? 0) + ((month === 1 ? s.application : s.renewal) ?? 0),
+          )
+        : 0;
     const fees = cents(
-      (month === 1 ? (s.application ?? 0) : 0) +
+      stateFees +
         ((month - 1) % 12 === 0
-          ? (s.annual ?? 0) + ((month === 1 ? s.initialLocal : s.local) ?? 0)
+          ? ((month === 1 ? s.initialLocal : s.local) ?? 0)
           : 0),
     );
     const surplus = cents(gross - rent - payroll - other - fees);
@@ -344,7 +364,14 @@ export function project(s) {
     mine,
     low,
     gap: Math.max(0, -low),
-    warning: warnings(s),
+    warning: [
+      warnings(s),
+      low < 0 && 'Funding gap. Owner returns exclude extra contributions',
+      months.some((row) => row.ownerTax > row.distribution) &&
+        'Owner taxes exceed payouts in some months',
+    ]
+      .filter(Boolean)
+      .join('. '),
     ...quick(s),
   };
 }

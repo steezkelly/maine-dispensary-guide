@@ -36,7 +36,12 @@ function update(event) {
       choices('topic', {
         cart:
           program === 'visitor' ? 'Dispensing over 15 days' : 'One transaction',
-        ...(au ? { day: 'Earlier purchases today' } : {}),
+        ...(au
+          ? {
+              day: 'Earlier purchases today',
+              samples: 'Samples and purchases over 24 hours',
+            }
+          : {}),
         possession: 'Possession',
       });
   }

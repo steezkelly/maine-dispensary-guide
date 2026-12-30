@@ -39,6 +39,8 @@ def town(raw, county):
 for item in json.loads(Path('src/data/maine-opt-in-towns.json').read_text(encoding='utf8'))['towns']:
     town(item['town'], item['county'])['optIn'] = '2026-07-09'
 
+# Only the operator-checked adult-use addresses may have a street pin.
+pins = json.loads(Path('src/data/tool-storefronts.json').read_text(encoding='utf8'))['licenses']
 coverage = {}
 for program, prefix, kind in [('au','Adult_Use','Store'),('med','Maine_Medical_Use_Establishments','Dispensary'),
                               ('cg','Maine_Medical_Use_Caregivers',None)]:
@@ -54,6 +56,11 @@ for program, prefix, kind in [('au','Adult_Use','Store'),('med','Maine_Medical_U
         key = (r.get('LICENSE') or r['REGISTRATION_NUMBER']).strip()
         # Caregiver names may be individuals. Restrict to trade names and retail towns.
         label = (r.get('REGISTRANT_DBA') if program=='cg' else r['DBA'] or r['LICENSE_NAME']).strip()
+        if program == 'au' and key in pins:
+            pin = pins[key]
+            place = re.sub(r'[^a-z0-9]+', '-', aliases.get(raw, raw).lower())
+            if pin['town'] != place or pin['address'] != r['LICENSE_ADDRESS'].strip():
+                raise ValueError(f'Review changed storefront for {key}')
         if key in seen:
             if seen[key]!=(raw,label):
                 raise ValueError(f'Review conflicting {key}')
@@ -63,6 +70,8 @@ for program, prefix, kind in [('au','Adult_Use','Store'),('med','Maine_Medical_U
         seen[key]=(raw,label)
         counts['active']+=1
         town(raw, r.get('RETAIL_COUNTY' if program == 'cg' else 'LICENSE_COUNTY', ''))[program].append([key,label])
+    if program == 'au' and pins.keys() - seen.keys():
+        raise ValueError(f'Review inactive storefronts: {sorted(pins.keys() - seen.keys())}')
     coverage[program] = counts
 print(coverage,review)
 assert [v['active'] for v in coverage.values()]==[183,101,263]

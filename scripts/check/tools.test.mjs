@@ -217,8 +217,8 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 54);
-  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 29);
+  assert.equal(entries.length, 96);
+  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 47);
   for (const [id, site] of entries) {
     assert.equal(
       towns[site.town].au.filter(([key]) => key === id).length,
@@ -254,7 +254,7 @@ test('municipal references are scoped to the matching town and program', () => {
     sample({ town: 'south-portland', program: 'cg' }).facts.local,
     null,
   );
-  assert.equal(sample({ town: 'auburn' }).facts.initialLocal, null);
+  assert.equal(sample({ town: 'auburn' }).facts.initialLocal, 5775);
   assert.equal(sample({ town: 'rockland' }).facts.local, null);
 });
 test('one-time municipal costs do not repeat or stack with renewals', () => {
@@ -283,6 +283,106 @@ test('prior v1 files retain the old annual payment in month one', () => {
   assert.equal(project(s).months[0].fees, 321);
   assert.equal(project(s).months[12].fees, 321);
   assert.equal(updated(s).initialLocal, 321);
+});
+test('adult-use renewal includes the annual application with no monthly duplication', () => {
+  const s = sample({ town: 'waterville', years: 3 });
+  for (const k of ['annual', 'application', 'renewal', 'initialLocal', 'local'])
+    s[k] = s.facts[k];
+  assert.deepEqual(
+    project(s)
+      .months.filter((row) => row.fees)
+      .map((row) => [row.month, row.fees]),
+    [
+      [1, 8250],
+      [13, 7750],
+      [25, 7750],
+    ],
+  );
+  assert.doesNotMatch(warnings(s), /Incomplete/);
+  assert.match(warnings({ ...s, renewal: null }), /Incomplete costs/);
+  assert.doesNotMatch(
+    warnings({ ...s, renewal: null, exit: 12 }),
+    /Incomplete costs/,
+  );
+  assert.equal(sample({ program: 'med' }).facts.renewal, null);
+  assert.match(csv([s]), /stateRenewalApplication/);
+});
+test('existing v1 state fees change only when a saved schedule is refreshed', () => {
+  const s = sample({ annual: 2500, application: 250 });
+  delete s.renewal;
+  delete s.facts.renewal;
+  const [old] = decode(encode([s]));
+  assert.ok(changed(old));
+  assert.equal(project(old).months[12].fees, 2500);
+  assert.equal(project(updated(old)).months[12].fees, 2750);
+  assert.equal(updated({ ...old, application: 325 }).renewal, null);
+  assert.equal(updated({ ...old, renewal: 125 }).renewal, 125);
+  assert.throws(() => decode(encode([{ ...old, renewal: -1 }])));
+});
+test('municipal opening references keep disputed renewals blank', () => {
+  for (const [town, first, later] of [
+    ['auburn', 5775, null],
+    ['waterville', 5500, 5000],
+    ['ellsworth', 10100, 10100],
+    ['wiscasset', 5500, 5500],
+    ['sanford', 22500, 22500],
+    ['rockland', 2650, null],
+    ['old-orchard-beach', 8000, null],
+    ['presque-isle', null, null],
+    ['bath', null, null],
+    ['biddeford', null, null],
+  ]) {
+    const { facts } = sample({ town });
+    assert.deepEqual([facts.initialLocal, facts.local], [first, later], town);
+  }
+  assert.equal(
+    sample({ town: 'auburn', program: 'med' }).facts.initialLocal,
+    6025,
+  );
+  assert.equal(
+    sample({ town: 'ellsworth', program: 'med' }).facts.initialLocal,
+    1100,
+  );
+});
+test('tax scenarios disclose limits, shortfalls and final partial settlements', () => {
+  const s = sample({
+    tax: 'custom',
+    interval: 3,
+    payer: 'owners',
+    federal: 100,
+    maine: 20,
+    exit: 5,
+    payout: 0,
+  });
+  const r = project(s);
+  assert.deepEqual(
+    r.months.map((row) => row.ownerTax),
+    [0, 0, 360, 0, 240],
+  );
+  assert.match(r.warning, /taxes exceed/);
+  assert.match(project(sample({ sales: 0 })).warning, /Funding gap/);
+  assert.match(warnings(sample({ tax: 'ordinary' })), /Hypothetical/);
+  assert.equal(
+    project(sample({ sales: 0, tax: 'ordinary', federal: 21, maine: 5 }))
+      .months[0].federal,
+    0,
+  );
+});
+test('worker checks and sample periods reference their separate rules', () => {
+  assert.match(limit('au', 'samples').condition, /any 24 hours/);
+  assert.match(limit('au', 'samples').condition, /two samples/);
+  assert.ok(limit('au', 'day').refs.includes('cart'));
+  assert.match(
+    work({ program: 'au', role: 'principal', stage: 'active' }).steps.join(' '),
+    /criminal history/,
+  );
+  assert.match(
+    work({ program: 'medical', role: 'assistant', stage: 'legacy' }).steps.join(
+      ' ',
+    ),
+    /\$20/,
+  );
+  assert.ok(limit('medical', 'possession').refs.includes('restrictions'));
 });
 test('portable files recalculate and isolate outdated fees', () => {
   const raw = encode(pair);

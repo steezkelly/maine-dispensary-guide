@@ -157,11 +157,10 @@ function map(groups) {
 function render() {
   const search = el('lookup').value.trim().toLowerCase(),
     program = el('filter').value;
+  const selected = (r) =>
+    program === 'sites' ? Boolean(r.site) : !program || program === r.program;
   const rows = records.filter(
-    (r) =>
-      (!pin || pin === r.pin) &&
-      (!program || program === r.program) &&
-      r.search.includes(search),
+    (r) => (!pin || pin === r.pin) && selected(r) && r.search.includes(search),
   );
   rows.sort(
     (a, b) =>
@@ -176,6 +175,8 @@ function render() {
   el('matches').textContent =
     rows.length +
     ' records · ' +
+    rows.filter((r) => r.site).length +
+    ' storefronts · ' +
     [...groups.values()].filter(([r]) => r.point).length +
     ' markers · ' +
     rows.filter((r) => !r.point).length +
@@ -186,7 +187,9 @@ function render() {
     out.append(
       node(
         'p',
-        'No matches in this program. Choose a nearby town or change the search.',
+        program === 'sites'
+          ? 'No verified address matches. Try all adult-use records or a nearby town.'
+          : 'No matches in this program. Choose a nearby town or change the search.',
       ),
     );
     const t = Object.values(data.towns).find(
@@ -195,9 +198,7 @@ function render() {
     if (t?.point) {
       const nearby = [
         ...new Set(
-          records
-            .filter((r) => r.t.point && (!program || program === r.program))
-            .map((r) => r.t),
+          records.filter((r) => r.t.point && selected(r)).map((r) => r.t),
         ),
       ].sort((a, b) => miles(t.point, a.point) - miles(t.point, b.point));
       for (const town of nearby.slice(0, 3))

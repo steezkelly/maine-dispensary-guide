@@ -79,10 +79,9 @@ const { compare = false } = Astro.props;
     <p>
       Enter setup costs excluding stock, working cash and separate fees. Owner
       funding equals these three startup amounts less the loan. Rent, payroll,
-      other expenses and loan payments start in month one. Application fees are
-      paid once. Annual fees start in month one and repeat every 12 months.
-      Blank charges are excluded. Verify the actual schedule with the town and
-      state.
+      other expenses and loan payments start in month one. Enter the initial state application once. The license is charged in month one
+      and every 12 months. Renewal applications start in month 13. Local first-year and
+      renewal amounts each include any listed application charges. Blank costs are excluded.
     </p>
     <p>
       Base break-even covers rent, wages and other monthly costs at the chosen
@@ -102,10 +101,12 @@ const { compare = false } = Astro.props;
       crossing, even if later losses reverse it.
     </p>
     <p>
-      Tax comparisons use your rates against positive monthly surplus or, under
-      deduction limits, gross profit. The Maine adjustment option restores
-      operating deductions for the state only. Custom amounts replace both
-      calculations. Payments cover each selected interval and settle at the end.
+      Each percentage applies to positive monthly operating surplus or gross profit,
+      as selected. Gross profit approximates revenue less inventory cost. Neither
+      base calculates taxable income. Losses do not offset profitable months.
+      Custom amounts replace both calculations. Payments settle at the end of
+      each interval or in the final month, whichever comes first. The model does
+      not reserve unpaid tax before making interim distributions.
       Owner-paid amounts reduce payouts only. My share assumes those taxes
       follow the payout split. Other personal taxes, losses carried forward,
       interest deductions and tax on sale are excluded.
@@ -138,20 +139,36 @@ const { compare = false } = Astro.props;
   <p>
     Verify{' '}
     <a href="https://www1.maine.gov/dafs/ocp/resources/faq">OCP state fees</a>{' '}
-    before applying. Caregiver fees depend on registration. South Portland’s{' '}
+    before applying. The <a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2010%20Final.pdf#page=22">adult-use fee rule</a>
+    lists a $250 application and $2,500 store license, both due annually.
+    The estimate excludes late charges and tracking vendor costs. A medical
+    dispensary registration costs $5,000 annually. Check separate charges with
+    OCP. Caregiver fees depend on registration. South Portland’s{' '}
     <a href="https://southportland.gov/DocumentCenter/View/1378/MASTER_FEE_SCHEDULE_-_as_adopted_101326?bidId=#page=13">
       city schedule
     </a>{' '}
     supersedes the older tracker for these estimates. Under Startup, inventory
-    and fees, you can apply published local rates when both amounts are available.
+    and fees, apply published charges or enter your own. A first-year-only button leaves renewals unchanged.
     Check with the clerk for actual due dates, rate changes and additional costs.
     A review date records when we checked a source.
   </p>
   <p>
-    All future tax years are assumptions.{' '}
+    Use sales before tax. The model excludes collection and remittance.
+    <a href="https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">Maine Revenue Services</a>
+    lists 14% for adult use from January 2026, 5.5% for medical cannabis and
+    8% for prepared food containing medical cannabis.
+  </p>
+  <p>
+    A tax scenario applies the same assumptions throughout the forecast.{' '}
     <a href="https://www.irs.gov/pub/irs-drop/n-27-06.pdf">IRS Notice 2027-6</a>{' '}
-    covers particular activities and the tax year containing April 28, 2026 and
-    subsequent years starting before February 1, 2027. Check Maine’s{' '}
+    addresses qualifying Schedule III activity in the tax year containing
+    April 28, 2026 and subsequent tax years starting before February 1, 2027.
+    State medical licensing alone does not establish federal eligibility.
+    Check DEA registration, product eligibility and whether mixed activities
+    constitute separate businesses. Reassess later years independently.
+    <a href="https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/legischange23.pdf#page=5">Maine’s subtraction</a>
+    covers otherwise allowable expenses denied under federal §280E for qualifying businesses.
+    Avoid counting a deduction twice. Review the{' '}
     <a href="https://legislature.maine.gov/statutes/36/title36sec5122.html">
       individual
     </a>{' '}

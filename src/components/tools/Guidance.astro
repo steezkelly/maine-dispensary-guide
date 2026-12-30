@@ -4,7 +4,7 @@ import { jurisdictions, sources, reviewed } from '../../lib/tools/rules.mjs';
 const { kind } = Astro.props;
 const refs =
   kind === 'work'
-    ? ['adult', 'assistant']
+    ? ['adult', 'iicLaw', 'assistant', 'registryLaw']
     : kind === 'visit'
       ? ['states', 'visitor']
       : [
@@ -14,6 +14,7 @@ const refs =
           'dispensary',
           'caregiver',
           'patient',
+          'restrictions',
           'visitor',
         ];
 ---

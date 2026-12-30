@@ -9,6 +9,9 @@ const law = (title, id) =>
   '.html';
 export const reviewed = '2026-12-30';
 export const sources = {
+  iicLaw: ['Adult-use cards · §106', law('28-B', 106)],
+  registryLaw: ['Medical cards · §2425-A', law(22, '2425-A')],
+  restrictions: ['Medical restrictions · §2426', law(22, 2426)],
   adult: [
     'OCP adult-use IIC instructions',
     ocp + 'adult-use/application-process/iic-instructions',
@@ -63,14 +66,14 @@ export function visit(state) {
         : 'Ask OCP about the issuing jurisdiction.',
       'Check your current state-issued patient credential.',
       'Match your photo ID to the issuing jurisdiction.',
-      'Confirm limits with your home program and the Maine seller.',
+      'Confirm limits with your home program and the Maine seller. A visitor may not cultivate or transfer harvested cannabis under this provision.',
     ],
     refs: ['states', 'visitor'],
   };
 }
 export function work({ program, role, access, stage, expiry }, today) {
   const au = program === 'au',
-    refs = [au ? 'adult' : 'assistant'];
+    refs = au ? ['adult', 'iicLaw'] : ['assistant', 'registryLaw'];
   if (!au && role === 'unsure')
     return {
       title: 'Confirm the medical role',
@@ -105,7 +108,7 @@ export function work({ program, role, access, stage, expiry }, today) {
       : 'Apply for a Registration';
   const condition = au
     ? renew
-      ? 'OCP recommends submitting at least 30 days before expiration. If processing runs past expiration, apply again.'
+      ? 'Watch for the OCP invitation 60 days before expiration. Submit promptly. If the card expires before processing is complete, apply again.'
       : 'Get the required card before performing covered duties. Expired cards require a new application.'
     : renew
       ? 'Only a currently active registry card can use the renewal route.'
@@ -123,7 +126,10 @@ export function work({ program, role, access, stage, expiry }, today) {
             ? 'Check the renewal invitation and email on file.'
             : 'Open the OCP individual application instructions.',
           'Prepare the required photo and release materials.',
-          'Check fees and confirm issuance with OCP.',
+          'OCP lists $50 for an IIC. Confirm the amount on your notice. The card lasts two years from issuance.',
+          role === 'principal'
+            ? 'Principals need a criminal history check every two years. Confirm the process with OCP.'
+            : 'The IIC statute does not require a pre-issuance criminal history check for employees, contractors or support staff who are not principals.',
         ]
       : [
           'Choose Medical Cannabis Program in the licensing portal.',
@@ -131,7 +137,8 @@ export function work({ program, role, access, stage, expiry }, today) {
           renew
             ? 'Verify your current record.'
             : 'Select the registry identification card and disclose prior registrations as directed.',
-          'Confirm approval before beginning covered work.',
+          'OCP lists a $20 licensing fee. Confirm the amount on the notice and ask about annual registration charges.',
+          'An assistant card lasts two years from issuance. The one-year caregiver card is separate. Confirm approval before working.',
         ],
     refs,
   };
@@ -143,23 +150,36 @@ export function limit(program, topic) {
     const period = {
       cart: 'One transaction',
       day: 'Same store · one day',
+      samples: 'Samples and sales · 24 hours',
       possession: 'Possession at one time',
     }[topic];
+    if (topic === 'samples')
+      return {
+        title: period + ' · 2.5 oz total',
+        condition:
+          'For adults 21 and older, count samples and purchases together over any 24 hours. The total may include up to 10 g of concentrate. A store may provide at most two samples per person per day.',
+        steps: [
+          'Check the sample limits in §504(12) for each product category.',
+          'Include earlier samples and sales, even if a new calendar day has started. Check possession separately.',
+        ],
+        refs: ['cart', 'adultPossess', 'day'],
+      };
     return {
       title: period + ' · 2.5 oz total',
       condition:
         'Adult use · age 21+. Up to 10 g of concentrate within that total. ' +
         (topic === 'day'
-          ? 'The store must count applicable samples and earlier sales it knows about. A second checkout does not reset the limit.'
+          ? 'The store may not knowingly exceed the limit across sales and samples in one day. If samples are involved, check the separate 24-hour rule too.'
           : 'Check both same-day sales and what you already possess.'),
       steps: [
         topic === 'day'
           ? 'Example — 2 oz earlier plus 1 oz later exceeds the same store’s daily limit.'
           : 'Count concentrate within the total.',
-        'For mixed products, verify the classification and weight with the store and OCP.',
+        'Include concentrate in edibles and inhalants. Confirm product classification with OCP. Plants and seedlings have separate limits.',
       ],
       refs: [
         topic === 'day' ? 'day' : topic === 'cart' ? 'cart' : 'adultPossess',
+        'cart',
         'adultPossess',
         'day',
       ].filter((v, i, a) => a.indexOf(v) === i),
@@ -186,7 +206,7 @@ export function limit(program, topic) {
         'Identify the product and amount already held.',
         'Check the statutory categories with OCP.',
       ],
-      refs: ['patient'],
+      refs: ['patient', 'restrictions'],
     };
   return {
     title: 'Maine medical · 2.5 oz per transaction',

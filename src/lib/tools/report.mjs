@@ -18,19 +18,23 @@ export async function report(stores, personal = false) {
     rust = rgb(0.65, 0.24, 0.1);
   let page, y;
   function line(text, size = 10, heavy = false, color = pine) {
-    if (y < 55 && size < 20) sheet('Projection continued');
+    const ensureSpace = () => {
+      if (y < 51 && size < 20) sheet('Projection continued');
+    };
     const face = heavy ? bold : font;
     let row = '';
     for (const word of text.split(' ')) {
       if (face.widthOfTextAtSize(row + word, size) > 524) {
+        ensureSpace();
         page.drawText(row, { x: 42, y, size, font: face, color });
-        y -= size + 5;
+        y -= size + 3;
         row = '';
       }
       row += word + ' ';
     }
+    ensureSpace();
     page.drawText(row, { x: 42, y, size, font: face, color });
-    y -= size + 6;
+    y -= size + 4;
   }
   function sheet(title) {
     page = pdf.addPage([612, 792]);
@@ -269,7 +273,11 @@ export async function report(stores, personal = false) {
         money(s.application) +
         '   |   Annual state ' +
         money(s.annual) +
-        '   |   Local first year ' +
+        '   |   State renewal application ' +
+        money(s.renewal),
+    );
+    line(
+      'Local first year ' +
         money(s.initialLocal) +
         '   |   Local renewal ' +
         money(s.local),
@@ -347,7 +355,7 @@ export async function report(stores, personal = false) {
       9,
     );
     line(
-      'IRS Notice 2027-6 (transitional only) / Maine Title 36 sections 5122 and 5200-A. Confirm with a tax professional.',
+      'OCP Ch. 10 p. 22 / IRS Notice 2027-6 (transition only) / Maine Title 36 sections 5122 and 5200-A. Verify with an adviser.',
       9,
     );
     line(

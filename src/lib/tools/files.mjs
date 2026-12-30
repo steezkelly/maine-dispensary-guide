@@ -33,6 +33,7 @@ export function facts(s) {
     count: t[s.program].length,
     optIn: s.program === 'au' ? t.optIn : null,
     application: schedule[s.program][0],
+    renewal: schedule[s.program][2],
     annual: schedule[s.program][1],
   };
 }
@@ -41,8 +42,17 @@ export const changed = (s) =>
   Object.entries(facts(s)).some(([k, v]) => s.facts[k] !== v);
 export function updated(s) {
   const next = fresh(s);
-  for (const k of ['application', 'annual', 'initialLocal', 'local'])
+  for (const k of ['application', 'annual', 'renewal', 'initialLocal', 'local'])
     if (s[k] !== null && s[k] === s.facts[k]) next[k] = next.facts[k];
+  // Only add the newly identified renewal to an explicitly refreshed OCP preset.
+  if (
+    s.facts.renewal === null &&
+    s.renewal === null &&
+    s.application !== null &&
+    s.application === s.facts.application &&
+    s.annual === s.facts.annual
+  )
+    next.renewal = next.facts.renewal;
   return next;
 }
 export const encode = (stores) => JSON.stringify({ version, stores }, null, 2);
@@ -54,6 +64,13 @@ export function decode(raw) {
   if (!Array.isArray(list) || ![1, 2].includes(list.length))
     throw Error('Expected one or two scenarios');
   return list.map((s) => {
+    if (
+      s?.facts &&
+      !Object.hasOwn(s, 'renewal') &&
+      !Object.hasOwn(s.facts, 'renewal')
+    ) {
+      s = { ...s, renewal: null, facts: { ...s.facts, renewal: null } };
+    }
     // Earlier v1 files applied the same local estimate every year.
     if (
       s?.facts &&
@@ -92,6 +109,7 @@ export function decode(raw) {
           [
             'population',
             'annual',
+            'renewal',
             'application',
             'initialLocal',
             'local',
@@ -124,6 +142,9 @@ export function csv(stores, personal = false) {
         town: towns[s.town].name,
         program: programs[s.program],
         source: s.facts.date,
+        stateApplication: s.application ?? '',
+        stateLicense: s.annual ?? '',
+        stateRenewalApplication: s.renewal ?? '',
         localFirstYear: s.initialLocal ?? '',
         localRenewal: s.local ?? '',
         localReviewed: s.facts.localDate ?? '',
