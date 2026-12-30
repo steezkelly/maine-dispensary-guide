@@ -269,7 +269,9 @@ export async function report(stores, personal = false) {
         money(s.application) +
         '   |   Annual state ' +
         money(s.annual) +
-        '   |   Annual local ' +
+        '   |   Local first year ' +
+        money(s.initialLocal) +
+        '   |   Local renewal ' +
         money(s.local),
     );
     line(
@@ -340,7 +342,8 @@ export async function report(stores, personal = false) {
         f.date +
         ' / OCP fee FAQ reviewed ' +
         f.feeDate +
-        ' / municipal approval requires verification.',
+        (f.localDate ? ' / municipal rates checked ' + f.localDate : '') +
+        ' / confirm local approval and timing.',
       9,
     );
     line(

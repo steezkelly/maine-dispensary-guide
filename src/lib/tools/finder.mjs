@@ -1,15 +1,9 @@
+import storefronts from '../../data/tool-storefronts.json' with { type: 'json' };
 import data from '../../data/tool-towns.json' with { type: 'json' };
 import outline from '../../data/maine-outline.json' with { type: 'json' };
 import { programs } from './model.mjs';
 import { usage } from './usage.mjs';
 const count = usage('finder');
-const verified = {
-  AMS135: {
-    point: [43.6359516, -70.3471153],
-    address: '185 Running Hill Road',
-  },
-  AMS110: { point: [43.6600762, -70.2668558], address: '23 Marginal Way' },
-};
 const records = [];
 const labels = new Map();
 for (const [town, t] of Object.entries(data.towns)) {
@@ -19,9 +13,11 @@ for (const [town, t] of Object.entries(data.towns)) {
   labels.set(town, t.name);
   for (const program of Object.keys(programs))
     for (const [id, name] of t[program]) {
-      const site = verified[id];
+      const candidate = storefronts.licenses[id];
+      const site =
+        program === 'au' && candidate?.town === town ? candidate : null;
       const label =
-        (site ? 'SeaWeed Co. · ' : '') +
+        (site ? site.operator + ' · ' : '') +
         (name || programs[program]) +
         ' · ' +
         id;
@@ -35,7 +31,9 @@ for (const [town, t] of Object.entries(data.towns)) {
         pin: site ? id : town,
         point: site?.point ?? t.point,
         site,
-        search: [label, t.name, ...aliases].join(' ').toLowerCase(),
+        search: [label, site?.address, t.name, ...aliases]
+          .join(' ')
+          .toLowerCase(),
       });
     }
 }
@@ -247,6 +245,11 @@ function render() {
       );
     for (const item of items) {
       const p = node('p', item.label + ' · ' + programs[item.program] + ' ');
+      if (item.site) {
+        const source = node('a', 'Check operator address');
+        source.href = item.site.source;
+        p.append(source, ' ');
+      }
       p.append(save(item.id));
       box.append(p);
     }

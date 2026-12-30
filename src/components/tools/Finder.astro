@@ -1,5 +1,6 @@
 ---
 import '../../styles/toolkit.css';
+import storefronts from '../../data/tool-storefronts.json';
 import data from '../../data/tool-towns.json';
 ---
 
@@ -10,7 +11,7 @@ import data from '../../data/tool-towns.json';
   </div>
   <div class="fields">
     <label>
-      Town, business or license ID
+      Town, business, street or license ID
       <input
         type="search"
         id="lookup"
@@ -110,9 +111,11 @@ import data from '../../data/tool-towns.json';
       <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">
         2024 state boundaries
       </a>
-      , simplified. Two addresses cross-checked with{' '}
-      <a href="https://seaweedmaine.com/contact/">SeaWeed Co.</a> on{' '}
-      {data.reviewed}.
+      , simplified. We matched {Object.keys(storefronts.licenses).length} adult-use
+      addresses with operator listings on {storefronts.reviewed}. Pins use{' '}
+      <a href="https://www.arcgis.com/home/item.html?id=27e5daf37f1f4e5c8231d6e3989835c4">Maine E911 address points</a>
+      {' '}(Maine Emergency Services Communication Bureau, municipalities and counties)
+      or SeaWeed’s published coordinates. A marker can represent a building with several units.
     </p>
   </details>
   <p>

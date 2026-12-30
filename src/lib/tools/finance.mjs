@@ -17,6 +17,7 @@ import {
   encode,
   decode,
   towns,
+  localSource,
   density,
   changed,
   fresh,
@@ -63,7 +64,8 @@ const fields = {
   extra: 'Extra inventory / month ($)',
   application: 'State application ($)',
   annual: 'State annual ($)',
-  local: 'Local annual estimate ($)',
+  initialLocal: 'Local first year, including application ($)',
+  local: 'Local annual renewal ($)',
   delay: 'Months before opening',
   ramp: 'Months to full sales',
   season: 'Seasonal swing (%)',
@@ -119,7 +121,7 @@ function render() {
  <h2>Budget ${i + 1}</h2>${inputs(s, 'town program')}<div class="facts"></div>
  <h3>Your monthly estimates</h3>${inputs(s, 'rent sales ticket margin other wages')}
  <div class="brief" role="status"></div>
- ${group('Startup, inventory and fees', inputs(s, 'setup stock working extra application annual local') + '<p>Blank fees are excluded. Enter zero only if confirmed. Verify dates and terms.</p><button data-fee>Use available OCP fees</button>')}
+ ${group('Startup, inventory and fees', inputs(s, 'setup stock working extra application annual initialLocal local') + '<p>Blank fees are excluded. Enter zero only if confirmed. The first year is charged in month 1. Renewals start in month 13 and repeat every year at the same rate.</p><button data-fee>Use available OCP fees</button> <button data-municipal>Use local fees</button>')}
  ${group('Opening, seasonality and growth', inputs(s, 'delay ramp season growth inflation'))}
  ${group('Financing, distributions and sale', inputs(s, 'loan rate term reserve payout exit price selling'))}
  ${group('Income tax scenarios', inputs(s, 'tax') + '<div class="tax">' + taxFields(s) + '</div><p>Future treatment is hypothetical. Confirm eligibility and payment timing with an adviser.</p>')}
@@ -134,12 +136,26 @@ function render() {
 function taxFields(s) {
   return s.tax === 'none' ? '' : inputs(s, 'payer interval federal maine');
 }
+function localSummary(s) {
+  const f = s.facts;
+  const source = localSource(s);
+  const current = !changed(s);
+  const link =
+    source && current
+      ? `<a href="${source.source}">${source.label}</a>${source.terms ? ' · <a href="' + source.terms + '">Terms</a>' : ''}. ${source.note}`
+      : '';
+  if (!f.localDate)
+    return (
+      '<p>Local fees unknown. ' + (link || 'Check with the clerk.') + '</p>'
+    );
+  return `<p><strong>${current ? 'Local' : 'Saved local'} fees</strong> · first year ${money(f.initialLocal)} · renewal ${money(f.local)} · checked ${f.localDate}. ${link}</p>`;
+}
 function facts(s) {
   const t = towns[s.town],
     f = s.facts;
   return `<p><strong>${f.count} records</strong> · ${f.date} · ${density(f)} per 10,000<br>Residents (${f.populationYear}) · ${f.population?.toLocaleString() ?? 'Unavailable'}</p>
  <p>${f.optIn ? 'Retail authorization recorded ' + f.optIn + '. Verify site approval.' : 'Verify local authorization with the clerk.'} ${s.town === 'warren' && s.program === 'au' ? '<a href="/guides/maine-cannabis-opt-in-tracker#warren-local-ordinance">Check conflicting records</a>' : ''} ${t.guide ? `<a href="${t.guide}">${t.name} guide</a>` : ''}</p>
- <small>State application ${money(f.application)} · annual ${money(f.annual)} · reviewed ${f.feeDate}. Local fee unverified.</small>`;
+ <small>State application ${money(f.application)} · annual ${money(f.annual)} · reviewed ${f.feeDate}.</small>${localSummary(s)}`;
 }
 function table(rows, label) {
   const keys = Object.keys(rows[0]);
@@ -195,6 +211,9 @@ function calculate() {
     const s = list[i],
       error = check(s);
     panel.querySelector('.facts').innerHTML = facts(s);
+    const localButton = panel.querySelector('[data-municipal]');
+    localButton.hidden =
+      s.facts.initialLocal === null || s.facts.local === null || changed(s);
     const feeButton = panel.querySelector('[data-fee]');
     feeButton.hidden = s.facts.application === null && s.facts.annual === null;
     feeButton.textContent = changed(s)
@@ -240,10 +259,10 @@ el('calculator').addEventListener('input', (e) => {
     const previousTax = s.tax;
     s[k] = v;
     if (['town', 'program'].includes(k)) {
-      s.local = null;
+      s.initialLocal = s.local = null;
       if (k === 'program') s.annual = s.application = null;
       s.facts = fresh(s).facts;
-      for (const key of ['local', 'application', 'annual'])
+      for (const key of ['initialLocal', 'local', 'application', 'annual'])
         panel.querySelector(`[data-key="${key}"]`).value = s[key] ?? '';
     }
     if (k === 'tax') {
@@ -269,10 +288,13 @@ el('calculator').addEventListener('change', (e) => {
   if (e.target.dataset.key && !list.some(check)) count('complete');
 });
 el('budgets').onclick = (e) => {
-  if (!e.target.matches('[data-fee]')) return;
+  const municipal = e.target.matches('[data-municipal]');
+  if (!municipal && !e.target.matches('[data-fee]')) return;
   const panel = e.target.closest('[data-index]'),
     s = list[panel.dataset.index];
-  for (const k of ['annual', 'application'])
+  for (const k of municipal
+    ? ['initialLocal', 'local']
+    : ['annual', 'application'])
     if (s.facts[k] != null)
       panel.querySelector(`[data-key="${k}"]`).value = s[k] = s.facts[k];
   calculate();

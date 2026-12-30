@@ -33,6 +33,8 @@ import {
 } from '../../src/lib/tools/rules.mjs';
 import { report } from '../../src/lib/tools/report.mjs';
 import data from '../../src/data/tool-towns.json' with { type: 'json' };
+import storefronts from '../../src/data/tool-storefronts.json' with { type: 'json' };
+import municipal from '../../src/data/tool-municipal.json' with { type: 'json' };
 const sample = (args = {}) => fresh({ ...defaults, ...args });
 const pair = [
   sample({ ticket: 50, margin: 50, years: 15 }),
@@ -212,6 +214,75 @@ test('tax bases, alternatives and payment timing', () => {
   assert.equal(custom.months[2].storeTax, 0);
   assert.match(warnings({ ...s, maine: null }), /Incomplete taxes/);
   assert.doesNotMatch(warnings({ ...s, maine: 0 }), /Incomplete taxes/);
+});
+test('each storefront resolves to one active adult-use license in its town', () => {
+  const entries = Object.entries(storefronts.licenses);
+  assert.equal(entries.length, 54);
+  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 29);
+  for (const [id, site] of entries) {
+    assert.equal(
+      towns[site.town].au.filter(([key]) => key === id).length,
+      1,
+      id,
+    );
+    assert.ok(
+      site.address && site.operator && site.source.startsWith('https://'),
+    );
+    assert.ok(['operator', 'e911'].includes(site.geocoder));
+    const [lat, lon] = site.point;
+    assert.ok(lat > 42.9 && lat < 47.6 && lon > -71.2 && lon < -66.8);
+    const [y, x] = towns[site.town].point;
+    assert.ok(Math.hypot(lat - y, lon - x) < 0.35, id);
+  }
+});
+test('municipal references are scoped to the matching town and program', () => {
+  assert.equal(Object.keys(municipal.towns).length, 21);
+  for (const [town, item] of Object.entries(municipal.towns)) {
+    assert.ok(towns[town] && item.source.startsWith('https://') && item.note);
+    for (const program of Object.keys(programs)) {
+      const s = sample({ town, program });
+      assert.equal(s.initialLocal, null);
+      assert.equal(s.local, null);
+      assert.deepEqual(
+        [s.facts.initialLocal, s.facts.local],
+        item.rates[program] ?? [null, null],
+      );
+    }
+  }
+  assert.equal(sample({ town: 'south-portland' }).facts.local, 1400);
+  assert.equal(
+    sample({ town: 'south-portland', program: 'cg' }).facts.local,
+    null,
+  );
+  assert.equal(sample({ town: 'auburn' }).facts.initialLocal, null);
+  assert.equal(sample({ town: 'rockland' }).facts.local, null);
+});
+test('one-time municipal costs do not repeat or stack with renewals', () => {
+  const s = sample({ town: 'brewer', application: 250, annual: 2500 });
+  s.initialLocal = s.facts.initialLocal;
+  s.local = s.facts.local;
+  const { months } = project(s);
+  assert.equal(months[0].fees, 5750);
+  assert.equal(months[1].fees, 0);
+  assert.equal(months[12].fees, 3500);
+  assert.match(csv([s]), /localFirstYear,localRenewal,localReviewed/);
+  assert.deepEqual(decode(encode([s]))[0], s);
+  s.local = 1500;
+  s.facts.initialLocal = s.initialLocal = 3500;
+  assert.ok(changed(s));
+  assert.equal(updated(s).initialLocal, 3000);
+  assert.equal(updated(s).local, 1500);
+  assert.equal(s.initialLocal, 3500);
+});
+test('prior v1 files retain the old annual payment in month one', () => {
+  const old = sample({ local: 321 });
+  delete old.initialLocal;
+  for (const k of ['initialLocal', 'local', 'localDate']) delete old.facts[k];
+  const [s] = decode(encode([old]));
+  assert.ok(changed(s));
+  assert.equal(project(s).months[0].fees, 321);
+  assert.equal(project(s).months[12].fees, 321);
+  assert.equal(updated(s).initialLocal, 321);
 });
 test('portable files recalculate and isolate outdated fees', () => {
   const raw = encode(pair);

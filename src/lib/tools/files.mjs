@@ -7,12 +7,26 @@ import {
   schedule,
 } from './model.mjs';
 import data from '../../data/tool-towns.json' with { type: 'json' };
+import municipal from '../../data/tool-municipal.json' with { type: 'json' };
+export function localSource(s) {
+  const source = municipal.towns[s.town];
+  if (
+    source &&
+    (source.rates[s.program] ||
+      (s.program === 'au' && !Object.keys(source.rates).length))
+  )
+    return source;
+}
 export const towns = data.towns;
 export function facts(s) {
   const t = towns[s.town];
+  const rates = localSource(s)?.rates[s.program];
   return {
     date: data.date,
     reviewed: data.reviewed,
+    initialLocal: rates?.[0] ?? null,
+    local: rates?.[1] ?? null,
+    localDate: rates ? municipal.reviewed : null,
     feeDate: '2026-12-30',
     populationYear: 2024,
     population: t.population,
@@ -27,7 +41,7 @@ export const changed = (s) =>
   Object.entries(facts(s)).some(([k, v]) => s.facts[k] !== v);
 export function updated(s) {
   const next = fresh(s);
-  for (const k of ['application', 'annual'])
+  for (const k of ['application', 'annual', 'initialLocal', 'local'])
     if (s[k] !== null && s[k] === s.facts[k]) next[k] = next.facts[k];
   return next;
 }
@@ -40,6 +54,18 @@ export function decode(raw) {
   if (!Array.isArray(list) || ![1, 2].includes(list.length))
     throw Error('Expected one or two scenarios');
   return list.map((s) => {
+    // Earlier v1 files applied the same local estimate every year.
+    if (
+      s?.facts &&
+      !Object.hasOwn(s, 'initialLocal') &&
+      !Object.hasOwn(s.facts, 'localDate')
+    ) {
+      s = {
+        ...s,
+        initialLocal: s.local,
+        facts: { ...s.facts, initialLocal: null, local: null, localDate: null },
+      };
+    }
     if (
       !s ||
       typeof s.town !== 'string' ||
@@ -52,16 +78,25 @@ export function decode(raw) {
     const f = {};
     for (const k of Object.keys(facts(s))) {
       const v = s.facts[k];
-      if (['date', 'reviewed', 'feeDate', 'optIn'].includes(k)) {
+      if (['date', 'reviewed', 'feeDate', 'optIn', 'localDate'].includes(k)) {
         if (
-          !(k === 'optIn' && v === null) &&
+          !(['optIn', 'localDate'].includes(k) && v === null) &&
           (typeof v !== 'string' ||
             !/^\d{4}-\d\d-\d\d$/.test(v) ||
             !Number.isFinite(Date.parse(v)))
         )
           throw Error('Invalid date');
       } else if (
-        !(v === null && ['population', 'annual', 'application'].includes(k)) &&
+        !(
+          v === null &&
+          [
+            'population',
+            'annual',
+            'application',
+            'initialLocal',
+            'local',
+          ].includes(k)
+        ) &&
         (!Number.isFinite(v) || v < 0 || v > 1e8)
       )
         throw Error('Invalid town figure');
@@ -89,6 +124,9 @@ export function csv(stores, personal = false) {
         town: towns[s.town].name,
         program: programs[s.program],
         source: s.facts.date,
+        localFirstYear: s.initialLocal ?? '',
+        localRenewal: s.local ?? '',
+        localReviewed: s.facts.localDate ?? '',
         feesReviewed: s.facts.feeDate,
         model: version,
         warning: (changed(s) ? 'Outdated data. ' : '') + r.warning,

@@ -39,6 +39,7 @@ export const defaults = {
   working: 50000,
   application: null,
   annual: null,
+  initialLocal: null,
   local: null,
   loan: 0,
   rate: 0,
@@ -167,9 +168,14 @@ export function lease(a, b) {
 }
 export function warnings(s) {
   const issues = [];
-  if (s.local === null)
-    issues.push('Incomplete costs: municipal fee unverified');
-  else issues.push('Municipal estimate unverified');
+  if (s.initialLocal === null || s.local === null)
+    issues.push('Incomplete costs: municipal fees omitted where blank');
+  else if (
+    s.initialLocal === s.facts?.initialLocal &&
+    s.local === s.facts?.local
+  )
+    issues.push('Municipal schedule estimate. Check dates and extras');
+  else issues.push('Custom municipal estimate. Confirm with the clerk');
   if (s.annual === null || s.application === null)
     issues.push('Incomplete costs: state charges omitted where blank');
   if (s.tax !== 'none' && (s.federal === null || s.maine === null))
@@ -240,7 +246,9 @@ export function project(s) {
       other = cents(s.other * factor);
     const fees = cents(
       (month === 1 ? (s.application ?? 0) : 0) +
-        ((month - 1) % 12 === 0 ? (s.annual ?? 0) + (s.local ?? 0) : 0),
+        ((month - 1) % 12 === 0
+          ? (s.annual ?? 0) + ((month === 1 ? s.initialLocal : s.local) ?? 0)
+          : 0),
     );
     const surplus = cents(gross - rent - payroll - other - fees);
     const tax = (value, base) =>

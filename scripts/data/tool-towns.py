@@ -16,11 +16,16 @@ aliases = {'Baring Plt':'Baring', 'Baring Plantation':'Baring','Hollis Center':'
            'North Anson':'Anson','South Paris':'Paris','South China':'China','Bryant Pond':'Woodstock'}
 towns = {}
 review = []
-def town(raw):
+def town(raw, county):
+    # The Gazetteer also has Lincoln plantation in Oxford County.
+    if raw == 'Lincoln' and county.strip().lower() != 'penobscot':
+        raise ValueError('Review Lincoln county before matching')
     name = aliases.get(raw, raw)
     slug = re.sub(r'[^a-z0-9]+','-',name.lower())
     if slug not in towns:
         match = gaz[name.lower()]
+        if name == 'Lincoln':
+            match = [row for row in match if row['GEOID'] == '2301939475']
         geo = match[0] if len(match)==1 else {}
         if not geo:
             review.append(name)
@@ -32,7 +37,7 @@ def town(raw):
     return towns[slug]
 
 for item in json.loads(Path('src/data/maine-opt-in-towns.json').read_text(encoding='utf8'))['towns']:
-    town(item['town'])['optIn'] = '2026-07-09'
+    town(item['town'], item['county'])['optIn'] = '2026-07-09'
 
 coverage = {}
 for program, prefix, kind in [('au','Adult_Use','Store'),('med','Maine_Medical_Use_Establishments','Dispensary'),
@@ -57,7 +62,7 @@ for program, prefix, kind in [('au','Adult_Use','Store'),('med','Maine_Medical_U
         assert key
         seen[key]=(raw,label)
         counts['active']+=1
-        town(raw)[program].append([key,label])
+        town(raw, r.get('RETAIL_COUNTY' if program == 'cg' else 'LICENSE_COUNTY', ''))[program].append([key,label])
     coverage[program] = counts
 print(coverage,review)
 assert [v['active'] for v in coverage.values()]==[183,101,263]
