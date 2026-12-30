@@ -1,0 +1,302 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { PDFDocument } from 'pdf-lib';
+import {
+  programs,
+  defaults,
+  quick,
+  project,
+  annual,
+  lease,
+  roi,
+  check,
+  warnings,
+} from '../../src/lib/tools/model.mjs';
+import {
+  towns,
+  changed,
+  updated,
+  density,
+  encode,
+  decode,
+  csv,
+  fresh,
+} from '../../src/lib/tools/files.mjs';
+import {
+  visit,
+  work,
+  limit,
+  approved,
+  jurisdictions,
+  sources,
+} from '../../src/lib/tools/rules.mjs';
+import { report } from '../../src/lib/tools/report.mjs';
+import data from '../../src/data/tool-towns.json' with { type: 'json' };
+const sample = (args = {}) => fresh({ ...defaults, ...args });
+const pair = [
+  sample({ ticket: 50, margin: 50, years: 15 }),
+  sample({
+    town: 'south-portland',
+    rent: 4500,
+    ticket: 50,
+    margin: 50,
+    years: 15,
+  }),
+];
+test('two-town lease difference isolates rent', () => {
+  const [a, b] = pair;
+  assert.equal(lease(a, b).units, 60);
+  assert.equal(lease(a, { ...b, rent: 6000 }).units, 120);
+  assert.equal(lease(a, { ...b, margin: 0 }).units, null);
+  assert.match(project(b).warning, /Incomplete costs/);
+  assert.equal(project(a).months[0].flow - project(b).months[0].flow, 1500);
+});
+test('coverage reconciles unique IDs and known examples', () => {
+  for (const [program, c] of Object.entries(data.coverage)) {
+    const ids = Object.values(towns).flatMap((t) =>
+      t[program].map(([id]) => id),
+    );
+    assert.equal(c.rows, c.excluded + c.duplicate + c.active);
+    assert.equal(c.active, ids.length);
+    assert.equal(c.active, new Set(ids).size);
+  }
+  assert.deepEqual(
+    Object.values(data.coverage).map((c) => c.active),
+    [183, 101, 263],
+  );
+  assert.deepEqual(
+    pair.map((s) => density(s.facts)),
+    ['3.92', '4.46'],
+  );
+  assert.deepEqual(
+    pair.map((s) => Object.keys(programs).map((k) => towns[s.town][k].length)),
+    [
+      [27, 5, 12],
+      [12, 4, 5],
+    ],
+  );
+  assert.deepEqual(
+    Object.keys(programs).map((k) => towns.houlton[k].length),
+    [0, 0, 4],
+  );
+  assert.equal(density({ population: null, count: 3 }), 'Unavailable');
+  assert.doesNotMatch(
+    JSON.stringify(data),
+    /RESIDENTIAL|CULTIVATION_TOWN|@|LICENSE_ADDRESS/,
+  );
+});
+test('transition from allowance to pretax', () => {
+  for (const [ticket, result, units] of [
+    [65, 3252, 658],
+    [50, -960, 855],
+  ]) {
+    const q = quick({ ...defaults, ticket });
+    assert.equal(q.surplus - q.gross * 0.22, result);
+    assert.equal(Math.ceil(q.fixed / (ticket * 0.45 * 0.78)), units);
+  }
+  assert.equal(quick(defaults).surplus, 8400);
+  assert.equal(quick(defaults).units, 513);
+  const old = project(sample({ tax: 'custom', federal: 5148, maine: 0 }));
+  assert.equal(old.business.remaining, 204880);
+  assert.equal(
+    project(sample({ years: 15, tax: 'custom', federal: 5148, maine: 0 }))
+      .business.payback,
+    124,
+  );
+});
+for (const program of Object.keys(programs))
+  test(program + ' opening, cash and payback', () => {
+    for (const years of [1, 5, 15])
+      assert.equal(
+        project(sample({ program, years })).months.length,
+        years * 12,
+      );
+    const r = project(sample({ program, delay: 2 }));
+    assert.equal(r.months[0].rent + r.months[1].rent, 6000);
+    assert.equal(r.months[0].sales + r.months[1].sales, 0);
+    assert.equal(project(sample({ program })).business.payback, 48);
+    assert.equal(
+      project(
+        sample({ program, years: 10, tax: 'custom', federal: 2000, maine: 0 }),
+      ).business.payback,
+      63,
+    );
+  });
+test('business and investor returns are independent', () => {
+  assert.equal(roi(150000, 170000).toFixed(1), '13.3');
+  assert.equal(roi(90000, 100000).toFixed(1), '11.1');
+  const s = sample({
+    working: 0,
+    stock: 0,
+    setup: 90000,
+    rent: 0,
+    other: 0,
+    sales: 0,
+    exit: 36,
+    price: 100000,
+    personal: true,
+    share: 30,
+    contribution: 25000,
+  });
+  const r = project(s);
+  assert.equal(r.mine.roi, 20);
+  assert.equal(r.owners.roi.toFixed(1), '11.1');
+  assert.deepEqual(project({ ...s, share: 100 }).owners, r.owners);
+  assert.deepEqual(
+    project({ ...s, share: 100, contribution: 90000 }).mine,
+    r.owners,
+  );
+  assert.equal(project({ ...s, contribution: 0 }).mine.roi, null);
+  assert.equal(project({ ...s, contribution: 0 }).mine.received, 30000);
+  assert.ok(check({ ...s, share: 101 }));
+  assert.ok(check({ ...s, contribution: 91000 }));
+});
+test('reconcile cash, principal, sale costs, payroll and stock movement', () => {
+  for (const rate of [0, 7.25]) {
+    const s = sample({
+      loan: 60000,
+      rate,
+      term: 60,
+      exit: 36,
+      price: 200000,
+      selling: 5000,
+      extra: 3000,
+      wages: 6000,
+    });
+    const { months } = project(s);
+    assert.equal(months.length, 36);
+    assert.equal(months[0].surplus, 2400);
+    if (!rate) assert.equal(months[0].net, -1600);
+    let balance = s.loan;
+    for (const row of months) {
+      balance -= row.principal + row.payoff;
+      assert.equal(Math.round(balance * 100) || 0, Math.round(row.debt * 100));
+      assert.equal(
+        Math.round((row.opening + row.net) * 100),
+        Math.round(row.closing * 100),
+      );
+    }
+    const sale = months.at(-1);
+    assert.equal(sale.debt, 0);
+    assert.equal(
+      sale.distribution,
+      Math.round(
+        (sale.opening +
+          sale.flow +
+          195000 -
+          sale.payoff -
+          sale.principal -
+          sale.interest) *
+          100,
+      ) / 100,
+    );
+  }
+});
+test('tax bases, alternatives and payment timing', () => {
+  const s = sample({ tax: 'adjusted', federal: 20, maine: 5 });
+  const row = project(s).months[0];
+  assert.equal(row.federal, 4680);
+  assert.equal(row.maine, 420);
+  assert.equal(project({ ...s, tax: 'limited' }).months[0].maine, 1170);
+  const custom = project({
+    ...s,
+    tax: 'custom',
+    interval: 3,
+    federal: 100,
+    maine: 0,
+    payer: 'owners',
+  });
+  assert.equal(custom.months[0].ownerTax, 0);
+  assert.equal(custom.months[2].ownerTax, 300);
+  assert.equal(custom.months[2].storeTax, 0);
+  assert.match(warnings({ ...s, maine: null }), /Incomplete taxes/);
+  assert.doesNotMatch(warnings({ ...s, maine: 0 }), /Incomplete taxes/);
+});
+test('portable files recalculate and isolate outdated fees', () => {
+  const raw = encode(pair);
+  assert.deepEqual(decode(raw).map(project), pair.map(project));
+  for (const bad of [
+    '{',
+    raw.replace('"version": 1', '"version": 2'),
+    raw.replace('portland', '__proto__'),
+    raw.replace('2027-01', 'bad'),
+    raw.replace('"sales": 800', '"sales": null'),
+  ])
+    assert.throws(() => decode(bad));
+  const old = decode(raw.replace('2026-12-30', '2024-01-01'))[0];
+  assert.ok(changed(old));
+  assert.ok(!changed(updated(old)));
+  assert.ok(changed(old));
+});
+test('CSV and annual totals agree, personal column opt-in, early sale truncates', () => {
+  const text = csv(pair);
+  assert.equal(text.split('\n').length, 361);
+  assert.match(text, /Incomplete costs/);
+  assert.doesNotMatch(text, /personalPayout/);
+  assert.match(csv(pair, true), /personalPayout/);
+  assert.equal(
+    csv([pair[0], { ...pair[1], exit: 36 }]).split('\n').length,
+    217,
+  );
+  const r = project(pair[0]);
+  assert.equal(annual(r.months)[0].closing, r.months[11].closing);
+  assert.equal(annual(r.months)[0].sales, 480000);
+});
+test('PDF supports both full projections and negative cash', async () => {
+  const doc = await PDFDocument.load(
+    await report([
+      pair[0],
+      { ...pair[1], town: 'carrabassett-valley', sales: 0 },
+    ]),
+  );
+  assert.equal(doc.getPageCount(), 3);
+});
+test('worker renewal, uncertainty, visiting and purchase branches', () => {
+  const plan = { program: 'medical', role: 'assistant', stage: 'active' };
+  assert.match(work(plan).title, /Renew/);
+  assert.match(work({ ...plan, stage: 'expired' }).title, /Apply/);
+  assert.match(
+    work({ ...plan, expiry: '2025-01-01' }, '2026-01-01').title,
+    /Apply/,
+  );
+  assert.match(
+    work({ program: 'au', role: 'handle', stage: 'new' }).title,
+    /IIC/,
+  );
+  assert.match(
+    work({ program: 'au', role: 'other', access: 'no' }).title,
+    /Confirm/,
+  );
+  assert.equal(jurisdictions.length, 51);
+  assert.equal(approved.length, 29);
+  assert.match(visit('Alaska').condition, /cannot establish/);
+  assert.match(visit('Ohio').title, /absent/);
+  assert.match(visit('').title, /Verify/);
+  assert.match(limit('au', 'day').condition, /samples/);
+  assert.match(limit('medical', 'cart').title, /transaction/);
+  assert.match(limit('visitor', 'cart').title, /15 days/);
+  for (const [, url] of Object.values(sources))
+    assert.match(url, /^https:.*maine.gov\//);
+});
+test('route policy and legacy embed privacy', () => {
+  const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  assert.deepEqual(
+    config.redirects.find((r) => r.source === '/maine-cannabis-tools'),
+    { source: '/maine-cannabis-tools', destination: '/tools', permanent: true },
+  );
+  const permission = config.headers.filter((h) =>
+    h.headers.some((i) => i.value.includes('geolocation=(self)')),
+  );
+  assert.deepEqual(
+    permission.map((h) => h.source),
+    ['/find-a-dispensary'],
+  );
+  assert.match(
+    JSON.stringify(config.headers.find((h) => h.source.startsWith('/embed'))),
+    /frame-ancestors 'self'/,
+  );
+  const embed = fs.readFileSync('src/pages/embed/roi-calculator.astro', 'utf8');
+  assert.doesNotMatch(embed, /postMessage|pushState|gtag\(/);
+  assert.match(embed, /noindex/);
+});

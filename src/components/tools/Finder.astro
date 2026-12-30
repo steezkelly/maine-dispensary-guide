@@ -1,0 +1,125 @@
+---
+import '../../styles/toolkit.css';
+import data from '../../data/tool-towns.json';
+---
+
+<div class="kit">
+  <div class="rail">
+    <strong>Search active records</strong>
+    <a href="/tools">All tools</a>
+  </div>
+  <div class="fields">
+    <label>
+      Town, business or license ID
+      <input
+        type="search"
+        id="lookup"
+        placeholder="Try Portland or Houlton"
+        autocomplete="off"
+      />
+    </label>
+    <label>
+      Retail program
+      <select id="filter">
+        <option value="">All programs</option>
+        <option value="au">Adult use</option>
+        <option value="med">Medical dispensary</option>
+        <option value="cg">Caregiver retail</option>
+      </select>
+    </label>
+    <button id="locate">Use my location</button>
+  </div>
+  <p>
+    Optional location sorts results on this device. Distances are straight lines
+    to town reference points unless marked as storefronts. No coordinates are
+    saved.
+  </p>
+  <p id="geo-status" role="status"></p>
+  <details>
+    <summary>Saved places on this device</summary>
+    <p>
+      Save only the selected public ID. Anyone using this browser profile can
+      see your list. Clear individual saves here.
+    </p>
+    <div id="favorites"></div>
+  </details>
+  <div id="matches" class="rail" role="status"></div>
+  <div class="split">
+    <div>
+      <svg
+        viewBox="0 0 315 470"
+        id="maine"
+        role="img"
+        aria-label="Maine map of matching places. All locations are listed alongside."
+        style="width:100%;max-height:28rem;background:#e8f1ed;border-radius:8px"
+      ></svg>
+      <p>
+        ● Town reference &nbsp; ◆ Verified storefront. Select a marker to see
+        its records or use the list.{' '}
+        <button id="reset-pin" hidden>
+          Show all matches
+        </button>
+      </p>
+    </div>
+    <div
+      id="results"
+      tabindex="0"
+      role="region"
+      aria-label="Matching records"
+      style="max-height:33rem;overflow:auto;padding:.5rem"
+    ></div>
+  </div>
+  <details id="coverage">
+    <summary>Coverage, sources and map credits</summary>
+    <p>
+      Reviewed {data.reviewed}. November 30, 2026{' '}
+      <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">
+        adult-use
+      </a>{' '}
+      and{' '}
+      <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">
+        medical
+      </a>{' '}
+      files. Exclusions cover other license types, inactive rows and caregivers
+      without a retail town. Repeated contact rows count once per active ID.
+    </p>
+    {Object.entries(data.coverage).map(([key, c]) => (
+      <p>
+        <strong>
+          {key === 'au'
+            ? 'Adult-use stores'
+            : key === 'med'
+              ? 'Medical dispensaries'
+              : 'Caregivers'}
+        </strong>{' '}
+        · {c.rows} rows · {c.excluded} excluded · {c.duplicate} repeats ·{' '}
+        {c.active} unique records
+      </p>
+    ))}
+    <p>
+      Town matches pending review for {data.review.join(', ')}. Public trade
+      names only for caregivers. Records cannot confirm hours, inventory or
+      visitor acceptance. Verify before traveling.
+    </p>
+    <p>
+      US Census Bureau{' '}
+      <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html">
+        2025 Gazetteer
+      </a>{' '}
+      and{' '}
+      <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">
+        2024 state boundaries
+      </a>
+      , simplified. Two addresses cross-checked with{' '}
+      <a href="https://seaweedmaine.com/contact/">SeaWeed Co.</a> on{' '}
+      {data.reviewed}.
+    </p>
+  </details>
+  <p>
+    <a href="/tools/compare-towns">Compare towns</a> ·{' '}
+    <a href="/tools/purchase-limits">Check purchase limits</a>
+  </p>
+</div>
+<script>
+  import '../../lib/tools/finder.mjs';
+</script>

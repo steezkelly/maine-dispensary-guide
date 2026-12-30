@@ -1,4 +1,5 @@
 ---
+import Finder from '../components/tools/Finder.astro';
 import AutoRelated from '../components/AutoRelated.astro';
 import Layout from '../layouts/Layout.astro';
 import Callout from '../components/Callout.astro';
@@ -1945,7 +1946,7 @@ const directoryJsonLd = {
 };
 ---
 
-<Layout
+<Layout breadcrumbs={[{label:'Tools',href:'/tools'},{label:'Find a dispensary',href:'/find-a-dispensary'}]}
   title="Dispensary Near Me in Maine — Find a Local Dispensary by Town (2026)"
   description="Browse 61 Maine city, town, and regional dispensary guides with local market notes, map search links, and internal guide links."
   heroImage="/images/heroes/find-a-dispensary.jpg"
@@ -1953,7 +1954,7 @@ const directoryJsonLd = {
   isHub={true}
 >
   <style>
-    .directory-header { text-align: center; margin-bottom: 4rem; }
+    .directory-header { text-align: center; margin-bottom: 1rem; }
     .hero-badge { display: inline-block; background: #315D3E; color: #F4F1E4 !important; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
     .lead { font-size: 1.25rem; color: var(--color-text-light); max-width: 760px; margin: 0 auto; }
     .market-overview { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 2rem; padding: 3rem; margin-bottom: 5rem; }
@@ -2033,8 +2034,9 @@ const directoryJsonLd = {
 
   <section class="directory-header">
     <h1>Find a dispensary in Maine</h1>
+    </section><Finder/><section class="directory-header"><h2>Browse regional guides</h2>
     <div class="town-tools">
-      <label for="town-filter">Find a town</label>
+      <label for="town-filter">Filter guides by town</label>
       <input id="town-filter" type="search" placeholder="Enter a town or city" autocomplete="off" />
       <output id="town-count" for="town-filter" aria-live="polite"></output>
       <details>

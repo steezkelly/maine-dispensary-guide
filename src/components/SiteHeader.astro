@@ -1,4 +1,5 @@
 ---
+import {directory} from '../lib/tools/directory'
 /**
  * SiteHeader.astro — Top header + main navigation + theme toggle + search
  *
@@ -186,9 +187,10 @@ const siteName = siteConfig.siteName;
       </div>
       <div class="nav-dropdown">
         <!-- analytics:cta-injected id=cta-inline-SiteHeader-04 -->
-<button class="dropbtn" aria-haspopup="true" aria-expanded="false" aria-label="Business Tools ▾" data-cta-id="cta-inline-SiteHeader-04">Business Tools ▾</button>
+<button class="dropbtn" aria-haspopup="true" aria-expanded="false" aria-label="Tools ▾" data-cta-id="cta-inline-SiteHeader-04">Tools ▾</button>
         <div class="dropdown-content">
-          <a href="/roi-calculator"><span aria-hidden="true">◆</span> ROI Calculator</a>
+          <a href="/tools">All tools</a>
+          {directory.map(tool=><a href={tool.href}>{tool.task}</a>)}
           <a href="/market-stats"><span aria-hidden="true">◆</span> Market Stats</a>
           <a href="/glossary"><span aria-hidden="true">◆</span> Technical Glossary</a>
           <a href="/resources/maine-cannabis-official-resources"><span aria-hidden="true">◆</span> Official Resources</a>

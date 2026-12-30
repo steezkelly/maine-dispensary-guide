@@ -1,0 +1,423 @@
+import {
+  defaults,
+  programs,
+  options,
+  range,
+  integer,
+  project,
+  check,
+  money,
+  percent,
+  annual,
+  lease,
+} from './model.mjs';
+import {
+  csv,
+  download,
+  encode,
+  decode,
+  towns,
+  density,
+  changed,
+  fresh,
+  updated,
+} from './files.mjs';
+import { usage } from './usage.mjs';
+const el = (id) => document.getElementById(id);
+const compare = el('calculator').dataset.compare === 'true';
+const count = usage(compare ? 'towns' : 'simulator');
+const town =
+  new URLSearchParams(location.search).get('town') ?? location.hash.slice(1);
+const first = fresh({
+  ...defaults,
+  ...(compare ? { ticket: 50, margin: 50 } : {}),
+  town: Object.hasOwn(towns, town) ? town : 'portland',
+});
+let list = compare
+  ? [
+      first,
+      fresh({
+        ...first,
+        town: first.town === 'south-portland' ? 'portland' : 'south-portland',
+        rent: 4500,
+      }),
+    ]
+  : [first];
+const names = Object.fromEntries(
+  Object.entries(towns).map(([id, t]) => [id, t.name]),
+);
+const fields = {
+  start: 'First costs · month',
+  years: 'Years',
+  town: 'Town',
+  program: 'Retail program',
+  sales: 'Transactions / month',
+  ticket: 'Average sale before sales tax ($)',
+  margin: 'Gross margin (%)',
+  rent: 'Monthly rent ($)',
+  other: 'Other monthly costs incl. staff ($)',
+  wages: 'Owner wages / month ($)',
+  setup: 'Setup ($)',
+  stock: 'Opening stock ($)',
+  working: 'Working cash ($)',
+  extra: 'Extra inventory / month ($)',
+  application: 'State application ($)',
+  annual: 'State annual ($)',
+  local: 'Local annual estimate ($)',
+  delay: 'Months before opening',
+  ramp: 'Months to full sales',
+  season: 'Seasonal swing (%)',
+  growth: 'Sales growth / year (%)',
+  inflation: 'Expense growth / year (%)',
+  loan: 'Loan ($)',
+  rate: 'Annual interest (%)',
+  term: 'Term (months)',
+  reserve: 'Cash reserve ($)',
+  payout: 'Profit distributed (%)',
+  exit: 'Sale month (0 for none)',
+  price: 'Sale price ($)',
+  selling: 'Selling costs ($)',
+  tax: 'Income tax assumption',
+  payer: 'Taxpayer',
+  interval: 'Payment interval',
+  contribution: 'My cash invested ($)',
+  share: 'My payout (%)',
+};
+function inputs(s, keys) {
+  return (
+    '<div class="fields">' +
+    keys
+      .split(' ')
+      .map((k) => {
+        const opts = k === 'town' ? names : options[k];
+        const label =
+          fields[k] ??
+          (k === 'maine' ? 'Maine' : 'Federal') +
+            (s.tax === 'custom' ? ' ($ / month)' : ' rate (%)');
+        const [min, max] = k === 'start' ? ['2000-01', '2099-12'] : range(k, s);
+        const control = opts
+          ? `<select data-key="${k}">${Object.entries(opts)
+              .map(
+                ([v, name]) =>
+                  `<option value="${v}" ${String(s[k]) === v ? 'selected' : ''}>${name}</option>`,
+              )
+              .join('')}</select>`
+          : `<input autocomplete="off" data-key="${k}" type="${k === 'start' ? 'month' : 'number'}" min="${min}" max="${max}" step="${k === 'start' || integer.includes(k) ? 1 : 0.01}" value="${s[k] ?? ''}" ${defaults[k] === null ? 'placeholder="Unknown"' : 'required'}>`;
+        return `<label>${label}${control}</label>`;
+      })
+      .join('') +
+    '</div>'
+  );
+}
+const group = (label, content) =>
+  `<details><summary>${label}</summary>${content}</details>`;
+function render() {
+  el('period').innerHTML = inputs(list[0], 'start years');
+  el('budgets').innerHTML = list
+    .map(
+      (s, i) => `<section data-index="${i}" aria-label="Budget ${i + 1}">
+ <h2>Budget ${i + 1}</h2>${inputs(s, 'town program')}<div class="facts"></div>
+ <h3>Your monthly estimates</h3>${inputs(s, 'rent sales ticket margin other wages')}
+ <div class="brief" role="status"></div>
+ ${group('Startup, inventory and fees', inputs(s, 'setup stock working extra application annual local') + '<p>Blank fees are excluded. Enter zero only if confirmed. Verify dates and terms.</p><button data-fee>Use available OCP fees</button>')}
+ ${group('Opening, seasonality and growth', inputs(s, 'delay ramp season growth inflation'))}
+ ${group('Financing, distributions and sale', inputs(s, 'loan rate term reserve payout exit price selling'))}
+ ${group('Income tax scenarios', inputs(s, 'tax') + '<div class="tax">' + taxFields(s) + '</div><p>Future treatment is hypothetical. Confirm eligibility and payment timing with an adviser.</p>')}
+ ${group('My share', `<label><input data-key="personal" type="checkbox" ${s.personal ? 'checked' : ''}> Calculate my return</label><div class="share" ${s.personal ? '' : 'hidden'}>${inputs(s, 'contribution share')}</div>`)}
+ <div class="projection"></div></section>`,
+    )
+    .join('');
+  el('copy-budget').hidden = list.length === 2;
+  el('remove-budget').hidden = list.length === 1;
+  calculate();
+}
+function taxFields(s) {
+  return s.tax === 'none' ? '' : inputs(s, 'payer interval federal maine');
+}
+function facts(s) {
+  const t = towns[s.town],
+    f = s.facts;
+  return `<p><strong>${f.count} records</strong> · ${f.date} · ${density(f)} per 10,000<br>Residents (${f.populationYear}) · ${f.population?.toLocaleString() ?? 'Unavailable'}</p>
+ <p>${f.optIn ? 'Retail authorization recorded ' + f.optIn + '. Verify site approval.' : 'Verify local authorization with the clerk.'} ${s.town === 'warren' && s.program === 'au' ? '<a href="/guides/maine-cannabis-opt-in-tracker#warren-local-ordinance">Check conflicting records</a>' : ''} ${t.guide ? `<a href="${t.guide}">${t.name} guide</a>` : ''}</p>
+ <small>State application ${money(f.application)} · annual ${money(f.annual)} · reviewed ${f.feeDate}. Local fee unverified.</small>`;
+}
+function table(rows, label) {
+  const keys = Object.keys(rows[0]);
+  return `<div tabindex="0" class="scroll" role="region" aria-label="${label}"><table><caption>${label}</caption><thead><tr>${keys.map((k) => '<th scope="col">' + k.replace(/[A-Z]/g, (x) => ' ' + x.toLowerCase()) + '</th>').join('')}</tr></thead><tbody>${rows.map((row) => '<tr>' + keys.map((k) => '<td>' + (['year', 'month', 'date', 'transactions'].includes(k) ? row[k] : money(row[k])) + '</td>').join('') + '</tr>').join('')}</tbody></table></div>`;
+}
+function projection(s, r) {
+  const returns = [
+    ['Business before financing', r.business],
+    ['Owners combined', r.owners],
+  ];
+  if (s.personal) returns.push(['My share', r.mine]);
+  const pretax =
+    s.tax === 'none'
+      ? null
+      : project({ ...s, tax: 'none', federal: null, maine: null });
+  return `<h3>${r.months.length} months · ${s.start} to ${r.months.at(-1).date}</h3>
+ <p>Lowest cash <b>${money(r.low)}</b> · Funding gap <b>${money(r.gap)}</b> · Ending cash ${money(r.months.at(-1).closing)}</p>
+ ${returns.map(([name, v]) => `<div class="return"><strong>${name} · ${percent(v.roi)} ROI</strong><br>Invested ${money(v.invested)} · Returned ${money(v.received)}<br>${v.payback ? 'First payback in month ' + v.payback : 'No payback in period'} · Unrecovered ${money(v.remaining)}</div>`).join('')}
+ ${pretax ? `<p>Before income tax · business ${percent(pretax.business.roi)} · owners ${percent(pretax.owners.roi)} · business payback ${pretax.business.payback ?? 'outside period'} (months) · first month cash flow ${money(pretax.months[0].flow)}</p>` : ''}
+ <p>Full-period simple returns. Wages excluded from payouts. Other personal taxes excluded. ${r.gap ? 'Resolve missing funding before relying on returns.' : ''}</p>
+ ${group('Annual totals', table(annual(r.months), 'Projection years in dollars'))}
+ ${group(
+   'Monthly cash and loan schedule',
+   table(
+     r.months.map(({ personalPayout, ...row }) =>
+       s.personal ? { ...row, personalPayout } : row,
+     ),
+     'Monthly ledger in dollars',
+   ),
+ )}`;
+}
+function calculate() {
+  const valid = list.every((s) => !check(s));
+  const stale = list.some(changed);
+  el('file-preview').textContent = valid
+    ? encode(list)
+    : 'Correct the highlighted values first.';
+  el('update').hidden = !stale;
+  el('extend').hidden = list[0].years >= 15;
+  const diff = el('difference');
+  diff.className = list.length === 2 || stale ? 'answer' : '';
+  diff.textContent = stale
+    ? 'Source dates or fees have changed. Review the saved version or make an updated copy. '
+    : '';
+  if (list.length === 2 && valid) {
+    const l = lease(...list);
+    diff.textContent += l.gap
+      ? `${l.units === null ? 'Extra sales cannot cover higher rent at zero margin.' : l.units + ' extra sales per month'} · ${money(l.gap)} rent difference at ${money(l.unit)} left per sale in the higher-rent budget. All other costs held equal.`
+      : 'Both budgets have the same rent.';
+  }
+  el('preview').textContent = '';
+  document.querySelectorAll('[data-index]').forEach((panel, i) => {
+    const s = list[i],
+      error = check(s);
+    panel.querySelector('.facts').innerHTML = facts(s);
+    const feeButton = panel.querySelector('[data-fee]');
+    feeButton.hidden = s.facts.application === null && s.facts.annual === null;
+    feeButton.textContent = changed(s)
+      ? 'Use saved schedule'
+      : 'Use available OCP fees';
+    const brief = panel.querySelector('.brief'),
+      out = panel.querySelector('.projection');
+    if (error) {
+      brief.textContent = error;
+      out.replaceChildren();
+      return;
+    }
+    const r = project(s);
+    brief.innerHTML = `<div class="answer">Base monthly surplus <strong>${money(r.surplus)}</strong> ${money(r.revenue)} sales · ${money(r.gross)} gross profit<br>Break-even · ${r.units ?? 'unreachable'} transactions before separate fees and income tax</div><p>Month 1 cash flow before financing · ${money(r.months[0].flow)}</p><p class="warn">${r.warning}</p>`;
+    const opened = Array.from(out.querySelectorAll('details'), (d) => d.open);
+    out.innerHTML = projection(s, r);
+    out.querySelectorAll('details').forEach((d, j) => (d.open = !!opened[j]));
+    el('preview').textContent +=
+      `${towns[s.town].name} · ${programs[s.program]} · ${s.years} years · rent ${money(s.rent)} · ${s.sales} sales · ${r.warning}. `;
+  });
+  for (const id of ['pdf', 'csv', 'json', 'save', 'copy-budget', 'switch-mode'])
+    el(id).toggleAttribute('disabled', !valid);
+}
+el('calculator').addEventListener('input', (e) => {
+  const field = e.target,
+    k = field.dataset.key;
+  if (!k) return;
+  count('start');
+  const panel = field.closest('[data-index]'),
+    s = list[Number(panel?.dataset.index ?? 0)];
+  const v =
+    field.type === 'checkbox'
+      ? field.checked
+      : field.type === 'number'
+        ? field.value === '' && !field.validity.badInput && defaults[k] === null
+          ? null
+          : field.valueAsNumber
+        : k === 'interval'
+          ? Number(field.value)
+          : field.value;
+  if (!panel) list.forEach((item) => (item[k] = v));
+  else {
+    const previousTax = s.tax;
+    s[k] = v;
+    if (['town', 'program'].includes(k)) {
+      s.local = null;
+      if (k === 'program') s.annual = s.application = null;
+      s.facts = fresh(s).facts;
+      for (const key of ['local', 'application', 'annual'])
+        panel.querySelector(`[data-key="${key}"]`).value = s[key] ?? '';
+    }
+    if (k === 'tax') {
+      // Keep the same rates while comparing deduction assumptions.
+      if (['none', 'custom'].includes(v) || previousTax === 'custom')
+        s.federal = s.maine = null;
+      panel.querySelector('.tax').innerHTML = taxFields(s);
+    }
+    if (k === 'personal') {
+      panel.querySelector('.share').hidden = !v;
+      if (!v) {
+        s.contribution = s.share = 0;
+        panel.querySelector('.share').innerHTML = inputs(
+          s,
+          'contribution share',
+        );
+      }
+    }
+  }
+  calculate();
+});
+el('calculator').addEventListener('change', (e) => {
+  if (e.target.dataset.key && !list.some(check)) count('complete');
+});
+el('budgets').onclick = (e) => {
+  if (!e.target.matches('[data-fee]')) return;
+  const panel = e.target.closest('[data-index]'),
+    s = list[panel.dataset.index];
+  for (const k of ['annual', 'application'])
+    if (s.facts[k] != null)
+      panel.querySelector(`[data-key="${k}"]`).value = s[k] = s.facts[k];
+  calculate();
+};
+el('extend').onclick = () => {
+  list.forEach((s) => (s.years = 15));
+  render();
+};
+el('remove-budget').onclick = () => {
+  list.pop();
+  render();
+};
+el('copy-budget').onclick = () => {
+  list.push(structuredClone(list[0]));
+  render();
+};
+const transfer = 'mdg:transfer';
+el('switch-mode').onclick = (e) => {
+  e.preventDefault();
+  if (list.some(check)) return;
+  try {
+    sessionStorage.setItem(transfer, encode(list));
+    location.assign(e.currentTarget.href);
+  } catch {
+    el('files').open = true;
+    status(
+      'Session storage blocked. Use the private file to move your budget.',
+    );
+  }
+};
+const prefix = 'mdg:budget:';
+function status(msg) {
+  el('file-status').textContent = msg;
+}
+function refresh() {
+  const select = el('saved');
+  select.replaceChildren();
+  try {
+    for (const k of Object.keys(localStorage).filter((k) =>
+      k.startsWith(prefix),
+    ))
+      select.add(new Option(k.slice(prefix.length), k));
+  } catch {
+    status('Storage unavailable. Use an editable file instead.');
+  }
+}
+function openCopy(raw) {
+  try {
+    const copy = decode(raw);
+    list = copy;
+    render();
+    status(
+      list.some(changed)
+        ? 'Older source data. The original is unchanged.'
+        : 'Opened a working copy.',
+    );
+  } catch {
+    status('Invalid or unsupported file. Your current work is unchanged.');
+  }
+}
+el('save').onclick = () => {
+  const name = el('save-name').value.trim();
+  if (!name) return status('Name this comparison first.');
+  try {
+    if (localStorage.getItem(prefix + name) !== null)
+      return status('That name already exists. Choose another name.');
+    localStorage.setItem(prefix + name, encode(list));
+    refresh();
+    el('saved').value = prefix + name;
+    status('Saved locally.');
+  } catch {
+    status('Cannot save here. Download the editable file.');
+  }
+};
+el('open-save').onclick = () => {
+  try {
+    openCopy(localStorage.getItem(el('saved').value));
+  } catch {
+    status('Cannot read storage.');
+  }
+};
+el('delete-save').onclick = () => {
+  const k = el('saved').value;
+  if (k && confirm('Delete this saved comparison?')) {
+    try {
+      localStorage.removeItem(k);
+      refresh();
+      status('Deleted.');
+    } catch {
+      status('Cannot delete save.');
+    }
+  }
+};
+el('update').onclick = () => {
+  list = list.map(updated);
+  render();
+  status('Updated working copy. Review overrides and save with a new name.');
+};
+el('import').onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    openCopy(file.size > 30000 ? '' : await file.text());
+  } catch {
+    status('Cannot read file.');
+  } finally {
+    e.target.value = '';
+  }
+};
+el('json').onclick = () => {
+  count('download');
+  download('mdg-private.json', encode(list), 'application/json');
+};
+el('csv').onclick = () => {
+  count('download');
+  download(
+    'mdg-monthly.csv',
+    csv(list, el('include-share').checked),
+    'text/csv',
+  );
+};
+el('pdf').onclick = async () => {
+  const copy = structuredClone(list),
+    personal = el('include-share').checked;
+  status('Preparing PDF…');
+  try {
+    const { report } = await import('./report.mjs');
+    download(
+      'mdg-projection.pdf',
+      await report(copy, personal),
+      'application/pdf',
+    );
+    count('download');
+    status('PDF ready.');
+  } catch {
+    status('PDF unavailable. Try the CSV or reload after saving.');
+  }
+};
+try {
+  const raw = sessionStorage.getItem(transfer);
+  if (raw) {
+    sessionStorage.removeItem(transfer);
+    list = decode(raw);
+    if (compare && list.length === 1) list.push(structuredClone(list[0]));
+  }
+} catch {}
+render();
+refresh();

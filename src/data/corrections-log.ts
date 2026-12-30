@@ -63,6 +63,13 @@ export interface Correction {
 // ---------------------------------------------------------------------------
 
 export const CORRECTIONS: Correction[] = [
+  {
+    date:'2026-12-30',slug:'financial-simulator-and-tool-privacy',title:'Calculator allowance and optional tool storage',severity:'material',category:'cross-reference',
+    what_was_wrong:'The compact calculator described an illustrative 22% allowance as federal tax and put financial edits in the URL.',
+    what_is_correct:'Both calculators now start before income tax. The new tools offer optional local saves and finder location. See the privacy and storage notices.',
+    verified_via:[{label:'IRS Notice 2027-6',url:'https://www.irs.gov/pub/irs-drop/n-27-06.pdf'}],
+    published_in:[{name:'Financial simulator',href:'/roi-calculator'},{name:'Tools',href:'/tools'},{name:'Privacy',href:'/privacy'},{name:'Storage',href:'/cookies'}]
+  },
     {
       "date": "2026-12-23",
       "slug": "psilocybin-schedule-x-citation-2026-12-23",
@@ -109,7 +116,7 @@ export const CORRECTIONS: Correction[] = [
       "published_in": [
         {
           "name": "Cannabis tools",
-          "href": "/maine-cannabis-tools"
+          "href": "/tools"
         },
         {
           "name": "Software reference",

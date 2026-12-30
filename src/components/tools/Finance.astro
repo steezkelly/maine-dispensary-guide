@@ -1,0 +1,165 @@
+---
+import '../../styles/toolkit.css';
+const { compare = false } = Astro.props;
+---
+
+<section
+  class="kit"
+  id="calculator"
+  data-compare={String(compare)}
+  aria-label="Financial assumptions"
+>
+  <div class="rail">
+    <strong>{compare ? 'Lease comparison' : 'Financial simulator'}</strong>
+    <a
+      href={compare ? '/roi-calculator' : '/tools/compare-towns'}
+      id="switch-mode"
+    >
+      {compare ? 'Open in full simulator' : 'Compare towns'} →
+    </a>
+  </div>
+  <p>
+    Edit the sample quotes in dollars. Switching tools uses temporary tab storage. Save a copy before leaving.
+  </p>
+  <noscript>Enable JavaScript to calculate and download projections.</noscript>
+  <div id="period" class="fields"></div>
+  <div id="difference" role="status"></div>
+  <div id="budgets" class="split"></div>
+  <div class="actions">
+    <button id="copy-budget">Duplicate budget</button>
+    <button id="remove-budget">Remove second budget</button>
+    <button id="extend">Extend to 15 years</button>
+  </div>
+  <details id="files">
+    <summary>Save, reopen or download</summary>
+    <p>
+      Preview what you’ll keep. Anyone using this browser profile can see local
+      saves. Private editable files include all assumptions and personal
+      entries. Treat them as confidential.
+    </p>
+    <div id="preview"></div>
+    <details>
+      <summary>Review private file contents</summary>
+      <pre id="file-preview" style="white-space:pre-wrap"></pre>
+    </details>
+    <label>
+      <input type="checkbox" id="include-share" /> Include my share in PDF and
+      CSV
+    </label>
+    <div class="actions">
+      <button id="pdf">Download PDF</button>
+      <button id="csv">Monthly CSV</button>
+      <button id="json">Private editable file</button>
+    </div>
+    <div class="fields">
+      <label>
+        Save name
+        <input id="save-name" maxlength="60" autocomplete="off" />
+      </label>
+      <button id="save">Save on this device</button>
+    </div>
+    <div class="fields">
+      <label>
+        Saved comparisons<select id="saved"></select>
+      </label>
+      <button id="open-save">Open copy</button>
+      <button id="delete-save">Delete save</button>
+    </div>
+    <label>
+      Open editable file
+      <input type="file" id="import" accept=".json,application/json" />
+    </label>
+    <button id="update" hidden>
+      Make a copy with current data
+    </button>
+    <p id="file-status" role="status"></p>
+  </details>
+  <details>
+    <summary>How to read these estimates</summary>
+    <p>
+      Enter setup costs excluding stock, working cash and separate fees. Owner
+      funding equals these three startup amounts less the loan. Rent, payroll,
+      other expenses and loan payments start in month one. Application fees are
+      paid once. Annual fees start in month one and repeat every 12 months.
+      Blank charges are excluded. Verify the actual schedule with the town and
+      state.
+    </p>
+    <p>
+      Base break-even covers rent, wages and other monthly costs at the chosen
+      margin. Sales ramp from a fraction of normal volume to the full amount
+      over the selected months. Seasonality peaks in July and bottoms in
+      January. Growth starts after 12 selling months. Operating costs increase
+      on each projection anniversary. Replenishment replaces cost of goods sold
+      plus extra stock bought in open months.
+    </p>
+    <p>
+      Business ROI uses cumulative operating cash before debt payments plus net
+      sale and released working cash on exit. Owners receive a share of positive
+      cash after debt service above the reserve. A sale distributes remaining
+      cash after costs and debt. Unsold value stays out. A negative balance
+      represents missing funds. Returns assume no additional contributions and
+      can be overstated if you must cover a gap. Payback marks the first
+      crossing, even if later losses reverse it.
+    </p>
+    <p>
+      Tax comparisons use your rates against positive monthly surplus or, under
+      deduction limits, gross profit. The Maine adjustment option restores
+      operating deductions for the state only. Custom amounts replace both
+      calculations. Payments cover each selected interval and settle at the end.
+      Owner-paid amounts reduce payouts only. My share assumes those taxes
+      follow the payout split. Other personal taxes, losses carried forward,
+      interest deductions and tax on sale are excluded.
+    </p>
+  </details>
+  <h3>Sources and limits</h3>
+  <p>
+    Figures reviewed December 30, 2026. Count each active ID once by retail
+    category in the November 30{' '}
+    <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">
+      adult-use
+    </a>{' '}
+    and{' '}
+    <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">
+      medical files
+    </a>
+    . Density uses available{' '}
+    <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html">
+      2020–24 ACS estimates
+    </a>
+    . See <a href="/find-a-dispensary#coverage">coverage</a> and{' '}
+    <a href="/guides/maine-cannabis-opt-in-tracker">authorization records</a>. A
+    license count cannot predict demand or confirm an open shop. Compare
+    separate premises for{' '}
+    <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">
+      different programs
+    </a>
+    .
+  </p>
+  <p>
+    Verify{' '}
+    <a href="https://www1.maine.gov/dafs/ocp/resources/faq">OCP state fees</a>{' '}
+    before applying. Caregiver fees depend on registration. South Portland’s{' '}
+    <a href="https://southportland.gov/DocumentCenter/View/1378/MASTER_FEE_SCHEDULE_-_as_adopted_101326?bidId=#page=13">
+      city schedule
+    </a>{' '}
+    and older tracker disagree. No municipal fee is preset.
+  </p>
+  <p>
+    All future tax years are assumptions.{' '}
+    <a href="https://www.irs.gov/pub/irs-drop/n-27-06.pdf">IRS Notice 2027-6</a>{' '}
+    covers particular activities and the tax year containing April 28, 2026 and
+    subsequent years starting before February 1, 2027. Check Maine’s{' '}
+    <a href="https://legislature.maine.gov/statutes/36/title36sec5122.html">
+      individual
+    </a>{' '}
+    and{' '}
+    <a href="https://legislature.maine.gov/statutes/36/title36sec5200-A.html">
+      corporate
+    </a>{' '}
+    adjustments with a qualified tax adviser. See the{' '}
+    <a href="/maine-cannabis-tax-calculator">tax example</a>.
+  </p>
+</section>
+<script>
+  import '../../lib/tools/finance.mjs';
+</script>

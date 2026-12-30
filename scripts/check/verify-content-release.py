@@ -120,9 +120,15 @@ def sitemap(file):
     return entries
 
 
-def compare_sitemap(before, after, allowed):
+def compare_sitemap(before, after, allowed, tools_origin=None):
     errors = []
-    if before.keys() != after.keys():
+    if tools_origin:
+        planned = {tools_origin + path for path in (
+            "/tools", "/tools/compare-towns", "/tools/purchase-limits",
+            "/tools/visiting-patients", "/tools/worker-credentials")}
+        if after.keys() - before.keys() != planned or before.keys() - after.keys() != {tools_origin + "/maine-cannabis-tools"}:
+            errors.append("expected only five tool additions and the old directory removal")
+    elif before.keys() != after.keys():
         errors += [f"sitemap removed {x}" for x in sorted(before.keys() - after.keys())]
         errors += [f"sitemap added {x}" for x in sorted(after.keys() - before.keys())]
     for loc in sorted(before.keys() & after.keys()):
@@ -204,7 +210,7 @@ def run(args):
         if folder is None:
             continue
         current_sitemap = sitemap(folder / name)
-        failures += [f"{label}: {msg}" for msg in compare_sitemap(before, current_sitemap, allowed)]
+        failures += [f"{label}: {msg}" for msg in compare_sitemap(before, current_sitemap, allowed, origin if rules.get("six_tools") is True else None)]
         if label == "preview":
             preview_sitemap = current_sitemap
         else:

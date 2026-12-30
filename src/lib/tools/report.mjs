@@ -1,0 +1,356 @@
+import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import {
+  project,
+  annual,
+  percent,
+  money,
+  options,
+  programs,
+  lease,
+  version,
+} from './model.mjs';
+import { towns, changed, density } from './files.mjs';
+export async function report(stores, personal = false) {
+  const pdf = await PDFDocument.create(),
+    font = await pdf.embedFont(StandardFonts.Helvetica),
+    bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+  const pine = rgb(0.06, 0.24, 0.19),
+    rust = rgb(0.65, 0.24, 0.1);
+  let page, y;
+  function line(text, size = 10, heavy = false, color = pine) {
+    if (y < 55 && size < 20) sheet('Projection continued');
+    const face = heavy ? bold : font;
+    let row = '';
+    for (const word of text.split(' ')) {
+      if (face.widthOfTextAtSize(row + word, size) > 524) {
+        page.drawText(row, { x: 42, y, size, font: face, color });
+        y -= size + 5;
+        row = '';
+      }
+      row += word + ' ';
+    }
+    page.drawText(row, { x: 42, y, size, font: face, color });
+    y -= size + 6;
+  }
+  function sheet(title) {
+    page = pdf.addPage([612, 792]);
+    y = 746;
+    line(
+      'MAINE DISPENSARY GUIDE     /     FINANCIAL SIMULATOR                                         ' +
+        pdf.getPageCount(),
+      10,
+      true,
+    );
+    page.drawLine({
+      start: { x: 42, y: y + 3 },
+      end: { x: 566, y: y + 3 },
+      color: pine,
+      thickness: 1.2,
+    });
+    y -= 22;
+    line(title, 20, true);
+    page.drawText(
+      'mainedispensaryguide.com/roi-calculator    |    Planning illustration    |    Model ' +
+        version,
+      { x: 42, y: 24, font, size: 9, color: pine },
+    );
+  }
+  if (stores.length === 2) {
+    sheet('Town comparison');
+    const l = lease(...stores);
+    line(
+      'Monthly lease difference ' +
+        money(l.gap) +
+        ' at ' +
+        money(l.unit) +
+        ' per sale after inventory. ' +
+        (l.units === null
+          ? 'Extra sales cannot close the gap.'
+          : l.units + ' additional sales would cover rent alone.'),
+      12,
+    );
+  }
+  for (const [i, s] of stores.entries()) {
+    const r = project(s),
+      f = s.facts,
+      title = i + 1 + '. ' + towns[s.town].name + ' / ' + programs[s.program];
+    if (stores.length === 1) sheet('Store projection');
+    y -= 12;
+    page.drawRectangle({
+      x: 42,
+      y: y - 6,
+      width: 524,
+      height: 24,
+      color: rgb(0.91, 0.95, 0.92),
+    });
+    line('  ' + title, 15, true);
+    y -= 4;
+    line(
+      s.start +
+        ' through ' +
+        r.months.at(-1).date +
+        '   |   ' +
+        f.count +
+        ' records as of ' +
+        f.date +
+        '   |   Residents ' +
+        (f.population ?? 'unknown') +
+        ' (ACS ' +
+        f.populationYear +
+        ')   |   ' +
+        density(f) +
+        ' per 10,000',
+    );
+    line((changed(s) ? 'Older data. ' : '') + r.warning, 10, true, rust);
+    line(
+      'Base monthly sales ' +
+        money(r.revenue) +
+        '   |   Operating surplus before fees and income tax ' +
+        money(r.surplus),
+    );
+    line(
+      'Break-even transactions before fees ' +
+        (r.units ?? 'unreachable') +
+        '   |   Lowest cash ' +
+        money(r.low) +
+        '   |   Gap ' +
+        money(r.gap),
+    );
+    line(
+      'Monthly rent ' +
+        money(s.rent) +
+        '   |   Month one cash before financing ' +
+        money(r.months[0].flow) +
+        '   |   Ending cash ' +
+        money(r.months.at(-1).closing),
+    );
+    line(
+      'Municipal authorization ' +
+        (f.optIn ? 'recorded ' + f.optIn : 'unconfirmed') +
+        '. Check the site and applicable fees with the clerk.',
+    );
+    y -= 6;
+    for (const [label, v] of [
+      ['Business', r.business],
+      ['Combined owners', r.owners],
+      ...(personal && s.personal ? [['My share', r.mine]] : []),
+    ]) {
+      line(
+        label +
+          '   /   Invested ' +
+          money(v.invested) +
+          '   /   Returned ' +
+          money(v.received) +
+          '   /   ROI ' +
+          percent(v.roi),
+        10,
+        true,
+      );
+      line(
+        'Payback ' +
+          (v.payback ? 'month ' + v.payback : 'not reached') +
+          '   |   Unrecovered ' +
+          money(v.remaining),
+      );
+    }
+    y -= 14;
+  }
+  for (const [i, s] of stores.entries()) {
+    const r = project(s),
+      years = annual(r.months),
+      f = s.facts;
+    sheet(i + 1 + '. ' + towns[s.town].name + ' / annual totals');
+    line(
+      'Closing cash by projection year   /   Negative balances indicate missing funding',
+    );
+    const peak = Math.max(1, ...years.map((v) => Math.abs(v.closing)));
+    years.forEach((v, j) => {
+      const h = (46 * v.closing) / peak,
+        x = 45 + j * (510 / years.length);
+      page.drawRectangle({
+        x,
+        y: y - 45 + Math.min(0, h),
+        width: Math.min(72, 360 / years.length),
+        height: Math.abs(h),
+        color: h < 0 ? rust : pine,
+      });
+      page.drawText(String(j + 1), { x, y: y - 105, size: 9, font });
+    });
+    page.drawLine({
+      start: { x: 42, y: y - 45 },
+      end: { x: 560, y: y - 45 },
+      color: pine,
+      thickness: 0.6,
+    });
+    y -= 130;
+    function table(values, head = false) {
+      if (head || Number(values[0]) % 2 === 0)
+        page.drawRectangle({
+          x: 40,
+          y: y - 4,
+          width: 526,
+          height: 15,
+          color: rgb(0.91, 0.95, 0.92),
+        });
+      values.forEach((v, j) =>
+        page.drawText(String(v), {
+          x: j ? 72 + (j - 1) * 83 : 42,
+          y,
+          font: head ? bold : font,
+          size: Math.min(
+            8,
+            (79 * 1000) /
+              (head ? bold : font).widthOfTextAtSize(String(v), 1000),
+          ),
+          color: pine,
+        }),
+      );
+      y -= 15;
+    }
+    table(
+      [
+        'Yr',
+        'Sales',
+        'Pretax surplus',
+        'Store flow',
+        'Tax paid',
+        'Distributions',
+        'Closing cash',
+      ],
+      true,
+    );
+    years.forEach((v) =>
+      table([v.year, ...Object.values(v).slice(1).map(money)]),
+    );
+    y -= 6;
+    line('Assumptions', 13, true);
+    line(
+      'Setup ' +
+        money(s.setup) +
+        '   |   Opening inventory ' +
+        money(s.stock) +
+        '   |   Working cash ' +
+        money(s.working),
+    );
+    line(
+      'Monthly transactions ' +
+        s.sales +
+        ' at ' +
+        money(s.ticket) +
+        ' before sales tax. Margin ' +
+        s.margin +
+        '%. Extra inventory ' +
+        money(s.extra) +
+        '.',
+    );
+    line(
+      'Rent ' +
+        money(s.rent) +
+        '   |   Owner payroll ' +
+        money(s.wages) +
+        '   |   Other expenses ' +
+        money(s.other),
+    );
+    line(
+      'Delay ' +
+        s.delay +
+        ' months. Ramp ' +
+        s.ramp +
+        ' months. Annual growth ' +
+        s.growth +
+        '%. Seasonality +/-' +
+        s.season +
+        '%. Cost growth ' +
+        s.inflation +
+        '%.',
+    );
+    line(
+      'State application ' +
+        money(s.application) +
+        '   |   Annual state ' +
+        money(s.annual) +
+        '   |   Annual local ' +
+        money(s.local),
+    );
+    line(
+      'Loan ' +
+        money(s.loan) +
+        ' at ' +
+        s.rate +
+        '% for ' +
+        s.term +
+        ' months. Reserve ' +
+        money(s.reserve) +
+        '. Payout ' +
+        s.payout +
+        '%.',
+    );
+    line(
+      'Sale ' +
+        (s.exit
+          ? 'month ' +
+            s.exit +
+            ' at ' +
+            money(s.price) +
+            ' less ' +
+            money(s.selling) +
+            ' costs and ' +
+            money(r.months.at(-1).payoff) +
+            ' payoff.'
+          : 'excluded.'),
+    );
+    if (personal && s.personal)
+      line(
+        'Personal cash contribution ' +
+          money(s.contribution) +
+          '   |   Payout ' +
+          s.share +
+          '%',
+      );
+    line('Taxes and sources', 12, true);
+    const tax = (v) =>
+      v === null ? 'unknown' : s.tax === 'custom' ? money(v) : v + '%';
+    line(
+      s.tax === 'none'
+        ? 'Before income tax. No tax payments included.'
+        : options.tax[s.tax] +
+            '   |   ' +
+            options.payer[s.payer] +
+            '   |   ' +
+            options.interval[s.interval] +
+            (s.tax === 'none'
+              ? ''
+              : '   |   Federal ' +
+                tax(s.federal) +
+                '   |   Maine ' +
+                tax(s.maine)),
+    );
+    line(
+      'Pretax business ROI ' +
+        percent(
+          project({ ...s, tax: 'none', federal: null, maine: null }).business
+            .roi,
+        ) +
+        ' vs selected ' +
+        percent(r.business.roi) +
+        '. Future treatment assumed. Other personal taxes excluded.',
+    );
+    line(
+      'OCP licensee and registrant searches ' +
+        f.date +
+        ' / OCP fee FAQ reviewed ' +
+        f.feeDate +
+        ' / municipal approval requires verification.',
+      9,
+    );
+    line(
+      'IRS Notice 2027-6 (transitional only) / Maine Title 36 sections 5122 and 5200-A. Confirm with a tax professional.',
+      9,
+    );
+    line(
+      'Sources and definitions: mainedispensaryguide.com/roi-calculator#methodology',
+      9,
+    );
+  }
+  return pdf.save();
+}

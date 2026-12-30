@@ -81,6 +81,8 @@ export function routeFamilyFor(pathname: string): RouteFamily {
   // Top-level routes (no sub-path)
   if (pathname === '/' || pathname === '') return 'hub';
   if (pathname === '/guides' || pathname === '/guides/') return 'directory';
+  if (pathname === '/tools') return 'hub';
+  if (pathname.startsWith('/tools/')) return 'calculator';
   if (pathname === '/find-a-dispensary') return 'directory';
   if (pathname === '/directory') return 'directory';
   if (pathname === '/search') return 'other';

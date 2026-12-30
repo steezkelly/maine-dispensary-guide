@@ -38,7 +38,7 @@ Search, the gated **Professional Directory**, and About remain direct links. Lab
 | Find a store | `/find-a-dispensary` | Consumer store-discovery task, not a generic guide index. |
 | Consumer education | `/learn` | General consumer explainers and first-time questions. |
 | Timely analysis and editorial | `/blog` | Dated articles and analysis; a directory-like article may remain here until an approved directory migration. |
-| Practical tools | `/maine-cannabis-tools` | Calculators, data tools, and operating aids. |
+| Practical tools | `/tools` | Calculators, data tools, and operating aids. |
 | Software/vendor research | `/software` and `/resources` | `/software` owns software comparisons; `/resources` owns professional resources. Labels must not call both a “directory.” |
 | Operator professional directory | `/directory` | Gated product. It is not a public-directory parent. |
 | About, editorial participation, and trust pages | `/about`, `/for-journalists`, `/contribute`, `/newsletter` | Secondary pages may live in footer/editorial navigation but still need an intentional inbound link. |
