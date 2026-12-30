@@ -60,8 +60,21 @@ function toggle(id) {
   try {
     localStorage.setItem(storage, JSON.stringify(next));
     saved = next;
+    const list = el('favorites');
+    const index = [...list.querySelectorAll('button')].indexOf(
+      document.activeElement,
+    );
     favorites();
-    render();
+    for (const b of document.querySelectorAll('[data-save]'))
+      if (b.dataset.save === id) labelSave(b, id);
+    if (index >= 0) {
+      const buttons = list.querySelectorAll('button');
+      (
+        buttons[index] ??
+        buttons[buttons.length - 1] ??
+        list.parentElement.querySelector('summary')
+      ).focus();
+    }
   } catch {
     msg.textContent = 'Storage unavailable. You can still search.';
   }
@@ -87,12 +100,21 @@ function favorites() {
         ' ',
         action('Remove', () => toggle(id)),
       );
+      for (const b of p.querySelectorAll('button'))
+        b.setAttribute(
+          'aria-label',
+          b.textContent + ' ' + (labels.get(id) ?? id),
+        );
       return p;
     }),
   );
 }
+function labelSave(b, id) {
+  b.textContent = saved.includes(id) ? 'Unsave' : 'Save';
+  b.setAttribute('aria-label', b.textContent + ' ' + labels.get(id));
+}
 function save(id) {
-  return action(saved.includes(id) ? 'Unsave' : 'Save', () => {
+  const b = action('', () => {
     if (
       saved.includes(id) ||
       confirm(
@@ -103,6 +125,9 @@ function save(id) {
     )
       toggle(id);
   });
+  b.dataset.save = id;
+  labelSave(b, id);
+  return b;
 }
 function miles([lat, lon], [toLat, toLon]) {
   const r = Math.PI / 180;
@@ -235,7 +260,7 @@ function render() {
     const a = node('a', 'Compare ' + r.t.name);
     a.href = '/tools/compare-towns?town=' + r.town;
     box.append(a, ' ', save(r.town));
-    if (!pin && r.point)
+    if (!pin && r.point) {
       box.append(
         ' ',
         action('Show on map', () => {
@@ -244,11 +269,20 @@ function render() {
           el('reset-pin').focus();
         }),
       );
+      box.lastElementChild.setAttribute(
+        'aria-label',
+        'Show on map ' + labels.get(id),
+      );
+    }
     for (const item of items) {
       const p = node('p', item.label + ' · ' + programs[item.program] + ' ');
       if (item.site) {
         const source = node('a', 'Check operator address');
         source.href = item.site.source;
+        source.setAttribute(
+          'aria-label',
+          'Check operator address for ' + item.label,
+        );
         p.append(source, ' ');
       }
       p.append(save(item.id));
@@ -270,7 +304,11 @@ function reset() {
   render();
   if (el('results').querySelector('details')) count('complete');
 }
-el('lookup').oninput = el('filter').onchange = el('reset-pin').onclick = reset;
+el('lookup').oninput = el('filter').onchange = reset;
+el('reset-pin').onclick = () => {
+  reset();
+  el('lookup').focus();
+};
 el('locate').onclick = () => {
   count('start');
   const fail = () =>

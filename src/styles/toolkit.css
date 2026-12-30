@@ -158,8 +158,8 @@
 }
 .kit input[type='checkbox'] {
   min-height: 0;
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.5rem;
+  height: 1.5rem;
   vertical-align: middle;
   accent-color: #21543e;
 }
@@ -179,8 +179,18 @@
   cursor: not-allowed;
 }
 .kit :focus-visible {
-  outline: 3px solid #bf803a;
-  outline-offset: 3px;
+  outline: 3px solid #102e25;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px white;
+  scroll-margin-block: 7rem;
+}
+.kit [aria-invalid='true'] {
+  border: 3px dashed currentColor;
+}
+@media (forced-colors: active) {
+  .kit :focus-visible {
+    outline-color: Highlight;
+  }
 }
 .kit .answer {
   background: #123e32;

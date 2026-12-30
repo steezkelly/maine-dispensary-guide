@@ -121,7 +121,7 @@ function render() {
       (s, i) => `<section data-index="${i}" aria-label="Budget ${i + 1}">
  <h2>Budget ${i + 1}</h2>${inputs(s, 'town program')}<div class="facts"></div>
  <h3>Your monthly estimates</h3>${inputs(s, 'rent sales ticket margin other wages')}
- <div class="brief" role="status"></div>
+ <div id="brief-${i}" class="brief" role="status"></div>
  ${group('Startup, inventory and fees', inputs(s, 'setup stock working extra application annual renewal initialLocal local') + '<p>Blank fees are excluded. Enter zero only if confirmed. Month 1 includes the initial application, annual license and local first year. Every 12 months after that, we charge the renewal application, annual license and local renewal.</p><button data-fee>Use available OCP fees</button> <button data-municipal>Use local fees</button>')}
  ${group('Opening, seasonality and growth', inputs(s, 'delay ramp season growth inflation'))}
  ${group('Financing, distributions and sale', inputs(s, 'loan rate term reserve payout exit price selling'))}
@@ -226,6 +226,21 @@ function calculate() {
       : 'Use available OCP fees';
     const brief = panel.querySelector('.brief'),
       out = panel.querySelector('.projection');
+    const fields = [...panel.querySelectorAll('[data-key]')];
+    if (i === 0) fields.push(...el('period').querySelectorAll('[data-key]'));
+    for (const field of fields) {
+      const key = field.dataset.key;
+      if (
+        error &&
+        (!field.validity.valid || error.startsWith('Check ' + key + ' '))
+      ) {
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', brief.id);
+      } else {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+      }
+    }
     if (error) {
       brief.textContent = error;
       out.replaceChildren();
@@ -239,6 +254,7 @@ function calculate() {
     el('preview').textContent +=
       `${towns[s.town].name} · ${programs[s.program]} · ${s.years} years · rent ${money(s.rent)} · ${s.sales} sales · ${r.warning}. `;
   });
+  el('switch-mode').setAttribute('aria-disabled', String(!valid));
   for (const id of ['pdf', 'csv', 'json', 'save', 'copy-budget', 'switch-mode'])
     el(id).toggleAttribute('disabled', !valid);
 }
@@ -313,14 +329,20 @@ el('budgets').onclick = (e) => {
 el('extend').onclick = () => {
   list.forEach((s) => (s.years = 15));
   render();
+  el('period').querySelector('[data-key="years"]').focus();
 };
 el('remove-budget').onclick = () => {
   list.pop();
   render();
+  (el('copy-budget').disabled
+    ? el('budgets').querySelector('[data-key="town"]')
+    : el('copy-budget')
+  ).focus();
 };
 el('copy-budget').onclick = () => {
   list.push(structuredClone(list[0]));
   render();
+  el('budgets').querySelector('[data-index="1"] [data-key="town"]').focus();
 };
 const transfer = 'mdg:transfer';
 el('switch-mode').onclick = (e) => {
@@ -362,6 +384,7 @@ function openCopy(raw) {
         ? 'Older source data. The original is unchanged.'
         : 'Opened a working copy.',
     );
+    el('file-status').focus();
   } catch {
     status('Invalid or unsupported file. Your current work is unchanged.');
   }

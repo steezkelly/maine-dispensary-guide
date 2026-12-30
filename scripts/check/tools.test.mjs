@@ -217,8 +217,8 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 96);
-  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 47);
+  assert.equal(entries.length, 103);
+  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 50);
   for (const [id, site] of entries) {
     assert.equal(
       towns[site.town].au.filter(([key]) => key === id).length,
