@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PDFName } from 'pdf-lib';
 import {
   programs,
   defaults,
@@ -217,8 +217,8 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 110);
-  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 53);
+  assert.equal(entries.length, 115);
+  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 55);
   for (const [id, site] of entries) {
     assert.equal(
       towns[site.town].au.filter(([key]) => key === id).length,
@@ -433,6 +433,55 @@ test('PDF supports both full projections and negative cash', async () => {
     ]),
   );
   assert.equal(doc.getPageCount(), 3);
+  const read = (dict, key) => dict.lookup(PDFName.of(key));
+  const array = (value) =>
+    value.asArray().map((ref) => doc.context.lookup(ref));
+  const children = (element) => array(read(element, 'K'));
+  const role = (element) => read(element, 'S').toString();
+  assert.equal(read(read(doc.catalog, 'MarkInfo'), 'Marked').asBoolean(), true);
+  assert.equal(read(doc.catalog, 'Lang').decodeText(), 'en-US');
+  const root = read(doc.catalog, 'StructTreeRoot');
+  const [document] = children(root);
+  assert.equal(role(document), '/Document');
+  const parts = children(document);
+  assert.equal(role(parts[0]), '/H1');
+  const tables = parts.filter((part) => role(part) === '/Table');
+  assert.equal(tables.length, 2);
+  for (const table of tables) {
+    const rows = children(table);
+    assert.equal(rows.length, 16);
+    rows.forEach((row, index) => {
+      assert.equal(role(row), '/TR');
+      const cells = children(row);
+      assert.equal(cells.length, 7);
+      cells.forEach((cell, column) => {
+        if (index && column) return assert.equal(role(cell), '/TD');
+        assert.equal(role(cell), '/TH');
+        assert.equal(
+          read(read(cell, 'A'), 'Scope').toString(),
+          index ? '/Row' : '/Column',
+        );
+      });
+    });
+  }
+  const figures = parts.filter((part) => role(part) === '/Figure');
+  assert.equal(figures.length, 2);
+  assert.match(read(figures[1], 'Alt').decodeText(), /Year 15, -\$/);
+  const mapping = array(read(read(root, 'ParentTree'), 'Nums'));
+  doc.getPages().forEach(({ node }, index) => {
+    assert.equal(read(node, 'StructParents').asNumber(), index);
+    assert.equal(mapping[index * 2].asNumber(), index);
+    const parents = array(mapping[index * 2 + 1]);
+    assert.ok(parents.length > 0);
+    parents.forEach((parent, id) =>
+      assert.ok(
+        children(parent).some(
+          (item) =>
+            read(item, 'Pg') === node && read(item, 'MCID').asNumber() === id,
+        ),
+      ),
+    );
+  });
 });
 test('worker renewal, uncertainty, visiting and purchase branches', () => {
   const plan = { program: 'medical', role: 'assistant', stage: 'active' };

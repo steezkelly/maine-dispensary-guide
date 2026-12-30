@@ -197,7 +197,7 @@ function render() {
     groups.get(row.pin).push(row);
   }
   el('reset-pin').hidden = !pin;
-  el('matches').textContent =
+  const resultCount =
     rows.length +
     ' records · ' +
     rows.filter((r) => r.site).length +
@@ -206,6 +206,8 @@ function render() {
     ' markers · ' +
     rows.filter((r) => !r.point).length +
     ' list only';
+  if (el('matches').textContent !== resultCount)
+    el('matches').textContent = resultCount;
   const out = el('results');
   out.replaceChildren();
   if (!rows.length) {

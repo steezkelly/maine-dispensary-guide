@@ -1,3 +1,4 @@
+import { tagReport } from './pdf-tags.mjs';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import {
   project,
@@ -22,8 +23,14 @@ export async function report(stores, personal = false, format = 'pdf') {
   pdf.setLanguage('en-US');
   const pine = rgb(0.06, 0.24, 0.19),
     rust = rgb(0.65, 0.24, 0.1);
+  const tags = tagReport(pdf);
   let page, y;
-  function line(text, size = 10, heavy = false, color = pine) {
+  function line(text, size = 10, heavy = false, color = pine, role = 'P') {
+    const element = role ? tags.node(role) : null;
+    const draw = (row, face) =>
+      tags.mark(element, () =>
+        page.drawText(row, { x: 42, y, size, font: face, color }),
+      );
     if (size < 20 && !text.startsWith('MAINE DISPENSARY GUIDE     /'))
       transcript.push(text);
     const ensureSpace = () => {
@@ -34,38 +41,55 @@ export async function report(stores, personal = false, format = 'pdf') {
     for (const word of text.split(' ')) {
       if (face.widthOfTextAtSize(row + word, size) > 524) {
         ensureSpace();
-        page.drawText(row, { x: 42, y, size, font: face, color });
+        draw(row, face);
         y -= size + 3;
         row = '';
       }
       row += word + ' ';
     }
     ensureSpace();
-    page.drawText(row, { x: 42, y, size, font: face, color });
+    draw(row, face);
     y -= size + 4;
   }
   function sheet(title) {
     if (title !== 'Projection continued') transcript.push('', title, '');
     page = pdf.addPage([612, 792]);
+    tags.startPage(page);
     y = 746;
     line(
       'MAINE DISPENSARY GUIDE     /     FINANCIAL SIMULATOR                                         ' +
         pdf.getPageCount(),
       10,
       true,
+      pine,
+      null,
     );
-    page.drawLine({
-      start: { x: 42, y: y + 3 },
-      end: { x: 566, y: y + 3 },
-      color: pine,
-      thickness: 1.2,
-    });
+    tags.artifact(() =>
+      page.drawLine({
+        start: { x: 42, y: y + 3 },
+        end: { x: 566, y: y + 3 },
+        color: pine,
+        thickness: 1.2,
+      }),
+    );
     y -= 22;
-    line(title, 20, true);
-    page.drawText(
-      'mainedispensaryguide.com/roi-calculator    |    Planning illustration    |    Model ' +
-        version,
-      { x: 42, y: 24, font, size: 9, color: pine },
+    line(
+      title,
+      20,
+      true,
+      pine,
+      title === 'Projection continued'
+        ? null
+        : pdf.getPageCount() === 1
+          ? 'H1'
+          : 'H2',
+    );
+    tags.artifact(() =>
+      page.drawText(
+        'mainedispensaryguide.com/roi-calculator    |    Planning illustration    |    Model ' +
+          version,
+        { x: 42, y: 24, font, size: 9, color: pine },
+      ),
     );
   }
   if (stores.length === 2) {
@@ -89,14 +113,16 @@ export async function report(stores, personal = false, format = 'pdf') {
       title = i + 1 + '. ' + towns[s.town].name + ' / ' + programs[s.program];
     if (stores.length === 1) sheet('Store projection');
     y -= 12;
-    page.drawRectangle({
-      x: 42,
-      y: y - 6,
-      width: 524,
-      height: 24,
-      color: rgb(0.91, 0.95, 0.92),
-    });
-    line('  ' + title, 15, true);
+    tags.artifact(() =>
+      page.drawRectangle({
+        x: 42,
+        y: y - 6,
+        width: 524,
+        height: 24,
+        color: rgb(0.91, 0.95, 0.92),
+      }),
+    );
+    line('  ' + title, 15, true, pine, 'H2');
     y -= 4;
     line(
       s.start +
@@ -177,25 +203,32 @@ export async function report(stores, personal = false, format = 'pdf') {
       'Closing cash by projection year   /   Negative balances indicate missing funding',
     );
     const peak = Math.max(1, ...years.map((v) => Math.abs(v.closing)));
-    years.forEach((v, j) => {
-      const h = (46 * v.closing) / peak,
-        x = 45 + j * (510 / years.length);
-      page.drawRectangle({
-        x,
-        y: y - 45 + Math.min(0, h),
-        width: Math.min(72, 360 / years.length),
-        height: Math.abs(h),
-        color: h < 0 ? rust : pine,
-      });
-      page.drawText(String(j + 1), { x, y: y - 105, size: 9, font });
-    });
-    page.drawLine({
-      start: { x: 42, y: y - 45 },
-      end: { x: 560, y: y - 45 },
-      color: pine,
-      thickness: 0.6,
-    });
+    tags.figure(
+      'Closing cash by year. ' +
+        years.map((v) => 'Year ' + v.year + ', ' + money(v.closing)).join('. '),
+      () => {
+        years.forEach((v, j) => {
+          const h = (46 * v.closing) / peak,
+            x = 45 + j * (510 / years.length);
+          page.drawRectangle({
+            x,
+            y: y - 45 + Math.min(0, h),
+            width: Math.min(72, 360 / years.length),
+            height: Math.abs(h),
+            color: h < 0 ? rust : pine,
+          });
+          page.drawText(String(j + 1), { x, y: y - 105, size: 9, font });
+        });
+        page.drawLine({
+          start: { x: 42, y: y - 45 },
+          end: { x: 560, y: y - 45 },
+          color: pine,
+          thickness: 0.6,
+        });
+      },
+    );
     y -= 130;
+    const addRow = tags.table();
     let columns;
     function table(values, head = false) {
       if (head) columns = values;
@@ -208,31 +241,36 @@ export async function report(stores, personal = false, format = 'pdf') {
         );
 
       if (head || Number(values[0]) % 2 === 0)
-        page.drawRectangle({
-          x: 40,
-          y: y - 4,
-          width: 526,
-          height: 15,
-          color: rgb(0.91, 0.95, 0.92),
-        });
+        tags.artifact(() =>
+          page.drawRectangle({
+            x: 40,
+            y: y - 4,
+            width: 526,
+            height: 15,
+            color: rgb(0.91, 0.95, 0.92),
+          }),
+        );
+      const cell = addRow();
       values.forEach((v, j) =>
-        page.drawText(String(v), {
-          x: j ? 72 + (j - 1) * 83 : 42,
-          y,
-          font: head ? bold : font,
-          size: Math.min(
-            8,
-            (79 * 1000) /
-              (head ? bold : font).widthOfTextAtSize(String(v), 1000),
-          ),
-          color: pine,
-        }),
+        cell(head ? 'Column' : j === 0 ? 'Row' : null, () =>
+          page.drawText(String(v), {
+            x: j ? 72 + (j - 1) * 83 : 42,
+            y,
+            font: head ? bold : font,
+            size: Math.min(
+              8,
+              (79 * 1000) /
+                (head ? bold : font).widthOfTextAtSize(String(v), 1000),
+            ),
+            color: pine,
+          }),
+        ),
       );
       y -= 15;
     }
     table(
       [
-        'Yr',
+        'Year',
         'Sales',
         'Pretax surplus',
         'Store flow',
@@ -246,7 +284,7 @@ export async function report(stores, personal = false, format = 'pdf') {
       table([v.year, ...Object.values(v).slice(1).map(money)]),
     );
     y -= 6;
-    line('Assumptions', 13, true);
+    line('Assumptions', 13, true, pine, 'H3');
     line(
       'Setup ' +
         money(s.setup) +
@@ -336,7 +374,7 @@ export async function report(stores, personal = false, format = 'pdf') {
           s.share +
           '%',
       );
-    line('Taxes and sources', 12, true);
+    line('Taxes and sources', 12, true, pine, 'H3');
     const tax = (v) =>
       v === null ? 'unknown' : s.tax === 'custom' ? money(v) : v + '%';
     line(

@@ -199,15 +199,16 @@ function calculate() {
   el('extend').hidden = list[0].years >= 15;
   const diff = el('difference');
   diff.className = list.length === 2 || stale ? 'answer' : '';
-  diff.textContent = stale
+  let comparison = stale
     ? 'Source dates or fees have changed. Review the saved version or make an updated copy. '
     : '';
   if (list.length === 2 && valid) {
     const l = lease(...list);
-    diff.textContent += l.gap
+    comparison += l.gap
       ? `${l.units === null ? 'Extra sales cannot cover higher rent at zero margin.' : l.units + ' extra sales per month'} · ${money(l.gap)} rent difference at ${money(l.unit)} left per sale in the higher-rent budget. All other costs held equal.`
       : 'Both budgets have the same rent.';
   }
+  if (diff.textContent !== comparison) diff.textContent = comparison;
   el('preview').textContent = '';
   document.querySelectorAll('[data-index]').forEach((panel, i) => {
     const s = list[i],
@@ -240,12 +241,13 @@ function calculate() {
       }
     }
     if (error) {
-      brief.textContent = error;
+      if (brief.textContent !== error) brief.textContent = error;
       out.replaceChildren();
       return;
     }
     const r = project(s);
-    brief.innerHTML = `<div class="answer">Base monthly surplus <strong>${money(r.surplus)}</strong> ${money(r.revenue)} sales · ${money(r.gross)} gross profit<br>Break-even · ${r.units ?? 'unreachable'} transactions before separate fees and income tax</div><p>Month 1 cash flow before financing · ${money(r.months[0].flow)}</p><p class="warn">${r.warning}</p>`;
+    const summary = `<div class="answer">Base monthly surplus <strong>${money(r.surplus)}</strong> ${money(r.revenue)} sales · ${money(r.gross)} gross profit<br>Break-even · ${r.units ?? 'unreachable'} transactions before separate fees and income tax</div><p>Month 1 cash flow before financing · ${money(r.months[0].flow)}</p><p class="warn">${r.warning}</p>`;
+    if (brief.innerHTML !== summary) brief.innerHTML = summary;
     const opened = Array.from(out.querySelectorAll('details'), (d) => d.open);
     out.innerHTML = projection(s, r);
     out.querySelectorAll('details').forEach((d, j) => (d.open = !!opened[j]));
