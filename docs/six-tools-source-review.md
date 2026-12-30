@@ -35,4 +35,4 @@ The [source table](../src/data/tool-municipal.json) records each program separat
 
 ## Finder coverage
 
-The [115 operator-source links](../src/data/tool-storefronts.json) cover 55 towns and 115 of 183 active store IDs. The 68 other adult-use IDs keep town-level precision. An address is not proof of current operating hours or site approval. Confirm prior to travel. The importer checks for changed or missing licenses before publishing a new snapshot.
+The [119 operator-source links](../src/data/tool-storefronts.json) cover 57 towns and 119 of 183 active store IDs. The 64 other adult-use IDs keep town-level precision. An address is not proof of current operating hours or site approval. Confirm prior to travel. The importer checks for changed or missing licenses before publishing a new snapshot.

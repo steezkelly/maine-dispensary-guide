@@ -1,5 +1,5 @@
 import { tagReport } from './pdf-tags.mjs';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { PDFDocument, PDFName, StandardFonts, rgb } from 'pdf-lib';
 import {
   project,
   annual,
@@ -11,15 +11,56 @@ import {
   version,
 } from './model.mjs';
 import { towns, changed, density } from './files.mjs';
+async function fontBytes(url) {
+  if (url.protocol === 'file:') {
+    const { readFile } = process.getBuiltinModule('fs/promises');
+    return readFile(url);
+  }
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Report font unavailable');
+  return response.arrayBuffer();
+}
+
+const title = 'Maine Dispensary Guide financial projection';
+const metadata = `<x:xmpmeta xmlns:x="adobe:ns:meta/">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description rdf:about="" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <pdfuaid:part>1</pdfuaid:part>
+      <dc:title><rdf:Alt><rdf:li xml:lang="x-default">${title}</rdf:li></rdf:Alt></dc:title>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>`;
+
 export async function report(stores, personal = false, format = 'pdf') {
   const transcript = [
     'Maine Dispensary Guide | Planning illustration | Model ' + version,
     'mainedispensaryguide.com/roi-calculator',
   ];
-  const pdf = await PDFDocument.create(),
-    font = await pdf.embedFont(StandardFonts.Helvetica),
-    bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-  pdf.setTitle('Maine Dispensary Guide financial projection');
+  const pdf = await PDFDocument.create();
+  // Keep text export independent of font downloads. Subsetting Arimo with
+  // fontkit drops visible glyphs in some viewers, so embed the full faces.
+  if (format !== 'text')
+    pdf.registerFontkit((await import('@pdf-lib/fontkit')).default);
+  const [font, bold] =
+    format === 'text'
+      ? await Promise.all([
+          pdf.embedFont(StandardFonts.Helvetica),
+          pdf.embedFont(StandardFonts.HelveticaBold),
+        ])
+      : await Promise.all(
+          [
+            new URL('./arimo/regular.ttf', import.meta.url),
+            new URL('./arimo/bold.ttf', import.meta.url),
+          ].map(async (url) =>
+            pdf.embedFont(await fontBytes(url), { subset: false }),
+          ),
+        );
+  pdf.setTitle(title);
+  const stream = pdf.context.stream(metadata, {
+    Type: 'Metadata',
+    Subtype: 'XML',
+  });
+  pdf.catalog.set(PDFName.of('Metadata'), pdf.context.register(stream));
   pdf.setLanguage('en-US');
   const pine = rgb(0.06, 0.24, 0.19),
     rust = rgb(0.65, 0.24, 0.1);

@@ -28,7 +28,21 @@ In Chrome on Windows, we used browser-driven keystrokes and inspected screenshot
 
 - The document identifies English as its language. The reading order includes the report heading, each budget, annual totals, assumptions and tax information. Closing cash charts have year-by-year text alternatives. Table headers identify column and row scope. Repeated page furniture and decorative drawing are artifacts.
 - Poppler reported tagged output. Inspected the rendered three-page, 15-year comparison including negative balances. Used pypdf to match page content IDs and parent entries in both the long sample and a browser download. The repository test also checks that table cells, headings, figures and mappings survive a save and reload.
-- Continue offering the text report. PDF/UA compliance and screen-reader behavior have not been verified.
+- veraPDF 1.30.4 initially flagged missing embedded fonts and missing catalog metadata. Reports now include both Arimo faces, a Unicode mapping, XMP title and the PDF/UA-1 identifier. The [font license](../src/lib/tools/arimo/OFL.txt) accompanies the source files. Keep both complete fonts embedded. A subset passed the machine checks but lost visible letters in Poppler. Re-rendered and inspected the full-font output, including a comparison with negative cash flow.
+- The [veraPDF](https://software.verapdf.org/) PDF/UA-1 profile passed 106 rules with zero failed checks on each sample below. The profile checks machine-testable requirements. Manual reading order, meaning and usability review remain necessary. Keep the plain text alternative.
+
+| Sample | Checks passed |
+| --- | ---: |
+| Single store | 6,499 |
+| Two stores over 15 years | 19,096 |
+| Personal share and sale after one year | 5,720 |
+| Five-year comparison downloaded in Chrome | 12,714 |
+
+Run `node scripts/check/tools-pdf-ua.mjs` with veraPDF on PATH, or set `VERAPDF_JAR` to the CLI JAR and `JAVA` to the Java executable. Append a path to a downloaded PDF to include it. The script generates temporary samples and validates locally.
+
+## Virtual screen reader
+
+Guidepup Virtual Screen Reader 0.38.0 ran in local Chrome. It exposed the Turner address, license and map action, plus a singular result count. A separate DOM comparison found list text corresponding to all 246 initial map marker labels. The reader exposed the same-day purchase result, Ohio visiting-patient guidance, principal credential instructions and the rent difference. The calculator exposed invalid rent with the range error, incomplete municipal costs and the annual table caption and column headers. Virtual navigation does not test real speech timing or how a PDF viewer presents the document.
 
 ## Manual checks still open
 

@@ -217,8 +217,8 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 115);
-  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 55);
+  assert.equal(entries.length, 119);
+  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 57);
   for (const [id, site] of entries) {
     assert.equal(
       towns[site.town].au.filter(([key]) => key === id).length,
@@ -440,6 +440,22 @@ test('PDF supports both full projections and negative cash', async () => {
   const role = (element) => read(element, 'S').toString();
   assert.equal(read(read(doc.catalog, 'MarkInfo'), 'Marked').asBoolean(), true);
   assert.equal(read(doc.catalog, 'Lang').decodeText(), 'en-US');
+  const metadata = read(doc.catalog, 'Metadata');
+  assert.match(metadata.getContentsString(), /<pdfuaid:part>1<\/pdfuaid:part>/);
+  assert.match(
+    metadata.getContentsString(),
+    /Maine Dispensary Guide financial projection/,
+  );
+  const fonts = read(read(doc.getPage(0).node, 'Resources'), 'Font');
+  assert.ok(fonts.keys().length >= 2);
+  for (const key of fonts.keys()) {
+    const font = fonts.lookup(key);
+    const [cid] = array(read(font, 'DescendantFonts'));
+    assert.ok(
+      read(read(cid, 'FontDescriptor'), 'FontFile2').getContentsSize() > 0,
+    );
+    assert.ok(read(font, 'ToUnicode').getContentsSize() > 0);
+  }
   const root = read(doc.catalog, 'StructTreeRoot');
   const [document] = children(root);
   assert.equal(role(document), '/Document');

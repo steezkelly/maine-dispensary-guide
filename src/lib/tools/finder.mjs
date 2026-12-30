@@ -197,15 +197,13 @@ function render() {
     groups.get(row.pin).push(row);
   }
   el('reset-pin').hidden = !pin;
-  const resultCount =
-    rows.length +
-    ' records · ' +
-    rows.filter((r) => r.site).length +
-    ' storefronts · ' +
-    [...groups.values()].filter(([r]) => r.point).length +
-    ' markers · ' +
-    rows.filter((r) => !r.point).length +
-    ' list only';
+  const quantity = (n, noun) => n + ' ' + noun + (n === 1 ? '' : 's');
+  const resultCount = [
+    quantity(rows.length, 'record'),
+    quantity(rows.filter((r) => r.site).length, 'storefront'),
+    quantity([...groups.values()].filter(([r]) => r.point).length, 'marker'),
+    rows.filter((r) => !r.point).length + ' list only',
+  ].join(' · ');
   if (el('matches').textContent !== resultCount)
     el('matches').textContent = resultCount;
   const out = el('results');
