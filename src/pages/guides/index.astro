@@ -1,4 +1,5 @@
 ---
+import clusterRegions from '../../data/cluster-regions.json';
 import Layout from '../../layouts/Layout.astro';
 
 const pageIntro = "The authoritative guide to opening and operating a cannabis dispensary in Maine. Official licensing, compliance, and business resources from the <a href=\"https://www1.maine.gov/dafs/ocp/\" target=\"_blank\" rel=\"noopener noreferrer\">Maine Office of Cannabis Policy</a>.";
@@ -41,109 +42,116 @@ const legalFinancialGuides = [
   { title: "License Denial & Appeal", description: "What to do if your Maine cannabis license application is denied.", href: "/guides/maine-cannabis-license-denied" }
 ];
 
+const directory = new Map(clusterRegions.clusters.flatMap(region => region.guides).map(guide => [guide.href, guide]));
+function townGuide(href: string, title: string) {
+  const guide = directory.get(href);
+  if (!guide) throw new Error(`Missing guide in cluster registry: ${href}`);
+  return { href, title, description: guide.summary };
+}
+
 const cityGuides = [
-  { title: "Portland Dispensary Guide", description: "How to open and operate a dispensary in Portland, Maine.", href: "/guides/portland-dispensary-guide" },
-  { title: "Augusta Dispensary Guide", description: "Opening a dispensary in Maine's capital city.", href: "/guides/augusta-dispensary-guide" },
-  { title: "Bangor Dispensary Guide", description: "Zoning and licensing in Bangor, Maine.", href: "/guides/bangor-dispensary-guide" },
-  { title: "Lewiston Dispensary Guide", description: "Local rules and opportunities in Lewiston, Maine.", href: "/guides/lewiston-dispensary-guide" },
-  { title: "South Portland Guide", description: "A guide for the South Portland cannabis market.", href: "/guides/south-portland-dispensary-guide" },
-  { title: "Scarborough Dispensary Guide", description: "Portland-adjacent market overview for Scarborough, Maine.", href: "/guides/scarborough-dispensary-guide" },
-  { title: "Westbrook Dispensary Guide", description: "Suburban Portland cannabis market guide for Westbrook.", href: "/guides/westbrook-dispensary-guide" },
-  { title: "Sanford Dispensary Guide", description: "York County's largest city — early entrant opportunity in southern Maine.", href: "/guides/sanford-dispensary-guide" },
-  { title: "Waterville Dispensary Guide", description: "Central Maine dispensary guide for Waterville and Kennebec County.", href: "/guides/waterville-dispensary-guide" },
-  { title: "Auburn Dispensary Guide", description: "Requirements for Auburn, Maine dispensary businesses.", href: "/guides/auburn-dispensary-guide" },
-  { title: "Brunswick Dispensary Guide", description: "Midcoast Maine cannabis market guide for Brunswick and surrounding towns.", href: "/guides/brunswick-dispensary-guide" },
-  { title: "Kittery Dispensary Guide", description: "Border-town cannabis market guide for Kittery, Maine.", href: "/guides/kittery-dispensary-guide" },
-  { title: "Saco Dispensary Guide", description: "Southern Maine cannabis market opportunities in Saco.", href: "/guides/saco-dispensary-guide" },
-  { title: "Lisbon Dispensary Guide", description: "3 dispensaries including 2024-2025 Leafly List winner Lisbon Cannabis Co, River Driver Cannabis, and Clubhouse Cannabis.", href: "/guides/lisbon-dispensary-guide" },
-  { title: "Gardiner Dispensary Guide", description: "5+ dispensaries on the Kennebec River — The Bud Bar, Gardiner 4Twenty, MEDCo, Wellness Connection, Sinsemilla.", href: "/guides/gardiner-dispensary-guide" },
-  { title: "Fryeburg Dispensary Guide", description: "4+ dispensaries including recreational and medical. NH border tourism hub with Fryeburg Fair seasonal surge.", href: "/guides/fryeburg-dispensary-guide" },
-  { title: "Gray Dispensary Guide", description: "Portland-Auburn commuter corridor — 2 medical dispensaries (High Road, Token Cannabis Co.), adult-use opportunity.", href: "/guides/gray-dispensary-guide" },
-  { title: "Manchester Dispensary Guide", description: "3 storefronts on Western Avenue — ORIGINs, AAA Pharmaceutical Alternatives, Highbrow.", href: "/guides/manchester-dispensary-guide" },
-  { title: "Turner Dispensary Guide", description: "3 storefronts on Auburn Road — 45 North, Camp Cannabis, Cworx & Co.", href: "/guides/turner-dispensary-guide" },
-  { title: "Oxford Dispensary Guide", description: "3 storefronts on Main Street — TLC's The Hideaway, Alternative Essence, Coastal Roots.", href: "/guides/oxford-dispensary-guide" },
-  { title: "Hallowell Dispensary Guide", description: "5 storefronts on Water Street in historic downtown Hallowell, Kennebec County.", href: "/guides/hallowell-dispensary-guide" },
-  { title: "Fairfield Dispensary Guide", description: "3 storefronts on US-201 just south of Waterville, Somerset County.", href: "/guides/fairfield-dispensary-guide" },
-  { title: "Mechanic Falls Dispensary Guide", description: "2 storefronts on the Route 11 corridor north of Auburn, Androscoggin County.", href: "/guides/mechanic-falls-dispensary-guide" }
+  townGuide("/guides/portland-dispensary-guide", "Portland Dispensary Guide"),
+  townGuide("/guides/augusta-dispensary-guide", "Augusta Dispensary Guide"),
+  townGuide("/guides/bangor-dispensary-guide", "Bangor Dispensary Guide"),
+  townGuide("/guides/lewiston-dispensary-guide", "Lewiston Dispensary Guide"),
+  townGuide("/guides/south-portland-dispensary-guide", "South Portland Guide"),
+  townGuide("/guides/scarborough-dispensary-guide", "Scarborough Dispensary Guide"),
+  townGuide("/guides/westbrook-dispensary-guide", "Westbrook Dispensary Guide"),
+  townGuide("/guides/sanford-dispensary-guide", "Sanford Dispensary Guide"),
+  townGuide("/guides/waterville-dispensary-guide", "Waterville Dispensary Guide"),
+  townGuide("/guides/auburn-dispensary-guide", "Auburn Dispensary Guide"),
+  townGuide("/guides/brunswick-dispensary-guide", "Brunswick Dispensary Guide"),
+  townGuide("/guides/kittery-dispensary-guide", "Kittery Dispensary Guide"),
+  townGuide("/guides/saco-dispensary-guide", "Saco Dispensary Guide"),
+  townGuide("/guides/lisbon-dispensary-guide", "Lisbon Dispensary Guide"),
+  townGuide("/guides/gardiner-dispensary-guide", "Gardiner Dispensary Guide"),
+  townGuide("/guides/fryeburg-dispensary-guide", "Fryeburg Dispensary Guide"),
+  townGuide("/guides/gray-dispensary-guide", "Gray Dispensary Guide"),
+  townGuide("/guides/manchester-dispensary-guide", "Manchester Dispensary Guide"),
+  townGuide("/guides/turner-dispensary-guide", "Turner Dispensary Guide"),
+  townGuide("/guides/oxford-dispensary-guide", "Oxford Dispensary Guide"),
+  townGuide("/guides/hallowell-dispensary-guide", "Hallowell Dispensary Guide"),
+  townGuide("/guides/fairfield-dispensary-guide", "Fairfield Dispensary Guide"),
+  townGuide("/guides/mechanic-falls-dispensary-guide", "Mechanic Falls Dispensary Guide")
 ];
 
 const southernMaineGuides = [
-  { title: "York Dispensary Guide", description: "Cannabis dispensary guide for York, Maine.", href: "/guides/york-dispensary-guide" },
-  { title: "Wells Dispensary Guide", description: "Cannabis dispensary guide for Wells, Maine.", href: "/guides/wells-dispensary-guide" },
-  { title: "Ogunquit Dispensary Guide", description: "Not opted in — major tourist destination with no dispensaries. Nearest: Wells (5 min) and York (15 min).", href: "/guides/ogunquit-dispensary-guide" },
-  { title: "Kennebunk & Kennebunkport Dispensary Guide", description: "Not opted in — no dispensaries in town. Nearest options in Wells (5 min) and Biddeford (20 min).", href: "/guides/kennebunk-dispensary-guide" },
-  { title: "Biddeford Dispensary Guide", description: "Operating a cannabis business in Biddeford, Maine.", href: "/guides/biddeford-dispensary-guide" },
-  { title: "Old Orchard Beach Dispensary Guide", description: "Seasonal tourist market cannabis guide for Old Orchard Beach.", href: "/guides/old-orchard-beach-dispensary-guide" },
-  { title: "Eliot Dispensary Guide", description: "5 storefronts on the New Hampshire border — East Coast Cannabis, Cannabis Cured, OG Cannabis, JAR, AURAZ.", href: "/guides/eliot-dispensary-guide" },
-  { title: "Lebanon Dispensary Guide", description: "5 storefronts on the Carl Broggi Highway corridor — East Coast Cannabis, North Country, Pot of Gold, Dr. Melos, Rugged Roots.", href: "/guides/lebanon-dispensary-guide" }
+  townGuide("/guides/york-dispensary-guide", "York Dispensary Guide"),
+  townGuide("/guides/wells-dispensary-guide", "Wells Dispensary Guide"),
+  townGuide("/guides/ogunquit-dispensary-guide", "Ogunquit Dispensary Guide"),
+  townGuide("/guides/kennebunk-dispensary-guide", "Kennebunk & Kennebunkport Dispensary Guide"),
+  townGuide("/guides/biddeford-dispensary-guide", "Biddeford Dispensary Guide"),
+  townGuide("/guides/old-orchard-beach-dispensary-guide", "Old Orchard Beach Dispensary Guide"),
+  townGuide("/guides/eliot-dispensary-guide", "Eliot Dispensary Guide"),
+  townGuide("/guides/lebanon-dispensary-guide", "Lebanon Dispensary Guide")
 ];
 
 const sebagoLakesGuides = [
-  { title: "Sebago Lakes Region Dispensary Guide", description: "Complete cannabis market guide for Maine's Sebago Lakes Region — Bridgton, Casco, Raymond, Standish, Windham, and surrounding towns.", href: "/guides/sebago-lakes-region-dispensary-guide" },
-  { title: "Windham Dispensary Guide", description: "The Green Mile on Route 302 — Lakes Region's largest cannabis corridor with 4-5 dispensaries.", href: "/guides/windham-dispensary-guide" },
-  { title: "Bridgton Dispensary Guide", description: "Lakes Region gateway on Portland Road — 3-4 dispensaries serving a 20,000+ regional market.", href: "/guides/bridgton-dispensary-guide" },
-  { title: "Casco Dispensary Guide", description: "Sebago Lake retail corridor on Route 302 — Blue Lobster Cannabis and Landrace Cannabis Co.", href: "/guides/casco-dispensary-guide" },
-  { title: "Raymond Dispensary Guide", description: "Low-competition Lakes Region market — Eclipse Cannabis Company on Roosevelt Trail.", href: "/guides/raymond-dispensary-guide" },
-  { title: "Standish Dispensary Guide", description: "Growing town between Portland and Sebago Lake — only 1 dispensary, first-mover opportunity.", href: "/guides/standish-dispensary-guide" },
-  { title: "Sebago Dispensary Guide", description: "Lakes Region town with no dedicated dispensary — nearest options and delivery services.", href: "/guides/sebago-dispensary-guide" },
-  { title: "Naples Dispensary Guide", description: "Sebago Lakes corridor — no dispensaries in Naples, nearest are Casco and Bridgton.", href: "/guides/naples-dispensary-guide" },
-  { title: "Brownfield Dispensary Guide", description: "Rural Oxford County with two delivery-based medical dispensaries serving western Maine.", href: "/guides/brownfield-dispensary-guide" }
+  townGuide("/guides/sebago-lakes-region-dispensary-guide", "Sebago Lakes Region Dispensary Guide"),
+  townGuide("/guides/windham-dispensary-guide", "Windham Dispensary Guide"),
+  townGuide("/guides/bridgton-dispensary-guide", "Bridgton Dispensary Guide"),
+  townGuide("/guides/casco-dispensary-guide", "Casco Dispensary Guide"),
+  townGuide("/guides/raymond-dispensary-guide", "Raymond Dispensary Guide"),
+  townGuide("/guides/standish-dispensary-guide", "Standish Dispensary Guide"),
+  townGuide("/guides/sebago-dispensary-guide", "Sebago Dispensary Guide"),
+  townGuide("/guides/naples-dispensary-guide", "Naples Dispensary Guide"),
+  townGuide("/guides/brownfield-dispensary-guide", "Brownfield Dispensary Guide")
 ];
 
 const ruralOxfordGuides = [
-  { title: "Limerick Dispensary Guide", description: "Founding Farmers at 16 Main St — only dispensary between Bridgton and Portland for the rural York County corridor.", href: "/guides/limerick-dispensary-guide" },
-  { title: "Buxton Dispensary Guide", description: "Hidden Greens medical dispensary at 370 Narragansett Trail — serves rural York County corridor.", href: "/guides/buxton-dispensary-guide" },
-  { title: "Limington Dispensary Guide", description: "No dispensaries in Limington — nearest are Limerick (6 mi, medical) and Bridgton (20 mi, recreational).", href: "/guides/limington-dispensary-guide" },
-  { title: "Cornish Dispensary Guide", description: "No dispensaries in Cornish — nearest medical in Limerick (~14 mi), recreational in Bridgton (~20 mi).", href: "/guides/cornish-dispensary-guide" },
-  { title: "Porter Dispensary Guide", description: "No dispensaries in Porter — between Bridgton and Fryeburg, both ~14 mi.", href: "/guides/porter-dispensary-guide" },
-  { title: "Hiram Dispensary Guide", description: "No dispensaries in Hiram — nearest are Limerick and Bridgton, both ~12 mi.", href: "/guides/hiram-dispensary-guide" },
-  { title: "Baldwin Dispensary Guide", description: "Opted out via Local Law No. 1 of 2021 — nearest are Limerick (medical) and Bridgton (recreational).", href: "/guides/baldwin-dispensary-guide" },
-  { title: "Parsonsfield Dispensary Guide", description: "Includes Kezar Falls — no dispensaries in town. Nearest are Limerick, Bridgton, and Fryeburg.", href: "/guides/parsonsfield-dispensary-guide" },
-  { title: "Poland Dispensary Guide", description: "5 storefronts on Route 26 between Lewiston-Auburn and the lakes region, Androscoggin County.", href: "/guides/poland-dispensary-guide" },
-  { title: "Newry Dispensary Guide", description: "Sunday River ski market — 2 storefronts: The Healing Community Medco and JAR Cannabis Co.", href: "/guides/newry-dispensary-guide" },
-  { title: "Carrabassett Valley Dispensary Guide", description: "Sugarloaf ski market — 2 storefronts: Cannabis Cured and JAR Cannabis Co.", href: "/guides/carrabassett-valley-dispensary-guide" },
-  { title: "Peru Dispensary Guide", description: "1 storefront on North Main Street in the western Maine foothills, Oxford County — Garden Lites.", href: "/guides/peru-dispensary-guide" },
-  { title: "West Paris Dispensary Guide", description: "1 general-store format storefront on Bethel Rd, Oxford County — West Paris Mercantile.", href: "/guides/west-paris-dispensary-guide" },
-  { title: "Stratton Dispensary Guide", description: "1 storefront on Main Street in the Sugarloaf / Bigelow Range gateway, Franklin County — Northland Botanicals (Cannabis Cured).", href: "/guides/stratton-dispensary-guide" },
-  { title: "Guilford Dispensary Guide", description: "1 storefront on Hudson Ave in the Piscataquis River valley — Greenlife Guilford.", href: "/guides/guilford-dispensary-guide" },
-  { title: "Greenville Dispensary Guide", description: "1 storefront on Rockwood Rd at the Moosehead Lake gateway, Piscataquis County — Nova Farms Maine.", href: "/guides/greenville-dispensary-guide" },
-  { title: "Medway Dispensary Guide", description: "1 storefront on Medway Rd along the I-95 Katahdin gateway, Penobscot County — Budz Emporium.", href: "/guides/medway-dispensary-guide" }
+  townGuide("/guides/limerick-dispensary-guide", "Limerick Dispensary Guide"),
+  townGuide("/guides/buxton-dispensary-guide", "Buxton Dispensary Guide"),
+  townGuide("/guides/limington-dispensary-guide", "Limington Dispensary Guide"),
+  townGuide("/guides/cornish-dispensary-guide", "Cornish Dispensary Guide"),
+  townGuide("/guides/porter-dispensary-guide", "Porter Dispensary Guide"),
+  townGuide("/guides/hiram-dispensary-guide", "Hiram Dispensary Guide"),
+  townGuide("/guides/baldwin-dispensary-guide", "Baldwin Dispensary Guide"),
+  townGuide("/guides/parsonsfield-dispensary-guide", "Parsonsfield Dispensary Guide"),
+  townGuide("/guides/poland-dispensary-guide", "Poland Dispensary Guide"),
+  townGuide("/guides/newry-dispensary-guide", "Newry Dispensary Guide"),
+  townGuide("/guides/carrabassett-valley-dispensary-guide", "Carrabassett Valley Dispensary Guide"),
+  townGuide("/guides/peru-dispensary-guide", "Peru Dispensary Guide"),
+  townGuide("/guides/west-paris-dispensary-guide", "West Paris Dispensary Guide"),
+  townGuide("/guides/stratton-dispensary-guide", "Stratton Dispensary Guide"),
+  townGuide("/guides/guilford-dispensary-guide", "Guilford Dispensary Guide"),
+  townGuide("/guides/greenville-dispensary-guide", "Greenville Dispensary Guide"),
+  townGuide("/guides/medway-dispensary-guide", "Medway Dispensary Guide")
 ];
 
 const midcoastGuides = [
-  { title: "Freeport Dispensary Guide", description: "Freeport opted out of recreational — Be Well My Friend LLC is medical-only. Nearest rec: Westbrook and Portland.", href: "/guides/freeport-dispensary-guide" },
-  { title: "Camden Dispensary Guide", description: "No dispensaries in Camden — nearest options in Northport (Bayside Bud Shack) and Rockland.", href: "/guides/camden-dispensary-guide" },
-  { title: "Belfast Dispensary Guide", description: "Stones Throw Cannabis Co. medical dispensary at 138 Main St, plus Bayside Bud Shack nearby in Northport.", href: "/guides/belfast-dispensary-guide" },
-  { title: "Boothbay Dispensary Guide", description: "HIGHLY Cannaco recreational dispensary with live grow room viewing in coastal Lincoln County.", href: "/guides/boothbay-dispensary-guide" },
-  { title: "Damariscotta Dispensary Guide", description: "3 dispensaries on the Midcoast — Cannabis Cured (rec), Above & Beyond Cannabis (med), Greenport Cannabis in Lincoln County.", href: "/guides/damariscotta-dispensary-guide" },
-  { title: "Rockland Dispensary Guide", description: "3 dispensaries on Main Street — Highbrow (rec), Scrimshaw Cannabis (med), Botany (rec+med) in Knox County.", href: "/guides/rockland-dispensary-guide" },
-  { title: "Warren Dispensary Guide", description: "1 mid-coast storefront on Atlantic Highway — Harbor Harvest.", href: "/guides/warren-dispensary-guide" },
-  { title: "Freedom Dispensary Guide", description: "Waldo County — nearly a dispensary desert. Bayside Bud Shack in Northport (~17 mi) is the only option.", href: "/guides/freedom-dispensary-guide" },
-  { title: "Northport Dispensary Guide", description: "6 storefronts on US-1 along Penobscot Bay, Waldo County — Bayside Bud Shack hub.", href: "/guides/northport-dispensary-guide" },
-  { title: "Thomaston Dispensary Guide", description: "6 storefronts on the Route 1 mid-coast corridor, Knox County.", href: "/guides/thomaston-dispensary-guide" },
-  { title: "Woolwich Dispensary Guide", description: "5 storefronts on US-1 across the Kennebec from Bath, Sagadahoc County.", href: "/guides/woolwich-dispensary-guide" },
-  { title: "Wiscasset Dispensary Guide", description: "4 storefronts on US-1 mid-coast tourist corridor, Lincoln County.", href: "/guides/wiscasset-dispensary-guide" }
+  townGuide("/guides/freeport-dispensary-guide", "Freeport Dispensary Guide"),
+  townGuide("/guides/camden-dispensary-guide", "Camden Dispensary Guide"),
+  townGuide("/guides/belfast-dispensary-guide", "Belfast Dispensary Guide"),
+  townGuide("/guides/boothbay-dispensary-guide", "Boothbay Dispensary Guide"),
+  townGuide("/guides/damariscotta-dispensary-guide", "Damariscotta Dispensary Guide"),
+  townGuide("/guides/rockland-dispensary-guide", "Rockland Dispensary Guide"),
+  townGuide("/guides/warren-dispensary-guide", "Warren Dispensary Guide"),
+  townGuide("/guides/freedom-dispensary-guide", "Freedom Dispensary Guide"),
+  townGuide("/guides/northport-dispensary-guide", "Northport Dispensary Guide"),
+  townGuide("/guides/thomaston-dispensary-guide", "Thomaston Dispensary Guide"),
+  townGuide("/guides/woolwich-dispensary-guide", "Woolwich Dispensary Guide"),
+  townGuide("/guides/wiscasset-dispensary-guide", "Wiscasset Dispensary Guide")
 ];
 
 const centralMaineGuides = [
-  { title: "Farmington Dispensary Guide", description: "Blue Sky Maine medical + rec stores — vertically integrated with C1D1 extraction lab and MOFGA certified organic flower.", href: "/guides/farmington-dispensary-guide" },
-  { title: "Bethel Dispensary Guide", description: "4 dispensaries near Sunday River Resort — Cannabis Cured, The Stoned Moose, New Mill Cannabis, Brilliant Buds.", href: "/guides/bethel-dispensary-guide" },
-  { title: "Western Maine Lakes Dispensary Guide", description: "Cannabis dispensary guide for Western Maine Lakes, Maine.", href: "/guides/western-maine-lakes-dispensary-guide" },
-  { title: "Bucksport Dispensary Guide", description: "4 storefronts on US-1 at the Penobscot River, Hancock County — Ellsworth-adjacent.", href: "/guides/bucksport-dispensary-guide" },
-  { title: "Southwest Harbor Dispensary Guide", description: "4 storefronts on the western side of Mount Desert Island, Hancock County — Acadia gateway.", href: "/guides/southwest-harbor-dispensary-guide" }
+  townGuide("/guides/farmington-dispensary-guide", "Farmington Dispensary Guide"),
+  townGuide("/guides/bethel-dispensary-guide", "Bethel Dispensary Guide"),
+  townGuide("/guides/western-maine-lakes-dispensary-guide", "Western Maine Lakes Dispensary Guide"),
+  townGuide("/guides/bucksport-dispensary-guide", "Bucksport Dispensary Guide"),
+  townGuide("/guides/southwest-harbor-dispensary-guide", "Southwest Harbor Dispensary Guide")
 ];
 
 const faqItems = [
   { q: "How much does it cost to open a dispensary in Maine?", a: "Most Maine dispensaries require $400,000 to $1 million in startup capital, covering licensing fees ($1,000 state plus up to $5,000 local), real estate, buildout ($150K–$400K), and initial inventory ($50K–$100K). Our Startup Costs guide covers the full breakdown." },
   { q: "What licenses do I need to open a cannabis dispensary in Maine?", a: "You need a license from the Maine Office of Cannabis Policy (OCP), plus municipal approval from your town. License types include Storefront Retail, Delivery Service, and Integrated Facility (cultivation plus retail). Each has different fees and requirements." },
   { q: "How long does it take to get approved?", a: "The OCP review process typically takes 60 to 120 days once your application is complete. Municipal approval is a separate step that must happen first — check our Opt-In Tracker to see which towns allow dispensaries." },
-  { q: "Can I open a dispensary in Portland, Maine?", a: "Yes, Portland allows cannabis dispensaries but the market is increasingly competitive with 15+ operators already active. Consider our City Guides for underserved markets where you may have better ROI with less competition." }
+  { q: "Can I open a dispensary in Portland, Maine?", a: "Check the city’s current zoning and licensing rules for the proposed address. The Portland guide explains how to distinguish municipal permission from state license records." }
 ];
 ---
 
 <Layout
-  title="Maine Dispensary Guides — 150+ Expert Resources for Cannabis Operators"
-  description="Complete guides for opening and operating a cannabis dispensary in Maine. Licensing, regulations, startup costs, taxation, and local market opportunities across 100+ cities and towns."
+  title="Maine Dispensary Guides for Operators and Local Communities"
+  description="Complete guides for opening and operating a cannabis dispensary in Maine. Licensing, regulations, startup costs, taxation, and local records by town."
   heroImage="https://images.unsplash.com/photo-1500916434205-0c77489c6cf7?auto=format&fit=crop&q=80&w=1200&h=400"
 >
 <style>
@@ -232,7 +240,6 @@ const faqItems = [
 
 <section class="category-section">
   <h2>Southern Maine — York, Wells, Ogunquit, Kennebunk</h2>
-  <p style="margin-bottom:1.5rem;color:var(--color-text-light);">York County coast and inland — tourist destinations, several towns not yet opted in.</p>
   <div class="guides-grid">
     {southernMaineGuides.map((guide) => (
       <a href={guide.href} class="guide-card">
@@ -245,7 +252,6 @@ const faqItems = [
 
 <section class="category-section">
   <h2>Sebago Lakes Region — Windham, Bridgton, Casco, Raymond</h2>
-  <p style="margin-bottom:1.5rem;color:var(--color-text-light);">Portland-to-Lakes Region corridor on Route 302 — highest dispensary density outside Portland.</p>
   <div class="guides-grid">
     {sebagoLakesGuides.map((guide) => (
       <a href={guide.href} class="guide-card">
@@ -258,7 +264,6 @@ const faqItems = [
 
 <section class="category-section">
   <h2>Rural Oxford County — Limerick, Porter, Hiram, Cornish</h2>
-  <p style="margin-bottom:1.5rem;color:var(--color-text-light);">Under-served corridor between Portland and the Lakes Region — several towns with no dispensaries.</p>
   <div class="guides-grid">
     {ruralOxfordGuides.map((guide) => (
       <a href={guide.href} class="guide-card">
@@ -271,7 +276,6 @@ const faqItems = [
 
 <section class="category-section">
   <h2>Midcoast — Freeport, Camden, Belfast, Rockland</h2>
-  <p style="margin-bottom:1.5rem;color:var(--color-text-light);">Lincoln and Knox Counties — mix of opted-in and opted-out towns, lower competition than Portland.</p>
   <div class="guides-grid">
     {midcoastGuides.map((guide) => (
       <a href={guide.href} class="guide-card">
@@ -284,7 +288,7 @@ const faqItems = [
 
 <section class="category-section">
   <h2>Central & Western Maine — Farmington, Bethel</h2>
-  <p style="margin-bottom:1.5rem;color:var(--color-text-light);">Franklin and Oxford County highlands — rural markets with fewer operators and unique local dynamics.</p>
+  <p style="margin-bottom:1.5rem;color:var(--color-text-light);">Compare local rules and public records in Franklin and Oxford counties.</p>
   <div class="guides-grid">
     {centralMaineGuides.map((guide) => (
       <a href={guide.href} class="guide-card">
