@@ -2,10 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import CiteThis from '../components/CiteThis.astro';
 import Faq from '../components/Faq.astro';
-const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", publishDate: "2026-01-15", modifiedDate: "2026-12-28", section: "Finance" };
+const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", publishDate: "2026-01-15", modifiedDate: "2026-12-30", section: "Finance" };
 ---
 <Layout
-  title="Maine dispensary ROI calculator: test your break-even assumptions"
+  title="Maine Dispensary ROI Calculator — Break-Even and Payback"
   description="An illustrative monthly surplus and simple payback model with explicit inventory-cost and allowance assumptions, not a profitability prediction or tax calculation."
   heroImage="/images/heroes/roi-calculator.jpg"
   article={article}
@@ -144,14 +144,12 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
   .result-value.small { font-size: 1.75rem; }
   .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 
-  .gauge-container { width: 100%; height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; margin-bottom: 1rem; }
-  .gauge-bar { height: 100%; width: 50%; background: var(--color-accent); border-radius: 3px; transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .gauge-markers { display: flex; justify-content: space-between; font-size: 0.6rem; text-transform: uppercase; font-weight: 800; opacity: 0.7; }
+  input[aria-invalid="true"] { outline: 2px solid var(--color-error); }
+  .result-value { overflow-wrap: anywhere; }
 
   .optimization-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--color-accent); }
   .optimization-box h4 { margin-top: 0; color: var(--color-text); margin-bottom: 0.5rem; font-size: 0.95rem; }
   .optimization-box p { margin-bottom: 0; font-size: 0.85rem; line-height: 1.5; }
-  .hidden { display: none; }
 
   .how-it-works-compact { background: var(--color-background); padding: 2rem; border-radius: 1.5rem; }
   .how-it-works-compact h3 { margin-top: 0; margin-bottom: 1.25rem; font-size: 1rem; color: var(--color-text-light); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -178,9 +176,9 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
 </style>
 
 <section class="guide-header">
-  <h1>Maine dispensary ROI calculator: test your break-even assumptions</h1>
+  <h1>Maine Dispensary ROI Calculator — Break-Even and Simple Payback</h1>
   <p class="lead">Use your own monthly sales, expenses and investment assumptions. The tool estimates how long the modeled surplus would take to equal your initial investment if the same month repeated. It is not a profitability prediction, investment return or tax calculation.</p>
-  <p>Published January 15, 2026 · Updated December 28, 2026</p>
+  <p>Published January 15, 2026 · Updated December 30, 2026</p>
   <p>Historical reviewer credit: Margaret Finch and Calvin Waters, July 9, 2026. This refers to the former edition, not approval of this revision.</p>
   <p><a href="#calculator">Jump to the calculator</a> · <a href="#methodology">Read the assumptions</a></p>
 </section>
@@ -216,8 +214,8 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
 </section>
 <section class="calculator-section" id="calculator">
     <h2>Run Your Own Numbers</h2>
-    <p class="calculator-intro">Use estimated monthly transactions and the average sale excluding sales tax. The result is an illustrative monthly scenario, not a tax calculation or promise of profitability.</p>
-    
+    <p class="calculator-intro">Monthly break-even means sales cover modeled costs. Simple payback measures how many months of surplus it would take to recover your investment. Enter the average sale before sales tax.</p>
+    <p id="roi-error" role="status"></p>
     <div class="calc-container">
       <div class="calc-inputs">
         <div class="input-section">
@@ -226,7 +224,7 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
             <label for="capital">Initial invested capital:</label>
             <div class="currency-input">
               <span>$</span>
-              <input type="number" id="capital" value="400000" step="50000" />
+              <input type="number" id="capital" value="400000" min="0" step="0.01" required aria-describedby="roi-error" data-label="initial investment" />
             </div>
             <p class="input-hint">Enter your own investment estimate. Confirm costs using written quotes.</p>
           </div>
@@ -243,7 +241,7 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
             <label for="avg-sale">Average sale excluding sales tax:</label>
             <div class="currency-input small">
               <span>$</span>
-              <input type="number" id="avg-sale" value="65" step="5" />
+              <input type="number" id="avg-sale" value="65" min="0" step="0.01" required aria-describedby="roi-error" data-label="average sale" />
             </div>
             <p class="input-hint">Enter an estimate for your scenario; the default is not a benchmark.</p>
           </div>
@@ -255,7 +253,7 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
             <label for="expenses">Monthly Bills (Rent, Payroll, Power, Insurance):</label>
             <div class="currency-input small">
               <span>$</span>
-              <input type="number" id="expenses" value="15000" step="1000" />
+              <input type="number" id="expenses" value="15000" min="0" step="0.01" required aria-describedby="roi-error" data-label="monthly expenses" />
             </div>
             <p class="input-hint">Total monthly operating expenses excluding COGS.</p>
           </div>
@@ -264,19 +262,9 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
 
       <div class="calc-results">
         <div class="result-card primary" id="profit-card">
-          <span class="result-label">Modeled monthly surplus</span>
+          <span class="result-label">Modeled monthly result</span>
           <span class="result-value" id="monthly-profit">Calculating...</span>
-          
-          <div class="gauge-container">
-            <div id="gauge-bar" class="gauge-bar"></div>
-            <div class="gauge-markers">
-              <span>Loss</span>
-              <span>Zero</span>
-              <span>Surplus</span>
-            </div>
-          </div>
-
-          <p id="profit-status">After illustrative inventory cost, allowance and operating expenses.</p>
+          <p id="profit-status" role="status"></p>
         </div>
 
         <div class="result-grid">
@@ -290,7 +278,7 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
           </div>
         </div>
 
-        <div id="optimization-advice" class="optimization-box hidden">
+        <div id="optimization-advice" class="optimization-box" hidden>
           <h4>Scenario interpretation</h4>
           <p id="advice-text"></p>
         </div>
@@ -319,73 +307,68 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
 <aside aria-label="roi-calculator-post-results"><p>Use the <a href="/blog/maine-dispensary-roi-what-to-expect-2026">free break-even reference</a> to interpret your scenario.</p></aside>
 <script is:inline>
     function calculate() {
-      const capital = parseFloat(document.getElementById('capital').value) || 0;
-      const customers = parseInt(document.getElementById('customers').value);
-      const avgSale = parseFloat(document.getElementById('avg-sale').value) || 0;
-      const opex = parseFloat(document.getElementById('expenses').value) || 0;
-      
-      const customerCountDisplay = document.getElementById('customer-count');
-      if (customerCountDisplay) customerCountDisplay.innerText = customers;
+      const byId = id => document.getElementById(id);
+      const fields = ['capital', 'avg-sale', 'expenses'].map(byId);
+      const invalid = fields.filter(field => {
+        const value = field.valueAsNumber;
+        const valid = value >= 0 && Number.isSafeInteger(Math.round(value * 100)) && !field.validity.stepMismatch;
+        field.setAttribute('aria-invalid', String(!valid));
+        return !valid;
+      });
+      const customers = byId('customers').valueAsNumber;
+      byId('customer-count').textContent = customers;
+      byId('roi-error').textContent = invalid.length
+        ? 'Enter a nonnegative dollar amount with up to two decimal places for ' + invalid.map(field => field.dataset.label).join(', ') + '.'
+        : '';
+      byId('optimization-advice').hidden = invalid.length > 0;
+      if (invalid.length) {
+        for (const id of ['monthly-profit', 'annual-revenue', 'breakeven']) byId(id).textContent = '—';
+        byId('profit-status').textContent = '';
+        byId('advice-text').textContent = '';
+        return;
+      }
+
+      const [capital, avgSale, opex] = fields.map(field => field.valueAsNumber);
 
       const monthlyGrossRev = customers * avgSale;
       const annualRev = monthlyGrossRev * 12;
       const cogs = monthlyGrossRev * 0.55;
       const grossProfit = monthlyGrossRev - cogs;
       const illustrativeAllowance = grossProfit * 0.22;
-      const netMonthlyProfit = grossProfit - illustrativeAllowance - opex;
-      const monthsToBreakeven = netMonthlyProfit > 0 ? Math.ceil(capital / netMonthlyProfit) : -1;
+      const surplus = grossProfit - illustrativeAllowance - opex;
+      const netMonthlyProfit = Math.abs(surplus) < 1e-8 ? 0 : surplus;
+      const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      byId('monthly-profit').textContent = usd.format(netMonthlyProfit);
+      byId('annual-revenue').textContent = usd.format(annualRev);
+      byId('profit-status').textContent = netMonthlyProfit > 0 ? 'Monthly surplus'
+        : netMonthlyProfit < 0 ? 'Monthly shortfall' : 'Monthly break-even';
 
-      const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-      
-      const profitDisplay = document.getElementById('monthly-profit');
-      const revenueDisplay = document.getElementById('annual-revenue');
-      const breakevenEl = document.getElementById('breakeven');
-      const adviceBox = document.getElementById('optimization-advice');
-      const adviceText = document.getElementById('advice-text');
-      const profitCard = document.getElementById('profit-card');
-      const gaugeBar = document.getElementById('gauge-bar');
-
-      if (profitDisplay) profitDisplay.innerText = formatter.format(Math.abs(netMonthlyProfit) < 1e-8 ? 0 : netMonthlyProfit);
-      if (revenueDisplay) revenueDisplay.innerText = formatter.format(annualRev);
-      
-      if (adviceBox) adviceBox.classList.remove('hidden');
-
-      if (netMonthlyProfit <= 0) {
-        if (breakevenEl) breakevenEl.innerText = "No payback in this scenario";
-        if (profitCard) profitCard.style.background = "var(--color-error)";
-        if (gaugeBar) {
-          gaugeBar.style.width = "15%";
-          gaugeBar.style.background = "var(--color-error-light)";
-        }
-        if (adviceText) adviceText.innerHTML = "There is no positive modeled operating surplus at these inputs. This scenario does not recover the initial investment.";
-      } else {
-        if (profitCard) profitCard.style.background = "var(--color-primary)";
-        if (gaugeBar) {
-          gaugeBar.style.width = Math.min(100, 50 + (netMonthlyProfit / 1000)) + "%";
-          gaugeBar.style.background = "var(--color-accent)";
-        }
-        if (breakevenEl) breakevenEl.innerText = monthsToBreakeven > 60 ? "5+ Years" : monthsToBreakeven + " Months";
-        if (adviceText) adviceText.innerHTML = "This scenario has a positive modeled surplus. Simple payback assumes that same monthly result repeats; actual costs, cash flow and taxes may differ.";
+      let payback = 'No payback in this scenario';
+      let advice = 'The model needs a monthly surplus to recover your initial investment.';
+      if (capital === 0) {
+        payback = 'No investment to recover';
+        advice = 'Enter an initial investment to estimate simple payback.';
+      } else if (netMonthlyProfit > 0) {
+        const months = Math.ceil(capital / netMonthlyProfit);
+        payback = months > 60 ? '5+ Years' : months === 1 ? '1 Month' : months + ' Months';
+        advice = 'Simple payback assumes this monthly surplus repeats. Actual costs, cash flow and taxes may differ.';
       }
+      byId('breakeven').textContent = payback;
+      byId('advice-text').textContent = advice;
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const inputs = ['capital', 'customers', 'avg-sale', 'expenses'];
-      inputs.forEach(id => {
-        const el = document.getElementById(id);
-        if(el) el.addEventListener('input', calculate);
-      });
-      calculate();
-    });
+    for (const id of ['capital', 'customers', 'avg-sale', 'expenses']) {
+      document.getElementById(id).addEventListener('input', calculate);
+    }
     calculate();
   </script>
 <CiteThis
   slug="roi-calculator"
-  pageTitle="Maine dispensary ROI calculator: test your break-even assumptions"
+  pageTitle="Maine Dispensary ROI Calculator — Break-Even and Simple Payback"
   pageUrl="https://mainedispensaryguide.com/roi-calculator"
   authors={["Finch, M.", "Nash, E."]}
   publishDate="2026-07-09"
-  shortCitation="Maine Dispensary Guide, Maine dispensary ROI calculator: test your break-even assumptions, updated December 28, 2026. Illustrative monthly surplus and simple payback model; not actual tax or profitability data."
+  shortCitation="Maine Dispensary Guide, Maine Dispensary ROI Calculator — Break-Even and Simple Payback, updated December 30, 2026. Illustrative monthly surplus and simple payback model; not actual tax or profitability data."
   sections={[
     { label: "Maine data context", anchor: "national-overview" },
     { label: "Cross-state comparisons", anchor: "state-comparison" },

@@ -6,13 +6,13 @@ const article = {
   authorId: "margaret-finch",
   authorTitle: "Finance & Taxation Analyst",
   publishDate: "2026-07-07",
-  modifiedDate: "2026-12-10",
+  modifiedDate: "2026-12-30",
   section: "Finance & Taxation"
 };
 ---
 
 <Layout 
-  title="Maine Cannabis Tax + 280E Cost Calculator (2026)"
+  title="Maine Cannabis Tax Calculator — Retail Tax and §280E"
   description="Estimate Maine adult-use sales tax on a retail purchase and explore a simplified federal §280E example for a C corporation. Not a tax filing calculator."
   heroImage="/images/heroes/roi-calculator.jpg"
   article={article}
@@ -54,49 +54,71 @@ const article = {
   .disclaimer-box { background: var(--color-disclaimer-bg); border: 1px solid var(--color-disclaimer-border); padding: 1.25rem 1.5rem; border-radius: 0.5rem; margin: 2rem 0; font-size: 0.875rem; }
   .tax-notes, .article-header p, .disclaimer-box { max-width: 68ch; }
   .tax-notes p + p { margin-top: 0.85rem; }
-  .result-value { text-align: right; }
+  .result-value { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  input[aria-invalid="true"] { outline: 2px solid var(--color-error); }
   ul { padding-left: 1.5rem; }
   li { margin-bottom: 0.5rem; }
   @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
 </style>
 
 <div class="article-header">
-  <h1>Maine Cannabis Tax + 280E Cost Calculator</h1>
-  <p class="lead">Estimate Maine sales tax on an adult-use retail purchase. Then see how federal §280E can affect a simplified example for an adult-use retailer taxed as a C corporation.</p>
-  <p><small>Updated <time datetime="2026-12-10">December 10, 2026</time></small></p>
+  <h1>Maine Cannabis Tax Calculator</h1>
+  <p class="lead">Enter a pre-tax price for an <a href="#retail">adult-use receipt</a>. Retailers can also try the optional <a href="#operator">federal §280E example</a> for a C corporation.</p>
+  <p>For medical rates, cultivation excise and receipt examples, read the <a href="/guides/maine-cannabis-taxes-2026">Maine cannabis tax guide</a>.</p>
+  <p><small>Updated <time datetime={article.modifiedDate}>December 30, 2026</time></small></p>
 </div>
 
-<section id="model-scope" class="tax-notes">
-  <h2>What the calculator covers</h2>
-  <p><strong>Retail purchase:</strong> The tool applies Maine’s <a href="https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">14% adult-use sales tax</a>, in effect since January 1, 2026, to the pre-tax price, with <a href="https://legislature.maine.gov/statutes/36/title36sec1812.html">sales tax rounded to the nearest cent</a>. It excludes medical sales, which generally use 5.5%; prepared food containing medical cannabis is taxed at 8%. Maine’s <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">cultivation excise</a> applies to specified cultivation sales or transfers, not as a separate charge at checkout. It is not calculated here.</p>
-  <p><strong>Federal illustration:</strong> Under IRC §280E, the <a href="https://www.irs.gov/businesses/small-businesses-self-employed/cannabis-industry-frequently-asked-questions">IRS explains that the law</a> disallows otherwise allowable deductions or credits for covered Schedule I or II trafficking; properly determined cost of goods sold (COGS) reduces gross receipts. The example treats the entered wholesale cost as the only COGS and uses the <a href="https://www.irs.gov/instructions/i1120">21% federal corporate rate</a>. It does not model actual tax liability, losses carried between periods, a pass-through entity or a mixed medical and adult-use business.</p>
-  <p>The <a href="https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm">April 28, 2026 federal rule</a> moved qualifying medical marijuana into Schedule III, not adult-use marijuana. For medical activity, see <a href="https://home.treasury.gov/news/press-releases/sb0471">Treasury’s announcement about planned guidance</a> and get qualified tax advice for your filing situation.</p>
-</section>
-
-<section>
-  <h2>Try an adult-use retail example</h2>
+<section id="retail">
+  <h2>Adult-use sales tax and receipt</h2>
+  <p>Use the price before tax for an adult-use purchase. For the operator example, enter the price of one unit.</p>
   <div class="calc-grid">
     <div class="calc-container">
-      <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--color-text);">Inputs</h3>
-      
       <div class="calc-section">
         <h3>Retail Sale</h3>
         <div class="input-group">
           <label for="retailPrice">Retail price (pre-tax)</label>
           <div class="currency-input">
             <span>$</span>
-            <input type="number" id="retailPrice" value="100" min="0" step="0.01" />
+            <input type="number" id="retailPrice" required aria-describedby="receipt-error" value="100" min="0" step="0.01" />
           </div>
         </div>
+        <p id="receipt-error" role="status"></p>
       </div>
+    </div>
 
+    <div class="calc-container">
+      <h3>Estimated receipt</h3>
+
+      <div class="results">
+        <div class="result-row info">
+          <span class="result-label">Pre-tax price</span>
+          <span class="result-value"><span id="grossRevenue">$100.00</span></span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">+ Adult-use sales tax (14%, collected from consumer for MRS)</span>
+          <span class="result-value"><span id="salesTax">$14.00</span></span>
+        </div>
+        <div class="result-row primary">
+          <span class="result-label">Estimated total at checkout</span>
+          <span class="result-value"><span id="consumerTotal">$114.00</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="operator">
+  <h2>Optional retailer example under §280E</h2>
+  <p>Use the <a href="#retail">pre-tax price above</a> as the selling price per unit. The cost and volume inputs below affect only this illustration. <a href="#model-scope">See assumptions and sources</a>.</p>
+  <div class="calc-grid">
+    <div class="calc-container">
       <div class="calc-section">
         <h3>Operator Costs</h3>
         <div class="input-group">
           <label for="wholesaleCost">Wholesale cost per unit</label>
           <div class="currency-input">
             <span>$</span>
-            <input type="number" id="wholesaleCost" value="55" min="0" step="0.01" />
+            <input type="number" id="wholesaleCost" required aria-describedby="operator-error" value="55" min="0" step="0.01" />
           </div>
           <div class="desc">Illustrative input, not a Maine market average.</div>
         </div>
@@ -105,7 +127,7 @@ const article = {
           <label for="opexMonthly">Monthly operating expenses (rent, staff, insurance, etc.)</label>
           <div class="currency-input">
             <span>$</span>
-            <input type="number" id="opexMonthly" value="14500" min="0" step="100" />
+            <input type="number" id="opexMonthly" required aria-describedby="operator-error" value="14500" min="0" step="0.01" />
           </div>
           <div class="desc">Included in modeled profit, not subtracted from this federal example’s tax base.</div>
         </div>
@@ -115,32 +137,20 @@ const article = {
           <input type="range" id="monthlyVolume" min="100" max="3000" value="800" step="50" class="slider" />
           <div class="slider-value"><span id="volumeDisplay">800</span> units / month</div>
         </div>
+        <p id="operator-error" role="status"></p>
       </div>
     </div>
 
     <div class="calc-container">
-      <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--color-text);">Results</h3>
-      
+      <h3>Per-unit illustration</h3>
       <div class="results">
-        <div class="result-row info">
-          <span class="result-label">Per-Unit Gross Revenue (pre-tax)</span>
-          <span class="result-value"><span id="grossRevenue">$100.00</span></span>
-        </div>
         <div class="result-row">
-          <span class="result-label">+ Adult-use sales tax (14%, collected from consumer for MRS)</span>
-          <span class="result-value"><span id="salesTax">$14.00</span></span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">− Wholesale cost (COGS)</span>
+          <span class="result-label">Wholesale cost per unit (COGS)</span>
           <span class="result-value"><span id="wholesale">$55.00</span></span>
         </div>
         <div class="result-row primary">
           <span class="result-label">Modeled gross profit per unit</span>
           <span class="result-value"><span id="perUnitGP">$45.00</span></span>
-        </div>
-        <div class="result-row info" style="font-size: 0.85rem; opacity: 0.85;">
-          <span class="result-label">Consumer total (pre-tax price + 14% sales tax)</span>
-          <span class="result-value"><span id="consumerTotal">$114.00</span></span>
         </div>
       </div>
 
@@ -183,6 +193,13 @@ const article = {
   </div>
 </section>
 
+<section id="model-scope" class="tax-notes">
+  <h2>What the calculator covers</h2>
+  <p><strong>Retail purchase:</strong> The tool applies Maine’s <a href="https://www11.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">14% adult-use sales tax</a>, in effect since January 1, 2026, to the pre-tax price, with <a href="https://legislature.maine.gov/statutes/36/title36sec1812.html">sales tax rounded to the nearest cent</a>. It excludes medical sales, which generally use 5.5%; prepared food containing medical cannabis is taxed at 8%. Maine’s <a href="https://legislature.maine.gov/statutes/36/title36sec4923-2.html">cultivation excise</a> applies to specified cultivation sales or transfers, not as a separate charge at checkout. It is not calculated here.</p>
+  <p><strong>Federal illustration:</strong> Under IRC §280E, the <a href="https://www.irs.gov/businesses/small-businesses-self-employed/cannabis-industry-frequently-asked-questions">IRS explains that the law</a> disallows otherwise allowable deductions or credits for covered Schedule I or II trafficking; properly determined cost of goods sold (COGS) reduces gross receipts. The example treats the entered wholesale cost as the only COGS and uses the <a href="https://www.irs.gov/instructions/i1120">21% federal corporate rate</a>. It does not model actual tax liability, losses carried between periods, a pass-through entity or a mixed medical and adult-use business.</p>
+  <p>The <a href="https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm">April 28, 2026 federal rule</a> moved qualifying medical marijuana into Schedule III, not adult-use marijuana. For medical activity, see <a href="https://home.treasury.gov/news/press-releases/sb0471">Treasury’s announcement about planned guidance</a> and get qualified tax advice for your filing situation.</p>
+</section>
+
 </Layout>
 
 <script is:inline>
@@ -194,19 +211,43 @@ const article = {
   }
 
   function recalc() {
-    const nonnegative = (id) => {
-      const value = document.getElementById(id).valueAsNumber;
-      return Number.isFinite(value) ? Math.max(0, value) : 0;
-    };
-    const retail = nonnegative('retailPrice');
-    const wholesale = nonnegative('wholesaleCost');
-    const opex = nonnegative('opexMonthly');
-    const volume = nonnegative('monthlyVolume');
-    document.getElementById('volumeDisplay').textContent = volume.toLocaleString();
-
+  const byId = id => document.getElementById(id);
+  const amount = id => {
+    const field = byId(id);
+    const value = field.valueAsNumber;
+    const valid = value >= 0 && Number.isSafeInteger(Math.round(value * 100)) && !field.validity.stepMismatch;
+    field.setAttribute('aria-invalid', String(!valid));
+    return valid ? value : null;
+  };
+  const retail = amount('retailPrice');
+  const wholesale = amount('wholesaleCost');
+  const opex = amount('opexMonthly');
+  const volume = byId('monthlyVolume').valueAsNumber;
+  byId('volumeDisplay').textContent = volume.toLocaleString('en-US');
+  byId('receipt-error').textContent = retail === null
+    ? 'Enter a nonnegative pre-tax price with up to two decimal places.' : '';
+  if (retail === null) {
+    for (const id of ['grossRevenue', 'salesTax', 'consumerTotal']) byId(id).textContent = '—';
+  } else {
     // Round the illustrative single-sale sales tax to the nearest cent.
     const salesTax = Math.round(retail * 14 + Number.EPSILON) / 100;
-    const consumerTotal = retail + salesTax;
+    byId('grossRevenue').textContent = formatUSD(retail);
+    byId('salesTax').textContent = formatUSD(salesTax);
+    byId('consumerTotal').textContent = formatUSD(retail + salesTax);
+  }
+
+  const errors = [];
+  if (retail === null) errors.push('pre-tax price above');
+  if (wholesale === null) errors.push('wholesale cost');
+  if (opex === null) errors.push('monthly expenses');
+  byId('operator-error').textContent = errors.length
+    ? 'Enter nonnegative amounts with up to two decimal places for ' + errors.join(', ') + '.' : '';
+  if (errors.length) {
+    for (const id of ['wholesale', 'perUnitGP', 'monthlyGP', 'cogsTotal', 'opexTotal', 'taxableIncome', 'federalTax', 'effectiveRate', 'afterTax']) {
+      byId(id).textContent = '—';
+    }
+    return;
+  }
     const perUnitGP = retail - wholesale;
     const monthlyGP = perUnitGP * volume;
     const cogsTotal = wholesale * volume;
@@ -216,11 +257,8 @@ const article = {
     const effectiveRate = monthlyRevenue > 0 ? (federalTax / monthlyRevenue) * 100 : null;
     const afterTax = monthlyGP - opex - federalTax;
 
-    document.getElementById('grossRevenue').textContent = formatUSD(retail);
-    document.getElementById('salesTax').textContent = formatUSD(salesTax);
     document.getElementById('wholesale').textContent = formatUSD(wholesale);
     document.getElementById('perUnitGP').textContent = formatUSD(perUnitGP);
-    document.getElementById('consumerTotal').textContent = formatUSD(consumerTotal);
     document.getElementById('monthlyGP').textContent = formatUSD0(monthlyGP);
     document.getElementById('cogsTotal').textContent = formatUSD0(cogsTotal);
     document.getElementById('opexTotal').textContent = formatUSD0(opex);
