@@ -217,7 +217,7 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 125);
+  assert.equal(entries.length, 129);
   assert.equal(new Set(entries.map(([, v]) => v.town)).size, 57);
   for (const [id, site] of entries) {
     assert.equal(
@@ -498,6 +498,14 @@ test('PDF supports both full projections and negative cash', async () => {
       ),
     );
   });
+});
+test('changing to principal changes the live answer even when the IIC route is unchanged', () => {
+  const plan = { program: 'au', stage: 'new' };
+  const employee = work({ ...plan, role: 'handle' });
+  const principal = work({ ...plan, role: 'principal' });
+  assert.equal(employee.title, principal.title);
+  assert.match(principal.condition, /principal background check/);
+  assert.doesNotMatch(employee.condition, /principal background check/);
 });
 test('worker renewal, uncertainty, visiting and purchase branches', () => {
   const plan = { program: 'medical', role: 'assistant', stage: 'active' };

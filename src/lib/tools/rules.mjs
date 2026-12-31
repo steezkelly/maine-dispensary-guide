@@ -117,6 +117,9 @@ export function work({ program, role, access, stage, expiry }, today) {
     title,
     condition:
       condition +
+      (au && role === 'principal'
+        ? ' Review the principal background check in My checklist.'
+        : '') +
       (stage === 'active' && expiry
         ? ' Entered expiration ' + expiry + '.'
         : ''),

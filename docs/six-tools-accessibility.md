@@ -1,6 +1,6 @@
 # Accessibility checks for the six tools
 
-December 30, 2026 · Preview branch
+December 30–31, 2026 · Preview branch
 
 ## Local Chrome checks
 
@@ -42,7 +42,7 @@ Run `node scripts/check/tools-pdf-ua.mjs` with veraPDF on PATH, or set `VERAPDF_
 
 ## Virtual screen reader
 
-Guidepup Virtual Screen Reader 0.38.0 ran in local Chrome. It exposed the Turner address, license and map action, plus a singular result count. A separate DOM comparison found list text corresponding to all 252 initial map marker labels. The reader exposed the same-day purchase result, Ohio visiting-patient guidance, principal credential instructions and the rent difference. The calculator exposed invalid rent with the range error, incomplete municipal costs and the annual table caption and column headers. Virtual navigation does not test real speech timing or how a PDF viewer presents the document.
+Guidepup Virtual Screen Reader 0.38.0 ran in local Chrome. It exposed the Turner address, license and map action, plus a singular result count. A separate DOM comparison found list text corresponding to all 256 initial map marker labels. The reader exposed the same-day purchase result, Ohio visiting-patient guidance, principal credential instructions and the rent difference. The calculator exposed invalid rent with the range error, incomplete municipal costs and the annual table caption and column headers. Virtual navigation does not test real speech timing or how a PDF viewer presents the document.
 
 ## Native Windows checks
 
@@ -57,12 +57,29 @@ Used a temporary portable copy of NVDA 2026.3.1 with Chrome on the Windows lapto
 | Town comparison | Updated budget summary and rent difference |
 | ROI | Rent error repeated twice. The local-fee action exposed the incomplete-cost warning. |
 
-Guidance now inserts one complete answer into the live region and keeps reference links separate. A focused invalid budget field uses its associated description to convey its error. Guidepup exposed the revised results and invalid rent description. Native follow-up runs lost reliable foreground detection, so confirm the final announcement counts again. NVDA reached Chrome’s embedded PDF frame and toolbar. Document-body navigation remains unverified.
+Guidance now inserts one complete answer into the live region and keeps reference links separate. A focused invalid budget field uses its associated description to convey its error. Guidepup exposed the revised results and invalid rent description. The first follow-up runs lost foreground detection. The following retest supersedes those runs.
+
+### December 31 native retest
+
+Windows UI Automation successfully focused a keyboard-focusable descendant in the dedicated Chrome window. Activating only the window by title had returned success even when the window remained in the background. Match the browser process ID to the Windows foreground process before and after each action. Discard the trial on a mismatch.
+
+Portable NVDA 2026.3.1 ran with its silent synthesizer and the generated test data. We checked speech requests, not audio quality. The observer was limited to the isolated test browser and selected phrases.
+
+- The Turner lookup announced a single matching record and storefront once. With Chrome location permission set to denied in that profile, manual search found AMS1246 at 35 Bridge St.
+- Same-day purchase guidance, Ohio’s absence and the invalid rent error each generated one matching announcement. The comparison emitted one edited budget summary and one rent difference. The local fee action exposed the incomplete-cost warning.
+- Selecting principal initially changed the checklist without updating the spoken answer. The revised answer announced the IIC route and checklist cue together once.
+- Opened the downloaded comparison directly in Chrome’s PDF viewer. NVDA’s browse buffer contained the comparison, lease difference, annual totals, closing cash, assumptions and tax sources in that order. Native heading and table navigation produced speech requests for the town headings, annual totals and table. This check did not cover every cell or viewer.
+
+### Physical device coverage
+
+The Windows laptop had a keyboard, no touch digitizer and an iPhone available for Bluetooth media only. Browser-driven keyboard events and emulated touch are recorded separately from hardware input. No live location was requested from the test device.
 
 ## Manual checks still open
 
-- Repeat the native NVDA checks with Chrome and run VoiceOver with Safari. Confirm that result counts, fee warnings, invalid inputs and updated guidance are announced once, and that the list provides the information available on the map.
+- Run VoiceOver with Safari. Confirm that result counts, fee warnings, invalid inputs and updated guidance are announced once, and that the list provides the information available on the map.
 - With a physical keyboard, check forward and reverse navigation, visible focus around sticky content, and access to all columns in long projections. Check the entire tab sequence at high zoom.
-- On a phone, test touch targets, landscape orientation, the location permission prompt and the fallback after denial. Review the exported PDF with a screen reader.
+- On the phone, open the protected preview in Safari. Rotate both ways and check the finder’s filter, map reset and saved controls. Deny the location prompt and search for 35 Bridge St. Expect a Gardiner storefront. If testing permission approval, check that sorting works without putting coordinates in the URL.
+- With VoiceOver, change the purchase topic to earlier purchases, choose Ohio for visiting patients and switch duties to principal. Check that each revised result is heard once. Verify the principal checklist is reachable.
+- Compare rents, correct negative rent and navigate the last monthly ledger column. In the downloaded PDF, check both row and column labels for a closing cash figure, compare with the text export and return to the calculator.
 
 Record device, browser, assistive technology and any failed steps before release. Automated checks alone cannot establish WCAG conformance.
