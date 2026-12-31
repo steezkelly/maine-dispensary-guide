@@ -43,11 +43,17 @@ jobs:
       - name: Check resource request forms
         run: node --test src/components/LeadIntakeForm*.test.cjs scripts/check/resource-forms.test.mjs
 
+      - name: Check directory records
+        run: node --test scripts/check/directory.test.mjs
+
       - name: Check selection classification
         run: node --test scripts/check/selection-kind.test.mjs
 
       - name: Check tools
         run: node --test scripts/check/tools.test.mjs
+
+      - name: Check business resources
+        run: node --test scripts/check/business-resources.test.mjs
 
       - name: Test editorial checks
         run: node --test scripts/check/editorial.test.mjs

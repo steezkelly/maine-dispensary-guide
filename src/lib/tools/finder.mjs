@@ -277,11 +277,12 @@ function render() {
     for (const item of items) {
       const p = node('p', item.label + ' · ' + programs[item.program] + ' ');
       if (item.site) {
-        const source = node('a', 'Check operator address');
+        const label = item.site.sourceType === 'filing' ? 'Check municipal filing' : 'Check operator address';
+        const source = node('a', label);
         source.href = item.site.source;
         source.setAttribute(
           'aria-label',
-          'Check operator address for ' + item.label,
+          label + ' for ' + item.label,
         );
         p.append(source, ' ');
       }

@@ -11,7 +11,7 @@ import { getSiteStats } from '../lib/site-stats';
 
 const article = {
   author: 'Eliot Nash', authorId: 'eliot-nash', publishDate: '2026-01-05',
-  modifiedDate: '2026-12-28', section: 'Market Data'
+  modifiedDate: '2026-12-30', section: 'Market Data'
 };
 
 const siteStats = getSiteStats();
@@ -213,8 +213,8 @@ Source page: https://mainedispensaryguide.com/market-stats`;
 ---
 
 <Layout
-  title="Maine Cannabis Market Stats 2026 — Annual & Multi-Year Data"
-  description="Maine adult-use cannabis sales 2020–H1 2026, licensed establishment counts by type, county concentration, product mix, and tax revenue. Authoritative multi-year data table with primary sources."
+  title="Maine Cannabis Market Statistics — Sales and Licenses"
+  description="Compare Maine adult-use cannabis sales through June 2026, active licenses in November 2026, county trends, product mix and tax revenue with source tables."
   heroImage="/images/heroes/market-stats.jpg"
   article={article}
   isHub={true}
@@ -234,6 +234,10 @@ Source page: https://mainedispensaryguide.com/market-stats`;
   }
   .stats-article h3 { margin-top: 1.5rem; margin-bottom: 0.75rem; }
 
+    .data-periods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-block: 1.5rem; text-align: left; }
+    .data-periods div { padding: 1rem; border-left: 3px solid var(--color-primary); background: var(--color-background); }
+    .data-periods dt { font-weight: 700; }
+    .data-periods dd { margin: 0.35rem 0 0; }
   .last-updated {
     font-size: 0.8125rem;
     color: var(--color-text-light);
@@ -509,10 +513,14 @@ Source page: https://mainedispensaryguide.com/market-stats`;
 <article class="stats-article">
 
   <div class="article-header">
-    <h1>Maine Cannabis Market Stats</h1>
+    <h1>Maine Cannabis Market Statistics — Sales, Licenses and Trends</h1>
     <p class="subtitle">Multi-year data on sales, establishments, county concentration, products, and tax revenue — for journalists, operators, researchers, and municipal officials.</p>
-    <p class="last-updated">Updated <time datetime={article.modifiedDate}>December 28, 2026</time></p>
-    <p class="last-updated">Annual sales: calendar year 2025 · Preliminary 2026 sales: January–June · <a href="#november-licenses">November 30, 2026 licenses</a> · 183 active adult-use Store IDs.</p>
+    <p class="last-updated">Updated <time datetime={article.modifiedDate}>December 30, 2026</time></p>
+    <dl class="data-periods" aria-label="Adult-use data coverage">
+      <div><dt><a href="#headline-numbers">2025 sales</a></dt><dd>$246.4 million for the full year</dd></div>
+      <div><dt><a href="#multi-year">January–June 2026 sales</a></dt><dd>$119.95 million, preliminary</dd></div>
+      <div><dt><a href="#november-licenses">November 30, 2026 licenses</a></dt><dd>183 active adult-use Store IDs</dd></div>
+    </dl>
   </div>
 
   <p class="answer-capsule">
@@ -1154,14 +1162,14 @@ Source page: https://mainedispensaryguide.com/market-stats`;
       <li><strong>Federal exposure.</strong> The April federal rule and the broader proceeding are separate. Check the <a href="https://www.dea.gov/NPRM2026">DEA marijuana rescheduling docket</a> for later orders and briefing updates.</li>
       <li><strong>Operator economics.</strong> National cannabis-supported FTE jobs declined 3.4% YoY in 2025 (Vangst), the first YoY employment decline since legal markets began — a parallel signal to the 2025 revenue decline. The Maine license snapshots use different definitions and cannot confirm a similar state-level trend.</li>
       <li><strong>For consumer guides:</strong> if you're a shopper, the <a href="/guides/cannabis-terpenes-effects-maine">cannabis terpenes &amp; effects guide</a> covers what to look for; the <a href="/guides/cannabis-tinctures-sublingual-maine">tinctures guide</a> covers lower-risk entry formats; the <a href="/guides/cannabis-edible-dose-calculator-maine">edible dose calculator</a> helps with the most common 280E-irrelevant consumer math problem (over-consumption).</li>
-      <li><strong>For operators:</strong> if you're modeling a new license, the <a href="/roi-calculator">ROI calculator</a> uses national and Maine benchmarks to project per-store economics; the <a href="/maine-cannabis-tax-calculator">tax calculator</a> handles the Jan 1, 2026 tax reset; the <a href="/guides/maine-cannabis-market">Maine market analysis guide</a> gives the operator-facing context; the <a href="/guides/maine-dispensary-license">license requirements guide</a> walks the application step-by-step.</li>
+      <li><strong>For operators:</strong> if you're modeling a new license, the <a href="/roi-calculator">ROI calculator</a> models break-even and simple payback with your inputs; the <a href="/maine-cannabis-tax-calculator">tax calculator</a> estimates adult-use checkout totals and illustrates §280E; the <a href="/guides/maine-cannabis-market">Maine market analysis guide</a> gives the operator-facing context; the <a href="/guides/maine-dispensary-license">license requirements guide</a> walks the application step-by-step.</li>
       <li><strong>For municipal / investor readers:</strong> the <a href="/market-pulse-2026">market pulse 2026</a> page tracks quarterly license activity, opt-in coverage, and M&amp;A events — the companion dataset to this page for people who want the operator-footprint story.</li>
     </ul>
   </section>
 
   <CiteThis
     slug="market-stats"
-    pageTitle="Maine cannabis market stats — multi-year data 2020 to H1 2026, with national &amp; federal context"
+    pageTitle="Maine Cannabis Market Statistics — Sales, Licenses and Trends"
     pageUrl="https://mainedispensaryguide.com/market-stats"
     authors={["Nash, E.", "Finch, M."]}
     publishDate="2026-07-09"

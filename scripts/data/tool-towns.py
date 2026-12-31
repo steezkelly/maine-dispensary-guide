@@ -39,7 +39,7 @@ def town(raw, county):
 for item in json.loads(Path('src/data/maine-opt-in-towns.json').read_text(encoding='utf8'))['towns']:
     town(item['town'], item['county'])['optIn'] = '2026-07-09'
 
-# Only the operator-checked adult-use addresses may have a street pin.
+# Only the independently corroborated adult-use addresses may have a street pin.
 pins = json.loads(Path('src/data/tool-storefronts.json').read_text(encoding='utf8'))['licenses']
 coverage = {}
 for program, prefix, kind in [('au','Adult_Use','Store'),('med','Maine_Medical_Use_Establishments','Dispensary'),

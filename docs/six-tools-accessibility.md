@@ -42,7 +42,7 @@ Run `node scripts/check/tools-pdf-ua.mjs` with veraPDF on PATH, or set `VERAPDF_
 
 ## Virtual screen reader
 
-Guidepup Virtual Screen Reader 0.38.0 ran in local Chrome. It exposed the Turner address, license and map action, plus a singular result count. A separate DOM comparison found list text corresponding to all 256 initial map marker labels. The reader exposed the same-day purchase result, Ohio visiting-patient guidance, principal credential instructions and the rent difference. The calculator exposed invalid rent with the range error, incomplete municipal costs and the annual table caption and column headers. Virtual navigation does not test real speech timing or how a PDF viewer presents the document.
+Guidepup Virtual Screen Reader 0.38.0 ran in local Chrome. It exposed the Turner address, license and map action, plus a singular result count. A separate DOM comparison found list text corresponding to all 259 initial map marker labels. The reader exposed the same-day purchase result, Ohio visiting-patient guidance, principal credential instructions and the rent difference. The calculator exposed invalid rent with the range error, incomplete municipal costs and the annual table caption and column headers. Virtual navigation does not test real speech timing or how a PDF viewer presents the document.
 
 ## Native Windows checks
 

@@ -175,7 +175,7 @@ function projection(s, r) {
   return `<h3>${r.months.length} months · ${s.start} to ${r.months.at(-1).date}</h3>
  <p>Fees included · month 1 <b>${money(r.months[0].fees)}</b>${r.months.length > 12 ? ` · month 13 <b>${money(r.months[12].fees)}</b>` : ''} · excludes blanks</p>
  <p>Lowest cash <b>${money(r.low)}</b> · Funding gap <b>${money(r.gap)}</b> · Ending cash ${money(r.months.at(-1).closing)}</p>
- ${returns.map(([name, v]) => `<div class="return"><strong>${name} · ${percent(v.roi)} ROI</strong><br>Invested ${money(v.invested)} · Returned ${money(v.received)}<br>${v.payback ? 'First payback in month ' + v.payback : 'No payback in period'} · Unrecovered ${money(v.remaining)}</div>`).join('')}
+ ${returns.map(([name, v]) => `<div class="return"><strong>${name} · ${percent(v.roi)} ROI</strong><br>Invested ${money(v.invested)} · Returned ${money(v.received)}<br>${!v.invested ? 'No investment to recover' : v.payback ? 'First payback in month ' + v.payback : 'No payback in period'} · Unrecovered ${money(v.remaining)}</div>`).join('')}
  ${pretax ? `<p>Before income tax · business ${percent(pretax.business.roi)} · owners ${percent(pretax.owners.roi)} · business payback ${pretax.business.payback ?? 'outside period'} (months) · first month cash flow ${money(pretax.months[0].flow)}</p>` : ''}
  <p>Full-period simple returns. Wages excluded from payouts. Other personal taxes excluded. ${r.gap ? 'Resolve missing funding before relying on returns.' : ''}</p>
  ${group('Annual totals', table(annual(r.months), 'Projection years in dollars'))}
@@ -250,7 +250,7 @@ function calculate() {
       return;
     }
     const r = project(s);
-    const summary = `<div class="answer">Base monthly surplus <strong>${money(r.surplus)}</strong> ${money(r.revenue)} sales · ${money(r.gross)} gross profit<br>Break-even · ${r.units ?? 'unreachable'} transactions before separate fees and income tax</div><p>Month 1 cash flow before financing · ${money(r.months[0].flow)}</p><p class="warn">${r.warning}</p>`;
+    const summary = `<div class="answer">Base monthly ${r.surplus < 0 ? 'shortfall' : r.surplus === 0 ? 'break-even' : 'surplus'} <strong>${money(r.surplus)}</strong> ${money(r.revenue)} sales · ${money(r.gross)} gross profit<br>Break-even · ${r.units ?? 'unreachable'} transactions before separate fees and income tax</div><p>Month 1 cash flow before financing · ${money(r.months[0].flow)}</p><p class="warn">${r.warning}</p>`;
     if (brief.innerHTML !== summary) brief.innerHTML = summary;
     const opened = Array.from(out.querySelectorAll('details'), (d) => d.open);
     out.innerHTML = projection(s, r);
