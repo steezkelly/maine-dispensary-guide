@@ -19,7 +19,7 @@ In Chrome on Windows, we used browser-driven keystrokes and inspected screenshot
 
 ## Zoom, touch and announcements
 
-- Native Chrome zoom at 200% and 400% in clean headless profiles produced 631 and 315 CSS pixel viewports. All six pages fit without horizontal page scrolling. Walked the default tool panels in both directions with browser-driven Tab and Shift+Tab. The initial 400% run showed controls outside the viewport. Reduced the focus scroll margin for short windows, let the header scroll away and kept the month picker outlined as focus moves between its internal controls. The repeat run found no visibility misses across 392 focus stops per direction at each zoom level.
+- Native Chrome zoom at 200% and 400% in clean headless profiles produced 631 and 315 CSS pixel viewports. All six pages fit without horizontal page scrolling. Walked the default tool panels in both directions with browser-driven Tab and Shift+Tab. The initial 400% run showed controls outside the viewport. Reduced the focus scroll margin for short windows, let the header scroll away and kept the month picker outlined as focus moves between its internal controls. The repeat run found no visibility misses across 404 focus stops per direction at each zoom level.
 - Separately, all six tools fit at 640 CSS pixels with 200% root font size, 1.5 line spacing, 0.12em letter spacing, 0.16em word spacing and 2em paragraph spacing.
 - At 844 × 390 in Chrome touch emulation, visible form controls and disclosure summaries in the initial tool panels measured at least 24 × 24 CSS pixels. Tested a simulated location denial followed by an address search and a business name search.
 - The finder and calculator now skip unchanged status updates. A DOM observer recorded one comparison update and one updated budget summary when editing the first rent. The second budget summary stayed unchanged. This does not measure screen-reader speech.
@@ -42,7 +42,7 @@ Run `node scripts/check/tools-pdf-ua.mjs` with veraPDF on PATH, or set `VERAPDF_
 
 ## Virtual screen reader
 
-Guidepup Virtual Screen Reader 0.38.0 ran in local Chrome. It exposed the Turner address, license and map action, plus a singular result count. A separate DOM comparison found list text corresponding to all 259 initial map marker labels. The reader exposed the same-day purchase result, Ohio visiting-patient guidance, principal credential instructions and the rent difference. The calculator exposed invalid rent with the range error, incomplete municipal costs and the annual table caption and column headers. Virtual navigation does not test real speech timing or how a PDF viewer presents the document.
+Guidepup Virtual Screen Reader 0.38.0 ran in local Chrome. It exposed the Turner address, license and map action, plus a singular result count. A separate DOM comparison found list text corresponding to all 264 initial map marker labels. The reader exposed the same-day purchase result, Ohio visiting-patient guidance, principal credential instructions and the rent difference. The calculator exposed invalid rent with the range error, incomplete municipal costs and the annual table caption and column headers. Virtual navigation does not test real speech timing or how a PDF viewer presents the document.
 
 ## Native Windows checks
 

@@ -32,7 +32,7 @@ Hello Bath City Clerk’s Office,
 
 I’m checking the municipal fee estimates for Maine Dispensary Guide. Could you confirm the full-year cost to open one adult-use retail cannabis store in Bath in 2027 and the cost of a timely renewal at the same address?
 
-Could you point me to the annual rate adopted by the council and confirm whether Bath charges a separate filing or hearing fee on either the initial application or renewal?
+I read sections 5-503 through 5-505 as requiring the license fee with the application and renewal filing 30 days before expiration. Could you point me to the annual rate adopted by the council and confirm whether Bath charges a separate filing or hearing fee on either the initial application or renewal?
 
 Please include the renewal deadline, any other mandatory local fees and a link or copy of the applicable schedule with its effective date. If 2027 rates are pending, the current schedule and expected adoption date would help.
 
@@ -72,7 +72,7 @@ Hello Old Orchard Beach Town Clerk’s Office,
 
 I’m checking the municipal fee estimates for Maine Dispensary Guide. Could you confirm the full-year cost to open one adult-use retail cannabis store in Old Orchard Beach in 2027 and the cost of a timely renewal at the same address?
 
-I read the business license application as $8,000 to open, including the $7,500 annual license. Is that correct? Does the general $250 annual renewal administration charge apply in addition to the $7,500, or is there a different renewal charge?
+I read the business license application as $8,000 to open, including the $7,500 annual license. Is that correct? For timely renewal, does the general $250 administration charge bring the total to $7,750, or does a different rate apply?
 
 Please include the renewal deadline, any other mandatory local fees and a link or copy of the applicable schedule with its effective date. If 2027 rates are pending, the current schedule and expected adoption date would help.
 
@@ -112,7 +112,7 @@ Hello Rockland City Clerk’s Office,
 
 I’m checking the municipal fee estimates for Maine Dispensary Guide. Could you confirm the full-year cost to open one adult-use retail cannabis store in Rockland in 2027 and the cost of a timely renewal at the same address?
 
-For the one-year license under section 11-222, is the initial total $2,650 ($1,000 application plus $1,650 license)? Does the application fee repeat at renewal? Are there separate lottery or inspection charges, and when do they apply?
+Assuming the store starts operating within 180 days of issuance and renews before expiration, is the initial total $2,650 ($1,000 application plus $1,650 license)? Does the application fee repeat at renewal? Are there separate lottery or inspection charges, and when do they apply?
 
 Please include the renewal deadline, any other mandatory local fees and a link or copy of the applicable schedule with its effective date. If 2027 rates are pending, the current schedule and expected adoption date would help.
 
