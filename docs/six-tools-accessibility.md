@@ -19,7 +19,7 @@ In Chrome on Windows, we used browser-driven keystrokes and inspected screenshot
 
 ## Zoom, touch and announcements
 
-- Native Chrome zoom at 200% and 400% in clean headless profiles produced 631 and 315 CSS pixel viewports. All six pages fit without horizontal page scrolling. Tab and Shift+Tab returned to a visible focus indicator on the first control.
+- Native Chrome zoom at 200% and 400% in clean headless profiles produced 631 and 315 CSS pixel viewports. All six pages fit without horizontal page scrolling. Walked the default tool panels in both directions with browser-driven Tab and Shift+Tab. The initial 400% run showed controls outside the viewport. Reduced the focus scroll margin for short windows, let the header scroll away and kept the month picker outlined as focus moves between its internal controls. The repeat run found no visibility misses across 392 focus stops per direction at each zoom level.
 - Separately, all six tools fit at 640 CSS pixels with 200% root font size, 1.5 line spacing, 0.12em letter spacing, 0.16em word spacing and 2em paragraph spacing.
 - At 844 × 390 in Chrome touch emulation, visible form controls and disclosure summaries in the initial tool panels measured at least 24 × 24 CSS pixels. Tested a simulated location denial followed by an address search and a business name search.
 - The finder and calculator now skip unchanged status updates. A DOM observer recorded one comparison update and one updated budget summary when editing the first rent. The second budget summary stayed unchanged. This does not measure screen-reader speech.
@@ -42,11 +42,26 @@ Run `node scripts/check/tools-pdf-ua.mjs` with veraPDF on PATH, or set `VERAPDF_
 
 ## Virtual screen reader
 
-Guidepup Virtual Screen Reader 0.38.0 ran in local Chrome. It exposed the Turner address, license and map action, plus a singular result count. A separate DOM comparison found list text corresponding to all 246 initial map marker labels. The reader exposed the same-day purchase result, Ohio visiting-patient guidance, principal credential instructions and the rent difference. The calculator exposed invalid rent with the range error, incomplete municipal costs and the annual table caption and column headers. Virtual navigation does not test real speech timing or how a PDF viewer presents the document.
+Guidepup Virtual Screen Reader 0.38.0 ran in local Chrome. It exposed the Turner address, license and map action, plus a singular result count. A separate DOM comparison found list text corresponding to all 252 initial map marker labels. The reader exposed the same-day purchase result, Ohio visiting-patient guidance, principal credential instructions and the rent difference. The calculator exposed invalid rent with the range error, incomplete municipal costs and the annual table caption and column headers. Virtual navigation does not test real speech timing or how a PDF viewer presents the document.
+
+## Native Windows checks
+
+Used a temporary portable copy of NVDA 2026.3.1 with Chrome on the Windows laptop. The silent synthesizer allowed checking speech requests without changing system volume. The observer counted only predefined phrases on the dedicated test pages. The first run exposed the following behavior.
+
+| Tool | Observed speech requests |
+| --- | --- |
+| Finder | One record and one storefront after entering 2742 Auburn |
+| Purchase limits | Same-store one-day result repeated three times |
+| Visiting patients | Ohio absence result repeated twice |
+| Worker credentials | Adult-use IIC instruction after choosing principal |
+| Town comparison | Updated budget summary and rent difference |
+| ROI | Rent error repeated twice. The local-fee action exposed the incomplete-cost warning. |
+
+Guidance now inserts one complete answer into the live region and keeps reference links separate. A focused invalid budget field uses its associated description to convey its error. Guidepup exposed the revised results and invalid rent description. Native follow-up runs lost reliable foreground detection, so confirm the final announcement counts again. NVDA reached Chrome’s embedded PDF frame and toolbar. Document-body navigation remains unverified.
 
 ## Manual checks still open
 
-- Use NVDA with Chrome and VoiceOver with Safari. Confirm that result counts, fee warnings, invalid inputs and updated guidance are announced once, and that the list provides the information available on the map.
+- Repeat the native NVDA checks with Chrome and run VoiceOver with Safari. Confirm that result counts, fee warnings, invalid inputs and updated guidance are announced once, and that the list provides the information available on the map.
 - With a physical keyboard, check forward and reverse navigation, visible focus around sticky content, and access to all columns in long projections. Check the entire tab sequence at high zoom.
 - On a phone, test touch targets, landscape orientation, the location permission prompt and the fallback after denial. Review the exported PDF with a screen reader.
 

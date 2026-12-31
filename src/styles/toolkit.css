@@ -181,16 +181,31 @@
 html:has(.kit :focus-visible) {
   scroll-behavior: auto;
 }
+.kit input[type='month']:focus-within,
 .kit :focus-visible {
   outline: 3px solid #102e25;
   outline-offset: 2px;
   box-shadow: 0 0 0 6px white;
   scroll-margin-block: 7rem;
 }
+/* At high zoom the usual scroll margin can exceed half the viewport. */
+@media (max-height: 30rem) {
+  body:has(.kit) #site-header {
+    position: relative;
+  }
+  .kit input[type='month']:focus-within,
+  .kit :focus-visible {
+    scroll-margin-block: 6px;
+  }
+  body:has(.kit :focus-visible) #back-to-top {
+    visibility: hidden;
+  }
+}
 .kit [aria-invalid='true'] {
   border: 3px dashed currentColor;
 }
 @media (forced-colors: active) {
+  .kit input[type='month']:focus-within,
   .kit :focus-visible {
     outline-color: Highlight;
   }

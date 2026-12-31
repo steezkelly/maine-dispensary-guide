@@ -240,6 +240,10 @@ function calculate() {
         field.removeAttribute('aria-describedby');
       }
     }
+    // A focused invalid field already announces its changed description.
+    const described =
+      document.activeElement?.getAttribute('aria-describedby') === brief.id;
+    brief.setAttribute('aria-live', error && described ? 'off' : 'polite');
     if (error) {
       if (brief.textContent !== error) brief.textContent = error;
       out.replaceChildren();

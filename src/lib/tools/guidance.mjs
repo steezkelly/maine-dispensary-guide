@@ -72,8 +72,19 @@ function update(event) {
         ? visit(get('state').value)
         : limit(program, get('topic').value);
   const { title, condition, steps, refs } = result;
-  root.querySelector('[data-title]').textContent = title;
-  root.querySelector('[data-condition]').textContent = condition;
+  // Insert a complete answer once. Source links remain available for browsing.
+  const status = root.querySelector('[data-result]');
+  if (status.textContent !== title + ' ' + condition) {
+    const answer = document.createElement('div');
+    const heading = document.createElement('strong');
+    heading.dataset.title = '';
+    heading.textContent = title;
+    const detail = document.createElement('span');
+    detail.dataset.condition = '';
+    detail.textContent = condition;
+    answer.append(heading, ' ', detail);
+    status.replaceChildren(answer);
+  }
   const links = root.querySelector('[data-source]');
   links.replaceChildren('Reviewed ' + reviewed);
   for (const key of refs) {
