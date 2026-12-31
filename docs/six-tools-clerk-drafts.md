@@ -1,6 +1,6 @@
 # Municipal fee inquiries
 
-Unsent drafts for the [fee review](six-tools-source-review.md). Send individually after review. Record the effective dates and official sources with each reply before changing any estimates.
+Sent individually on December 31, 2026 for the [fee review](six-tools-source-review.md). Each of the six requests appeared once in Sent. All six fee confirmations are pending. Auburn sent an automatic response indicating a January 4, 2027 return. Check the existing threads before following up. Record effective dates and official sources before changing estimates.
 
 ## Auburn
 
