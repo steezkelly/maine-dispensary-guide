@@ -42,3 +42,21 @@ test('maps, organizer pages and calendar navigation stay separate', () => {
   assert.doesNotMatch(directory + current + archive, /data-action-kind="(ticket|directions)"/);
   assert.doesNotMatch(archive, /data-action-kind="organizer"/);
 });
+
+test('each regional map search is classified separately from directions and referrals', () => {
+  const registry = JSON.parse(read('src/data/cluster-regions.json'));
+  let count = 0;
+  for (const region of registry.clusters) {
+    const html = read('dist' + region.hub_href + '/index.html');
+    const maps = [...html.matchAll(/<a\b[^>]*\bclass="hub-btn-map"[^>]*>/g)];
+    assert.equal(maps.length, region.guides.length, region.name);
+    for (const [tag] of maps) {
+      const attrs = Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, v]));
+      assert.match(attrs.href, /^https:\/\/www\.google\.com\/maps\/search\//);
+      assert.ok(attrs['data-cta-id']);
+      assert.equal(classify(target(attrs), 'external_url'), 'map_search');
+      count++;
+    }
+  }
+  assert.equal(count, registry.meta.total_entries);
+});
