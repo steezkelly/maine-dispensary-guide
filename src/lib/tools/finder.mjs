@@ -8,7 +8,8 @@ const records = [];
 const labels = new Map();
 const reasons = {
   street: 'Street names differ between the license and address records.',
-  multiple: 'Several buildings match this address.',
+  multiple: 'Sources disagree on the building number.',
+  divergent: 'Published map points disagree on the location.',
   unit: 'The unit numbers disagree.',
   conflict: 'The operator lists a different address.',
   unconfirmed: 'The business at this address needs confirmation.',
@@ -41,7 +42,7 @@ for (const [town, t] of Object.entries(data.towns)) {
         point: site?.point ?? t.point,
         site,
         pending,
-        search: [label, site?.address ?? pending?.address, t.name, ...aliases]
+        search: [label, site?.address ?? pending?.address, site?.alternateAddress, t.name, ...aliases]
           .join(' ')
           .toLowerCase(),
       });
@@ -294,6 +295,7 @@ function render() {
           filing: 'Check municipal filing',
           supplier: 'Check supplier directory',
           directory: 'Check business directory',
+          report: 'Check store opening report',
         }[item.site.sourceType] ?? 'Check operator address';
         if (item.site.note) p.append(item.site.note + ' ');
         const source = node('a', label);

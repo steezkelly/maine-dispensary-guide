@@ -217,8 +217,8 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 164);
-  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 60);
+  assert.equal(entries.length, 173);
+  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 62);
   for (const [id, site] of entries) {
     assert.equal(
       towns[site.town].au.filter(([key]) => key === id).length,
@@ -251,8 +251,13 @@ test('each adult-use license has exactly one precision and town-only records can
     assert.deepEqual(Object.keys(entry).sort(), ['address', 'reason', 'town']);
     assert.ok(towns[entry.town].au.some(([key]) => key === id));
     assert.ok(entry.address && towns[entry.town].point);
-    assert.ok(['street','multiple','unit','conflict','unconfirmed','unlocated'].includes(entry.reason));
+    assert.ok(['street','multiple','unit','conflict','unconfirmed','unlocated','divergent'].includes(entry.reason));
   }
+});
+test('the two Old Port address discrepancies have different evidence', () => {
+  assert.equal(storefronts.licenses.AMS236.alternateAddress, '3 Market Street');
+  assert.equal(storefronts.licenses.AMS236.address, '145 Commercial St');
+  assert.equal(storefronts.townOnly.AMS1774.reason, 'conflict');
 });
 test('municipal references are scoped to the matching town and program', () => {
   assert.equal(Object.keys(municipal.towns).length, 21);
