@@ -7,7 +7,7 @@ const article = {
   author: "Margaret Finch",
   authorTitle: "Finance & Taxation Analyst",
   authorId: "margaret-finch",
-  modifiedDate: "2026-12-28",
+  modifiedDate: "2027-01-01",
   reviewer: { name: "Calvin Waters", jobTitle: "Licensing & Compliance Analyst", id: "calvin-waters" },
   publishDate: "2026-01-14",
   section: "Business Essentials"
@@ -64,6 +64,31 @@ const costsFaqs = [
   .further-reading h2 { margin-top: 0; font-size: 1.25rem; }
   .fact-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--color-primary); margin-bottom: 2rem; }
   .fact-box h2 { margin-top: 0; font-size: 1.25rem; }
+  #startup-budget { scroll-margin-top: 7rem; }
+  #startup-budget table { display: table; table-layout: fixed; }
+  .sheet-site { display: none; }
+  #startup-budget caption { text-align: left; font-weight: 700; padding-bottom: .5rem; }
+  #startup-budget th:first-child { width: 46%; }
+  #startup-budget th, #startup-budget td { min-width: 0; padding: .55rem; border: 1px solid var(--color-border); overflow-wrap: anywhere; }
+  #startup-budget tbody th { font-weight: 400; }
+  #print-budget { color: white; background: #24563f; padding: .8rem 1.1rem; border-radius: .45rem; font: inherit; cursor: pointer; }
+  @media (max-width: 520px) {
+    #startup-budget table { font-size: .9rem; }
+    #startup-budget thead th { font-size: .875rem; text-transform: none; letter-spacing: normal; }
+    #startup-budget th, #startup-budget td { padding: .35rem; }
+    #startup-budget th:first-child { width: 40%; }
+  }
+  @media print {
+    :global(body.print-budget *:not(:has(#startup-budget), #startup-budget, #startup-budget *)) { display: none !important; }
+    :global(body.print-budget *:has(#startup-budget)) { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+    #print-budget { display: none; }
+    #startup-budget { break-inside: avoid; margin: 0; font: 11pt/1.3 sans-serif; color: black; }
+    #startup-budget h2 { font-size: 17pt; }
+    #startup-budget p { font: inherit; margin: .6em 0; }
+    .sheet-site { display: block; }
+    #startup-budget table { box-shadow: none; }
+    #startup-budget th, #startup-budget td { border-color: #555; padding: 8pt; color: black !important; background: white !important; }
+  }
   .fact-box table { margin: 0; width: 100%; border-collapse: collapse; }
   .fact-box td { padding: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 0.95rem; }
 
@@ -72,14 +97,16 @@ const costsFaqs = [
   <header class="article-header">
     <h1>How Much Does It Cost to Open a Dispensary in Maine?</h1>
     <p class="subtitle">Start with the fees you can verify. Quote everything else for your specific site.</p>
-    <p>Updated <time datetime={article.modifiedDate}>December 28, 2026</time></p>
+    <p>Updated <time datetime={article.modifiedDate}>January 1, 2027</time></p>
   </header>
   <nav aria-label="On this page"><h2>On this page</h2><ul>
     <li><a href="#fees">State and local fees</a></li><li><a href="#quotes">What to quote</a></li>
+    <li><a href="#startup-budget">Printable startup budget</a></li>
     <li><a href="#runway">Cash and break-even examples</a></li><li><a href="#cost-faq">Common questions</a></li>
   </ul></nav>
   <section id="fees">
     <h2>Fees you can put in the budget now</h2>
+      <p>For the sequence of state and local approvals, see <a href="/guides/maine-dispensary-license#three-stages">how to open a dispensary in Maine</a>.</p>
     <p>The <a href="https://www1.maine.gov/dafs/ocp/resources/faq">Maine Office of Cannabis Policy</a> lists <strong>$250 for the application and $2,500 for the annual state license</strong> for an adult-use cannabis store. <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec207.html">Title 28-B §207</a> sets the application fee and a license-fee cap. Neither figure includes municipal fees, other permits, or a separate license for another location or activity. This is not the fee schedule for a medical dispensary or caregiver.</p>
     <p>Before you sign a lease, ask the municipality for the current ordinance and written fee schedule for your parcel and license type. <a href="https://www1.maine.gov/dafs/ocp/adult-use/application-process/establishment-application-instructions">OCP's licensing instructions</a> explain the conditional, local authorization and active stages; paying the application fee does not allow you to open.</p>
   </section>
@@ -97,6 +124,37 @@ const costsFaqs = [
     <p>Build the schedule in paid hours. Two people covering ten hours a day for seven days takes 140 staff-hours before opening tasks, closing, break relief or training. At an assumed $20 per hour that is $2,800 in straight-time wages per week. Add payroll taxes, benefits, overtime where applicable and the cost of covering absences.</p>
     <p>For a January 2027 opening, <a href="https://www1.maine.gov/labor/labor_laws/minimumwagefaq/">Maine Labor lists a $15.70 hourly minimum</a> beginning January 1. Check the local rate for the worksite as well. <a href="https://www.portlandmaine.gov/minimum-wage">Portland lists $17.75</a> for covered work in 2027.</p>
   </section>
+  <section id="startup-budget">
+    <h2>Maine dispensary startup costs worksheet</h2>
+    <p>Print one copy per site. Enter each payment once. Use the upfront column for one-time costs and bills due before the first sale. Use the monthly column for a typical month after opening.</p>
+    <p class="sheet-site">Site __________________________ &nbsp; Quote date ______________</p>
+    <table>
+      <caption>Adult-use store budget in dollars</caption>
+      <thead><tr><th scope="col">Cost</th><th scope="col">Upfront</th><th scope="col">Monthly</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">State application</th><td>$250</td><td>—</td></tr>
+        <tr><th scope="row">First annual state license</th><td>$2,500</td><td>—</td></tr>
+        {[
+          'Local permits and professional fees',
+          'Lease deposit, rent and utilities',
+          'Build-out and equipment',
+          'Security installation and monitoring',
+          'Metrc, tags and checkout software',
+          'Opening stock and replenishment',
+          'Wages, training and payroll costs',
+          'Banking and insurance',
+          'Other costs',
+        ].map(item => (
+          <tr><th scope="row">{item}</th><td></td><td></td></tr>
+        ))}
+      </tbody>
+      <tfoot><tr><th scope="row">Column totals</th><td></td><td></td></tr></tfoot>
+    </table>
+    <p>Source for state fees: <a href="https://www1.maine.gov/dafs/ocp/resources/faq">Maine Office of Cannabis Policy</a>. Schedule the next annual license payment separately. Keep refundable deposits separate from expenses in your records.</p>
+    <p>For a delay, multiply the monthly bills that start before opening by the extra months. Add only the amount beyond the period already in your upfront column.</p>
+    <button type="button" id="print-budget" hidden>Print this worksheet</button>
+  </section>
+  <p>Use your investment estimate and recurring expenses in the <a href="/roi-calculator#calculator">dispensary ROI calculator</a>. The gross margin already accounts for inventory cost. Keep opening stock separate from recurring expenses.</p>
   <section id="runway">
     <h2>Run the numbers using your quotes</h2>
     <iframe loading="lazy" src="/embed/roi-calculator" title="Quick monthly dispensary estimate" style="width:100%;height:38rem;border:1px solid var(--color-border);border-radius:.5rem"></iframe>
@@ -123,4 +181,13 @@ const costsFaqs = [
   <p><a href="/about/corrections">Editorial corrections</a> · <a href="/about/authors">Publisher-managed bylines</a></p>
   <AutoRelated currentPath="/guides/maine-dispensary-costs" currentTopics={topics} section="Business Essentials" limit={6} />
 </article>
+  <script>
+    const button = document.querySelector<HTMLButtonElement>('#print-budget')!;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      document.body.classList.add('print-budget');
+      window.addEventListener('afterprint', () => document.body.classList.remove('print-budget'), { once: true });
+      window.print();
+    });
+  </script>
 </Layout>

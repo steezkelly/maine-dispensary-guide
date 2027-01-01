@@ -1,4 +1,5 @@
 ---
+import GuideTable from './GuideTable.astro';
 import Layout from '../layouts/Layout.astro';
 import Faq from './Faq.astro';
 import { SOFTWARE_PUBLICATION_DATE, softwareEntries, type SoftwareEntry } from '../data/operator-software';
@@ -120,6 +121,24 @@ const referralLabels = {
     )}
 
     <div class="software-body">
+      {entry.slug === 'cannabis-crm-loyalty' && (
+        <GuideTable caption="Run the same sample customer through both demos"
+          columns={['Test', 'Built into the POS', 'Standalone CRM']}
+          rows={[
+            ['Consent', 'Opt out at the register. Show the timestamp and channel.', 'Sync the opt-out and verify that a queued message stops.'],
+            ['Reversal', 'Refund a purchase and reconcile points on the receipt.', 'Replay the refund after a sync delay. Check for duplicate deductions.'],
+            ['Export', 'Download balances and consent history for a test account.', 'Match IDs to the POS export and confirm the cost of a final export.']
+          ]} />
+      )}
+      {entry.slug === 'cannabis-wholesale-marketplaces' && (
+        <GuideTable caption="Compare two ways to handle a wholesale order"
+          columns={['Task', 'Marketplace demo', 'Internal ordering demo']}
+          rows={[
+            ['Supplier discovery', 'Filter to current Maine participants and check the last update.', 'Find an approved supplier and show who verified the record.'],
+            ['Ordering', 'Request a partial quantity and confirm what the seller sees.', 'Trace that quantity through the purchase order and invoice.'],
+            ['Exceptions', 'Reject a substitution and export the exchange.', 'Reconcile a short shipment and show the credit and audit history.']
+          ]} />
+      )}
       {entry.sections.map((section, index) => (
         <section id={section.id} class:list={['content-section', index % 3 === 1 && 'content-section--tinted']}>
           <div class="section-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>

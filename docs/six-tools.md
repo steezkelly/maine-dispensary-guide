@@ -1,14 +1,14 @@
 # Six tools release checklist
 
-Use Node 24. The baseline for this change is b73f2ee1ca6a49f3df3981efa94fd546f9f80616. Save its build output in a separate directory. Run npm ci, npm run typecheck, npm run build and the tests in .github/workflows/ci.yml. Keep unrelated index churn out of the patch. The build regenerates both indexes.
+Use Node 24. The baseline for this change is ba7ee1875d053ca9230135579d4588ef23074c0b. Save its build output in a separate directory. Run npm ci, npm run typecheck, npm run build and the tests in .github/workflows/ci.yml. Keep unrelated index churn out of the patch. The build regenerates both indexes.
 
 ```sh
 node --test scripts/check/tools.test.mjs
-npm run check:editorial -- ../main-b73f2ee/dist dist
-python scripts/check/verify-content-release.py --manifest scripts/check/six-tools-release.json --baseline ../main-b73f2ee/dist --preview dist --dist dist
+npm run check:editorial -- ../main-ba7ee18/dist dist
+python scripts/check/verify-content-release.py --manifest scripts/check/six-tools-release.json --baseline ../main-ba7ee18/dist --preview dist --dist dist
 ```
 
-The release manifest expects five additions and one removal. The old directory has a permanent Vercel redirect. Its deletion warrants editorial review. The calculator keeps article sections and retires internal IDs from the old slider and result panel. No date changes are allowed in the manifest. Check every tool from both searches, the hub and direct entry. Revisit /find-a-dispensary#topsham and all three compact placements.
+The release manifest expects five additions and one removal. The old directory has a permanent Vercel redirect. Its deletion warrants editorial review. The calculator keeps article sections and retires internal IDs from the old slider and result panel. Only the six December 31 disclosure revisions from 5ca374b change sitemap dates. Check every tool from both searches, the hub and direct entry. Revisit /find-a-dispensary#topsham and all three compact placements.
 
 ## Records and assumptions
 

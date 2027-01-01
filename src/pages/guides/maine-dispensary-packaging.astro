@@ -1,4 +1,5 @@
 ---
+import GuideTable from '../../components/GuideTable.astro';
 import Layout from '../../layouts/Layout.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 import Faq from '../../components/Faq.astro';
@@ -6,7 +7,7 @@ const article = { modifiedDate: "2026-12-28", author: "Calvin Waters", authorId:
 const topics = ["operations"];
 
 ---
-<Layout title="Maine Cannabis Packaging and Labeling" description="What Maine requires on adult-use labels and packages, with a separate reference for medical products." heroImage="/images/heroes/maine-dispensary-packaging.jpg" article={article} topics={topics}>
+<Layout title="Maine Cannabis Packaging Requirements and Label Checks" description="What Maine requires on adult-use labels and packages, with a separate reference for medical products." heroImage="/images/heroes/maine-dispensary-packaging.jpg" article={article} topics={topics}>
   <article>
     <header class="article-header">
       <h1>Maine Cannabis Packaging and Labeling</h1>
@@ -31,6 +32,17 @@ const topics = ["operations"];
     <section id="medical"><h2>Medical packaging follows a separate statute</h2>
       <p><a href="https://mainelegislature.org/statutes/22/title22sec2429-A.html">22 M.R.S. §2429-A</a> sets Maine’s medical packaging, labeling and applicable label-verification rules. Do not apply adult-use §701 or its laboratory requirements automatically to a medical product.</p>
     </section>
+    <GuideTable printable id="review" caption="Maine cannabis packaging review"
+      columns={['Check', 'Compare with the physical sample', 'Initials or issue']}
+      rows={[
+        ['Program', 'Record product, lot and program. For medical products use the separate medical review below and skip the adult-use rows.', ''],
+        ['Adult-use container', 'Check child resistance and tamper evidence through final sale. For a multi-serving liquid, inspect the measuring component and closure.', ''],
+        ['Adult-use label', 'Match the batch, identity and cannabinoid amounts to the report. Check warnings, dates, ingredients and allergens as applicable.', ''],
+        ['Adult-use edible', 'Reconcile serving count and potency with package totals. Check nutrition facts and symbol placement.', ''],
+        ['Medical review', 'Check the medical packaging, label and verification provisions in §2429-A. Record which provisions apply.', '']
+      ]}>
+      <p>Print one sheet per lot. Attach the artwork and record the reviewer, date and resolution of any discrepancy. This worksheet covers selected checks. Consult <a href="#package">§701 and Chapter 30</a>, <a href="#symbol">§703</a> or the <a href="#medical">medical statute</a> for the full review.</p>
+    </GuideTable>
     <section id="questions"><h2>Common questions</h2><Faq faqs={[{"question": "Does a QR code replace the printed label?", "answer": "No. Check the required on-package information for the product and program."}, {"question": "Is child-resistant packaging childproof?", "answer": "No. Keep products in their original packaging and locked away from children and pets."}]} /></section>
     <section><h2>Related guides</h2><ul><li><a href="/guides/maine-cannabis-product-testing-guide">Cannabis Lab Testing in Maine</a></li><li><a href="/guides/maine-cannabis-edibles-compliance">Maine Edibles Laws: THC Limits, Packaging and Testing</a></li><li><a href="/blog/are-edibles-legal-in-maine">Are edibles legal in Maine?</a></li></ul></section>
     <p>General information, not individualized medical or legal advice. See our <a href="/about/authors">editorial team</a> and <a href="/about/corrections">corrections log</a>.</p>

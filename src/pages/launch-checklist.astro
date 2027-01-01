@@ -1,4 +1,5 @@
 ---
+import GuideTable from '../components/GuideTable.astro';
 import Layout from '../layouts/Layout.astro';
 import Callout from '../components/Callout.astro';
 import Faq from '../components/Faq.astro';
@@ -177,7 +178,7 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
 </script>
 
 <Layout
-  title="Maine Dispensary Launch Checklist"
+  title="Checklist for Opening a Dispensary in Maine"
   description="Plan a Maine adult-use cannabis store: check local rules, apply for a conditional license, obtain local authorization, and follow OCP’s active-license instructions."
   heroImage="/images/heroes/launch-checklist.jpg"
   article={{ author: "Eliot Nash", authorTitle: "Editorial", authorId: "eliot-nash", publishDate: "2026-01-05", modifiedDate: "2026-12-09", section: "Guides" }}
@@ -769,6 +770,12 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
     </div>
   </section>
 
+  <GuideTable printable id="progress" caption="Maine dispensary opening checklist"
+    columns={['Phase', 'Owner', 'Evidence on file', 'Next review']}
+    rows={checklistItems.map(({ category }) => [category, '', '', ''])}>
+    <p>Print a copy for each address. Write the name of the person responsible, the document and its file location, and the next date to check it. For example, the site lead could record a dated zoning letter and set a review before the lease deadline.</p>
+  </GuideTable>
+
   <section class="common-mistakes">
     <Callout type="warning">
       <h3>Common Mistakes to Avoid</h3>
@@ -842,7 +849,7 @@ const analyticsCtaId = (raw: string): string => raw.replace(/[^a-z0-9]+/gi, '-')
       <h2>Deep Dive Into Each Step</h2>
       <div class="links-grid">
         <a href="/guides/maine-dispensary-license" class="link-card">
-          <span class="link-title">License Requirements</span>
+          <span class="link-title">How to open a dispensary in Maine</span>
           <span class="link-desc">OCP application process and requirements</span>
         </a>
         <a href="/guides/maine-dispensary-costs" class="link-card">

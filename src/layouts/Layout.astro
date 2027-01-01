@@ -756,6 +756,7 @@ const breadcrumbListJsonLd = breadcrumbListSchema
       {isGuide ? (
         <div class="guide-layout">
           <div class="guide-content">
+            <slot name="before-hero" />
             {heroImage && (
               <div class="guide-hero">
                 <picture>
@@ -801,7 +802,12 @@ const breadcrumbListJsonLd = breadcrumbListSchema
               </>
             ) : (
               <>
-                <LegacyLeadCapture />
+                {Astro.url.pathname.replace(/\/$/, '') === '/guides/bayside-bud-shack' ? (
+                  <aside class="lead-capture-box">
+                    <h3>Planning a visit to Northport?</h3>
+                    <a href="/guides/northport-dispensary-guide">Compare Northport records and town rules</a>
+                  </aside>
+                ) : <LegacyLeadCapture />}
                 <RelatedArticles currentPath={Astro.url.pathname} currentTopics={topics} section={article?.section} />
               </>
             )}

@@ -21,6 +21,15 @@ const { compare = false } = Astro.props;
   <p>
     Edit the sample quotes in dollars. Switching tools uses temporary tab storage. Save a copy before leaving.
   </p>
+  {!compare && (
+    <p class="payback-example">
+      <strong>Try a smaller investment.</strong> At a steady $8,400 monthly pretax surplus,
+      $100,000 takes 12 months to recover. With the former calculator’s illustrative
+      allowance, the monthly surplus was $3,252. Dividing $100,000 by $3,252 gives
+      30.75 months, rounded up to <strong>31 months</strong>.
+      <a href="#methodology">Compare the assumptions</a>.
+    </p>
+  )}
   <noscript>Enable JavaScript to calculate and download projections.</noscript>
   <div id="period" class="fields"></div>
   <div id="difference" role="status"></div>

@@ -75,10 +75,10 @@ export const softwareEntries: SoftwareEntry[] = [
   {
     slug: "cannabis-crm-loyalty",
     kind: "category",
-    title: "Does a Maine dispensary need separate loyalty software?",
+    title: "Dispensary CRM and Loyalty Software for Maine Stores",
     description: "A neutral Maine adult-use CRM evaluation guide: test point-of-sale redemption, consent, opt-outs, data exports and fees.",
     eyebrow: "Operator software guide",
-    answer: "Not necessarily. First ask whether the POS already records rewards, applies them correctly and lets staff see who has opted into each kind of communication. An additional customer-management tool is useful only if it solves a gap the staff can describe and the vendor can demonstrate.",
+    answer: "Does a Maine dispensary need separate loyalty software? Not necessarily. First ask whether the POS already records rewards, applies them correctly and lets staff see who has opted into each kind of communication. An additional customer-management tool is useful only if it solves a gap the staff can describe and the vendor can demonstrate.",
     sections: [
       {
         id: "what-it-does",
@@ -675,7 +675,7 @@ export const softwareEntries: SoftwareEntry[] = [
   {
     slug: "cannabis-wholesale-marketplaces",
     kind: "category",
-    title: "Wholesale marketplace or internal ordering software?",
+    title: "Cannabis Wholesale Marketplace Software for Maine",
     description: "Distinguish marketplace discovery, internal orders, licensed transfer authority and regulatory inventory records in Maine.",
     eyebrow: "Operator software guide",
     answer: "A marketplace helps buyers discover sellers, while an internal ordering tool helps staff manage orders they already receive. They solve different problems, and neither establishes legal transfer authority.",

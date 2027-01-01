@@ -1218,15 +1218,19 @@ const directoryJsonLd = {
     filterTowns();
   </script>
   <style is:global>
-    .town-filtering .market-overview, .town-filtering .directory-header :is(.hero-badge, .lead) {display:none}
+    .town-filtering .market-overview, .town-filtering .directory-header .hero-badge {display:none}
   </style>
 
   <section class="directory-header">
     <h1>Find a dispensary in Maine</h1>
-    </section><Finder/><section class="directory-header"><h2>Browse regional guides</h2>
+    <p>Search license records on the map or <a href="#regional-guides">browse regional guides and business profiles</a>.</p>
+  </section>
+  <Finder />
+  <section class="directory-header">
+    <h2 id="regional-guides">Browse regional guides</h2>
     <div class="town-tools">
-      <label for="town-filter">Find a town or business</label>
-      <input id="town-filter" type="search" placeholder="Enter a town or business" autocomplete="off" />
+      <label for="town-filter">Search by Maine town or dispensary name</label>
+      <input id="town-filter" type="search" placeholder="Try Wells or Hidden Greens" autocomplete="off" />
       <output id="town-count" for="town-filter" aria-live="polite"></output>
       <details>
         <summary>Browse by region</summary>
@@ -1241,7 +1245,7 @@ const directoryJsonLd = {
     </div>
     <div class="hero-badge">{townCount} town and area guides · {profileCount} business profiles · {ocpAuCities.length + ocpMedCities.length} additional towns in OCP’s July 2026 snapshot</div>
 
-    <p class="lead">Search by town or business name. Each guide explains the records and dates it covers. A map search does not verify a license or opening hours.</p>
+    <p class="lead">Each guide lists the dates its records cover. Check current <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use licenses</a> or <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrations</a> with Maine’s Office of Cannabis Policy. A map search does not verify a license or opening hours.</p>
   </section>
 
   <section class="market-overview">
@@ -1301,7 +1305,8 @@ const directoryJsonLd = {
     <p class="ocp-source">Lookup links and snapshot description updated <time datetime="2026-12-08">December 8, 2026</time>. The underlying data is still the July 8 snapshot.</p>
     <div class="ocp-grid">
       {[...ocpAuCities, ...ocpMedCities].sort((a, b) => a.n.localeCompare(b.n)).map((city, cityIndex) => (
-        <article class="ocp-card" data-town={city.n}>
+        <article class="ocp-card" data-town={city.n}
+          id={['North Berwick', 'South Berwick'].includes(city.n) ? city.n.toLowerCase().replace(' ', '-') : undefined}>
           <h3>
             {city.n}
             {city.t === 'au' ? <span class="ocp-tag au">Adult-Use</span> : <span class="ocp-tag med">Caregiver</span>}

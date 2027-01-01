@@ -47,6 +47,9 @@ test('ROI distinguishes surplus, shortfall, break-even and zero investment', () 
   assert.equal(initial.surplus, 3252);
   assert.equal(initial.revenue * 12, 624000);
   assert.equal(initial.business.payback, null);
+  assert.equal(project({ ...s, setup: 100000 }).business.payback, 31);
+  assert.equal(project({ ...s, setup: 100000, margin: 45 }).business.payback, 12);
+  assert.match(read('roi-calculator'), /31 months/);
   s.setup = 3000;
   assert.equal(project(s).business.payback, 1);
   s.ticket = 50;
@@ -65,6 +68,17 @@ test('ROI distinguishes surplus, shortfall, break-even and zero investment', () 
     assert.throws(() => project(invalid));
     assert.equal(check({ ...s, [id]: 100 }), '');
   }
+});
+
+test('startup budget and business plan link to one working payback model', () => {
+  const costs = read('guides/maine-dispensary-costs');
+  assert.ok(costs.includes('href="#startup-budget"') && costs.includes('id="startup-budget"'));
+  assert.match(costs, /id="startup-budget".*?<table.*?>Upfront<.*?>Monthly<.*?<\/table>/s);
+  assert.ok(costs.includes('id="print-budget"'));
+  for (const page of [costs, read('guides/maine-dispensary-business-plan')]) {
+    assert.ok(page.includes('href="/roi-calculator#calculator"'));
+  }
+  assert.ok(read('roi-calculator').includes('id="calculator"'));
 });
 
 test('operator costs cannot change the receipt and invalid prices clear both results', () => {
