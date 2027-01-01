@@ -10,6 +10,10 @@
  * and child components (AutoRelated, Faq, Callout) — matching the current
  * behavior where each page's inline <style> applied to its own elements.
  */
+import directory from '../data/tool-towns.json';
+const finderTown = Object.entries(directory.towns).find(
+  ([, town]) => town.guide === Astro.url.pathname.replace(/\/$/, ''),
+);
 import Layout from '../layouts/Layout.astro';
 
 interface Props {
@@ -38,6 +42,11 @@ const { title, description, heroImage, article, topics, canonicalOverride, conti
 >
   <article class="city-guide-article">
     <slot />
+    {finderTown && (
+      <p><a href={'/find-a-dispensary#town=' + finderTown[0]}>
+        Check current license records in {finderTown[1].name}
+      </a></p>
+    )}
   </article>
 </Layout>
 

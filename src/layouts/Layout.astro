@@ -381,6 +381,10 @@ const breadcrumbListJsonLd = breadcrumbListSchema
             'ad_personalization': 'denied',
             'analytics_storage': 'granted',
           });
+          if (window.location.pathname.replace(/\/$/, '') === '/find-a-dispensary') {
+            // Public selection fragments should never become analytics dimensions.
+            window.gtag('set', { page_location: window.location.origin + '/find-a-dispensary' });
+          }
           window.gtag('config', analyticsId);
           var script = document.createElement('script');
           script.async = true;
