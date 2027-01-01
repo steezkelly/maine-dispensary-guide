@@ -46,6 +46,10 @@ import data from '../../data/tool-towns.json';
     </p>
     <div id="favorites"></div>
   </details>
+  <div id="selection" hidden>
+    <span id="selected-label"></span>{' '}
+    <button id="clear-selection">Search all records</button>
+  </div>
   <div id="matches" class="rail" role="status"></div>
   <div class="split">
     <div>
@@ -75,7 +79,7 @@ import data from '../../data/tool-towns.json';
   <details id="coverage">
     <summary>Coverage, sources and map credits</summary>
     <p>
-      Reviewed {data.reviewed}. November 30, 2026{' '}
+      Reviewed {data.reviewed}. OCP snapshot {data.date}{' '}
       <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">
         adult-use
       </a>{' '}
@@ -130,3 +134,24 @@ import data from '../../data/tool-towns.json';
 <script>
   import '../../lib/tools/finder.mjs';
 </script>
+<style is:global>
+  .kit .listing-actions {
+    display: flex;
+    align-items: center;
+    gap: .35rem .75rem;
+    flex-wrap: wrap;
+    margin: .55rem 0 1rem;
+  }
+  .kit .listing-actions button {
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: .93rem;
+    padding: .35rem 0;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    border: 0;
+  }
+  .kit .listing-actions button:hover { text-decoration-thickness: 2px; }
+  .kit .listing-actions output:not(:empty) { flex-basis: 100%; }
+</style>

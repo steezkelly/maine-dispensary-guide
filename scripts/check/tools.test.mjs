@@ -63,25 +63,27 @@ test('coverage reconciles unique IDs and known examples', () => {
     assert.equal(c.active, ids.length);
     assert.equal(c.active, new Set(ids).size);
   }
-  assert.deepEqual(
-    Object.values(data.coverage).map((c) => c.active),
-    [183, 101, 263],
-  );
-  assert.deepEqual(
-    pair.map((s) => density(s.facts)),
-    ['3.92', '4.46'],
-  );
-  assert.deepEqual(
-    pair.map((s) => Object.keys(programs).map((k) => towns[s.town][k].length)),
-    [
-      [27, 5, 12],
-      [12, 4, 5],
-    ],
-  );
-  assert.deepEqual(
-    Object.keys(programs).map((k) => towns.houlton[k].length),
-    [0, 0, 4],
-  );
+  if (data.date === '2026-11-30') {
+    assert.deepEqual(
+      Object.values(data.coverage).map((c) => c.active),
+      [183, 101, 263],
+    );
+    assert.deepEqual(
+      pair.map((s) => density(s.facts)),
+      ['3.92', '4.46'],
+    );
+    assert.deepEqual(
+      pair.map((s) => Object.keys(programs).map((k) => towns[s.town][k].length)),
+      [
+        [27, 5, 12],
+        [12, 4, 5],
+      ],
+    );
+    assert.deepEqual(
+      Object.keys(programs).map((k) => towns.houlton[k].length),
+      [0, 0, 4],
+    );
+  }
   assert.equal(density({ population: null, count: 3 }), 'Unavailable');
   assert.doesNotMatch(
     JSON.stringify(data),
@@ -217,8 +219,11 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 175);
-  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 62);
+  assert.equal(entries.length + Object.keys(storefronts.townOnly).length, data.coverage.au.active);
+  if (data.date === '2026-11-30') {
+    assert.equal(entries.length, 175);
+    assert.equal(new Set(entries.map(([, v]) => v.town)).size, 62);
+  }
   for (const [id, site] of entries) {
     assert.equal(
       towns[site.town].au.filter(([key]) => key === id).length,
@@ -257,12 +262,14 @@ test('each adult-use license has exactly one precision and town-only records can
   }
 });
 test('Eliot adult-use pins retain their program-specific address evidence', () => {
+  if (data.date !== '2026-11-30') return;
   const { AMS1439: og, AMS1742: auraz } = storefronts.licenses;
   assert.deepEqual([og.geocoder, og.address, og.point], ['operator', '18 American Way', [43.13529, -70.7758756]]);
   assert.match(og.source, /eliot-me-rec-menu/);
   assert.deepEqual([auraz.geocoder, auraz.address, auraz.point], ['e911', '32 Brook Rd Bldg 1 Unit B', [43.133552, -70.779732]]);
 });
 test('the two Old Port address discrepancies have different evidence', () => {
+  if (data.date !== '2026-11-30') return;
   assert.equal(storefronts.licenses.AMS236.alternateAddress, '3 Market Street');
   assert.equal(storefronts.licenses.AMS236.address, '145 Commercial St');
   assert.equal(storefronts.townOnly.AMS1774.reason, 'conflict');

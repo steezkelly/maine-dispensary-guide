@@ -52,8 +52,11 @@ jobs:
       - name: Check selection classification
         run: node --test scripts/check/selection-kind.test.mjs
 
+      - name: Check license comparison
+        run: python3 scripts/check/tool_towns_test.py
+
       - name: Check tools
-        run: node --test scripts/check/tools.test.mjs
+        run: node --test scripts/check/tools.test.mjs scripts/check/finder.test.mjs
 
       - name: Check business resources
         run: node --test scripts/check/business-resources.test.mjs
