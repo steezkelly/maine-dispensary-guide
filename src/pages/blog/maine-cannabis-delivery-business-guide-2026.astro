@@ -1,4 +1,5 @@
 ---
+import GuideTable from '../../components/GuideTable.astro';
 import Layout from '../../layouts/Layout.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 import Callout from '../../components/Callout.astro';
@@ -157,6 +158,22 @@ const topics = ['business', 'licensing', 'operations'];
     <h2>9. Retain auditable records</h2>
     <p>Unless a rule specifies otherwise, Chapter 30 requires adult-use business records to be retained for the current tax year and the six immediately preceding tax years. Delivery records should be reproducible and tied to the tracking-system entries, facility plan, employee credentials, vehicle controls, hotel or business authorizations, refusals, returns, and local-rule checks.</p>
     <p>Do not substitute a generic “three-year” delivery retention policy for the current rule.</p>
+  </section>
+
+  <section>
+    <GuideTable printable id="delivery-budget" caption="Maine delivery budget for one month"
+      columns={['Cost', 'Estimate from your records', 'One-time ($)', 'Monthly ($)']}
+      rows={[
+        ['Staff', 'Training hours and paid route hours × loaded hourly rate', '', ''],
+        ['Vehicle', 'Setup, monthly insurance increase and lease payment', '', ''],
+        ['Mileage', 'Planned miles × fuel and maintenance cost per mile', '', ''],
+        ['Records', 'System setup, subscription and manifest review time', '', ''],
+        ['Returns', 'Extra paid hours and miles for unsuccessful stops', '', ''],
+        ['Total', 'Add each column separately', '', '']
+      ]}>
+      <p>Count shared payroll and return miles only once. Divide monthly costs by completed deliveries. For example, $2,400 over 120 completed stops costs $20 per stop. At 80 stops the same budget costs $30 each. Keep setup costs separate.</p>
+      <p>Check the <a href="/guides/maine-cannabis-delivery-rules">Maine delivery rules</a> before counting a destination in the forecast.</p>
+    </GuideTable>
   </section>
 
   <section>

@@ -62,6 +62,36 @@ const topics = ["business"];
     <p>After opening, compare actual transactions, average purchase and variable costs with the forecast each month. If purchases match the plan but the average sale falls, investigate the product mix and discounts before assuming a traffic problem. Update the cash forecast using actual supplier due dates.</p>
   </section>
   <section>
+    <h2 id="plan-outline">Maine dispensary business plan outline</h2>
+    <p>Copy this outline into your plan. Fill in the <a href="/guides/maine-dispensary-costs#startup-budget">startup budget</a> first, then use the forecast above to stress-test it.</p>
+    <label for="plan-template">Editable outline for one proposed site</label>
+    <textarea id="plan-template" rows="14" style="display:block;width:100%;max-width:100%;box-sizing:border-box;padding:1rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor" spellcheck="true">{[
+      'Proposal — Town, address, owners and decision requested:',
+      'Municipal evidence — Ordinance, zoning letter, approval status and date:',
+      'Market — Daily purchases, average sale and evidence for both:',
+      'Operations — Staffing, opening schedule and responsible manager:',
+      'Cash — Opening funds, upfront costs, monthly commitments and reserve:',
+      'Downside — Cash gap if opening slips or purchases fall by 25%:',
+      'Decision — Stop condition, owner and next review date:'
+    ].join('\n\n')}</textarea>
+    <button type="button" id="copy-outline">Copy outline</button>
+    <span role="status" id="copy-status">Save your edits elsewhere before leaving this page.</span>
+    <script>
+      const outline = document.querySelector<HTMLTextAreaElement>('#plan-template');
+      const status = document.getElementById('copy-status');
+      document.getElementById('copy-outline')?.addEventListener('click', async () => {
+        if (!outline || !status) return;
+        try {
+          await navigator.clipboard.writeText(outline.value);
+          status.textContent = 'Copied. Paste into your plan to save your edits.';
+        } catch {
+          outline.select();
+          status.textContent = 'Use your device’s Copy command on the selected text.';
+        }
+      });
+    </script>
+  </section>
+  <section>
     <h2>Keep a one-page decision log.</h2>
     <p>For every material assumption, record the source, date, owner, and condition that would make you stop or revise the plan. Use the <a href="/guides/maine-cannabis-funding-guide">funding guide</a> for lender and investor questions, and the <a href="/blog/maine-dispensary-roi-what-to-expect-2026">break-even explainer</a> to separate operating performance from cash needs.</p>
   </section>

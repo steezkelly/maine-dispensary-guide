@@ -1,4 +1,5 @@
 ---
+import GuideTable from '../../components/GuideTable.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
@@ -42,6 +43,13 @@ const faqs = [
         <li><strong>$30 before tax.</strong> The tax adds $4.20, bringing the total to $34.20.</li>
         <li><strong>$30 including tax.</strong> Divide $30 by 1.14 to get about $26.32 before tax. The remaining $3.68 is already included.</li>
       </ul>
+      <GuideTable caption="Illustrative adult-use receipts at the January 1, 2026 rate"
+        columns={['Menu wording', 'Before tax', 'Tax', 'Total paid']}
+        rows={[
+          ['$30 plus tax', '$30.00', '$4.20', '$34.20'],
+          ['$30 including tax', '$26.32', '$3.68', '$30.00']
+        ]} />
+      <p>Try another pre-tax amount in the <a href="/maine-cannabis-tax-calculator">Maine cannabis tax calculator</a>.</p>
       <p>Use the receipt date and the tax line to check a comparison. These examples illustrate the calculation and do not represent a store quote.</p>
     </section>
     <section id="units"><h2>Compare like formats and sizes</h2><ul><li>For flower, divide the final product cost by the labeled grams. For example, $34.20 for 3.5 grams is about $9.77 per gram.</li><li>For edibles, compare package count and listed THC per serving as well as the total. A per-package figure and a per-serving figure are not interchangeable. Price does not tell you what amount is suitable to use.</li><li>Record the date, location, package size and any eligibility restrictions if you are comparing two listings. A one-day promotion is not a statewide price estimate.</li></ul></section>
