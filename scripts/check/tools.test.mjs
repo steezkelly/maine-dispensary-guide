@@ -217,7 +217,7 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 173);
+  assert.equal(entries.length, 175);
   assert.equal(new Set(entries.map(([, v]) => v.town)).size, 62);
   for (const [id, site] of entries) {
     assert.equal(
@@ -248,11 +248,19 @@ test('each adult-use license has exactly one precision and town-only records can
   const ids = Object.values(towns).flatMap(t => t.au.map(([id]) => id));
   assert.deepEqual([...Object.keys(licenses), ...Object.keys(townOnly)].sort(), ids.sort());
   for (const [id, entry] of Object.entries(townOnly)) {
-    assert.deepEqual(Object.keys(entry).sort(), ['address', 'reason', 'town']);
+    assert.deepEqual(Object.keys(entry).sort(), ['address', 'note', 'reason', 'source', 'town']);
+    assert.ok(entry.note.trim());
+    assert.equal(new URL(entry.source).protocol, 'https:');
     assert.ok(towns[entry.town].au.some(([key]) => key === id));
     assert.ok(entry.address && towns[entry.town].point);
     assert.ok(['street','multiple','unit','conflict','unconfirmed','unlocated','divergent'].includes(entry.reason));
   }
+});
+test('Eliot adult-use pins retain their program-specific address evidence', () => {
+  const { AMS1439: og, AMS1742: auraz } = storefronts.licenses;
+  assert.deepEqual([og.geocoder, og.address, og.point], ['operator', '18 American Way', [43.13529, -70.7758756]]);
+  assert.match(og.source, /eliot-me-rec-menu/);
+  assert.deepEqual([auraz.geocoder, auraz.address, auraz.point], ['e911', '32 Brook Rd Bldg 1 Unit B', [43.133552, -70.779732]]);
 });
 test('the two Old Port address discrepancies have different evidence', () => {
   assert.equal(storefronts.licenses.AMS236.alternateAddress, '3 Market Street');

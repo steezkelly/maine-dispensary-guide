@@ -35,7 +35,7 @@ The [source table](../src/data/tool-municipal.json) records each program separat
 
 ## Finder coverage
 
-The [location register](../src/data/tool-storefronts.json) covers 183 active adult-use store IDs in the November 30, 2026 OCP export. On January 1, 2027, 173 had building markers in 62 towns. The other 10 use a town reference with a reason for withholding the street pin. A directory can repeat state data. Use it for the name and address only. A physical point must come from a confirmed E911 building match or operator coordinates.
+The [location register](../src/data/tool-storefronts.json) covers 183 active adult-use store IDs in the November 30, 2026 OCP export. On January 1, 2027, 175 had building markers in 62 towns. The other 8 use a town reference with a reason for withholding the street pin. A directory can repeat state data. Use it for the name and address only. A physical point must come from a confirmed E911 building match or operator coordinates.
 
 The first January pass added 27 pins. Operator map data resolved Firestorm in Orono, Brothers in Brewer, Atlantic Farms in Thomaston, two Highbrow locations and two JAR locations. The operator directions for [Waterville](https://maps.app.goo.gl/9aq2vX4jwxfZKbLW6) and [Parsonsfield](https://maps.app.goo.gl/sKf9X35hSCVzCZeJ9) identify the business destination. The other 18 additions use Maine E911. Keep license spelling in the address field and show any verified operator variation in the note. No suite entrance is inferred. A new license snapshot requires reviewing both street and town records.
 
@@ -48,13 +48,16 @@ Cross-check the [Maine address layer](https://gis.maine.gov/mapservices/rest/ser
 - Garden Lites matches the state contributor address layer at 16 N Main St, Peru. The Bangor opening report separates Curaleaf’s adult-use unit 46 from medical unit 38. Astro Terf and The Fire Station each match a single E911 point and a business listing.
 - North Country and Pine Island publish their own map destinations. Keep the OCP street spelling and support search by the operator’s alternate wording.
 
+### Eliot follow-up and remaining exceptions
+
+- [OG Cannabis](https://og207.com/about/) names 18 American Way for adult use. The [recreational menu](https://og207.com/stores/cannabis-eliot-me-rec-menu) publishes a destination at 276 ME-236 inside footprint 134768 and parcel 37-9. [Eliot’s license log](https://www.eliotme.gov/DocumentCenter/View/2246/Cannabis-License-Application-Log---1-14-25-PDF#page=2) ties AMS1439 to that parcel at 276 HL Dow Hwy. Use the menu coordinates. The general directions point elsewhere on the parcel and the medical listing is separate.
+- [AURAZ’s recreational FAQ](https://www.aurazmedical.com/faqs) identifies 32 Brook Drive, Building 1, Unit B. Match AMS1742 to E911 32 Brook Dr inside footprint 132491. [Eliot’s log](https://eliotme.gov/DocumentCenter/View/2697/Cannabis-License-Application-Log---9-17-25-PDF#page=3) covers both 28 and 32 on parcel 37-2-3. The [brand site](https://auraz.com/) lists 28, so use the unit-specific FAQ and retain the entrance warning.
+
 | Town-only license | Reason for holding the pin |
 |---|---|
 | [AMS1243](https://weediesai.com/dispensaries/maine/columbia/) | The listing confirms 265 US-1. No exact state address point or operator marker was found. |
 | [AMS1264](https://www.leafly.com/dispensary-info/stoned-leprechaun-columbia) | The supplier and directory name 188 US-1. The published map points differ and the address has no exact E911 match. |
-| [AMS1439](https://og207.com/contact/) | The operator references both 12 and 18 American Way. The available directions disagree with other mapped locations. |
-| [AMS1558](https://reviews.birdeye.com/greenlife-guilford-172567982820618) | The directory shows 6 Hudson Avenue. Its point lacks a matching E911 address or confirmed building outline. |
-| [AMS1742](https://www.aurazmedical.com/faqs) | The operator refers to both Building 1 and Building 2. The municipal log covers 28–32 Brook Road together. |
+| [AMS1558](https://guilford.greenlifemaine.com/) | Green Life confirms 6 Hudson Avenue. The directory point lacks a matching E911 address or confirmed building outline. |
 | [AMS1774](https://www.fireonfore.com/visit) | OCP lists 363 Fore Street. The operator gives 367. Distinct smaller building outlines remain despite a shared larger polygon. |
 | [AMS1783](https://www.leafly.com/dispensary-info/purple-haze-baring) | Directory points for 202 US-1 disagree. No matching state address point was found. |
 | [AMS1803](https://www.fishmeadowcannabis.com/Contact/) | The operator lists 93 Main Street. The adult-use license identifies 75 Main Street. |
