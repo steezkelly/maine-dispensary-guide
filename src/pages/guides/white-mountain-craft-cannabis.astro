@@ -20,14 +20,15 @@ const faqs = [
   }
 ];
 ---
-<Layout title="White Mountain Craft Cannabis in Fryeburg: Adult-Use Store Record" description="White Mountain Craft Cannabis at 285 Main Street in Fryeburg, its Maine adult-use Store record, and where to verify hours." heroImage="/images/heroes/white-mountain-craft-cannabis.jpg" article={article} topics={topics}>
+<Layout title="White Mountain Craft Cannabis in Fryeburg | Store License" description="White Mountain Craft Cannabis at 285 Main Street in Fryeburg, its Maine adult-use Store record, and where to verify hours." heroImage="/images/heroes/white-mountain-craft-cannabis.jpg" article={article} topics={topics}>
+  <header slot="before-hero" class="article-header">
+    <h1>White Mountain Craft Cannabis in Fryeburg</h1>
+    <p class="visit-dates">Published <time datetime={article.publishDate}>July 4, 2026</time> · Updated <time datetime={article.modifiedDate}>December 23, 2026</time></p>
+    <p>The <a href={adultRoster}>November 30, 2026 Maine license records</a> list one active adult-use Store license for White Mountain Craft Cannabis at <strong>285 Main Street, Fryeburg</strong> (AMS1694). The cultivation and manufacturing licenses at this address cover separate activities.</p>
+    <p><a href="https://www.whitemountaincraftcannabis.com/contact/">Contact White Mountain Craft Cannabis</a> to confirm current hours before visiting.</p>
+  </header>
   <article id="white-mountain-location-reference">
-    <header class="article-header">
-      <h1>White Mountain Craft Cannabis in Fryeburg</h1>
-      <p class="visit-dates">Published <time datetime={article.publishDate}>July 4, 2026</time> · Updated <time datetime={article.modifiedDate}>December 23, 2026</time></p>
-    </header>
     <p class="image-source">Image: AI-generated illustration. It does not show the actual storefront.</p>
-    <p><strong>White Mountain Craft Cannabis lists an adult-use location at 285 Main Street, Fryeburg.</strong> The state’s November 30, 2026 export lists one active Store license for this operator at the address. It also lists cultivation and manufacturing licenses, which are not store licenses.</p>
     <nav aria-label="In this guide"><ul>
       <li><a href="#white-mountain-location">Listed location</a></li>
       <li><a href="#white-mountain-state">State license records</a></li>
@@ -52,8 +53,8 @@ const faqs = [
 </Layout>
 <style>
   :global(body:has(#white-mountain-location-reference) .guide-sidebar .author-badge) { display: none; }
-  article { max-width: 68ch; margin-inline: auto; line-height: 1.65; }
-  article a { text-decoration: underline; text-underline-offset: .15em; }
+  .article-header, article { max-width: 68ch; margin-inline: auto; line-height: 1.65; }
+  .article-header a, article a { text-decoration: underline; text-underline-offset: .15em; }
   nav, section { margin-block: 1.5rem; }
   nav ul { padding-inline-start: 1.3rem; }
   section h2 { scroll-margin-top: 7rem; }

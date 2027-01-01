@@ -1217,14 +1217,14 @@ const directoryJsonLd = {
     filterTowns();
   </script>
   <style is:global>
-    .town-filtering .market-overview, .town-filtering .directory-header :is(.hero-badge, .lead) {display:none}
+    .town-filtering .market-overview, .town-filtering .directory-header .hero-badge {display:none}
   </style>
 
   <section class="directory-header">
     <h1>Find a dispensary in Maine</h1>
     <div class="town-tools">
-      <label for="town-filter">Find a town or business</label>
-      <input id="town-filter" type="search" placeholder="Enter a town or business" autocomplete="off" />
+      <label for="town-filter">Search by Maine town or dispensary name</label>
+      <input id="town-filter" type="search" placeholder="Try Wells or Hidden Greens" autocomplete="off" />
       <output id="town-count" for="town-filter" aria-live="polite"></output>
       <details>
         <summary>Browse by region</summary>
@@ -1239,7 +1239,7 @@ const directoryJsonLd = {
     </div>
     <div class="hero-badge">{townCount} town and area guides · {profileCount} business profiles · {ocpAuCities.length + ocpMedCities.length} additional towns in OCP’s July 2026 snapshot</div>
 
-    <p class="lead">Search by town or business name. Each guide explains the records and dates it covers. A map search does not verify a license or opening hours.</p>
+    <p class="lead">Each guide lists the dates its records cover. Check current <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">adult-use licenses</a> or <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">medical registrations</a> with Maine’s Office of Cannabis Policy. A map search does not verify a license or opening hours.</p>
   </section>
 
   <section class="market-overview">

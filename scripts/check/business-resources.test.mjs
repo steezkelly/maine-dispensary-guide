@@ -42,6 +42,9 @@ test('ROI distinguishes surplus, shortfall, break-even and zero investment', () 
   assert.equal(result('monthly-profit'), '$3,252');
   assert.equal(result('annual-revenue'), '$624,000');
   assert.equal(result('breakeven'), '5+ Years');
+  // Worked example beside the capital input, with all other defaults unchanged.
+  change('capital', 100000);
+  assert.equal(result('breakeven'), '31 Months');
   change('capital', 3000);
   assert.equal(result('breakeven'), '1 Month');
   change('avg-sale', 50);
@@ -59,6 +62,17 @@ test('ROI distinguishes surplus, shortfall, break-even and zero investment', () 
     change(id, 100);
     assert.equal(result('roi-error'), '');
   }
+});
+
+test('startup budget and business plan link to one working payback model', () => {
+  const costs = read('guides/maine-dispensary-costs');
+  assert.ok(costs.includes('href="#startup-budget"') && costs.includes('id="startup-budget"'));
+  assert.match(costs, /id="startup-budget".*?<table.*?>Upfront<.*?>Monthly<.*?<\/table>/s);
+  assert.ok(costs.includes('id="print-budget"'));
+  for (const page of [costs, read('guides/maine-dispensary-business-plan')]) {
+    assert.ok(page.includes('href="/roi-calculator#calculator"'));
+  }
+  assert.ok(read('roi-calculator').includes('id="calculator"'));
 });
 
 test('operator costs cannot change the receipt and invalid prices clear both results', () => {
