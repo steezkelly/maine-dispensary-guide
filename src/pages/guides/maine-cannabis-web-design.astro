@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GuideTable from '../../components/GuideTable.astro';
+
+const article = {
+  author: 'Maine Dispensary Guide',
+  authorSchemaType: 'Organization' as const,
+  publishDate: '2027-01-01',
+  modifiedDate: '2027-01-01',
+  section: 'Operations & Technology'
+};
+---
+<Layout
+  title="Maine Cannabis Web Design: How to Choose an Agency"
+  description="Compare dispensary website proposals with a sample Maine project brief, menu integration tests, first-year costs and a checklist for account ownership."
+  topics={['marketing', 'operations']}
+  article={article}
+>
+  <article>
+    <header>
+      <h1>Choosing a web design agency for a Maine dispensary</h1>
+      <p>Ask each finalist to demonstrate two everyday jobs on a phone. Change the closing time for one store, then show what a visitor sees when the menu stops loading. Watch which steps your staff can complete without paying for a support ticket.</p>
+      <p>By Maine Dispensary Guide · <time datetime="2027-01-01">January 1, 2027</time></p>
+    </header>
+    <nav aria-label="On this page">
+      <a href="#brief">Sample brief</a>
+      <a href="#demo">Menu tests</a>
+      <a href="#quotes">Compare quotes</a>
+      <a href="#handoff">Handoff checklist</a>
+    </nav>
+
+    <section id="brief">
+      <h2>A sample website brief for a Maine store</h2>
+      <p>Copy this example into a proposal request. Replace the town, current systems and timeline with your own. The store is fictional.</p>
+      <blockquote>
+        <p>We operate one adult-use store in Berwick, Maine. We need a mobile site that shows the correct town, address, hours and phone number even when our third-party menu is unavailable. Keep our existing domain and point old location links to the matching new page.</p>
+        <p>Our shift lead must be able to post a snow closure and schedule its removal. Our manager approves promotional copy before publication. Show us how to remove a promotion from every page where it appears.</p>
+        <p>Quote design, content migration, menu setup, accessibility testing and staff training separately. Include a launch date, monthly fees, support hours, after-hours charges and a list of accounts we will control. Identify any work that requires our menu provider.</p>
+      </blockquote>
+      <p>For a second location, ask for a separate price to add one store. Give the agency a real distinction to demonstrate. A visitor searching for <a href="/guides/berwick-dispensary-guide">Berwick</a> should see the correct municipality in the page title, map pin and directions. Avoid publishing near-identical pages for North Berwick and South Berwick when the business has no locations there.</p>
+    </section>
+
+    <section id="demo">
+      <h2>Test the menu connection before signing</h2>
+      <p>Ask whether the menu lives on the store site, loads inside an embedded window or opens on another domain. Have the designer trace one fictional item from the source system to the public page. Record who can fix each failure and how long a correction takes.</p>
+      <GuideTable caption="Three tests for the agency demonstration"
+        columns={['Scenario', 'Ask the agency to show', 'What to record']}
+        rows={[
+          ['An item changes', 'Update a test item in the source system and refresh the phone view.', 'Time to update, where stale data appears and who can clear it.'],
+          ['The feed fails', 'Disconnect the test feed. Open the page on a slow connection.', 'A clear status message and working hours, phone and directions.'],
+          ['A visitor uses a keyboard', 'Move through the age prompt and menu, close the overlay and return to the page.', 'Visible focus, readable controls and a way out without a mouse.']
+        ]} />
+      <p>Use the <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/">W3C accessibility checks</a> for a first pass. Ask for the written results and a retest after fixes. Review public claims separately against <a href="/guides/maine-cannabis-marketing-compliance">Maine cannabis advertising rules</a>.</p>
+    </section>
+
+    <section id="quotes">
+      <h2>Compare the first year and the renewal year</h2>
+      <p>Add setup, migration, mandatory subscriptions and expected support hours. Ask whether menu fees are already on your existing bill. Count each fee once.</p>
+      <GuideTable caption="Illustrative bids for the same one-store project"
+        columns={['Bid', 'Setup', 'Monthly', 'First year']}
+        rows={[
+          ['A', '$3,000', '$350', '$7,200'],
+          ['B', '$5,000', '$150', '$6,800']
+        ]} />
+      <p>Bid A saves $2,000 upfront. Its extra $200 per month uses up that saving in ten months. At unchanged rates, the second year costs $4,200 for A and $1,800 for B. These examples assume equal support and no extra fees. If B bills for every edit, price a typical month of changes before deciding.</p>
+    </section>
+
+    <section id="handoff">
+      <h2>What the store should receive at handoff</h2>
+      <ul>
+        <li><strong>Account access.</strong> Have a manager sign in to the domain registrar, hosting, site editor, analytics and search accounts using a store-controlled email. Test recovery before removing temporary access.</li>
+        <li><strong>Ownership terms.</strong> List the files, photographs, copy and design assets the store can reuse. Identify licenses that expire when the contract ends and the cost of exporting the site.</li>
+        <li><strong>A support agreement.</strong> Name the first contact for a broken page and a failed menu. Ask for separate targets for acknowledging an outage and restoring service, including weekends.</li>
+        <li><strong>A recovery test.</strong> Restore a backup to a private test site. Have staff verify the address, old links, opening hours and menu fallback before accepting the handoff.</li>
+      </ul>
+      <p>Keep the signed scope, account list and test results together. If a quote bundles hardware or inventory software, use the <a href="/guides/maine-cannabis-vendor-directory">vendor directory</a> to evaluate those services separately.</p>
+    </section>
+  </article>
+</Layout>
+<style>
+  article { max-width: 46rem; margin: 0 auto; line-height: 1.7; overflow-wrap: anywhere; }
+  header p:first-of-type { font-size: 1.15rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-block: 1rem; border-block: 1px solid var(--color-border); }
+  section { margin-block: 2rem; scroll-margin-top: 6rem; }
+  blockquote { margin: 1.25rem 0; padding: .25rem 1.25rem; border-left: .25rem solid currentColor; background: color-mix(in srgb, currentColor 5%, transparent); }
+  li { margin-block: .75rem; }
+</style>
