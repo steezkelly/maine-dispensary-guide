@@ -24,7 +24,8 @@ import data from '../../data/tool-towns.json';
       <select id="filter">
         <option value="">All programs</option>
         <option value="au">Adult use</option>
-        <option value="sites">Adult use with verified addresses</option>
+        <option value="sites">Adult use · building pins</option>
+        <option value="town-only">Adult use · town only</option>
         <option value="med">Medical dispensary</option>
         <option value="cg">Caregiver retail</option>
       </select>
@@ -33,7 +34,7 @@ import data from '../../data/tool-towns.json';
   </div>
   <p>
     Optional location sorts results on this device. Distances are straight lines
-    to town reference points unless marked as storefronts. No coordinates are
+    to town reference points unless marked as buildings. No coordinates are
     saved.
   </p>
   <p id="geo-status" role="status"></p>
@@ -56,7 +57,7 @@ import data from '../../data/tool-towns.json';
         style="width:100%;max-height:28rem;background:#e8f1ed;border-radius:8px"
       ></svg>
       <p>
-        ● Town reference &nbsp; ◆ Verified storefront. Select a marker to see
+        ● Town reference &nbsp; ◆ Store building. Select a marker to see
         its records or use the list.{' '}
         <button id="reset-pin" hidden>
           Show all matches
@@ -113,10 +114,12 @@ import data from '../../data/tool-towns.json';
         2024 state boundaries
       </a>
       , simplified. We matched {Object.keys(storefronts.licenses).length} adult-use
-      addresses with operator listings, municipal filings or a supplier directory through {storefronts.reviewed}. Pins use{' '}
+      addresses with operator listings, municipal filings or directories through {storefronts.reviewed}.
+      The other {Object.keys(storefronts.townOnly).length} adult-use records show the town only.
+      Search by license ID to isolate a pin when markers overlap. Pins use{' '}
       <a href="https://www.arcgis.com/home/item.html?id=27e5daf37f1f4e5c8231d6e3989835c4">Maine E911 address points</a>
       {' '}(Maine Emergency Services Communication Bureau, municipalities and counties)
-      or coordinates published by SeaWeed and Nova Farms. A marker can represent a building with several units.
+      or operator maps and directions. A building pin does not identify a suite entrance or confirm that a store is open.
     </p>
   </details>
   <p>

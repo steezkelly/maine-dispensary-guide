@@ -6,6 +6,14 @@ import { usage } from './usage.mjs';
 const count = usage('finder');
 const records = [];
 const labels = new Map();
+const reasons = {
+  street: 'Street names differ between the license and address records.',
+  multiple: 'Several buildings match this address.',
+  unit: 'The unit numbers disagree.',
+  conflict: 'The operator lists a different address.',
+  unconfirmed: 'The business at this address needs confirmation.',
+  unlocated: 'No unique building location was confirmed.',
+};
 for (const [town, t] of Object.entries(data.towns)) {
   const aliases = Object.keys(data.aliases).filter(
     (a) => data.aliases[a] === t.name,
@@ -16,6 +24,7 @@ for (const [town, t] of Object.entries(data.towns)) {
       const candidate = storefronts.licenses[id];
       const site =
         program === 'au' && candidate?.town === town ? candidate : null;
+      const pending = program === 'au' ? storefronts.townOnly[id] : null;
       const label =
         (site ? site.operator + ' · ' : '') +
         (name || programs[program]) +
@@ -31,7 +40,8 @@ for (const [town, t] of Object.entries(data.towns)) {
         pin: site ? id : town,
         point: site?.point ?? t.point,
         site,
-        search: [label, site?.address, t.name, ...aliases]
+        pending,
+        search: [label, site?.address ?? pending?.address, t.name, ...aliases]
           .join(' ')
           .toLowerCase(),
       });
@@ -169,7 +179,7 @@ function map(groups) {
           'stroke-width': 0.75,
         });
     const title = document.createElementNS(svg.namespaceURI, 'title');
-    title.textContent = row.site ? row.label : row.t.name;
+    title.textContent = row.site ? row.label + ' · ' + row.site.address : row.t.name + ' · town reference';
     target.append(title);
     target.style.cursor = 'pointer';
     target.onclick = () => {
@@ -182,8 +192,11 @@ function map(groups) {
 function render() {
   const search = el('lookup').value.trim().toLowerCase(),
     program = el('filter').value;
-  const selected = (r) =>
-    program === 'sites' ? Boolean(r.site) : !program || program === r.program;
+  const selected = (r) => {
+    if (program === 'sites') return Boolean(r.site);
+    if (program === 'town-only') return Boolean(r.pending);
+    return !program || program === r.program;
+  };
   const rows = records.filter(
     (r) => (!pin || pin === r.pin) && selected(r) && r.search.includes(search),
   );
@@ -241,7 +254,7 @@ function render() {
       distance = distances.get(id);
     const box = document.createElement('details');
     const label = r.site
-      ? 'Storefront · ' + r.site.address
+      ? 'Building · ' + r.site.address
       : r.point
         ? 'Town only'
         : 'List only';
@@ -277,18 +290,25 @@ function render() {
     for (const item of items) {
       const p = node('p', item.label + ' · ' + programs[item.program] + ' ');
       if (item.site) {
-        const label =
-          item.site.sourceType === 'filing'
-            ? 'Check municipal filing'
-            : item.site.sourceType === 'supplier'
-              ? 'Check supplier directory'
-              : 'Check operator address';
+        const label = {
+          filing: 'Check municipal filing',
+          supplier: 'Check supplier directory',
+          directory: 'Check business directory',
+        }[item.site.sourceType] ?? 'Check operator address';
+        if (item.site.note) p.append(item.site.note + ' ');
         const source = node('a', label);
         source.href = item.site.source;
         source.setAttribute(
           'aria-label',
           label + ' for ' + item.label,
         );
+        p.append(source, ' ');
+      }
+      if (item.pending) {
+        p.append('OCP address on file (Nov 2026) · ' + item.pending.address +
+          '. ' + reasons[item.pending.reason] + ' The marker and distance refer to the town. ');
+        const source = node('a', 'Check the state license');
+        source.href = 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search';
         p.append(source, ' ');
       }
       p.append(save(item.id));

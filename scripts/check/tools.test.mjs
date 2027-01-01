@@ -217,8 +217,8 @@ test('tax bases, alternatives and payment timing', () => {
 });
 test('each storefront resolves to one active adult-use license in its town', () => {
   const entries = Object.entries(storefronts.licenses);
-  assert.equal(entries.length, 137);
-  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 57);
+  assert.equal(entries.length, 164);
+  assert.equal(new Set(entries.map(([, v]) => v.town)).size, 60);
   for (const [id, site] of entries) {
     assert.equal(
       towns[site.town].au.filter(([key]) => key === id).length,
@@ -229,15 +229,29 @@ test('each storefront resolves to one active adult-use license in its town', () 
       site.address && site.operator && site.source.startsWith('https://'),
     );
     assert.ok(['operator', 'e911'].includes(site.geocoder));
-    if (site.sourceType === 'filing') assert.equal(new URL(site.source).hostname, 'www.lewistonmaine.gov');
+    if (site.sourceType === 'filing') {
+      assert.equal(new URL(site.source).hostname,
+        id === 'AMS1530' ? 'content.civicplus.com' : 'www.lewistonmaine.gov');
+    }
     if (site.sourceType === 'supplier') {
-      assert.equal(site.source, 'https://www.kalikori.me/find-us');
+      assert.ok(['www.kalikori.me', 'www.greentrapcannabis.com'].includes(new URL(site.source).hostname));
       assert.equal(site.geocoder, 'e911');
     }
     const [lat, lon] = site.point;
     assert.ok(lat > 42.9 && lat < 47.6 && lon > -71.2 && lon < -66.8);
     const [y, x] = towns[site.town].point;
     assert.ok(Math.hypot(lat - y, lon - x) < 0.35, id);
+  }
+});
+test('each adult-use license has exactly one precision and town-only records cannot supply street coordinates', () => {
+  const { licenses, townOnly } = storefronts;
+  const ids = Object.values(towns).flatMap(t => t.au.map(([id]) => id));
+  assert.deepEqual([...Object.keys(licenses), ...Object.keys(townOnly)].sort(), ids.sort());
+  for (const [id, entry] of Object.entries(townOnly)) {
+    assert.deepEqual(Object.keys(entry).sort(), ['address', 'reason', 'town']);
+    assert.ok(towns[entry.town].au.some(([key]) => key === id));
+    assert.ok(entry.address && towns[entry.town].point);
+    assert.ok(['street','multiple','unit','conflict','unconfirmed','unlocated'].includes(entry.reason));
   }
 });
 test('municipal references are scoped to the matching town and program', () => {
