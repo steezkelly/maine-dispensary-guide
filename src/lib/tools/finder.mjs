@@ -6,15 +6,6 @@ import { usage } from './usage.mjs';
 const count = usage('finder');
 const records = [];
 const labels = new Map();
-const reasons = {
-  street: 'Street names differ between the license and address records.',
-  multiple: 'Sources disagree on the building number.',
-  divergent: 'Published map points disagree on the location.',
-  unit: 'The unit numbers disagree.',
-  conflict: 'The operator lists a different address.',
-  unconfirmed: 'The business at this address needs confirmation.',
-  unlocated: 'No unique building location was confirmed.',
-};
 for (const [town, t] of Object.entries(data.towns)) {
   const aliases = Object.keys(data.aliases).filter(
     (a) => data.aliases[a] === t.name,
@@ -308,7 +299,10 @@ function render() {
       }
       if (item.pending) {
         p.append('OCP address on file (Nov 2026) · ' + item.pending.address +
-          '. ' + reasons[item.pending.reason] + ' The marker and distance refer to the town. ');
+          '. ' + item.pending.note + ' The marker and distance refer to the town. ');
+        const evidence = node('a', 'View address source');
+        evidence.href = item.pending.source;
+        p.append(evidence, ' · ');
         const source = node('a', 'Check the state license');
         source.href = 'https://www1.maine.gov/dafs/ocp/open-data/adult-use/licensee-search';
         p.append(source, ' ');
