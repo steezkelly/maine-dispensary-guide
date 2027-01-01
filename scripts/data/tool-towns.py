@@ -1,85 +1,207 @@
-"""Run from project root with a folder containing the three Nov 30 OCP files and tools-census.txt."""
-import csv, json, re, sys
-from collections import Counter, defaultdict
+"""Compare Maine OCP exports. Only --apply with the reviewed digest writes data."""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import re
+from collections import Counter
+from copy import deepcopy
+from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from urllib.request import urlopen
 
-folder = Path(sys.argv[1])
-products = Path('src/data/generated/mdg-data/current/products')
-population = {r['geoid']: int(r['population']) for r in csv.DictReader(
-    (products/'retail-licenses-per-10k.csv').open()) if r['population']}
-gaz = defaultdict(list)
-for row in csv.DictReader((folder/'tools-census.txt').open(), delimiter='|'):
-    name = re.sub(r' (city|town|plantation|unorganized territory)$', '', row['NAME'])
-    gaz[name.lower()].append(row)
-aliases = {'Baring Plt':'Baring', 'Baring Plantation':'Baring','Hollis Center':'Hollis',
-           'Greenville Junction':'Greenville','Stratton':'Eustis','Lisbon Falls':'Lisbon',
-           'North Anson':'Anson','South Paris':'Paris','South China':'China','Bryant Pond':'Woodstock'}
-towns = {}
-review = []
-def town(raw, county):
-    # The Gazetteer also has Lincoln plantation in Oxford County.
-    if raw == 'Lincoln' and county.strip().lower() != 'penobscot':
-        raise ValueError('Review Lincoln county before matching')
-    name = aliases.get(raw, raw)
-    slug = re.sub(r'[^a-z0-9]+','-',name.lower())
-    if slug not in towns:
-        match = gaz[name.lower()]
-        if name == 'Lincoln':
-            match = [row for row in match if row['GEOID'] == '2301939475']
-        geo = match[0] if len(match)==1 else {}
-        if not geo:
-            review.append(name)
-        guide = 'guides/'+slug+'-dispensary-guide'
-        towns[slug] = dict(name=name, geoid=geo.get('GEOID'), population=population.get(geo.get('GEOID')),
-            point=[float(geo[k]) for k in ('INTPTLAT','INTPTLONG')] if geo else None,
-            guide='/'+guide if Path('src/pages/'+guide+'.astro').exists() else None,
-            optIn=None, au=[], med=[], cg=[])
-    return towns[slug]
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / 'src/data'
+TOWNS = DATA / 'tool-towns.json'
+SITES = DATA / 'tool-storefronts.json'
+OCP = 'https://www1.maine.gov/dafs/ocp/open-data/'
+ADULT = OCP + 'adult-use/licensee-search'
+MEDICAL = OCP + 'medical-use/registrant-search'
+FILES = {
+    'au': (ADULT, 'Adult_Use_Establishments_And_Contacts', 'Store'),
+    'med': (MEDICAL, 'Maine_Medical_Use_Establishments', 'Dispensary'),
+    'cg': (MEDICAL, 'Maine_Medical_Use_Caregivers', None),
+}
+STATUSES = {'active', 'inactive', 'expired', 'suspended', 'revoked', 'surrendered',
+            'pending', 'pending conditional', 'conditional', 'conditional, jurisdiction approved'}
 
-for item in json.loads(Path('src/data/maine-opt-in-towns.json').read_text(encoding='utf8'))['towns']:
-    town(item['town'], item['county'])['optIn'] = '2026-07-09'
 
-# Only the independently corroborated adult-use addresses may have a street pin.
-locations = json.loads(Path('src/data/tool-storefronts.json').read_text(encoding='utf8'))
-if locations['licenses'].keys() & locations['townOnly'].keys():
-    raise ValueError('Conflicting location precision')
-addresses = locations['licenses'] | locations['townOnly']
-coverage = {}
-for program, prefix, kind in [('au','Adult_Use','Store'),('med','Maine_Medical_Use_Establishments','Dispensary'),
-                              ('cg','Maine_Medical_Use_Caregivers',None)]:
-    file, = folder.glob(prefix+'*30_Nov_2026*.csv')
+def fetch(url):
+    with urlopen(url, timeout=30) as response:
+        return response.read()
+
+
+def download(url):
+    # Maine sometimes serves a file on only one of its two public hosts.
+    for host in ('www1.maine.gov', 'www.maine.gov'):
+        try:
+            return fetch(urlsplit(url)._replace(netloc=host).geturl())
+        except OSError:
+            if host == 'www.maine.gov':
+                raise
+
+
+def sources(folder=None):
+    pages, files, dates = {}, {}, set()
+    for key, (page, prefix, _) in FILES.items():
+        if folder:
+            paths = list(folder.glob(prefix + '_as_of_*.csv'))
+        else:
+            if page not in pages:
+                html = fetch(page).decode()
+                pages[page] = {urljoin(page, u) for u in re.findall(
+                    r'''href=["']([^"']+\.csv)["']''', html, re.I)}
+            paths = [u for u in pages[page] if urlsplit(u).path.split('/')[-1].startswith(prefix)]
+        if len(paths) != 1:
+            raise ValueError(f'Expected one current {key} file, found {len(paths)}')
+        path = paths[0]
+        match = re.fullmatch(prefix + r'_as_of_(\d\d?_[A-Za-z]{3}_\d{4})(?:_\d+)?\.csv',
+                             (path.name if folder else path).split('/')[-1])
+        if not match:
+            raise ValueError(f'Unexpected {key} filename')
+        dates.add(datetime.strptime(match[1], '%d_%b_%Y').date())
+        files[key] = path.read_bytes() if folder else download(path)
+    if len(dates) != 1:
+        raise ValueError('State files cover different dates. Wait for matching releases.')
+    stamp = dates.pop()
+    if stamp > date.today():
+        raise ValueError('Future snapshot')
+    return stamp.isoformat(), files
+
+
+def active_rows(key, raw):
+    try:
+        text = raw.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        text = raw.decode('cp1252')
+    reader = csv.DictReader(io.StringIO(text, newline=''), strict=True)
+    fields = (['REGISTRATION_NUMBER', 'REGISTRATION_STATUS', 'RETAIL_TOWN', 'RETAIL_COUNTY',
+               'REGISTRANT_DBA'] if key == 'cg' else
+              ['LICENSE', 'LICENSE_STATUS', 'LICENSE_CITY', 'LICENSE_COUNTY',
+               'DBA', 'LICENSE_NAME', 'LICENSE_TYPE'])
+    if key == 'au':
+        fields.append('LICENSE_ADDRESS')
+    if not reader.fieldnames or (set(fields) - set(reader.fieldnames) - ({'LICENSE_COUNTY'} if key == 'med' else set())) or len(set(reader.fieldnames)) != len(reader.fieldnames):
+        raise ValueError(f'Review {key} columns')
     counts = Counter(rows=0, excluded=0, duplicate=0, active=0)
-    seen = {}
-    for r in csv.DictReader(file.open(encoding='cp1252')):
+    seen, states = {}, {}
+    for row in reader:
         counts['rows'] += 1
-        raw = (r.get('RETAIL_TOWN') if program=='cg' else r['LICENSE_CITY']).strip().title()
-        if r.get('LICENSE_TYPE')!=kind or r.get('LICENSE_STATUS',r.get('REGISTRATION_STATUS')).lower()!='active' or not raw:
-            counts['excluded']+=1
+        if None in row or None in row.values():
+            raise ValueError(f'Malformed {key} row {reader.line_num}')
+        ident, status, town, county, name = [row.get(f, '').strip() for f in fields[:5]]
+        status = status.lower()
+        if status not in STATUSES:
+            raise ValueError(f'Unknown {key} status at row {reader.line_num}')
+        if row.get('LICENSE_TYPE') != FILES[key][2]:
+            counts['excluded'] += 1
             continue
-        key = (r.get('LICENSE') or r['REGISTRATION_NUMBER']).strip()
-        # Caregiver names may be individuals. Restrict to trade names and retail towns.
-        label = (r.get('REGISTRANT_DBA') if program=='cg' else r['DBA'] or r['LICENSE_NAME']).strip()
-        if program == 'au':
-            if key not in addresses:
-                raise ValueError(f'Review new store {key} before mapping')
-            pin = addresses[key]
-            place = re.sub(r'[^a-z0-9]+', '-', aliases.get(raw, raw).lower())
-            if pin['town'] != place or pin['address'] != r['LICENSE_ADDRESS'].strip():
-                raise ValueError(f'Review changed storefront for {key}')
-        if key in seen:
-            if seen[key]!=(raw,label):
-                raise ValueError(f'Review conflicting {key}')
-            counts['duplicate']+=1
+        if not re.fullmatch(r'[A-Za-z0-9._-]+', ident) or states.setdefault(ident, status) != status:
+            raise ValueError(f'Invalid ID or inconsistent status in {key} row {reader.line_num}')
+        if status != 'active' or (key == 'cg' and not town):
+            counts['excluded'] += 1
             continue
-        assert key
-        seen[key]=(raw,label)
-        counts['active']+=1
-        town(raw, r.get('RETAIL_COUNTY' if program == 'cg' else 'LICENSE_COUNTY', ''))[program].append([key,label])
-    if program == 'au' and addresses.keys() - seen.keys():
-        raise ValueError(f'Review inactive storefronts: {sorted(addresses.keys() - seen.keys())}')
-    coverage[program] = counts
-print(coverage,review)
-assert [v['active'] for v in coverage.values()]==[183,101,263]
-data = dict(date='2026-11-30',reviewed='2026-12-30',coverage=coverage,aliases=aliases,
-            review=review,towns=dict(sorted(towns.items())))
-Path('src/data/tool-towns.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+        town = town.title()
+        if not town or (town == 'Lincoln' and county.lower() != 'penobscot'):
+            raise ValueError(f'Review town for {key} row {reader.line_num}')
+        if key != 'cg' and not name:
+            name = row['LICENSE_NAME'].strip()
+        address = row.get('LICENSE_ADDRESS', '').strip() if key == 'au' else ''
+        if (key == 'au' and not address) or '@' in name:
+            raise ValueError(f'Review public fields in {key} row {reader.line_num}')
+        entry = (town, name, address)
+        if ident in seen:
+            if seen[ident] != entry:
+                raise ValueError(f'Conflicting {key} duplicate at row {reader.line_num}')
+            counts['duplicate'] += 1
+        else:
+            seen[ident] = entry
+            counts['active'] += 1
+    if not seen or counts['rows'] != counts['active'] + counts['excluded'] + counts['duplicate']:
+        raise ValueError(f'Invalid {key} coverage')
+    return seen, states, counts
+
+
+def compare(previous, sites, stamp, files):
+    if stamp < previous['date']:
+        raise ValueError('Older than published data')
+    result, pins = deepcopy(previous), deepcopy(sites)
+    result['date'] = stamp
+    towns = result['towns']
+    changes = []
+    for key in FILES:
+        rows, states, counts = active_rows(key, files[key])
+        old = {i: (slug, name) for slug, t in towns.items() for i, name in t[key]}
+        if len(old.keys() - rows.keys()) > max(1, len(old) * .10):
+            raise ValueError(f'Review unexpected loss of active {key} IDs before publishing')
+        result['coverage'][key] = counts
+        for t in towns.values():
+            t[key] = []
+        for ident in sorted(old.keys() - rows.keys()):
+            changes.append((key, ident, states.get(ident, 'missing, verify status'), old[ident][0]))
+            if key == 'au':
+                pins['licenses'].pop(ident, None)
+                pins['townOnly'].pop(ident, None)
+        for ident, (town, name, address) in rows.items():
+            label = previous['aliases'].get(town, town)
+            slug = re.sub('[^a-z0-9]+', '-', label.lower())
+            if slug not in towns:
+                towns[slug] = dict(name=label, geoid=None, population=None, point=None,
+                                   guide=None, optIn=None, au=[], med=[], cg=[])
+                result['review'].append(label)
+            t = towns[slug]
+            if t['name'] != label:
+                raise ValueError(f'Review ambiguous {key} town')
+            t[key].append([ident, name])
+            prior = old.get(ident)
+            change = 'new' if not prior else 'moved' if prior[0] != slug else 'renamed' if prior[1] != name else ''
+            if key == 'au':
+                pin = pins['licenses'].get(ident) or pins['townOnly'].get(ident)
+                if not pin or (pin['town'], pin['address']) != (slug, address):
+                    change = 'moved' if prior else 'new'
+                    pins['licenses'].pop(ident, None)
+                    pins['townOnly'][ident] = dict(town=slug, address=address, reason='unconfirmed',
+                        source=ADULT, note='The building has not been verified. Confirm directions with the store.')
+            if change:
+                changes.append((key, ident, change, prior[0] if prior else '-', slug))
+        if sum(len(t[key]) for t in towns.values()) != counts['active']:
+            raise ValueError(f'{key} output mismatch')
+    building, pending = pins['licenses'], pins['townOnly']
+    active = {i for t in towns.values() for i, _ in t['au']}
+    if building.keys() & pending.keys() or building.keys() | pending.keys() != active:
+        raise ValueError('Conflicting or missing precision')
+    return result, pins, changes
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder', nargs='?', type=Path, help='Use a local snapshot instead of Maine downloads')
+    parser.add_argument('--apply', metavar='APPROVED_DIGEST')
+    args = parser.parse_args()
+    stamp, files = sources(args.folder)
+    previous, sites = [json.loads(p.read_bytes()) for p in (TOWNS, SITES)]
+    result, pins, changes = compare(previous, sites, stamp, files)
+    digest = hashlib.sha256(json.dumps([previous, sites, result, pins], sort_keys=True).encode()).hexdigest()
+    print(previous['date'], '->', stamp, {k: v['active'] for k, v in result['coverage'].items()})
+    print('Building', len(pins['licenses']), 'Town only', len(pins['townOnly']))
+    for change in changes:
+        print(*change)
+    if stamp == previous['date']:
+        if changes or result['coverage'] != previous['coverage']:
+            raise ValueError('State revised a published snapshot. Review manually.')
+        print('Already published. No changes.')
+        return
+    print('Review digest', digest)
+    if args.apply is None:
+        return
+    if args.apply != digest:
+        raise ValueError('Source or baseline changed. Review again.')
+    result['reviewed'] = date.today().isoformat()
+    for path, obj in [(TOWNS, result), (SITES, pins)]:
+        path.write_text(json.dumps(obj, indent=2, ensure_ascii=path == SITES) + '\n', encoding='utf8')
+
+
+if __name__ == '__main__':
+    main()
