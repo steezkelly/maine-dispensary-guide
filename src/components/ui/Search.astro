@@ -1,11 +1,13 @@
 ---
-// Static list of our top 41 guides for instant client-side search.
+// Shared tool entries and selected guides for instant client-side search.
 // NOTE: Two <Search /> instances render per page (desktop nav + mobile menu).
 // Only the FIRST instance should inline the searchIndex data + behaviour script;
 // the second instance renders markup only and the existing querySelectorAll loop
 // picks it up. Set `withData={false}` on the second instance to dedupe the inline
 // data (~3.2 KB per page saved across the 152-page build = ~490 KB total).
+import {toolIndex} from '../../lib/tools/directory'
 const searchIndex = [
+  ...toolIndex,
   { title: "Maine Dispensary License", href: "/guides/maine-dispensary-license/" },
   { title: "Portland Dispensary Guide", href: "/guides/portland-dispensary-guide/" },
   { title: "Augusta Dispensary Guide", href: "/guides/augusta-dispensary-guide/" },
@@ -31,6 +33,7 @@ const { withData = true } = Astro.props as { withData?: boolean };
 
 {withData && (
 <script define:vars={{ searchIndex }}>
+  document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.querySelector('.search-input');
   
   document.addEventListener('keydown', (e) => {
@@ -63,7 +66,7 @@ const { withData = true } = Astro.props as { withData?: boolean };
       }
 
       const filtered = searchIndex.filter(item => 
-        item.title.toLowerCase().includes(query)
+        query.trim().split(/\s+/).every(word => (item.title+' '+(item.excerpt||'')).toLowerCase().includes(word))
       ).slice(0, 5);
 
       if (filtered.length > 0) {
@@ -99,6 +102,7 @@ const { withData = true } = Astro.props as { withData?: boolean };
         resultsContainer.classList.remove('active');
       }
     });
+  });
   });
 </script>
 )}

@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { directory } from '../../lib/tools/directory';
+import '../../styles/toolkit.css';
+---
+
+<Layout
+  title="Maine cannabis tools for consumers, workers and owners"
+  description="Find dispensaries, look up purchase limits, prepare credentials or compare Maine towns and store budgets."
+  isHub={true}
+>
+  <section class="kit hub">
+    <div class="eyebrow">
+      Maine Dispensary Guide &nbsp; / &nbsp; Tools
+    </div>
+    <h1>Maine cannabis tools</h1>
+    <p>
+      Choose a task to get started. All six tools are free and work without an
+      account.
+    </p>
+    <div class="catalog">
+      {directory.map((tool, i) => (
+        <article>
+          <div class="eyebrow">
+            0{i + 1} &nbsp; / &nbsp; {tool.audience}
+          </div>
+          <h2>
+            <a href={tool.href}>
+              {tool.task} <span aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <p>{tool.excerpt}</p>
+          <a href={tool.guide}>
+            Related guide<span class="sr-only"> for {tool.title}</span>
+          </a>
+        </article>
+      ))}
+    </div>
+    <h2>More ways to check the numbers</h2>
+    <p>
+      <a href="/maine-cannabis-tax-calculator">Tax calculator</a> ·{' '}
+      <a href="/guides/maine-cannabis-opt-in-tracker">
+        Municipal authorization tracker
+      </a>{' '}
+      · <a href="/guides/maine-ocp-license-map">License data</a>
+    </p>
+    <p>
+      Check local ordinances with the clerk. A recorded authorization doesn’t
+      establish site approval. License records alone can’t confirm opening hours
+      or availability. Financial examples are hypothetical.
+    </p>
+  </section>
+</Layout>

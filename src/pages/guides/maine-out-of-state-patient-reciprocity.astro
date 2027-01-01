@@ -1,4 +1,5 @@
 ---
+import Guidance from '../../components/tools/Guidance.astro';
 import AutoRelated from '../../components/AutoRelated.astro';
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
@@ -19,7 +20,8 @@ const visiting = 'https://www11.maine.gov/dafs/ocp/medical-use/visiting-patients
 const visitingLaw = 'https://legislature.maine.gov/statutes/22/title22sec2423-D.html';
 const dispensaryLaw = 'https://legislature.maine.gov/statutes/22/title22sec2428.html';
 const ocpFaq = 'https://www1.maine.gov/dafs/ocp/resources/faq';
-const approvedStates = 'Alaska, Arizona, Arkansas, California, Connecticut, Florida, Hawaii, Illinois, Iowa, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Montana, Nevada, New Hampshire, New Jersey, New Mexico, New York, North Dakota, Oklahoma, Oregon, Rhode Island, Utah, Virginia, Vermont, Washington, and Washington, DC.';
+import {approved} from '../../lib/tools/rules.mjs';
+const approvedStates = new Intl.ListFormat('en').format(approved)+'.';
 
 const reciprocityFaqs = [
   { question: "Can I use my out-of-state medical cannabis credential in Maine?", answer: "Yes, if your home jurisdiction is recognized by Maine OCP and authorizes out-of-state use of the credential. Bring your valid medical cannabis credential and photographic identification or a driver’s license from that same jurisdiction." },
@@ -45,6 +47,7 @@ const breadcrumbs = [
 <article class="guide" id="visiting-patient-guide">
   <header class="article-header">
     <h1>Out-of-State Medical Cannabis Patients in Maine: A Reciprocity Guide (2026)</h1>
+    <p><a href="/tools/visiting-patients">Check a visiting patient credential</a></p><Guidance kind="visit"/>
     <p class="subtitle">Check whether Maine recognizes your medical credential, what to bring, and what the visitor limits cover.</p>
     <p>Published July 5, 2026 · Updated <time datetime="2026-12-27">December 27, 2026</time> · <a href="/about/corrections#visiting-patient-credentials-and-limits">What changed</a></p>
   </header>

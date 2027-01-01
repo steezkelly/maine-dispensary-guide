@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Finance from '../../components/tools/Finance.astro';
+import { directory } from '../../lib/tools/directory';
+const tool = directory[4];
+---
+
+<Layout title={tool.title} description={tool.excerpt} isHub={true}>
+  <div class="kit">
+    <h1>Maine town comparison</h1>
+    <p>{tool.excerpt}</p>
+  </div>
+  <Finance compare={true} />
+</Layout>

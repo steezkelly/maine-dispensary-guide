@@ -1,0 +1,112 @@
+---
+import '../../styles/toolkit.css';
+import { jurisdictions, sources, reviewed } from '../../lib/tools/rules.mjs';
+const { kind } = Astro.props;
+const refs =
+  kind === 'work'
+    ? ['adult', 'iicLaw', 'assistant', 'registryLaw']
+    : kind === 'visit'
+      ? ['states', 'visitor']
+      : [
+          'cart',
+          'day',
+          'adultPossess',
+          'dispensary',
+          'caregiver',
+          'patient',
+          'restrictions',
+          'visitor',
+        ];
+---
+
+<section class="kit panel" data-guidance={kind}>
+  <div class="fields">
+    {kind === 'visit' ? (
+      <label>
+        Where was your credential issued?
+        <select id="state" autocomplete="off">
+          <option value="">Select a jurisdiction</option>
+          {jurisdictions.map((s) => (
+            <option>{s}</option>
+          ))}
+          <option value="unknown">Other or unsure</option>
+        </select>
+      </label>
+    ) : (
+      <label>
+        Program
+        <select id="program" autocomplete="off">
+          <option value="au">Adult use</option>
+          <option value="medical">
+            {kind === 'work' ? 'Medical' : 'Maine medical patient'}
+          </option>
+          {kind === 'limit' && (
+            <option value="visitor">Visiting medical patient</option>
+          )}
+        </select>
+      </label>
+    )}
+    {kind === 'work' && (
+      <>
+        <label>
+          Duties<select id="role"></select>
+        </label>
+        <label hidden>
+          Authorized POS or inventory system access?
+          <select id="access">
+            <option value="unknown">Unsure</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+        <label>
+          Application stage
+          <select id="stage">
+            <option value="new">First application</option>
+            <option value="active">Active card</option>
+            <option value="expired">Expired card</option>
+            <option value="legacy">Prior CGE or DSI</option>
+          </select>
+        </label>
+        <label hidden>
+          Expiration (optional)
+          <input id="expiry" type="date" autocomplete="off" />
+        </label>
+      </>
+    )}
+    {kind === 'limit' && (
+      <label>
+        Which rule?<select id="topic"></select>
+      </label>
+    )}
+  </div>
+  <div class="answer">
+    <div data-result role="status" aria-atomic="true"></div>
+    <p data-source></p>
+  </div>
+  <details>
+    <summary>{kind === 'limit' ? 'How to check' : 'My checklist'}</summary>
+    <div data-checks></div>
+    {kind === 'work' && <button id="check-download">Download checklist</button>}
+  </details>
+  <p>
+    Temporary answers only. No identifying documents needed. Guidance as of{' '}
+    <time>{reviewed}</time>. Verify changes with the state before acting.
+  </p>
+  <details>
+    <summary>Official sources</summary>
+    {refs.map((key) => (
+      <p>
+        <a href={sources[key as keyof typeof sources][1]}>
+          {sources[key as keyof typeof sources][0]}
+        </a>
+      </p>
+    ))}
+  </details>
+  <noscript>
+    Use the official links above or enable JavaScript to see an answer.
+  </noscript>
+</section>
+<script>
+  import '../../lib/tools/guidance.mjs';
+</script>

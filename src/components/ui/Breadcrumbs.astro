@@ -2,7 +2,7 @@
 const { url } = Astro;
 const pathSegments = url.pathname.split('/').filter(segment => segment !== '');
 
-const breadcrumbs = pathSegments.map((segment, index) => {
+const breadcrumbs = Astro.props.items?.length ? Astro.props.items as {label:string;href:string}[] : pathSegments.map((segment, index) => {
   if (segment === 'admin') return null;
   const isDownloadParent = segment === 'download' && index === 0 && pathSegments.length > 1;
   const href = isDownloadParent

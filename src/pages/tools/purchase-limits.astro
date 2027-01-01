@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Guidance from '../../components/tools/Guidance.astro';
+import { directory } from '../../lib/tools/directory';
+const tool = directory[1];
+---
+
+<Layout title={tool.title} description={tool.excerpt} isHub={true}>
+  <div class="kit">
+    <h1>Maine purchase limits reference</h1>
+    <p>{tool.excerpt}</p>
+    <Guidance kind="limit" />
+    <p>
+      <a href={tool.guide}>Read the full guide</a> ·{' '}
+      <a href="/find-a-dispensary">Find a dispensary</a>
+    </p>
+  </div>
+</Layout>

@@ -46,8 +46,14 @@ jobs:
       - name: Check directory records
         run: node --test scripts/check/directory.test.mjs
 
+      - name: Check affiliate links and analytics consent
+        run: node --test scripts/check/affiliate-links.test.mjs
+
       - name: Check selection classification
         run: node --test scripts/check/selection-kind.test.mjs
+
+      - name: Check tools
+        run: node --test scripts/check/tools.test.mjs
 
       - name: Check business resources
         run: node --test scripts/check/business-resources.test.mjs

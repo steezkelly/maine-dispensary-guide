@@ -260,7 +260,8 @@ const breadcrumbPath = Astro.url.pathname.replace(/\/$/, '');
 const breadcrumbSegments = breadcrumbPath.split('/').filter(Boolean);
 // Downloads sit under Resources in the visible trail. There is no /download
 // hub, but /download/ is still part of every download page's actual URL.
-const breadcrumbEntries = breadcrumbSegments.length === 2 && breadcrumbSegments[0] === 'download'
+const toolTrail = breadcrumbs[0]?.href === "/tools" ? breadcrumbs : [];
+const breadcrumbEntries = toolTrail.length ? toolTrail.map(({label,href})=>({name:label,path:href})) : breadcrumbSegments.length === 2 && breadcrumbSegments[0] === 'download'
     ? [
         { name: BREADCRUMB_SECTION_LABELS.resources, path: '/resources' },
         { name: BREADCRUMB_SECTION_LABELS[breadcrumbSegments[1]] || titleCaseSlug(breadcrumbSegments[1]), path: breadcrumbPath },
@@ -318,7 +319,7 @@ const breadcrumbListJsonLd = breadcrumbListSchema
       // The toggle handler (window.toggleTheme) lives in SiteHeader.astro
       // alongside the toggle button that calls it.
       const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) return localStorage.getItem('theme');
+        try { const saved = localStorage.getItem('theme'); if (saved) return saved; } catch { /* Use system preferences. */ }
         if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
         return 'light';
       })();
@@ -336,7 +337,7 @@ const breadcrumbListJsonLd = breadcrumbListSchema
         const current = document.documentElement.getAttribute('data-theme');
         const next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
+        try { localStorage.setItem('theme', next); } catch { /* Use the theme on this page. */ }
         syncThemeToggle(next);
       };
 
@@ -751,7 +752,7 @@ const breadcrumbListJsonLd = breadcrumbListSchema
     {inlineConsent && <CookieConsent inline={true} />}
 
     <main id="main-content" class:list={[{ 'reader-layout': inlineConsent }]} role="main" tabindex="-1">
-      <Breadcrumbs />
+      <Breadcrumbs items={toolTrail} />
       {isGuide ? (
         <div class="guide-layout">
           <div class="guide-content">

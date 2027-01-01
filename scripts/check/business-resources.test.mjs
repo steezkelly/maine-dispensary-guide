@@ -1,3 +1,4 @@
+import { check, defaults, project } from '../../src/lib/tools/model.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -38,29 +39,34 @@ function calculator(path, signature) {
 }
 
 test('ROI distinguishes surplus, shortfall, break-even and zero investment', () => {
-  const { result, change, fields } = calculator('roi-calculator', 'function calculate()');
-  assert.equal(result('monthly-profit'), '$3,252');
-  assert.equal(result('annual-revenue'), '$624,000');
-  assert.equal(result('breakeven'), '5+ Years');
-  // Worked example beside the capital input, with all other defaults unchanged.
-  change('capital', 100000);
-  assert.equal(result('breakeven'), '31 Months');
-  change('capital', 3000);
-  assert.equal(result('breakeven'), '1 Month');
-  change('avg-sale', 50);
-  assert.equal(result('monthly-profit'), '-$960');
-  assert.equal(result('breakeven'), 'No payback in this scenario');
-  change('expenses', 14040);
-  assert.equal(result('profit-status'), 'Monthly break-even');
-  change('capital', 0);
-  assert.equal(result('breakeven'), 'No investment to recover');
-  for (const [id, value] of [['capital', -1], ['avg-sale', NaN], ['expenses', Infinity]]) {
-    change(id, value);
-    assert.equal(fields[id]['aria-invalid'], 'true');
-    assert.equal(result('breakeven'), '—');
-    assert.equal(result('monthly-profit'), '—');
-    change(id, 100);
-    assert.equal(result('roi-error'), '');
+  // Reproduce the legacy example with the simulator's effective gross margin.
+  const s = { ...defaults, setup: 400000, stock: 0, working: 0, reserve: 0,
+    margin: 35.1, rent: 0, other: 15000 };
+  assert.match(read('roi-calculator'), /\$3,252/);
+  const initial = project(s);
+  assert.equal(initial.surplus, 3252);
+  assert.equal(initial.revenue * 12, 624000);
+  assert.equal(initial.business.payback, null);
+  assert.equal(project({ ...s, setup: 100000 }).business.payback, 31);
+  assert.equal(project({ ...s, setup: 100000, margin: 45 }).business.payback, 12);
+  assert.match(read('roi-calculator'), /31 months/);
+  s.setup = 3000;
+  assert.equal(project(s).business.payback, 1);
+  s.ticket = 50;
+  assert.equal(project(s).surplus, -960);
+  assert.equal(project(s).business.payback, null);
+  s.other = 14040;
+  assert.equal(project(s).surplus, 0);
+  s.setup = 0;
+  assert.equal(project(s).business.invested, 0);
+  assert.equal(project(s).business.payback, null);
+  for (const [id, value] of [['setup', -1], ['ticket', NaN], ['other', Infinity]]) {
+    const fields = new Set();
+    const invalid = { ...s, [id]: value };
+    assert.ok(check(invalid, fields));
+    assert.ok(fields.has(id));
+    assert.throws(() => project(invalid));
+    assert.equal(check({ ...s, [id]: 100 }), '');
   }
 });
 

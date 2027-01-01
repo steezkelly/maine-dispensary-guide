@@ -1,13 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CiteThis from '../components/CiteThis.astro';
+import Finance from '../components/tools/Finance.astro';
 import Faq from '../components/Faq.astro';
 const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", publishDate: "2026-01-15", modifiedDate: "2027-01-01", section: "Finance" };
 ---
 <Layout
+    heroImage="/images/heroes/roi-calculator.jpg"
   title="Maine Dispensary ROI Calculator — Break-Even and Payback"
-  description="An illustrative monthly surplus and simple payback model with explicit inventory-cost and allowance assumptions, not a profitability prediction or tax calculation."
-  heroImage="/images/heroes/roi-calculator.jpg"
+  description="Project dispensary cash flow, startup costs, break-even sales and business and owner returns over one to 15 years."
+  isHub={true} breadcrumbs={[{label:'Tools',href:'/tools'},{label:'Financial simulator',href:'/roi-calculator'}]}
   article={article}
 >
 <style>
@@ -16,21 +18,6 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
   .hero-badge { display: inline-block; background: #143027; color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 700; margin-bottom: 1.5rem; }
   .lead { font-size: 1.25rem; color: var(--color-text-light); max-width: 700px; margin: 0 auto; line-height: 1.6; }
 
-  .stats-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin-bottom: 4rem;
-    background: var(--color-primary);
-    padding: 2rem;
-    border-radius: 1.5rem;
-    position: relative;
-    z-index: 10;
-  }
-  .stat-item { text-align: center; color: white; }
-  .stat-value { display: block; font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; }
-  .stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; }
-
   .content-section { margin-bottom: 4rem; position: relative; z-index: 10; }
   .content-section h2 { font-size: 1.75rem; margin-bottom: 1.5rem; color: var(--color-text); }
   .content-section h3 { font-size: 1.15rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--color-text); }
@@ -38,151 +25,17 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
   .content-section ul { margin-left: 1.5rem; margin-bottom: 1rem; }
   .content-section li { font-size: 0.95rem; line-height: 1.6; color: var(--color-text); margin-bottom: 0.5rem; }
 
-  .callout-box {
-    display: flex;
-    gap: 1.25rem;
-    padding: 1.75rem;
-    background: color-mix(in oklab, var(--color-soft-green) 8%, transparent);
-    border-left: 4px solid var(--color-primary);
-    border-radius: 0 1rem 1rem 0;
-    margin: 2rem 0;
-  }
-  .callout-box.warning { background: color-mix(in oklab, var(--color-accent) 8%, transparent); border-left-color: var(--color-warning); }
-  .callout-box.accent { background: color-mix(in oklab, var(--color-lichen) 15%, transparent); border-left-color: var(--color-accent); }
-  .callout-icon { font-size: 1.25rem; color: var(--color-text); flex-shrink: 0; }
-  .callout-box.warning .callout-icon { color: var(--color-warning); }
-  .callout-box.accent .callout-icon { color: var(--color-accent); }
-  .callout-content { font-size: 0.95rem; line-height: 1.6; }
-  .callout-content strong { display: block; margin-bottom: 0.5rem; font-size: 1rem; }
-  .callout-content p { margin-bottom: 0; }
-  .callout-content ul { margin-top: 0.75rem; margin-bottom: 0; }
-
-  .location-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
-  .location-card { padding: 1.75rem; background: var(--color-surface); border-radius: 1rem; border: 1px solid var(--color-border); }
-  .location-card h4 { margin-top: 0; margin-bottom: 1rem; color: var(--color-text); font-size: 1.1rem; }
-  .location-card ul { margin: 0; padding-left: 1.25rem; }
-  .location-card li { font-size: 0.9rem; margin-bottom: 0.4rem; }
-
-  .margin-breakdown {
-    background: var(--color-surface);
-    border-radius: 1rem;
-    border: 1px solid var(--color-border);
-    padding: 2rem;
-    margin: 2rem 0;
-    font-family: var(--font-mono);
-    font-size: 0.95rem;
-  }
-  .margin-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); }
-  .margin-row:last-child { border-bottom: none; }
-  .margin-row.deduction { color: var(--color-accent); }
-  .margin-row.gross { font-weight: 600; color: var(--color-text); }
-  .margin-row.net { font-weight: 700; font-size: 1.1rem; color: var(--color-primary); border-top: 2px solid var(--color-primary); padding-top: 1rem; margin-top: 0.5rem; }
-  .margin-label { color: var(--color-text); }
-  .margin-row.deduction .margin-label { color: var(--color-accent); }
-  .margin-value { font-weight: 600; }
-
-  .strategy-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
-  .strategy-card { padding: 1.75rem; background: var(--color-surface); border-radius: 1rem; border: 1px solid var(--color-border); }
-  .strategy-card h3 { margin-top: 0; margin-bottom: 1rem; color: var(--color-text); font-size: 1.15rem; }
-  .strategy-card p { font-size: 0.9rem; line-height: 1.6; margin-bottom: 0.75rem; }
-  .strategy-verdict { font-size: 0.85rem; color: var(--color-text-light); font-style: italic; margin-bottom: 0; }
-
-  .case-study {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin: 2rem 0;
-    padding: 1.5rem;
-    background: var(--color-background);
-    border-radius: 1rem;
-  }
-  .case-metric { text-align: center; }
-  .case-metric .metric-label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-light); margin-bottom: 0.25rem; }
-  .case-metric .metric-value { display: block; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--color-text); }
-
-  .variables-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 2rem 0; }
-  .variable-card { padding: 1.5rem; background: var(--color-surface); border-radius: 1rem; border: 1px solid var(--color-border); }
-  .variable-card h4 { margin-top: 0; margin-bottom: 0.75rem; color: var(--color-text); font-size: 1rem; }
-  .variable-card p { font-size: 0.9rem; line-height: 1.5; margin-bottom: 0; color: var(--color-text-light); }
-
-  .section-divider { border: none; border-top: 1px solid var(--color-border); margin: 4rem 0 3rem; }
-
-  .calculator-section { margin-bottom: 4rem; position: relative; z-index: 10; }
-  .calculator-section h2 { font-size: 1.75rem; margin-bottom: 1rem; color: var(--color-text); }
-  .calculator-intro { font-size: 1rem; color: var(--color-text-light); margin-bottom: 3rem; max-width: 600px; }
-
-  .calc-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    margin-bottom: 3rem;
-    background: var(--color-surface);
-    padding: 4rem;
-    border-radius: 2rem;
-    border: 1px solid var(--color-border);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.03);
-  }
-
-  .input-section { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--color-background); }
-  .input-section h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-light); margin-bottom: 1.5rem; font-weight: 600; }
-  .input-group label { display: block; font-weight: 600; margin-bottom: 0.75rem; font-size: 0.9rem; }
-
-  .currency-input { display: flex; align-items: center; font-size: 1.75rem; font-weight: 700; color: var(--color-primary); border-bottom: 2px solid var(--color-primary); }
-  .currency-input.small { font-size: 1.25rem; }
-  .currency-input input { border: none; padding: 0.5rem; width: 100%; font-weight: 700; color: var(--color-primary); background: transparent; }
-  .currency-input input:focus { outline: none; }
-
-  .slider { width: 100%; height: 6px; background: var(--color-background); border-radius: 3px; appearance: none; outline: none; }
-  .slider::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; background: #143027; border-radius: 50%; cursor: pointer; }
-  .slider-value { margin-top: 0.75rem; font-weight: 700; color: var(--color-text); font-size: 0.85rem; }
-
-  .payback-example { margin-top: 1rem; padding: .8rem 1rem; border-left: 3px solid var(--color-primary); background: var(--color-background); font-size: .95rem; line-height: 1.55; }
-  .calc-results { display: flex; flex-direction: column; gap: 1.25rem; }
-  .result-card { background: var(--color-background); padding: 2rem; border-radius: 1.25rem; text-align: center; }
-  .result-card.primary { background: #143027; color: white; }
-  .result-label { display: block; font-size: 0.7rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 0.5rem; opacity: 0.85; }
-  .result-value { display: block; font-family: var(--font-serif); font-size: 2.75rem; font-weight: 700; line-height: 1; margin-bottom: 1rem; }
-  .result-value.small { font-size: 1.75rem; }
-  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-
-  input[aria-invalid="true"] { outline: 2px solid var(--color-error); }
-  .result-value { overflow-wrap: anywhere; }
-
-  .optimization-box { background: color-mix(in oklab, var(--color-soft-green) 10%, transparent); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--color-accent); }
-  .optimization-box h4 { margin-top: 0; color: var(--color-text); margin-bottom: 0.5rem; font-size: 0.95rem; }
-  .optimization-box p { margin-bottom: 0; font-size: 0.85rem; line-height: 1.5; }
-
-  .how-it-works-compact { background: var(--color-background); padding: 2rem; border-radius: 1.5rem; }
-  .how-it-works-compact h3 { margin-top: 0; margin-bottom: 1.25rem; font-size: 1rem; color: var(--color-text-light); text-transform: uppercase; letter-spacing: 0.05em; }
-  .math-steps-compact { display: flex; flex-wrap: wrap; gap: 1rem; }
-  .step-compact { background: var(--color-surface); padding: 1rem 1.5rem; border-radius: 0.75rem; font-size: 0.85rem; }
-
-  @media (max-width: 1000px) {
-    .stats-bar { grid-template-columns: repeat(2, 1fr); }
-    .calc-container { grid-template-columns: 1fr; padding: 2rem; }
-    .location-comparison { grid-template-columns: 1fr; }
-    .strategy-comparison { grid-template-columns: 1fr; }
-    .variables-grid { grid-template-columns: 1fr; }
-    .case-study { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 480px) {
-    .calc-container { padding: 1rem; gap: 1.25rem; }
-    .result-grid { grid-template-columns: 1fr; }
-    .result-card { padding: 1rem; }
-    .result-value { font-size: 1.8rem; overflow-wrap: anywhere; }
-    .result-value.small { font-size: 1.35rem; }
-    .currency-input input { min-width: 0; }
-  }
 </style>
 
 <section class="guide-header">
-  <h1>Maine Dispensary ROI Calculator — Break-Even and Simple Payback</h1>
-  <p class="lead">Use your own monthly sales, expenses and investment assumptions. The tool estimates how long the modeled surplus would take to equal your initial investment if the same month repeated. It is not a profitability prediction, investment return or tax calculation.</p>
-  <p>Published January 15, 2026 · Updated January 1, 2027</p>
+  <h1>Maine dispensary ROI calculator and financial simulator</h1>
+  <p class="lead">Test cash flow, payback and owner returns over one to 15 years. Start before income tax and compare a second budget.</p>
+  <p>Published January 15, 2026 · Article updated January 1, 2027 · Simulator revised December 30, 2026</p>
   <p>Historical reviewer credit: Margaret Finch and Calvin Waters, July 9, 2026. This refers to the former edition, not approval of this revision.</p>
   <p><a href="#calculator">Jump to the calculator</a> · <a href="#methodology">Read the assumptions</a></p>
 </section>
+<Finance />
+<aside aria-label="roi-calculator-post-results"><p>Use the <a href="/blog/maine-dispensary-roi-what-to-expect-2026">free break-even reference</a> to interpret your scenario.</p></aside>
 <aside aria-label="roi-calculator-above-fold"><p>For help documenting your own inputs, read the <a href="/guides/maine-dispensary-business-plan">free business-plan reference</a>.</p></aside>
 <section class="content-section" id="national-overview">
   <h2>What Maine data tells us</h2>
@@ -194,183 +47,32 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
 </section>
 <section class="content-section" id="startup-costs">
   <h2>Startup costs and recurring expenses are different</h2>
-  <p>Use written cost estimates for premises, approvals, equipment and initial capital. Separate recurring costs from inventory cost; the model already assumes inventory cost of 55% of sales. Estimate separately the cash needed before opening and during months when there is no operating surplus. See <a href="/guides/maine-dispensary-costs">our costs guide</a> and <a href="/guides/maine-dispensary-business-plan">business-plan guide</a>.</p>
+  <p>Use written cost estimates for premises, approvals, equipment and initial capital. Separate recurring costs from inventory cost; the default 45% margin allows 55% for inventory. Estimate separately the cash needed before opening and during months when there is no operating surplus. See <a href="/guides/maine-dispensary-costs">our costs guide</a> and <a href="/guides/maine-dispensary-business-plan">business-plan guide</a>.</p>
 </section>
 <section class="content-section" id="margin-benchmarks">
   <h2>How the model defines surplus</h2>
-  <p>Sales minus modeled inventory cost gives gross profit. The calculator subtracts an illustrative allowance of 22% of gross profit and the expenses you enter to estimate monthly operating surplus. The allowance is not tax liability, and this is not an estimate of actual net profit or a return percentage.</p>
+  <p>Sales minus modeled inventory cost gives gross profit. The simulator subtracts operating costs to get pretax surplus. The old calculator also subtracted a 22% allowance on gross profit. It was an illustration, not a tax rate.</p>
 </section>
 <section class="content-section" id="revenue-benchmarks">
   <h2>Revenue scenarios, not benchmarks</h2>
-  <p>Use monthly transactions, not unique customers, and an average sale excluding sales tax collected for the state. The default 800 transactions at $65 per sale produces $52,000 monthly sales and $624,000 annualized sales. Under the model’s assumptions, $28,600 inventory cost, $5,148 illustrative allowance and $15,000 recurring expenses leave $3,252 monthly surplus. A $400,000 initial investment gives 124 months before the display cap of “5+ Years.”</p>
+  <p>Use monthly transactions, not unique customers, and an average sale excluding sales tax collected for the state. The default 800 transactions at $65 per sale produces $52,000 monthly sales and $624,000 annualized sales. $28,600 inventory cost and $15,000 expenses leave $8,400 before income tax. Under the former model, $28,600 inventory cost, $5,148 illustrative allowance and $15,000 recurring expenses leave $3,252 monthly surplus. A $400,000 initial investment gives 124 months before the former display cap of “5+ Years.”</p>
 </section>
 
 <section class="content-section" id="break-even-example">
   <h2>How many transactions cover the monthly expenses?</h2>
-  <p>With the default inputs, each dollar of sales leaves 45¢ after inventory. The illustrative allowance takes 22% of that 45¢, leaving 35.1¢ toward recurring expenses. At a $65 average sale, that works out to $22.815 per transaction before rounding.</p>
+  <p>The new example needs 513 transactions at $65 to cover $15,000 before separate fees and tax. With the original inputs, each dollar of sales leaves 45¢ after inventory. The illustrative allowance takes 22% of that 45¢, leaving 35.1¢ toward recurring expenses. At a $65 average sale, that works out to $22.815 per transaction before rounding.</p>
   <p>Divide $15,000 by $22.815 and round up. The first whole number of transactions that covers the modeled monthly expenses is <strong>658</strong>. At 657 transactions the model is about $11 short. At 658 it has about $12 left. Neither figure accounts for recovering the initial investment.</p>
   <h3>What if the average sale is lower?</h3>
   <p>OCP’s <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf">2025 report</a> counts 4,835,682 transactions. Dividing statewide retail sales by that count gives about $50.96 per transaction. That average gives more weight to stores with more transactions. It can’t tell you what a particular location should expect.</p>
-  <p>Try a round $50 sale instead of $65, keeping the other defaults. At 800 transactions the model now shows a $960 monthly shortfall. It would take 855 transactions to cover the same expenses. Record both cases before using a payback estimate. If your actual inventory cost differs from 55%, calculate that scenario separately because the slider does not change the cost percentage.</p>
+  <p>In the former model, try a round $50 sale instead of $65, keeping the other defaults. At 800 transactions the old model shows a $960 monthly shortfall. It would take 855 transactions to cover the same expenses. Record both cases before using a payback estimate. If your actual inventory cost differs from 55%, adjust the gross margin above.</p>
 </section>
-<section class="calculator-section" id="calculator">
-    <h2>Run Your Own Numbers</h2>
-    <p class="calculator-intro">Monthly break-even means sales cover modeled costs. Simple payback measures how many months of surplus it would take to recover your investment. Enter the average sale before sales tax.</p>
-    <p id="roi-error" role="status"></p>
-    <div class="calc-container">
-      <div class="calc-inputs">
-        <div class="input-section">
-          <h3>1. Initial investment</h3>
-          <div class="input-group">
-            <label for="capital">Initial invested capital:</label>
-            <div class="currency-input">
-              <span>$</span>
-              <input type="number" id="capital" value="400000" min="0" step="0.01" required aria-describedby="roi-error" data-label="initial investment" />
-            </div>
-            <p class="input-hint">Enter your own investment estimate. Confirm costs using written quotes.</p>
-            <p class="payback-example"><strong>Try a smaller investment.</strong> Enter $100,000 and leave the other inputs at their defaults. Divide $100,000 by the $3,252 monthly surplus. That’s about 30.75 months, which rounds up to <strong>31 months</strong>.</p>
-          </div>
-        </div>
-
-        <div class="input-section">
-          <h3>2. Monthly Sales Estimate</h3>
-          <div class="input-group">
-            <label for="customers">Estimated transactions per month:</label>
-            <input type="range" id="customers" min="100" max="5000" value="800" class="slider" />
-            <div class="slider-value"><span id="customer-count">800</span> transactions</div>
-          </div>
-          <div class="input-group">
-            <label for="avg-sale">Average sale excluding sales tax:</label>
-            <div class="currency-input small">
-              <span>$</span>
-              <input type="number" id="avg-sale" value="65" min="0" step="0.01" required aria-describedby="roi-error" data-label="average sale" />
-            </div>
-            <p class="input-hint">Enter an estimate for your scenario; the default is not a benchmark.</p>
-          </div>
-        </div>
-
-        <div class="input-section">
-          <h3>3. Monthly Operating Costs (OPEX)</h3>
-          <div class="input-group">
-            <label for="expenses">Monthly Bills (Rent, Payroll, Power, Insurance):</label>
-            <div class="currency-input small">
-              <span>$</span>
-              <input type="number" id="expenses" value="15000" min="0" step="0.01" required aria-describedby="roi-error" data-label="monthly expenses" />
-            </div>
-            <p class="input-hint">Total monthly operating expenses excluding COGS.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="calc-results">
-        <div class="result-card primary" id="profit-card">
-          <span class="result-label">Modeled monthly result</span>
-          <span class="result-value" id="monthly-profit">Calculating...</span>
-          <p id="profit-status" role="status"></p>
-        </div>
-
-        <div class="result-grid">
-          <div class="result-card">
-            <span class="result-label">Annualized sales</span>
-            <span class="result-value small" id="annual-revenue">...</span>
-          </div>
-          <div class="result-card">
-            <span class="result-label">Simple payback estimate</span>
-            <span class="result-value small" id="breakeven">...</span>
-          </div>
-        </div>
-
-        <div id="optimization-advice" class="optimization-box" hidden>
-          <h4>Scenario interpretation</h4>
-          <p id="advice-text"></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="how-it-works-compact">
-      <h3>How This Calculator Works</h3>
-      <div class="math-steps-compact">
-        <div class="step-compact">
-          <strong>Revenue</strong> = Transactions × Average Sale
-        </div>
-        <div class="step-compact">
-          <strong>COGS</strong> = 55% of revenue (illustrative inventory cost)
-        </div>
-        <div class="step-compact">
-          <strong>Allowance</strong> = 22% of gross profit (illustrative assumption)
-        </div>
-        <div class="step-compact">
-          <strong>Modeled surplus</strong> = Gross Profit − Allowance − Operating Expenses
-        </div>
-      </div>
-      <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--color-text-light);">Neither model percentage comes from your actual books. The allowance is not a federal or Maine tax rate or a determination of whether §280E applies.</p>
-    </div>
-  </section>
-<aside aria-label="roi-calculator-post-results"><p>Use the <a href="/blog/maine-dispensary-roi-what-to-expect-2026">free break-even reference</a> to interpret your scenario.</p></aside>
-<script is:inline>
-    function calculate() {
-      const byId = id => document.getElementById(id);
-      const fields = ['capital', 'avg-sale', 'expenses'].map(byId);
-      const invalid = fields.filter(field => {
-        const value = field.valueAsNumber;
-        const valid = value >= 0 && Number.isSafeInteger(Math.round(value * 100)) && !field.validity.stepMismatch;
-        field.setAttribute('aria-invalid', String(!valid));
-        return !valid;
-      });
-      const customers = byId('customers').valueAsNumber;
-      byId('customer-count').textContent = customers;
-      byId('roi-error').textContent = invalid.length
-        ? 'Enter a nonnegative dollar amount with up to two decimal places for ' + invalid.map(field => field.dataset.label).join(', ') + '.'
-        : '';
-      byId('optimization-advice').hidden = invalid.length > 0;
-      if (invalid.length) {
-        for (const id of ['monthly-profit', 'annual-revenue', 'breakeven']) byId(id).textContent = '—';
-        byId('profit-status').textContent = '';
-        byId('advice-text').textContent = '';
-        return;
-      }
-
-      const [capital, avgSale, opex] = fields.map(field => field.valueAsNumber);
-
-      const monthlyGrossRev = customers * avgSale;
-      const annualRev = monthlyGrossRev * 12;
-      const cogs = monthlyGrossRev * 0.55;
-      const grossProfit = monthlyGrossRev - cogs;
-      const illustrativeAllowance = grossProfit * 0.22;
-      const surplus = grossProfit - illustrativeAllowance - opex;
-      const netMonthlyProfit = Math.abs(surplus) < 1e-8 ? 0 : surplus;
-      const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
-      byId('monthly-profit').textContent = usd.format(netMonthlyProfit);
-      byId('annual-revenue').textContent = usd.format(annualRev);
-      byId('profit-status').textContent = netMonthlyProfit > 0 ? 'Monthly surplus'
-        : netMonthlyProfit < 0 ? 'Monthly shortfall' : 'Monthly break-even';
-
-      let payback = 'No payback in this scenario';
-      let advice = 'The model needs a monthly surplus to recover your initial investment.';
-      if (capital === 0) {
-        payback = 'No investment to recover';
-        advice = 'Enter an initial investment to estimate simple payback.';
-      } else if (netMonthlyProfit > 0) {
-        const months = Math.ceil(capital / netMonthlyProfit);
-        payback = months > 60 ? '5+ Years' : months === 1 ? '1 Month' : months + ' Months';
-        advice = 'Simple payback assumes this monthly surplus repeats. Actual costs, cash flow and taxes may differ.';
-      }
-      byId('breakeven').textContent = payback;
-      byId('advice-text').textContent = advice;
-    }
-
-    for (const id of ['capital', 'customers', 'avg-sale', 'expenses']) {
-      document.getElementById(id).addEventListener('input', calculate);
-    }
-    calculate();
-  </script>
 <CiteThis
   slug="roi-calculator"
-  pageTitle="Maine Dispensary ROI Calculator — Break-Even and Simple Payback"
+  pageTitle="Maine dispensary ROI calculator and financial simulator"
   pageUrl="https://mainedispensaryguide.com/roi-calculator"
   authors={["Finch, M.", "Nash, E."]}
   publishDate="2026-07-09"
-  shortCitation="Maine Dispensary Guide, Maine Dispensary ROI Calculator — Break-Even and Simple Payback, updated January 1, 2027. Illustrative monthly surplus and simple payback model; not actual tax or profitability data."
+  shortCitation="Maine Dispensary Guide, Maine dispensary ROI calculator and financial simulator, updated January 1, 2027. Illustrative monthly cash flow and payback scenarios."
   sections={[
     { label: "Maine data context", anchor: "national-overview" },
     { label: "Cross-state comparisons", anchor: "state-comparison" },
@@ -385,14 +87,14 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
 />
 <section class="content-section" id="methodology">
   <h2>Methodology and caveats</h2>
-  <p>Calculation: monthly transactions × average sale; annualized sales = monthly sales × 12; inventory cost = 55% of monthly sales; illustrative allowance = 22% of gross profit; modeled surplus = gross profit − allowance − monthly operating expenses. For positive surplus, divide invested capital by the surplus and round up to the next month. For zero or negative surplus there is no payback in this scenario. Estimates above 60 months display as “5+ Years.”</p>
-  <p>Enter nonnegative, realistic amounts; the calculator does not validate all possible out-of-range input values. It does not model financing, taxes, working capital, inventory timing, seasonality or opening delays. Prepare a separate cash flow plan and have a qualified professional review tax and entity assumptions. See the <a href="/guides/maine-cannabis-schedule-iii-dual-license-280e">federal tax and licensing guide</a> and <a href="https://www1.maine.gov/dafs/ocp/adult-use">Maine OCP adult-use resources</a>.</p>
+  <p>Monthly sales equal transaction count times average pretax sale. Gross profit equals sales times margin. Simple ROI divides the net gain by the original investment. See “How to read these estimates” above for the treatment of inventory, fees, debt, sale and taxes.</p>
+  <p>Prepare a separate cash flow plan and have a qualified professional review tax and entity assumptions. See the <a href="/guides/maine-cannabis-schedule-iii-dual-license-280e">federal tax and licensing guide</a> and <a href="https://www1.maine.gov/dafs/ocp/adult-use">Maine OCP adult-use resources</a>.</p>
 </section>
 
 <section class="content-section" id="faq"><h2>Common questions</h2><Faq faqs={[
   {
     "question": "What does this calculator estimate?",
-    "answer": "A simple payback period if the modeled monthly surplus repeats. It does not forecast actual profitability or tax liability."
+    "answer": "Monthly cash flow, simple payback and full-period returns under your assumptions. It does not forecast actual profitability or tax liability."
   },
   {
     "question": "What is the 22% allowance?",
@@ -403,13 +105,13 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
     "answer": "No. They are an arithmetic example; use your own documented values."
   },
   {
-    "question": "Why does positive payback show 5+ Years?",
-    "answer": "The display caps estimates above 60 months. A zero or negative modeled surplus has no payback."
+    "question": "What happened to the 5+ Years display?",
+    "answer": "The old display capped estimates at 60 months. You can now extend the period and check unrecovered capital."
   },
   {
     "question": "Does the statewide sales total represent a typical store?",
     "answer": "No. Statewide adult-use receipts do not estimate the revenue of a specific store or include medical program sales."
   }
 ]} /></section>
-<p class="content-section"><strong>Editorial revision.</strong> Removed unsupported profitability rankings, cost and margin benchmarks, tax assumptions and customized-model promotions. The calculator’s inputs and arithmetic remain unchanged. See the <a href="/about/corrections">Editorial Corrections Log</a>. This is a planning illustration, not legal, financial or tax advice.</p>
+<p class="content-section"><strong>Editorial revision.</strong> Removed unsupported profitability rankings, cost and margin benchmarks, tax assumptions and customized-model promotions. The simulator now starts before income tax. See the <a href="/about/corrections">Editorial Corrections Log</a>. This is a planning illustration, not legal, financial or tax advice.</p>
 </Layout>

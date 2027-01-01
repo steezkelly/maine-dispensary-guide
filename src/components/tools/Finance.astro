@@ -1,0 +1,196 @@
+---
+import '../../styles/toolkit.css';
+const { compare = false } = Astro.props;
+---
+
+<section
+  class="kit"
+  id="calculator"
+  data-compare={String(compare)}
+  aria-label="Financial assumptions"
+>
+  <div class="rail">
+    <strong>{compare ? 'Lease comparison' : 'Financial simulator'}</strong>
+    <a
+      href={compare ? '/roi-calculator' : '/tools/compare-towns'}
+      id="switch-mode"
+    >
+      {compare ? 'Open in full simulator' : 'Compare towns'} →
+    </a>
+  </div>
+  <p>
+    Edit the sample quotes in dollars. Switching tools uses temporary tab storage. Save a copy before leaving.
+  </p>
+  {!compare && (
+    <p class="payback-example">
+      <strong>Try a smaller investment.</strong> At a steady $8,400 monthly pretax surplus,
+      $100,000 takes 12 months to recover. With the former calculator’s illustrative
+      allowance, the monthly surplus was $3,252. Dividing $100,000 by $3,252 gives
+      30.75 months, rounded up to <strong>31 months</strong>.
+      <a href="#methodology">Compare the assumptions</a>.
+    </p>
+  )}
+  <noscript>Enable JavaScript to calculate and download projections.</noscript>
+  <div id="period" class="fields"></div>
+  <div id="difference" role="status"></div>
+  <!-- Legacy validation link leads to the budgets with per-scenario status messages. -->
+  <div id="roi-error"><div id="budgets" class="split"></div></div>
+  <div class="actions">
+    <button id="copy-budget">Duplicate budget</button>
+    <button id="remove-budget">Remove second budget</button>
+    <button id="extend">Extend to 15 years</button>
+  </div>
+  <details id="files">
+    <summary>Save, reopen or download</summary>
+    <p>
+      Preview what you’ll keep. Anyone using this browser profile can see local
+      saves. Private editable files include all assumptions and personal
+      entries. Treat them as confidential.
+    </p>
+    <div id="preview"></div>
+    <details>
+      <summary>Review private file contents</summary>
+      <pre id="file-preview" style="white-space:pre-wrap"></pre>
+    </details>
+    <label>
+      <input type="checkbox" id="include-share" /> Include my share in PDF, text and CSV
+    </label>
+    <p>The PDF includes headings and tagged tables. Choose the text report for a plain list of yearly figures.</p>
+    <div class="actions">
+      <button id="text-report">Download text report</button>
+      <button id="pdf">Download PDF</button>
+      <button id="csv">Monthly CSV</button>
+      <button id="json">Private editable file</button>
+    </div>
+    <div class="fields">
+      <label>
+        Save name
+        <input id="save-name" maxlength="60" autocomplete="off" />
+      </label>
+      <button id="save">Save on this device</button>
+    </div>
+    <div class="fields">
+      <label>
+        Saved comparisons<select id="saved"></select>
+      </label>
+      <button id="open-save">Open copy</button>
+      <button id="delete-save">Delete save</button>
+    </div>
+    <label>
+      Open editable file
+      <input type="file" id="import" accept=".json,application/json" />
+    </label>
+    <button id="update" hidden>
+      Make a copy with current data
+    </button>
+    <p id="file-status" tabindex="-1" role="status"></p>
+  </details>
+  <details>
+    <summary>How to read these estimates</summary>
+    <p>
+      Enter setup costs excluding stock, working cash and separate fees. Owner
+      funding equals these three startup amounts less the loan. Rent, payroll,
+      other expenses and loan payments start in month one. Enter the initial state application once. The license is charged in month one
+      and every 12 months. Renewal applications start in month 13. Local first-year and
+      renewal amounts each include any listed application charges. Blank costs are excluded.
+    </p>
+    <p>
+      Base break-even covers rent, wages and other monthly costs at the chosen
+      margin. Sales ramp from a fraction of normal volume to the full amount
+      over the selected months. Seasonality peaks in July and bottoms in
+      January. Growth starts after 12 selling months. Operating costs increase
+      on each projection anniversary. Replenishment replaces cost of goods sold
+      plus extra stock bought in open months.
+    </p>
+    <p>
+      Business ROI uses cumulative operating cash before debt payments plus net
+      sale and released working cash on exit. Owners receive a share of positive
+      cash after debt service above the reserve. A sale distributes remaining
+      cash after costs and debt. Unsold value stays out. A negative balance
+      represents missing funds. Returns assume no additional contributions and
+      can be overstated if you must cover a gap. Payback marks the first
+      crossing, even if later losses reverse it.
+    </p>
+    <p>
+      Each percentage applies to positive monthly operating surplus or gross profit,
+      as selected. Gross profit approximates revenue less inventory cost. Neither
+      base calculates taxable income. Losses do not offset profitable months.
+      Custom amounts replace both calculations. Payments settle at the end of
+      each interval or in the final month, whichever comes first. The model does
+      not reserve unpaid tax before making interim distributions.
+      Owner-paid amounts reduce payouts only. My share assumes those taxes
+      follow the payout split. Other personal taxes, losses carried forward,
+      interest deductions and tax on sale are excluded.
+    </p>
+  </details>
+  <h3>Sources and limits</h3>
+  <p>
+    Figures reviewed December 30, 2026. Count each active ID once by retail
+    category in the November 30{' '}
+    <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search">
+      adult-use
+    </a>{' '}
+    and{' '}
+    <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search">
+      medical files
+    </a>
+    . Density uses available{' '}
+    <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html">
+      2020–24 ACS estimates
+    </a>
+    . See <a href="/find-a-dispensary#coverage">coverage</a> and{' '}
+    <a href="/guides/maine-cannabis-opt-in-tracker">authorization records</a>. A
+    license count cannot predict demand or confirm an open shop. Compare
+    separate premises for{' '}
+    <a href="https://legislature.maine.gov/statutes/28-B/title28-Bsec504.html">
+      different programs
+    </a>
+    .
+  </p>
+  <p>
+    Verify{' '}
+    <a href="https://www1.maine.gov/dafs/ocp/resources/faq">OCP state fees</a>{' '}
+    before applying. The <a href="https://www.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/18-691%20CMR%20Ch%2010%20Final.pdf#page=22">adult-use fee rule</a>
+    lists a $250 application and $2,500 store license, both due annually.
+    The estimate excludes late charges and tracking vendor costs. A medical
+    dispensary registration costs $5,000 annually. Check separate charges with
+    OCP. Caregiver fees depend on registration. South Portland’s{' '}
+    <a href="https://southportland.gov/DocumentCenter/View/1378/MASTER_FEE_SCHEDULE_-_as_adopted_101326?bidId=#page=13">
+      city schedule
+    </a>{' '}
+    supersedes the older tracker for these estimates. Under Startup, inventory
+    and fees, apply published charges or enter your own. A first-year-only button leaves renewals unchanged.
+    Check with the clerk for actual due dates, rate changes and additional costs.
+    A review date records when we checked a source.
+  </p>
+  <p>
+    Use sales before tax. The model excludes collection and remittance.
+    <a href="https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates">Maine Revenue Services</a>
+    lists 14% for adult use from January 2026, 5.5% for medical cannabis and
+    8% for prepared food containing medical cannabis.
+  </p>
+  <p>
+    A tax scenario applies the same assumptions throughout the forecast.{' '}
+    <a href="https://www.irs.gov/pub/irs-drop/n-27-06.pdf">IRS Notice 2027-6</a>{' '}
+    addresses qualifying Schedule III activity in the tax year containing
+    April 28, 2026 and subsequent tax years starting before February 1, 2027.
+    State medical licensing alone does not establish federal eligibility.
+    Check DEA registration, product eligibility and whether mixed activities
+    constitute separate businesses. Reassess later years independently.
+    <a href="https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/legischange23.pdf#page=5">Maine’s subtraction</a>
+    covers otherwise allowable expenses denied under federal §280E for qualifying businesses.
+    Avoid counting a deduction twice. Review the{' '}
+    <a href="https://legislature.maine.gov/statutes/36/title36sec5122.html">
+      individual
+    </a>{' '}
+    and{' '}
+    <a href="https://legislature.maine.gov/statutes/36/title36sec5200-A.html">
+      corporate
+    </a>{' '}
+    adjustments with a qualified tax adviser. See the{' '}
+    <a href="/maine-cannabis-tax-calculator">tax example</a>.
+  </p>
+</section>
+<script>
+  import '../../lib/tools/finance.mjs';
+</script>

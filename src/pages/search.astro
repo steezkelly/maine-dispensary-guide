@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+import {toolIndex} from '../lib/tools/directory'
 const searchIndex = [
+  ...toolIndex,
   { title: 'How Much Weed Can You Buy in Maine?', href: '/blog/how-much-weed-can-you-buy-in-maine', category: 'Consumer Guide', excerpt: 'Maine adult-use purchase and possession limits for flower, concentrate, edibles, and mixed-product carts.' },
   { title: 'How Many Cannabis Plants Can You Grow in Maine? 2026', href: '/blog/maine-home-grow-cannabis-guide-2026', category: 'Home Cultivation', excerpt: 'Maine adult-use and medical plant limits, lawful locations, visibility, tagging, access, and primary sources.' },
   { title: 'How to Get a Maine Medical Cannabis Card in 2026', href: '/blog/maine-medical-marijuana-patient-guide', category: 'Medical Cannabis', excerpt: 'Provider certification, written documentation, renewals, visiting-patient rules, and official Maine sources.' },
@@ -17,13 +19,11 @@ const searchIndex = [
   { title: 'Maine Dispensary Security Requirements', href: '/guides/maine-dispensary-security', category: 'Compliance', excerpt: 'Security planning, cameras, access controls, and operational compliance expectations.' },
   { title: 'Maine Cannabis Inventory Management', href: '/guides/maine-cannabis-inventory-management', category: 'Operations', excerpt: 'Metrc workflows, inventory controls, reconciliation, and seed-to-sale operating discipline.' },
   { title: 'Maine Dispensary POS Systems', href: '/guides/maine-dispensary-pos', category: 'Technology', excerpt: 'Point-of-sale selection, integrations, reporting, and compliance technology considerations.' },
-  { title: 'Find a Maine Dispensary Guide by City or Town', href: '/find-a-dispensary', category: 'City Guides', excerpt: 'Browse Maine dispensary market guides by city, town, and region.' },
   { title: 'Portland Dispensary Guide', href: '/guides/portland-dispensary-guide', category: 'City Guides', excerpt: 'Portland cannabis retail market, local considerations, and launch guidance.' },
   { title: 'Bangor Dispensary Guide', href: '/guides/bangor-dispensary-guide', category: 'City Guides', excerpt: 'Bangor cannabis market overview and local dispensary operating considerations.' },
   { title: 'Augusta Dispensary Guide', href: '/guides/augusta-dispensary-guide', category: 'City Guides', excerpt: 'Augusta cannabis business guidance, municipal context, and market notes.' },
   { title: 'All Maine Cannabis Guides', href: '/all-guides', category: 'Library', excerpt: 'Complete resource library for Maine cannabis entrepreneurs and operators.' },
   { title: 'Maine Cannabis Official Resources', href: '/resources/maine-cannabis-official-resources', category: 'Resources', excerpt: 'Official OCP, municipal, state, and regulatory resources for Maine cannabis businesses.' },
-  { title: 'Maine Cannabis ROI Calculator', href: '/roi-calculator', category: 'Tools', excerpt: 'Estimate startup investment, revenue assumptions, margins, and return scenarios.' },
   { title: 'Maine Dual-License 280E: Schedule III Apportionment', href: '/guides/maine-cannabis-schedule-iii-dual-license-280e', category: 'Compliance', excerpt: 'How dual-license operators can split medical (Schedule III) and adult-use (Schedule I) books after the April 28, 2026 federal reclassification.' },
   { title: 'Maine Caregiver Trade Show Sales: LD 1840 Compliance', href: '/guides/maine-cannabis-caregiver-trade-show-sales', category: 'Compliance', excerpt: 'Registered caregivers can sell medical cannabis at trade shows and industry events starting July 29, 2026 under LD 1840 (P.L. 2025, ch. 512).' },
   { title: 'Maine Sun-Grown Caregiver 150-Plant Outdoor Cultivation: LD 1897 Guide', href: '/guides/maine-cannabis-sun-grown-caregiver-150-plants', category: 'Compliance', excerpt: 'Sun-grown caregivers can cultivate up to 150 mature plants or 2,500 sq ft of canopy starting July 29, 2026 under LD 1897 (P.L. 2025, ch. 514).' },

@@ -1,0 +1,31 @@
+---
+// Use the referral URL from the ILGM dashboard, independent of analytics consent.
+const referralUrl = 'https://ilgm.com?aff=8112';
+---
+
+<aside class="ilgm" aria-label="ILGM affiliate link">
+  <p><strong>Affiliate disclosure.</strong> Maine Dispensary Guide may earn a commission if you buy through this link. <a href="/affiliate-disclosure">How affiliate links work</a></p>
+  <p><slot /></p>
+  <a class="btn-affiliate" href={referralUrl} rel="sponsored nofollow noopener"
+     referrerpolicy="strict-origin" target="_blank">Visit ILGM’s seed catalog (opens in a new tab)</a>
+</aside>
+
+<style>
+  .ilgm {
+    margin-block: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-inline-start: 4px solid var(--color-accent);
+    border-radius: .375rem;
+    line-height: 1.6;
+  }
+  .ilgm p { margin: 0 0 .75rem; }
+  .ilgm .btn-affiliate {
+    display: inline-block;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    padding-block: .375rem;
+  }
+  .btn-affiliate:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+</style>

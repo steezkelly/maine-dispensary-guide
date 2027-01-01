@@ -1,4 +1,5 @@
 ---
+import Finder from '../components/tools/Finder.astro';
 import AutoRelated from '../components/AutoRelated.astro';
 import Layout from '../layouts/Layout.astro';
 import Callout from '../components/Callout.astro';
@@ -1134,7 +1135,7 @@ const directoryJsonLd = {
 };
 ---
 
-<Layout
+<Layout breadcrumbs={[{label:'Tools',href:'/tools'},{label:'Find a dispensary',href:'/find-a-dispensary'}]}
   title="Maine Dispensary Directory by Town and Region"
   description={`Browse ${townCount} Maine town and area guides and ${profileCount} business profiles. Compare dated license records, local rules and map searches by region.`}
   heroImage="/images/heroes/find-a-dispensary.jpg"
@@ -1142,7 +1143,7 @@ const directoryJsonLd = {
   isHub={true}
 >
   <style>
-    .directory-header { text-align: center; margin-bottom: 4rem; }
+    .directory-header { text-align: center; margin-bottom: 1rem; }
     .hero-badge { display: inline-block; background: #315D3E; color: #F4F1E4 !important; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
     .lead { font-size: 1.25rem; color: var(--color-text-light); max-width: 760px; margin: 0 auto; }
     .market-overview { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 2rem; padding: 3rem; margin-bottom: 5rem; }
@@ -1222,6 +1223,11 @@ const directoryJsonLd = {
 
   <section class="directory-header">
     <h1>Find a dispensary in Maine</h1>
+    <p>Search license records on the map or <a href="#regional-guides">browse regional guides and business profiles</a>.</p>
+  </section>
+  <Finder />
+  <section class="directory-header">
+    <h2 id="regional-guides">Browse regional guides</h2>
     <div class="town-tools">
       <label for="town-filter">Search by Maine town or dispensary name</label>
       <input id="town-filter" type="search" placeholder="Try Wells or Hidden Greens" autocomplete="off" />
