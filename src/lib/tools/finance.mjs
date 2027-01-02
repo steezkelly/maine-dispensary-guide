@@ -106,7 +106,10 @@ function inputs(s, keys) {
               )
               .join('')}</select>`
           : `<input autocomplete="off" data-key="${k}" type="${k === 'start' ? 'month' : 'number'}" min="${min}" max="${max}" step="${k === 'start' || integer.includes(k) ? 1 : 0.01}" value="${s[k] ?? ''}" ${defaults[k] === null ? 'placeholder="Unknown"' : 'required'}>`;
-        return `<label>${label}${control}</label>`;
+        const hint = k === 'margin'
+          ? 'Share of sales left after inventory cost. Keeping $25 of a $50 sale means 50%.'
+          : k === 'setup' ? 'Exclude opening stock, working cash and fees entered separately.' : '';
+        return `<label>${label}${control}${hint ? `<small>${hint}</small>` : ''}</label>`;
       })
       .join('') +
     '</div>'

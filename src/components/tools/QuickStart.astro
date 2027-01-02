@@ -1,0 +1,119 @@
+---
+import { defaults, lease, money, quick } from '../../lib/tools/model.mjs';
+
+const guides = {
+  simulator: {
+    title: 'How to build your first projection',
+    steps: [
+      'Choose the first month, number of years, town and retail program.',
+      'Enter monthly transactions and the average sale before sales tax. Set gross margin and rent. Include staff pay in other monthly costs and enter owner wages separately.',
+      'Open “Startup, inventory and fees”. Enter setup costs, opening stock and working cash separately. Check the fees before you rely on the totals.',
+      'Read the break-even transaction count first. Then check business ROI and the first month the business recovers its investment. Owner returns account for financing and payouts.',
+      'Choose “Duplicate budget” and change one assumption in Budget 2. Compare payback, then use “Save, reopen or download” to keep a copy.',
+    ],
+  },
+  towns: {
+    title: 'How to compare two leases',
+    steps: [
+      'Select a different town in each budget. Use the same retail program and enter each monthly rent quote.',
+      'Keep transactions, average sale, margin and other costs equal for the first comparison.',
+      'Read the extra sales per month above Budget 1. That number covers the rent gap alone.',
+      'Check each town’s fees under “Startup, inventory and fees”. Adjust other costs and compare the projected returns. Save a copy before switching to the full simulator.',
+    ],
+  },
+  finder: {
+    title: 'How to search the map',
+    steps: [
+      'Type a town, business, street or license ID. For nearby results, clear the search and choose “Use my location”.',
+      'Choose a program under “Show records for”. Try “Adult use · building pins” to narrow the results to verified buildings.',
+      'Match the map result to its listing. Town markers show approximate locations. Check the street address and opening hours before you travel.',
+    ],
+  },
+  work: {
+    title: 'How to get your application or renewal checklist',
+    steps: [
+      'Select your program and duties. Answer the system access question if it appears.',
+      'Choose your application stage if shown. For a renewal, select the current card status and enter the expiration date if prompted.',
+      'Read the result and open “My checklist”. Download a copy to keep track of the steps.',
+    ],
+  },
+  limit: {
+    title: 'How to check a limit',
+    steps: [
+      'Select the program that applies to you.',
+      'Choose the rule you want to check. The choices change with the program.',
+      'Read the result and open “How to check” for the steps. Select “Possession” separately to check what you can hold.',
+    ],
+  },
+  visit: {
+    title: 'How to check an out-of-state card',
+    steps: [
+      'Select the jurisdiction that issued your credential, even if you have since moved.',
+      'Read the result and follow the official link to verify the current listing.',
+      'Open “My checklist” to review the documents you’ll need before your visit.',
+    ],
+  },
+};
+interface Props { kind: keyof typeof guides }
+const { kind } = Astro.props;
+const guide = guides[kind];
+const towns = kind === 'towns';
+const sample = { ...defaults, sales: 800, ticket: 50, margin: 50, rent: 3000, other: 12000, wages: 0 };
+const base = quick(sample);
+const gap = lease(sample, { ...sample, rent: 4500 });
+const scenarios = towns
+  ? [4000, 3500, 4500, 5000].map(rent => {
+      const result = lease(sample, { ...sample, rent });
+      return [money(rent), `A ${money(result.gap)} rent gap takes ${result.units} extra sales a month at $25 each.`];
+    })
+  : [700, 600, 800, 900].map(sales => [
+      String(sales), `At ${sales} transactions, the base monthly surplus is ${money(quick({ ...sample, sales }).surplus)} before separate fees and income tax.`,
+    ]);
+---
+<details class="quick-start" data-tutorial={kind}>
+  <summary>{guide.title}</summary>
+  <ol>{guide.steps.map(step => <li>{step}</li>)}</ol>
+  {(towns || kind === 'simulator') && (
+    <div class="example">
+      <strong>Try an example without changing your budget</strong>
+      <p>
+        A hypothetical store keeps $25 of each $50 sale after inventory costs.
+        {towns
+          ? ` At $4,500 versus $3,000 in rent, it needs ${gap.units} extra sales a month to cover the difference.`
+          : ` With $15,000 in monthly expenses, it breaks even at ${base.units} transactions. At 800 transactions the base surplus is ${money(base.surplus)} before separate fees and income tax.`}
+      </p>
+      <details data-example>
+        <summary>{towns ? 'Try a different rent quote' : 'Try a different sales volume'}</summary>
+        <label hidden>
+          {towns ? 'Example monthly rent for the second lease' : 'Example transactions per month'}
+          <select autocomplete="off">
+            {scenarios.map(([label, result]) => <option value={result}>{label}</option>)}
+          </select>
+        </label>
+        <p role="status">{scenarios[0][1]}</p>
+      </details>
+    </div>
+  )}
+</details>
+<style>
+  .quick-start ol { padding-inline-start: 1.5rem; list-style: decimal; }
+  .quick-start li { margin-block: .55rem; line-height: 1.55; }
+  .example { border-inline-start: 3px solid currentColor; padding-inline-start: 1rem; margin-top: 1rem; }
+</style>
+<script>
+  import { usage } from '../../lib/tools/usage.mjs';
+  for (const guide of document.querySelectorAll<HTMLDetailsElement>('[data-tutorial]')) {
+    const count = usage(guide.dataset.tutorial);
+    const example = guide.querySelector<HTMLDetailsElement>('[data-example]');
+    const select = example?.querySelector('select');
+    const result = example?.querySelector<HTMLElement>('[role="status"]');
+    if (select && result) {
+      const refresh = () => { result.textContent = select.value; };
+      refresh();
+      select.addEventListener('change', refresh);
+      select.closest('label')?.removeAttribute('hidden');
+    }
+    guide.addEventListener('toggle', () => { if (guide.open) count('tutorial_open'); });
+    example?.addEventListener('toggle', () => { if (example.open) count('example_open'); });
+  }
+</script>
