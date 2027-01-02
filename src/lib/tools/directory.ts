@@ -1,7 +1,9 @@
 export const directory = [
   {
-    title: 'Advanced dispensary finder',
+    title: 'Maine Dispensary Finder and License Map',
     task: 'Find a dispensary',
+    guideLabel: 'Browse Maine town guides',
+    description: 'Search Maine dispensaries by town, business, street or license ID. Filter adult-use and medical records and see which locations have verified building pins.',
     audience: 'Visitors & residents',
     href: '/find-a-dispensary',
     excerpt:
@@ -9,8 +11,10 @@ export const directory = [
     guide: '/guides/all-cities',
   },
   {
-    title: 'Maine purchase limits reference',
+    title: 'Maine Cannabis Purchase Limit Checker',
     task: 'Check purchase limits',
+    guideLabel: 'How Maine purchase limits work',
+    description: 'Check Maine cannabis purchase limits for adult use, Maine medical patients and visiting patients. Compare a single sale, earlier purchases and possession.',
     audience: 'Shoppers & staff',
     href: '/tools/purchase-limits',
     excerpt:
@@ -18,8 +22,11 @@ export const directory = [
     guide: '/blog/how-much-weed-can-you-buy-in-maine',
   },
   {
-    title: 'Visiting patient eligibility checker',
+    title: 'Maine Out-of-State Medical Card Checker',
+    searchAlias: 'Visiting patient eligibility checker',
     task: 'Check an out-of-state card',
+    guideLabel: 'Maine medical cannabis reciprocity guide',
+    description: 'Check whether Maine lists the state that issued your medical cannabis card. See which documents visiting patients should bring and what to confirm before travel.',
     audience: 'Visiting patients',
     href: '/tools/visiting-patients',
     excerpt:
@@ -27,8 +34,10 @@ export const directory = [
     guide: '/guides/maine-out-of-state-patient-reciprocity',
   },
   {
-    title: 'Worker credential & renewal planner',
+    title: 'Maine Cannabis Worker Credentials and IIC Renewal',
     task: 'Check my work credentials',
+    guideLabel: 'Maine cannabis worker permit guide',
+    description: 'Choose your cannabis job duties and card status to get a Maine adult-use IIC or medical assistant registration checklist. Check renewal steps and download a copy.',
     audience: 'Workers',
     href: '/tools/worker-credentials',
     excerpt:
@@ -36,8 +45,11 @@ export const directory = [
     guide: '/guides/maine-cannabis-worker-permit',
   },
   {
-    title: 'Maine town comparison',
+    title: 'Compare Maine Towns for a Dispensary',
+    searchAlias: 'Maine town comparison',
     task: 'Compare towns',
+    guideLabel: 'Check municipal opt-in status',
+    description: 'Compare two Maine dispensary locations by rent, licensing costs and active records per 10,000 residents. Estimate the extra sales needed to cover higher rent.',
     audience: 'Operators',
     href: '/tools/compare-towns',
     excerpt:
@@ -47,6 +59,7 @@ export const directory = [
   {
     title: 'Dispensary financial simulator · ROI calculator',
     task: 'Project cash flow and ROI',
+    guideLabel: 'Write a dispensary business plan',
     audience: 'Owners & investors',
     href: '/roi-calculator',
     excerpt:
@@ -61,10 +74,10 @@ export const toolIndex = [
     category: 'Tools',
     excerpt: 'All six free tools',
   },
-  ...directory.map(({ title, task, href, excerpt }) => ({
+  ...directory.map(({ title, task, href, excerpt, searchAlias }) => ({
     title,
     href,
-    excerpt: task + '. ' + excerpt,
+    excerpt: [task, searchAlias, excerpt].filter(Boolean).join(' · '),
     category: 'Tools',
   })),
 ];

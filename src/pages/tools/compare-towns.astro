@@ -2,13 +2,47 @@
 import Layout from '../../layouts/Layout.astro';
 import Finance from '../../components/tools/Finance.astro';
 import { directory } from '../../lib/tools/directory';
+import data from '../../data/tool-towns.json';
+import { defaults, lease } from '../../lib/tools/model.mjs';
+const quote = { ...defaults, rent: 3000, ticket: 50, margin: 50 };
+const premium = lease(quote, { ...quote, rent: 4500 });
+const revised = lease(quote, { ...quote, rent: 6000 });
 const tool = directory[4];
 ---
 
-<Layout title={tool.title} description={tool.excerpt} isHub={true}>
+<Layout title={tool.title} description={tool.description} isHub={true}>
   <div class="kit">
-    <h1>Maine town comparison</h1>
+    <h1>Compare Maine towns for a dispensary</h1>
     <p>{tool.excerpt}</p>
   </div>
   <Finance compare={true} />
+  <section class="kit tool-notes">
+    <h2>How much more business would the higher rent take?</h2>
+    <p>
+      Suppose you have a $3,000 monthly lease quote in Portland and a $4,500
+      quote in South Portland. At a $50 average sale and a 50% gross margin,
+      each transaction leaves ${premium.unit} after inventory. The
+      ${premium.gap.toLocaleString('en-US')} rent difference takes{' '}
+      <strong>{premium.units} extra transactions a month</strong> to cover.
+    </p>
+    <p>
+      Change only the second rent to $6,000. The difference rises to
+      ${revised.gap.toLocaleString('en-US')}, or {revised.units} extra transactions a month.
+      These sample quotes illustrate the calculation. Replace them with actual lease terms.
+    </p>
+    <h2>What do license counts tell you?</h2>
+    <p>
+      The comparison divides active records for the selected program by the
+      town’s 2024 population and multiplies by 10,000. The{' '}
+      <a href="/find-a-dispensary">license snapshot</a> is dated{' '}
+      <time datetime={data.date}>{data.date}</time>. One license can represent
+      a business that has yet to open. Population also leaves out seasonal
+      visitors, so the ratio alone cannot predict sales.
+    </p>
+    <p>
+      Check the <a href={tool.guide}>municipal opt-in tracker</a> and confirm
+      the site with the town clerk. Use the full simulator above to test how
+      fees, financing and a delayed opening affect payback.
+    </p>
+  </section>
 </Layout>

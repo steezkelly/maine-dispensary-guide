@@ -2,16 +2,49 @@
 import Layout from '../../layouts/Layout.astro';
 import Guidance from '../../components/tools/Guidance.astro';
 import { directory } from '../../lib/tools/directory';
+import { sources } from '../../lib/tools/rules.mjs';
 const tool = directory[1];
 ---
 
-<Layout title={tool.title} description={tool.excerpt} isHub={true}>
+<Layout title={tool.title} description={tool.description} isHub={true}>
   <div class="kit">
-    <h1>Maine purchase limits reference</h1>
+    <h1>Maine cannabis purchase limit checker</h1>
     <p>{tool.excerpt}</p>
-    <Guidance kind="limit" />
+    <Guidance standalone kind="limit" />
+    <section class="tool-notes">
+      <h2>Which purchase limit applies?</h2>
+      <p>
+        Choose the program first. For an adult-use purchase, check what is in
+        this sale, what the same store supplied today and what you already have.
+        Each question covers a different period.
+      </p>
+      <table>
+        <caption>What to count for an adult age 21 or older</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">Include</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href={sources.cart[1]}>One sale</a></th>
+            <td>All cannabis in this transaction, with concentrate counted within the total.</td></tr>
+          <tr><th scope="row"><a href={sources.day[1]}>Same store today</a></th>
+            <td>Earlier sales and any samples from that store. Check the separate 24-hour rule for samples.</td></tr>
+          <tr><th scope="row"><a href={sources.adultPossess[1]}>Possession</a></th>
+            <td>What you hold at one time, including cannabis you had before shopping.</td></tr>
+        </tbody>
+      </table>
+      <h2>Does a second purchase start a new limit?</h2>
+      <p>
+        No. Buying 2 ounces of flower in the morning and another ounce at the
+        same store that afternoon would put the total at 3 ounces, over the
+        daily limit. Select <strong>Earlier purchases today</strong>{' '}
+        to check that rule. For samples, select <strong>Samples and purchases over 24 hours</strong>.
+      </p>
+      <p>
+        <a href={sources.dispensary[1]}>Medical dispensaries</a> use a different time period
+        for visiting patients. Check your <a href="/tools/visiting-patients">out-of-state medical card</a>{' '}
+        before choosing the visitor option.
+      </p>
+    </section>
     <p>
-      <a href={tool.guide}>Read the full guide</a> ·{' '}
+      <a href={tool.guide}>{tool.guideLabel}</a> ·{' '}
       <a href="/find-a-dispensary">Find a dispensary</a>
     </p>
   </div>

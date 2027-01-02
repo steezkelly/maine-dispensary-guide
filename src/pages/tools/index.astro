@@ -2,18 +2,19 @@
 import Layout from '../../layouts/Layout.astro';
 import { directory } from '../../lib/tools/directory';
 import '../../styles/toolkit.css';
+const site = Astro.site;
 ---
 
 <Layout
-  title="Maine cannabis tools for consumers, workers and owners"
-  description="Find dispensaries, look up purchase limits, prepare credentials or compare Maine towns and store budgets."
+  title="Free Maine Cannabis Tools for Shoppers, Workers and Owners"
+  description="Use six free Maine cannabis tools to find dispensaries, check purchase limits and medical cards, plan worker renewals, compare towns and estimate store ROI."
   isHub={true}
 >
   <section class="kit hub">
     <div class="eyebrow">
       Maine Dispensary Guide &nbsp; / &nbsp; Tools
     </div>
-    <h1>Maine cannabis tools</h1>
+    <h1>Free Maine cannabis tools</h1>
     <p>
       Choose a task to get started. All six tools are free and work without an
       account.
@@ -31,11 +32,22 @@ import '../../styles/toolkit.css';
           </h2>
           <p>{tool.excerpt}</p>
           <a href={tool.guide}>
-            Related guide<span class="sr-only"> for {tool.title}</span>
+            {tool.guideLabel}
           </a>
         </article>
       ))}
     </div>
+    <h2>Which tool fits your question?</h2>
+    <p>
+      Visiting Maine with a medical card? Check the issuing state first, then use
+      the purchase limit checker for the visiting patient program. The finder
+      lets you narrow the list to medical dispensaries or caregiver retail records.
+    </p>
+    <p>
+      Choosing between two leases? Compare towns to see how many extra sales
+      would cover the rent difference. Open the full ROI calculator when you
+      want to model financing, startup costs and the time it takes to recover your investment.
+    </p>
     <h2>More ways to check the numbers</h2>
     <p>
       <a href="/maine-cannabis-tax-calculator">Tax calculator</a> ·{' '}
@@ -50,4 +62,16 @@ import '../../styles/toolkit.css';
       or availability. Financial examples are hypothetical.
     </p>
   </section>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Free Maine cannabis tools',
+    numberOfItems: directory.length,
+    itemListElement: directory.map((tool, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: tool.task,
+      url: new URL(tool.href, site).href,
+    })),
+  })} />
 </Layout>

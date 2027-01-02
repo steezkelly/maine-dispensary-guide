@@ -5,6 +5,11 @@ import Layout from '../layouts/Layout.astro';
 import Callout from '../components/Callout.astro';
 import clusterRegions from '../data/cluster-regions.json';
 
+import { directory } from '../lib/tools/directory';
+import snapshot from '../data/tool-towns.json';
+import pins from '../data/tool-storefronts.json';
+const finder = directory[0];
+const townsByName = new Map(Object.entries(snapshot.towns).map(([slug, t]) => [t.name, slug]));
 const guideRegions = clusterRegions.clusters;
 const allGuides = guideRegions.flatMap(region => region.guides);
 const townCount = allGuides.filter(guide => guide.href.endsWith('-dispensary-guide')).length;
@@ -1136,10 +1141,10 @@ const directoryJsonLd = {
 ---
 
 <Layout breadcrumbs={[{label:'Tools',href:'/tools'},{label:'Find a dispensary',href:'/find-a-dispensary'}]}
-  title="Maine Dispensary Directory by Town and Region"
-  description={`Browse ${townCount} Maine town and area guides and ${profileCount} business profiles. Compare dated license records, local rules and map searches by region.`}
+  title={finder.title}
+  description={finder.description}
   heroImage="/images/heroes/find-a-dispensary.jpg"
-  article={{ author: "Eliot Nash", authorId: "eliot-nash", publishDate: "2026-01-10", modifiedDate: "2026-12-30", section: "Reference" }}
+  article={{ author: "Eliot Nash", authorId: "eliot-nash", publishDate: "2026-01-10", modifiedDate: "2027-01-01", section: "Reference" }}
   isHub={true}
 >
   <style>
@@ -1223,9 +1228,29 @@ const directoryJsonLd = {
 
   <section class="directory-header">
     <h1>Find a dispensary in Maine</h1>
+    <p>The Maine dispensary map covers {snapshot.coverage.au.active} active adult-use store licenses
+      as of <time datetime={snapshot.date}>{snapshot.date}</time>.{' '}
+      {Object.keys(pins.licenses).length} have verified building pins.
+      Filter by program to see medical dispensaries or caregiver retail records by town.</p>
     <p>Search license records on the map or <a href="#regional-guides">browse regional guides and business profiles</a>.</p>
   </section>
   <Finder />
+  <section class="kit tool-notes">
+    <h2>How precise are the map results?</h2>
+    <p>
+      A diamond marks a verified store building. A circle marks a town reference
+      point. A distance to a town is an estimate for the area. Use the directions
+      buttons on building listings for a route and confirm the entrance with the store.
+      Choose <strong>Report an error</strong> to flag an address for review.
+    </p>
+    <p>
+      Visiting with a medical card? <a href="/tools/visiting-patients">Check the issuing state</a>{' '}
+      and <a href="/tools/purchase-limits">review purchase limits</a> before your visit.
+      Looking for work? <a href="/tools/worker-credentials">Check Maine cannabis worker credentials</a>.
+    </p>
+    <p>Browse {townCount} Maine town and area guides and {profileCount} business profiles below.
+      Compare dated license records, local rules and map searches by region.</p>
+  </section>
   <section class="directory-header">
     <h2 id="regional-guides">Browse regional guides</h2>
     <div class="town-tools">
@@ -1300,6 +1325,7 @@ const directoryJsonLd = {
 
   <section class="ocp-section" aria-labelledby="ocp-region">
     <h2 id="ocp-region">Additional Maine towns in OCP records</h2>
+    <p><strong>July 2026 archive.</strong> Use the dated town links to see the newer finder records.</p>
     <p class="ocp-intro">The {ocpAuCities.length + ocpMedCities.length} towns below are from a July 8, 2026 snapshot and do not already appear by name among the local guides above. Counts and names reflect that snapshot, not current license or registration status. Use the relevant OCP search to check the latest records.</p>
     <p class="ocp-source">Source: July 8, 2026 exports from the OCP’s <a href="https://www11.maine.gov/dafs/ocp/open-data/adult-use/licensee-search" target="_blank" rel="noopener noreferrer">adult-use licensee search</a> and <a href="https://www11.maine.gov/dafs/ocp/open-data/medical-use/registrant-search" target="_blank" rel="noopener noreferrer">medical registrant search</a>. These links open the current lookup pages, not the archived exports.</p>
     <p class="ocp-source">Lookup links and snapshot description updated <time datetime="2026-12-08">December 8, 2026</time>. The underlying data is still the July 8 snapshot.</p>
@@ -1311,7 +1337,10 @@ const directoryJsonLd = {
             {city.n}
             {city.t === 'au' ? <span class="ocp-tag au">Adult-Use</span> : <span class="ocp-tag med">Caregiver</span>}
           </h3>
-          <p class="ocp-count">{city.c} {city.t === 'au' ? `store${city.c > 1 ? 's' : ''}` : `caregiver record${city.c > 1 ? 's' : ''}`}</p>
+          {townsByName.has(city.n) && (
+            <p><a href={`#town=${townsByName.get(city.n)}`}>Check {city.n} records for {snapshot.date}</a></p>
+          )}
+          <p class="ocp-count">July 2026 · {city.c} {city.t === 'au' ? `store${city.c > 1 ? 's' : ''}` : `caregiver record${city.c > 1 ? 's' : ''}`}</p>
           {city.s && city.s.length > 0 && <p class="ocp-sample">{city.s.slice(0, 2).join(' · ')}</p>}
           <div class="ocp-actions">
             <!-- analytics:cta-injected id=generated-from-destination-action-and-card -->
