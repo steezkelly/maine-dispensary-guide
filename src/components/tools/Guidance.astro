@@ -1,5 +1,6 @@
 ---
 import '../../styles/toolkit.css';
+import QuickStart from './QuickStart.astro';
 import { jurisdictions, sources, reviewed, limit, visit, work } from '../../lib/tools/rules.mjs';
 const { kind, standalone = false } = Astro.props;
 // The first answer is available before hydration and matches the default controls.
@@ -26,6 +27,7 @@ const refs =
 ---
 
 <section class="kit panel" data-guidance={kind}>
+  {standalone && <QuickStart kind={kind} />}
   <div class="fields">
     {kind === 'visit' ? (
       <label>

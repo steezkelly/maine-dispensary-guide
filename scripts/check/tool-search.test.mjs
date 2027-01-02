@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from 'parse5';
+import { usage } from '../../src/lib/tools/usage.mjs';
 import { limit, visit, work, reviewed } from '../../src/lib/tools/rules.mjs';
 
 const base = 'https://mainedispensaryguide.com';
@@ -37,6 +38,13 @@ test('tool pages expose distinct titles, canonical URLs and useful initial HTML'
     if (route === '/tools') {
       const list = schemas.find(obj => obj['@type'] === 'ItemList');
       assert.deepEqual(list.itemListElement.map(i => i.url).sort(), routes.slice(1).map(p => base + p).sort());
+    } else {
+      const guides = tags('details').filter(n => attr(n, 'data-tutorial'));
+      assert.equal(guides.length, 1, route);
+      const guide = [...walk(guides[0])];
+      assert.ok(guide.filter(n => n.tagName === 'li').length >= 3, route);
+      assert.equal(guide.some(n => attr(n, 'data-example') !== undefined),
+        ['/tools/compare-towns', '/roi-calculator'].includes(route), route);
     }
     const answer = answers.get(route);
     if (answer) {
@@ -49,4 +57,25 @@ test('tool pages expose distinct titles, canonical URLs and useful initial HTML'
   }
   assert.equal(titles.size, routes.length);
   assert.equal(descriptions.size, routes.length);
+});
+
+test('tutorial and calculator actions are distinct and counted once per page', () => {
+  const calls = [];
+  globalThis.window = { gtag: (...args) => calls.push(args) };
+  try {
+    const count = usage('simulator');
+    for (const action of ['tutorial_open', 'example_open', 'complete']) {
+      count(action);
+      count(action);
+    }
+    usage('finder')('complete');
+    assert.deepEqual(calls.filter(([, name]) => name !== 'mdg_tool'), [
+      ['event', 'mdg_tutorial_open'],
+      ['event', 'mdg_example_open'],
+      ['event', 'mdg_calculator_complete'],
+    ]);
+    assert.equal(calls.filter(([, name]) => name === 'mdg_tool').length, 4);
+  } finally {
+    delete globalThis.window;
+  }
 });
