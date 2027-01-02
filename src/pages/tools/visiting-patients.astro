@@ -2,16 +2,40 @@
 import Layout from '../../layouts/Layout.astro';
 import Guidance from '../../components/tools/Guidance.astro';
 import { directory } from '../../lib/tools/directory';
+import { approved, sources, visit } from '../../lib/tools/rules.mjs';
 const tool = directory[2];
 ---
 
-<Layout title={tool.title} description={tool.excerpt} isHub={true}>
+<Layout title={tool.title} description={tool.description} isHub={true}>
   <div class="kit">
-    <h1>Visiting patient eligibility checker</h1>
+    <h1>Maine out-of-state medical card checker</h1>
     <p>{tool.excerpt}</p>
-    <Guidance kind="visit" />
+    <Guidance standalone kind="visit" />
+    <section class="tool-notes">
+      <h2>Can I use my medical cannabis card in Maine?</h2>
+      <p>
+        Start with the jurisdiction that issued your medical credential. Maine’s
+        Office of Cannabis Policy (OCP) lists {approved.length} issuing jurisdictions
+        in the <a href={sources.states[1]}>visiting patient list</a> used by this checker.
+        Recognition is only the first step.
+      </p>
+      <h2>What should I bring?</h2>
+      <p>
+        For example, {visit('Massachusetts').title}.
+        Bring your valid Massachusetts medical cannabis certification and a
+        Massachusetts photo ID or driver’s license. A card from one state and
+        identification from another need a closer check under{' '}
+        <a href={sources.visitor[1]}>Maine’s visiting patient law</a>.
+      </p>
+      <p>
+        If the issuing state is missing, check the live list with OCP before
+        traveling. Confirm the seller accepts visiting patients and review{' '}
+        <a href="/tools/purchase-limits">the visitor purchase limit</a>.
+        No document upload is needed here.
+      </p>
+    </section>
     <p>
-      <a href={tool.guide}>Read the full guide</a> ·{' '}
+      <a href={tool.guide}>{tool.guideLabel}</a> ·{' '}
       <a href="/find-a-dispensary">Find a dispensary</a>
     </p>
   </div>

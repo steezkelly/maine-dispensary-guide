@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import CiteThis from '../components/CiteThis.astro';
 import Finance from '../components/tools/Finance.astro';
 import Faq from '../components/Faq.astro';
+import { defaults, quick } from '../lib/tools/model.mjs';
+const example = quick(defaults);
 const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Analyst", authorId: "margaret-finch", publishDate: "2026-01-15", modifiedDate: "2027-01-01", section: "Finance" };
 ---
 <Layout
@@ -60,7 +62,15 @@ const article = { author: "Margaret Finch", authorTitle: "Finance & Taxation Ana
 
 <section class="content-section" id="break-even-example">
   <h2>How many transactions cover the monthly expenses?</h2>
-  <p>The new example needs 513 transactions at $65 to cover $15,000 before separate fees and tax. With the original inputs, each dollar of sales leaves 45¢ after inventory. The illustrative allowance takes 22% of that 45¢, leaving 35.1¢ toward recurring expenses. At a $65 average sale, that works out to $22.815 per transaction before rounding.</p>
+  <p>In the current example, divide ${example.fixed.toLocaleString('en-US')} in monthly
+    expenses by ${(defaults.ticket * defaults.margin / 100).toFixed(2)} in gross profit
+    per sale and round up to <strong>{example.units} transactions</strong>. That is
+    operating break-even. Payback measures how long it takes to recover your upfront
+    investment. The <a href="/tools/compare-towns">two-town lease comparison</a>{' '}
+    isolates just the extra sales needed to cover a rent difference.</p>
+  <p>This assumes a $65 average sale before separate fees and tax.</p>
+  <h3>Why did the former calculator show 658 transactions?</h3>
+  <p>With the original inputs, each dollar of sales leaves 45¢ after inventory. The illustrative allowance takes 22% of that 45¢, leaving 35.1¢ toward recurring expenses. At a $65 average sale, that works out to $22.815 per transaction before rounding.</p>
   <p>Divide $15,000 by $22.815 and round up. The first whole number of transactions that covers the modeled monthly expenses is <strong>658</strong>. At 657 transactions the model is about $11 short. At 658 it has about $12 left. Neither figure accounts for recovering the initial investment.</p>
   <h3>What if the average sale is lower?</h3>
   <p>OCP’s <a href="https://www1.maine.gov/dafs/ocp/sites/maine.gov.dafs.ocp/files/inline-files/2025%20AUCP%20Annual%20Report.pdf">2025 report</a> counts 4,835,682 transactions. Dividing statewide retail sales by that count gives about $50.96 per transaction. That average gives more weight to stores with more transactions. It can’t tell you what a particular location should expect.</p>

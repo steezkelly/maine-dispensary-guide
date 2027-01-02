@@ -1,7 +1,13 @@
 ---
 import '../../styles/toolkit.css';
-import { jurisdictions, sources, reviewed } from '../../lib/tools/rules.mjs';
-const { kind } = Astro.props;
+import { jurisdictions, sources, reviewed, limit, visit, work } from '../../lib/tools/rules.mjs';
+const { kind, standalone = false } = Astro.props;
+// The first answer is available before hydration and matches the default controls.
+const initial = kind === 'visit'
+  ? visit('')
+  : kind === 'limit'
+    ? limit('au', 'cart')
+    : work({ program: 'au', role: 'handle', stage: 'new', access: 'unknown', expiry: '' }, reviewed);
 const refs =
   kind === 'work'
     ? ['adult', 'iicLaw', 'assistant', 'registryLaw']
@@ -49,7 +55,7 @@ const refs =
     {kind === 'work' && (
       <>
         <label>
-          Duties<select id="role"></select>
+          Duties<select id="role"><option value="handle">Handle, sell or move cannabis</option></select>
         </label>
         <label hidden>
           Authorized POS or inventory system access?
@@ -76,13 +82,21 @@ const refs =
     )}
     {kind === 'limit' && (
       <label>
-        Which rule?<select id="topic"></select>
+        Which rule?<select id="topic">{standalone && <option value="cart">One transaction</option>}</select>
       </label>
     )}
   </div>
   <div class="answer">
-    <div data-result role="status" aria-atomic="true"></div>
-    <p data-source></p>
+    <div data-result role="status" aria-atomic="true">
+      {standalone && <div><strong data-title>{initial.title}</strong>{' '}<span data-condition>{initial.condition}</span></div>}
+    </div>
+    <p data-source>
+      {standalone && <span>Reviewed {reviewed}</span>}
+      {standalone && initial.refs.map((key: string) => {
+        const [label, href] = sources[key as keyof typeof sources];
+        return <span> · <a href={href}>{label}</a></span>;
+      })}
+    </p>
   </div>
   <details>
     <summary>{kind === 'limit' ? 'How to check' : 'My checklist'}</summary>
@@ -104,7 +118,7 @@ const refs =
     ))}
   </details>
   <noscript>
-    Use the official links above or enable JavaScript to see an answer.
+    Use the official links above or enable JavaScript to check your own selection.
   </noscript>
 </section>
 <script>
