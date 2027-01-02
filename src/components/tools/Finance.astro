@@ -21,23 +21,33 @@ const { compare = false } = Astro.props;
   </div>
   <QuickStart kind={compare ? 'towns' : 'simulator'} />
   <p>
-    Edit the sample quotes in dollars. Switching tools uses temporary tab storage. Save a copy before leaving.
+    Replace the sample figures with your own. Results update as you type.
+    Switching tools uses temporary tab storage. Save a copy before leaving.
   </p>
   {!compare && (
+    <details>
+    <summary>Example · Why payback changed from 31 to 12 months</summary>
     <p class="payback-example">
       <strong>Try a smaller investment.</strong> At a steady $8,400 monthly pretax surplus,
       $100,000 takes 12 months to recover. With the former calculator’s illustrative
       allowance, the monthly surplus was $3,252. Dividing $100,000 by $3,252 gives
-      30.75 months, rounded up to <strong>31 months</strong>.
+      30.75 months, rounded up to <strong>31 months</strong>.{' '}
       <a href="#methodology">Compare the assumptions</a>.
     </p>
+    </details>
   )}
   <noscript>Enable JavaScript to calculate and download projections.</noscript>
-  <div id="period" class="fields"></div>
-  <div id="difference" role="status"></div>
+  <div id="period"></div>
+  <div id="difference" role="status" tabindex="-1"></div>
+  <div id="budget-links" class="tool-links" hidden>
+    <button type="button" data-jump="budget-0">Budget 1</button>
+    <button type="button" data-jump="budget-1">Budget 2</button>
+    <button type="button" data-jump="budget-actions">Budget actions</button>
+    <button type="button" data-jump="files">Save or download</button>
+  </div>
   <!-- Legacy validation link leads to the budgets with per-scenario status messages. -->
   <div id="roi-error"><div id="budgets" class="split"></div></div>
-  <div class="actions">
+  <div id="budget-actions" class="actions" tabindex="-1" role="group" aria-label="Budget actions">
     <button id="copy-budget">Duplicate budget</button>
     <button id="remove-budget">Remove second budget</button>
     <button id="extend">Extend to 15 years</button>

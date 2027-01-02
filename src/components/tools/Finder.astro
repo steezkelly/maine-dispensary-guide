@@ -11,7 +11,7 @@ import data from '../../data/tool-towns.json';
     <a href="/tools">All tools</a>
   </div>
   <QuickStart kind="finder" />
-  <div class="fields">
+  <div class="fields finder-fields">
     <label>
       Town, business, street or license ID
       <input
@@ -53,6 +53,10 @@ import data from '../../data/tool-towns.json';
     <button id="clear-selection">Search all records</button>
   </div>
   <div id="matches" class="rail" role="status"></div>
+  <div class="tool-links">
+    <button id="view-list" type="button">Jump to list</button>
+    <button id="reset-search" type="button" hidden>Clear filters</button>
+  </div>
   <div class="split">
     <div>
       <svg
@@ -70,6 +74,7 @@ import data from '../../data/tool-towns.json';
         </button>
       </p>
     </div>
+    <div>
     <div
       id="results"
       tabindex="0"
@@ -77,6 +82,8 @@ import data from '../../data/tool-towns.json';
       aria-label="Matching records"
       style="max-height:33rem;overflow:auto;padding:.5rem"
     ></div>
+    <div class="tool-links"><button type="button" id="edit-search">Back to search</button></div>
+    </div>
   </div>
   <details id="coverage">
     <summary>Coverage, sources and map credits</summary>
