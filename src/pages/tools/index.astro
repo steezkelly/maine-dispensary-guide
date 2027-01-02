@@ -8,7 +8,7 @@ const site = Astro.site;
 <Layout
   title="Free Maine Cannabis Tools for Shoppers, Workers and Owners"
   description="Use six free Maine cannabis tools to find dispensaries, check purchase limits and medical cards, plan worker renewals, compare towns and estimate store ROI."
-  isHub={true}
+  isHub={true} inlineConsent
 >
   <section class="kit hub">
     <div class="eyebrow">
@@ -22,15 +22,15 @@ const site = Astro.site;
     <div class="catalog">
       {directory.map((tool, i) => (
         <article>
-          <div class="eyebrow">
-            0{i + 1} &nbsp; / &nbsp; {tool.audience}
-          </div>
-          <h2>
-            <a href={tool.href}>
+          <a class="tool-entry" href={tool.href} aria-labelledby={`task-${i}`}>
+            <div class="eyebrow">
+              0{i + 1} &nbsp; / &nbsp; {tool.audience}
+            </div>
+            <h2 id={`task-${i}`}>
               {tool.task} <span aria-hidden="true">↗</span>
-            </a>
-          </h2>
-          <p>{tool.excerpt}</p>
+            </h2>
+            <p>{tool.excerpt}</p>
+          </a>
           <a href={tool.guide}>
             {tool.guideLabel}
           </a>

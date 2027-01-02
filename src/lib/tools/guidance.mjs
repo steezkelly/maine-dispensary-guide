@@ -131,4 +131,14 @@ root.addEventListener('change', (e) => {
     count('complete');
   }
 });
+const restart = root.querySelector('[data-reset]');
+if (restart) {
+  restart.hidden = false;
+  restart.onclick = () => {
+    const first = get(kind === 'visit' ? 'state' : 'program');
+    first.selectedIndex = 0;
+    update();
+    first.focus();
+  };
+}
 update();

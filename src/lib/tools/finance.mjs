@@ -48,8 +48,8 @@ const names = Object.fromEntries(
   Object.entries(towns).map(([id, t]) => [id, t.name]),
 );
 const fields = {
-  start: 'First costs · month',
-  years: 'Years',
+  start: 'First month of expenses',
+  years: 'Projection years',
   town: 'Town',
   program: 'Retail program',
   sales: 'Transactions / month',
@@ -109,7 +109,7 @@ function inputs(s, keys) {
         const hint = k === 'margin'
           ? 'Share of sales left after inventory cost. Keeping $25 of a $50 sale means 50%.'
           : k === 'setup' ? 'Exclude opening stock, working cash and fees entered separately.' : '';
-        return `<label>${label}${control}${hint ? `<small>${hint}</small>` : ''}</label>`;
+        return `<label>${label}${hint ? `<small>${hint}</small>` : ''}${control}</label>`;
       })
       .join('') +
     '</div>'
@@ -117,23 +117,44 @@ function inputs(s, keys) {
 }
 const group = (label, content) =>
   `<details><summary>${label}</summary>${content}</details>`;
+el('calculator').addEventListener('click', event => {
+  const target = event.target.closest('[data-jump]')?.dataset.jump;
+  if (!target) return;
+  const section = target === 'files' ? el('files').querySelector('summary') : el(target);
+  if (target === 'files') el('files').open = true;
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ block: 'start', behavior: 'instant' });
+});
 function render() {
   el('period').innerHTML = inputs(list[0], 'start years');
   el('budgets').innerHTML = list
     .map(
       (s, i) => `<section data-index="${i}" aria-label="Budget ${i + 1}">
- <h2>Budget ${i + 1}</h2>${inputs(s, 'town program')}<div class="facts"></div>
+ <h2 id="budget-${i}" tabindex="-1">Budget ${i + 1}</h2>
+ <div class="tool-links">
+   <button type="button" data-jump="brief-${i}">Break-even</button>
+   <button type="button" data-jump="projection-${i}">ROI &amp; payback</button>
+   ${list.length === 2 ? '<button type="button" data-jump="difference">Rent comparison</button>' : ''}
+ </div>
+ ${inputs(s, 'town program')}<div class="town-stats"></div>
+ <details><summary>Local authorization and fees</summary><div class="facts"></div></details>
  <h3>Your monthly estimates</h3>${inputs(s, 'rent sales ticket margin other wages')}
- <div id="brief-${i}" class="brief" role="status"></div>
+ <div id="brief-${i}" class="brief" role="status" tabindex="-1"></div>
  ${group('Startup, inventory and fees', inputs(s, 'setup stock working extra application annual renewal initialLocal local') + '<p>Blank fees are excluded. Enter zero only if confirmed. Month 1 includes the initial application, annual license and local first year. Every 12 months after that, we charge the renewal application, annual license and local renewal.</p><button data-fee>Use available OCP fees</button> <button data-municipal>Use local fees</button>')}
  ${group('Opening, seasonality and growth', inputs(s, 'delay ramp season growth inflation'))}
  ${group('Financing, distributions and sale', inputs(s, 'loan rate term reserve payout exit price selling'))}
  ${group('Income tax scenarios', inputs(s, 'tax') + '<div class="tax">' + taxFields(s) + '</div><p>These scenarios use your assumptions. Check the tax rules and timing below before using the results.</p>')}
  ${group('My share', `<label><input data-key="personal" type="checkbox" ${s.personal ? 'checked' : ''}> Calculate my return</label><div class="share" ${s.personal ? '' : 'hidden'}>${inputs(s, 'contribution share')}</div>`)}
- <div class="projection"></div></section>`,
+ <div class="projection" id="projection-${i}" tabindex="-1" role="region" aria-label="Budget ${i + 1} returns"></div>
+ <div class="tool-links"><button type="button" data-jump="budget-${i}">Edit budget ${i + 1}</button>
+ ${list.length === 2 ? `<button type="button" data-jump="budget-${1-i}">Go to budget ${2-i}</button>` : ''}
+ <button type="button" data-jump="budget-actions">Budget actions</button></div></section>`,
     )
     .join('');
   el('copy-budget').hidden = list.length === 2;
+  el('budget-links').hidden = false;
+  el('budget-links').querySelectorAll('[data-jump^="budget-"]:not([data-jump="budget-actions"])')
+    .forEach(button => { button.hidden = list.length !== 2; });
   el('remove-budget').hidden = list.length === 1;
   calculate();
 }
@@ -157,8 +178,7 @@ function localSummary(s) {
 function facts(s) {
   const t = towns[s.town],
     f = s.facts;
-  return `<p><strong>${f.count} records</strong> · ${f.date} · ${density(f)} per 10,000<br>Residents (${f.populationYear}) · ${f.population?.toLocaleString() ?? 'Unavailable'}</p>
- <p>${f.optIn ? 'Retail authorization recorded ' + f.optIn + '. Verify site approval.' : 'Verify local authorization with the clerk.'} ${s.town === 'warren' && s.program === 'au' ? '<a href="/guides/maine-cannabis-opt-in-tracker#warren-local-ordinance">Check conflicting records</a>' : ''} ${t.guide ? `<a href="${t.guide}">${t.name} guide</a>` : ''}</p>
+  return `<p>${f.optIn ? 'Retail authorization recorded ' + f.optIn + '. Verify site approval.' : 'Verify local authorization with the clerk.'} ${s.town === 'warren' && s.program === 'au' ? '<a href="/guides/maine-cannabis-opt-in-tracker#warren-local-ordinance">Check conflicting records</a>' : ''} ${t.guide ? `<a href="${t.guide}">${t.name} guide</a>` : ''}</p>
  <small>State application ${money(f.application)} · annual license ${money(f.annual)} · renewal application ${money(f.renewal)} · reviewed ${f.feeDate}.</small>${localSummary(s)}`;
 }
 function table(rows, label) {
@@ -205,6 +225,8 @@ function calculate() {
   let comparison = stale
     ? 'Source dates or fees have changed. Review the saved version or make an updated copy. '
     : '';
+  if (list.length === 2 && !valid)
+    comparison += 'Correct the highlighted entries to compare both budgets.';
   if (list.length === 2 && valid) {
     const l = lease(...list);
     comparison += l.gap
@@ -217,7 +239,12 @@ function calculate() {
     const s = list[i],
       invalidFields = new Set(),
       error = check(s, invalidFields);
-    panel.querySelector('.facts').innerHTML = facts(s);
+    const f = s.facts;
+    panel.querySelector('.town-stats').textContent =
+      `${f.count} records · ${f.date} · ${density(f)} per 10,000 · Residents (${f.populationYear}) ${f.population?.toLocaleString() ?? 'Unavailable'}`;
+    const factsPanel = panel.querySelector('.facts');
+    const markup = facts(s);
+    if (factsPanel.innerHTML !== markup) factsPanel.innerHTML = markup;
     const localButton = panel.querySelector('[data-municipal]');
     localButton.hidden = s.facts.initialLocal === null || changed(s);
     localButton.textContent =
@@ -231,6 +258,7 @@ function calculate() {
       : 'Use available OCP fees';
     const brief = panel.querySelector('.brief'),
       out = panel.querySelector('.projection');
+    panel.querySelector('[data-jump^="projection-"]').disabled = Boolean(error);
     const fields = [...panel.querySelectorAll('[data-key]')];
     if (i === 0) fields.push(...el('period').querySelectorAll('[data-key]'));
     for (const field of fields) {

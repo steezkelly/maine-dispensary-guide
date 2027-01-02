@@ -28,6 +28,10 @@ const refs =
 
 <section class="kit panel" data-guidance={kind}>
   {standalone && <QuickStart kind={kind} />}
+  {standalone && <div class="checker-controls">
+    <span>Results update as you choose.</span>
+    <button type="button" data-reset hidden>Start over</button>
+  </div>}
   <div class="fields">
     {kind === 'visit' ? (
       <label>

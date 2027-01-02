@@ -267,6 +267,7 @@ function openSelection() {
 function render() {
   const search = el('lookup').value.trim().toLowerCase(),
     program = el('filter').value;
+  el('reset-search').hidden = !(search || program || pin || selection);
   const selected = (r) => {
     if (program === 'sites') return Boolean(r.site);
     if (program === 'town-only') return Boolean(r.pending);
@@ -418,6 +419,18 @@ function reset() {
   if (el('results').querySelector('details')) count('complete');
 }
 el('filter').onchange = reset;
+el('view-list').onclick = () => {
+  el('results').focus({ preventScroll: true });
+  el('results').scrollIntoView({ block: 'start', behavior: 'instant' });
+};
+el('edit-search').onclick = () => el('lookup').focus();
+el('reset-search').onclick = () => {
+  clearSelection();
+  el('filter').value = '';
+  el('lookup').value = '';
+  reset();
+  el('lookup').focus();
+};
 el('lookup').oninput = () => {
   clearSelection();
   reset();
